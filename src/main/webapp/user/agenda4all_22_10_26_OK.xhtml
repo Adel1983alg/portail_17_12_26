@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>Agenda</title>
+        
+        
+        
+        
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        
+        
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        
+      <!--   <h:outputStylesheet library="css" name="starter.css"/>  removed 09/04/26 -->
+        
+        
+<!--         
+        <style type="text/css">
+		    .value {
+		        width: 1000px;
+		    }
+		    
+		   /*  .fc .fc-event .valider  {
+			    background-color: green;
+			   border-color: green;
+			   color: red;
+			} */
+			
+			.red .fc-content{
+			background-color: red;
+			color:white;
+			}
+			.blue .fc-content{
+			background-color: blue;
+			color:white;
+			}
+			.green .fc-content{
+			background-color: green !important;
+			color:white;
+			}
+			.orange .fc-content{
+			background-color: orange;
+			color:white;
+			}
+			
+			.green{
+			background-color: #A9E26F !important;
+			color:black !important;
+			}
+			
+			.red {
+			background-color: #D61919 !important;
+			color:white !important;
+			}
+			.blue {
+			background-color: #254375 !important;
+			color:white !important;
+			}
+		
+			.orange {
+			background-color: #E1CD5E !important;
+			color:white !important;
+			}
+			
+			/* .fc-day-grid-event .fc-h-event .fc-event .fc-start .fc-end .valider .fc-draggable{
+			background-color: red;
+			color:white;
+			} */
+		    
+		    .btnsuccess{
+            display: block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:32rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #03ffe1, #4e7805)!important;
+            }
+            
+            
+            .btnAdd{
+            display: block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+            
+            div.ui-growl{
+            width: max-content;
+            
+            }
+            
+ .bg-green {
+    background-color: #A9E26F !important;
+    color: black !important;
+}
+
+.bg-blue {
+    background-color: #254375 !important;
+}
+
+.bg-red{
+background-color: #D61919 !important;
+}
+.ui-divider-horizontal{
+color: #08b8ba;
+}
+
+body .ui-dialog.ui-widget-content, body .ui-dialog {
+  border-radius: 0px;
+}
+
+body .ui-dialog.ui-widget-content.box-info.box-solid .ui-dialog-titlebar, body .ui-dialog.box-info.box-solid .ui-dialog-titlebar {
+  background: #002f5c !important;
+}
+/* .fc-scrollgrid-sync-table{
+width: fit-content!important;
+}
+
+.fc-col-header {
+width: fit-content!important;
+} */
+</style>
+        
+       -->
+       
+     
+ 
+       <f:facet name="last">
+        <!--  <h:outputStylesheet name="css/breadCrump.Button.css"/> -->
+         <!--  <h:outputStylesheet name="css/input.material.css"/> -->
+        <!--   <h:outputScript name="js/password.css.js"/> -->
+          <h:outputStylesheet name="css/agenda4all_schedule.css"/> 
+		  <h:outputStylesheet name="css/agenda4all_premium_v4.css"/>
+		  		  <h:outputStylesheet name="css/agenda4all_search_v5.css"/>
+		  <h:outputScript  name="js/datePicker_Trans.js"/>
+		  <h:outputScript  name="js/agenda4all_premium_v5.js"/>
+       </f:facet>
+        
+        
+    </ui:define>
+
+<ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="true"/>
+    </ui:define>
+    <ui:define name="title">
+        #{adm['agenda.title']}
+    </ui:define>
+
+    <ui:define name="description">
+        
+    </ui:define>
+
+    <ui:define name="body">
+        <adm:breadcrumb title="#{adm['aganda.bread.title']}" link="Agenda.ba"/>
+     
+    <br/><br/>
+    
+    <p:growl id="msgs" showDetail="true" keepAlive="false" sticky="true" widgetVar="msgs1"/> 
+        
+     <h:form id="fOrg" prependId="false" styleClass="ba-ag">
+     
+	 <!-- ═══ Rôles internes : bandeau + cartes banques ═══ -->
+	 <sec:authorize access="hasAnyRole('VALIDER_FILES','CONSULTBP','CONSULTDGE','CONSULTDGIG','CONSULTFILES','METIER')">
+
+	   <p:remoteCommand name="baSelectBank" actionListener="#{scheduleJava8View.selectBank}" process="@this"
+	                    oncomplete="PF('myschedule').calendar.refetchEvents(); PrimeFaces.scrollTo('schedule')"/>
+
+	   <div class="ba-hero">
+	     <span class="ba-hero-kicker">Agenda des rapports</span>
+	     <div class="ba-hero-title">Choisissez une <em>banque</em> pour consulter ses rapports</div>
+	     <ol class="ba-steps">
+	       <li><span>1</span>Sélectionnez une banque</li>
+	       <li><span>2</span>Le dernier téléversement s'affiche</li>
+	       <li><span>3</span>Ouvrez et téléchargez le rapport</li>
+	     </ol>
+	   </div>
+
+	   <div class="ba-orgs">
+	     <div class="ba-orgs-head">
+	       <span class="ba-orgs-label"><i class="ba-ico"></i>Banque</span>
+	       <span class="ba-orgs-count">#{scheduleJava8View.liOrganismes.size()} organismes</span>
+	       <span class="ba-orgs-current"></span>
+	       <span class="ba-orgs-spacer"></span>
+	       <label class="ba-orgs-search">
+	         <i class="ba-ico"></i>
+	         <input type="text" placeholder="Rechercher une banque…" autocomplete="off"/>
+	       </label>
+	       <span class="ba-orgs-nav">
+	         <button type="button" data-nav="prev" aria-label="Précédent"><i class="ba-ico" style="--i:var(--ag-i-left)"></i></button>
+	         <button type="button" data-nav="next" aria-label="Suivant"><i class="ba-ico" style="--i:var(--ag-i-right)"></i></button>
+	       </span>
+	     </div>
+
+	     <div class="ba-orgs-viewport">
+	       <div class="ba-orgs-track" role="listbox" aria-label="Banques">
+	         <ui:repeat value="#{scheduleJava8View.liOrganismes}" var="o">
+	           <button type="button" role="option" aria-pressed="false"
+	                   class="ba-org-card #{scheduleJava8View.organisme != null and scheduleJava8View.organisme.codeNum eq o.codeNum ? 'is-active' : ''}"
+	                   data-code="#{o.codeNum}" data-name="#{o.organismename}" title="#{o.organismename}">
+	             <span class="ba-org-glow"></span>
+	             <span class="ba-org-check"></span>
+	             <span class="ba-org-logo">
+	               <h:graphicImage name="/images/banq/#{o.image_small}.png" alt="" onerror="this.parentNode.classList.add('is-noimg')"/>
+	               <span class="ba-org-ini"></span>
+	             </span>
+	             <span class="ba-org-name">#{o.organismename}</span>
+	             <span class="ba-org-code">N° #{o.codeNum}</span>
+	           </button>
+	         </ui:repeat>
+	       </div>
+	     </div>
+	     <div class="ba-orgs-empty">Aucune banque ne correspond à votre recherche.</div>
+	   </div>
+
+	 </sec:authorize>
+
+	 <!-- ═══ Rôle upload : bandeau simple ═══ -->
+	 <sec:authorize access="!hasAnyRole('VALIDER_FILES','CONSULTBP','CONSULTDGE','CONSULTDGIG','CONSULTFILES','METIER')">
+	   <div class="ba-hero">
+	     <span class="ba-hero-kicker">Mes rapports</span>
+	     <div class="ba-hero-title">Suivez chaque <em>rapport</em> téléversé, jour après jour</div>
+	     <ol class="ba-steps">
+	       <li><span>1</span>Votre dernier téléversement s'affiche</li>
+	       <li><span>2</span>Cliquez sur un rapport</li>
+	       <li><span>3</span>Consultez son état et téléchargez-le</li>
+	     </ol>
+	   </div>
+	 </sec:authorize>
+
+	 <!-- ═══ Tous les rôles : recherche avancée ═══ -->
+	 <p:remoteCommand name="baSelectYear" actionListener="#{scheduleJava8View.selectYear}" process="@this"
+	                  update="targetDate" oncomplete="PrimeFaces.scrollTo('schedule')"/>
+	 <p:remoteCommand name="baSearch" actionListener="#{scheduleJava8View.searchFiles}" process="@this"
+	                  global="false" oncomplete="baAgenda.onSearch(args)"/>
+
+	 <div class="ba-bar" id="baBar" data-lock="Choisissez d'abord une banque">
+	   <div class="ba-bar-head">
+	     <span class="ba-bar-title"><i class="ba-ico"></i>Recherche avancée</span>
+	     <span class="ba-bar-sub">Fichier · année · mois</span>
+	     <button type="button" class="ba-bar-toggle" aria-expanded="true" aria-label="Replier / déplier"><i class="ba-ico"></i></button>
+	   </div>
+	   <div class="ba-bar-body"><div class="ba-bar-in">
+	     <div class="ba-s">
+	       <i class="ba-ico"></i>
+	       <input type="text" placeholder="Code (SFE…), nom ou codification du fichier" autocomplete="off" spellcheck="false"/>
+	       <span class="ba-s-count"></span>
+	       <button type="button" class="ba-s-btn" data-s="prev" aria-label="Résultat précédent"><i class="ba-ico" style="--i:var(--ag-i-left)"></i></button>
+	       <button type="button" class="ba-s-btn" data-s="next" aria-label="Résultat suivant"><i class="ba-ico" style="--i:var(--ag-i-right)"></i></button>
+	       <button type="button" class="ba-s-btn" data-s="clear" aria-label="Effacer"><i class="ba-ico" style="--i:var(--ag-i-close)"></i></button>
+	     </div>
+	     <div class="ba-years-wrap">
+	       <button type="button" class="ba-yn" data-y="prev" aria-label="Années précédentes"><i class="ba-ico" style="--i:var(--ag-i-left)"></i></button>
+	       <div class="ba-years" role="group" aria-label="Année">
+	         <span class="ba-thumb"></span>
+	         <ui:repeat value="#{scheduleJava8View.availableYears}" var="y">
+	           <button type="button" class="ba-y" data-year="#{y}">#{y}</button>
+	         </ui:repeat>
+	       </div>
+	       <button type="button" class="ba-yn" data-y="next" aria-label="Années suivantes"><i class="ba-ico" style="--i:var(--ag-i-right)"></i></button>
+	     </div>
+	     <div class="ba-months" role="group" aria-label="Mois"></div>
+	   </div></div>
+	 </div>
+        
+    <!-- <div class="row"> -->
+        
+		<div class="ba-legend" role="group" aria-label="Filtrer par état">
+		  <div class="ba-legend-lead">
+		    <span class="ba-legend-title">#{adm['fileupload.legende.color']}</span>
+		    <span class="ba-legend-scope">Mois affiché</span>
+		  </div>
+		  <div class="ba-lg-total"><b>0</b><small>rapport</small></div>
+		  <span class="ba-lg-ratio" aria-hidden="true"><i data-r="blue"></i><i data-r="green"></i><i data-r="red"></i></span>
+		  <button type="button" class="ba-lg ba-lg-blue is-on" data-st="blue" aria-pressed="true">
+		    <i class="ba-lg-dot"></i><span>#{adm['agenda.color.blue']}</span><b class="ba-lg-n" data-n="blue">0</b>
+		  </button>
+		  <button type="button" class="ba-lg ba-lg-green is-on" data-st="green" aria-pressed="true">
+		    <i class="ba-lg-dot"></i><span>#{scheduleJava8View.green}</span><b class="ba-lg-n" data-n="green">0</b>
+		  </button>
+		  <button type="button" class="ba-lg ba-lg-red is-on" data-st="red" aria-pressed="true">
+		    <i class="ba-lg-dot"></i><span>#{adm['agenda.color.red']}</span><b class="ba-lg-n" data-n="red">0</b>
+		  </button>
+		  <button type="button" class="ba-lg-all">Tout afficher</button>
+		</div>
+            
+      
+   <!-- </div> -->
+   
+   <div class="row">                
+       <!--                                                      GROWL WAS HERE                               -->
+       <div class="col-md-12"> 
+        <div class="box box-solid">
+            
+            <div class="box-header with-border">
+                 
+               
+                     <!-- ✅ Sélecteur d'année — juste au-dessus du p:schedule -->
+<!-- <h:form id="yearForm" prependId="false"> -->
+<h:inputHidden id="targetDate1" value="#{scheduleJava8View.targetDateStr}"/>
+<h:inputText id="targetDate" value="#{scheduleJava8View.targetDateStr}">Date trouvée: </h:inputText>
+    <div style="margin-bottom:10px; display:flex; align-items:center; gap:10px;">
+        <p:outputLabel value="Aller à l'année : "/>
+        <p:selectOneMenu id="yearSelector" 
+                         value="#{scheduleJava8View.selectedYear}"
+                         style="width:120px">
+            <f:selectItems value="#{scheduleJava8View.availableYears}" 
+                           var="y" itemLabel="#{y}" itemValue="#{y}"/>
+            <p:ajax event="valueChange" 
+                    listener="#{scheduleJava8View.gotoYear}"
+                    update="targetDate" process="yearSelector" oncomplete="PrimeFaces.scrollTo('schedule')"
+                    />
+        </p:selectOneMenu>
+    </div>
+<!-- </h:form> -->
+                   
+      
+				  
+				        <p:schedule id="schedule" value="#{scheduleJava8View.lazyEventModel}" widgetVar="myschedule" 
+				        draggable="false" timeZone="GMT+1" clientTimeZone="local" initialDate="#{scheduleJava8View.firstDate}"  extender="scheduleExtender"
+				         >
+				 
+				         <p:ajax  
+				         event="eventSelect" 
+				         listener="#{scheduleJava8View.onEventSelect}" update=":eventDialogForm:eventDetails, msgs"  
+				         oncomplete="if (args &amp;&amp; !args.validationFailed &amp;&amp; args.showDialog) { PF('eventDialog').show(); } " />
+				        </p:schedule>
+				   
+              <!-- oncomplete="PF('eventDialog').show();" />  removed 05/03/26  -->     
+                                  
+             <!--  </h:form> --> 
+               
+		</div>
+		</div>
+		</div>
+		</div>
+		</h:form>			          
+					
+					   <p:dialog widgetVar="eventDialog" header="File Details" showEffect="clip" hideEffect="clip" id="eventDialog1" modal="true" blockScroll="true"
+					                          responsive="true" width="1000" styleClass="box-solid box-#{scheduleJava8View.dialogColor}"  
+					                          maximizable="true"   fitViewport="true" closeOnEscape="true"  appendTo="@(body)">
+					       <h:form id="eventDialogForm" prependId="true">           
+					         <p:outputPanel  id="eventDetails" columns="2" layout="grid" styleClass="ui-fluid" style="width:100%;">            
+					              <ui:repeat value="#{scheduleJava8View.event.data}" var="bi" varStatus="myVar" >
+					                           
+					               <p:panelGrid id="eventDetails1" columns="2" layout="grid" styleClass="ui-fluid" style="width: 100%; table-layout: fixed; margin-bottom:10px;" columnClasses="ui-grid-col-4, ui-grid-col-8">                     
+					                        <p:outputLabel value="Etat: "/>
+											   <span id="img1"
+											         class="ba-state-circle ba-state-#{bi.image}"
+											         onclick="changeFakeImg(this);"
+											         title="Cliquer pour changer l'état"
+											         data-img="#{bi.image}">
+											   </span> 
+					                         
+					                        <p:outputLabel for="filename" value="Nom Fichier:"/>
+					                        <p:inputText id="filename" value="#{scheduleJava8View.event.title}" required="true" readonly="true"/>
+					                        
+					                       
+					                        <p:outputLabel for="newFilename" value="Codification:"/>
+					                        <p:inputText id="newFilename" value="#{bi.newFileName}" required="true" readonly="true"/>
+					                      
+					                        
+					                        <p:outputLabel for="from" value="Date Upload:"/>
+					                        <p:datePicker id="from" value="#{scheduleJava8View.event.startDate}" timeZone="GMT+1"
+					                                    pattern="dd/MM/yyyy HH:mm" readonly="true"/>
+					
+					                        
+					                        
+					                        
+					                       <p:outputLabel for="colorID" value="color: " style="display:none"/>
+					                       <p:inputText value="#{scheduleJava8View.event.styleClass}" widgetVar="color" id="colorID" style="display:none"/>
+					                    
+					                        <p:outputPanel rendered="#{bi.typedeclaration != null}">
+						                        <p:outputLabel for="type" value="Type declaration: "/>
+						                        <p:inputText id="type" value="#{bi.typedeclaration}" required="true" readonly="true"/>
+					                        </p:outputPanel>                       
+					                        
+					                       <p:outputPanel rendered="#{bi.typedeclaration != null}">
+						                        <p:outputLabel for="title" value="Date reception:"/>
+						                        <p:inputText id="title" value="#{bi.dateReception}" required="true" readonly="true"/>
+					                       </p:outputPanel>
+					                        
+					                        <p:outputPanel rendered="#{bi.nbrFormules != 0}">
+						                        <p:outputLabel for="nbr" value="Nbr Formules:"/>
+						                        <p:inputText id="nbr" value="#{bi.nbrFormules}" required="true" readonly="true"/>
+						                    </p:outputPanel>
+					                        
+					                       
+					                       <p:outputPanel rendered="#{bi.montantglobal != null}">
+						                        <p:outputLabel for="mnt" value="Mnt Globale :"/>
+						                        <p:inputText id="mnt" value="#{bi.montantglobal}" required="true" readonly="true" >
+						                            <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+						                       </p:inputText>
+					                       </p:outputPanel>
+					                    
+						                    <p:outputPanel rendered="#{bi.monnaie != null}">
+						                       <p:outputLabel for="mon" value="Monnaie: " />
+						                        <p:inputText  value="#{bi.monnaie}" widgetVar="color" id="mon" />
+						                     </p:outputPanel>
+					                        
+					                      <p:outputPanel rendered="#{bi.cours != null}">
+						                        <p:outputLabel for="cours" value="Cours :"/>
+						                        <p:inputText id="cours" value="#{bi.cours}" required="true" readonly="true">
+						                           <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+						                        </p:inputText>
+					                      </p:outputPanel>
+					                      
+					                      <p:outputPanel rendered="#{bi.contrevaleur != null}">
+					                        <p:outputLabel for="contre" value="Contre Valeur :"/>
+					                        <p:inputText id="contre" value="#{bi.contrevaleur}" required="true" readonly="true">
+					                           <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+					                        </p:inputText>
+					                      </p:outputPanel>
+					                        
+					                        <p:outputPanel rendered="#{bi.sensflux != 0}">
+						                        <p:outputLabel for="sens" value="Sens flux :"/>
+						                        <p:inputText id="sens" value="#{bi.sensflux}" required="true" readonly="true"/>
+						                    </p:outputPanel>
+						                    
+						                    <p:outputLabel for="txt" value="Description :"/>
+					                        <p:inputTextarea id="txt" value="#{scheduleJava8View.event.description}" widgetVar="txt"
+					                                         styleClass="#{bi.etatUpload}" autoResize="true" cols="25" rows="10"/>
+					                                  
+					                       
+						                     <p:panel id="showPanelID"  visible="#{scheduleJava8View.showDownload}" style="border: none;">    
+						                        <p:outputLabel for="down" value="Télécharger :"/>
+						                        <h:commandLink id="down"  action="#{scheduleJava8View.download}" >
+						                          <p:graphicImage id="imgD" value="/resources/images/down.png" />
+						                        </h:commandLink>  
+						                      	                        
+						                     </p:panel> 
+						                     
+						                     <p:panel id="showPanelID1"  visible="#{scheduleJava8View.showDownload}" style="border: none;"> 
+						                     <p:commandButton value="Télécharger"    ajax="false"      icon="pi pi-download"    actionListener="#{scheduleJava8View.prepDownload}" styleClass="btn-download">
+											    <p:fileDownload value="#{scheduleJava8View.file}" />
+											</p:commandButton>
+											</p:panel>
+						                     
+						                     <p:panel id="relatedPanel" style="border: none; margin-top: 10px;"    rendered="#{scheduleJava8View.relatedFilesAvailable}">
+											    <p:outputLabel value="Fichiers associés :" style="font-weight:bold;" /><br/>
+											    <ui:repeat value="#{scheduleJava8View.relatedFiles}" var="rf">
+											        <h:commandLink action="#{scheduleJava8View.downloadRelated(rf)}" 
+											                       style="margin-right:10px; display:block;" styleClass="ba-dl-link">
+											            <p:graphicImage value="/resources/images/down.png" style="vertical-align:middle; margin-right:5px;" />
+											            <h:outputText value="#{rf}" />
+											        </h:commandLink>
+											    </ui:repeat>
+											</p:panel>
+										
+						                      
+						                
+					                                         
+					                    <sec:authorize access="hasAnyRole('VALIDER_FILES')">
+					                    <f:facet name="footer" >
+					                    <p:outputPanel >
+					                        <div class="pull-center" style="padding: 5px" >
+					                            <!-- <p:commandLink type="reset" value="Reset" styleClass="btnsuccess pull-left" />
+					                            <p:spacer height="5"/>             aussi il y avais update fOrg en plus du msgs qui faisais le double LoadEvent , c'etatis trop-->  
+					                            <p:commandLink id="addButton" value="Save" styleClass="btnAdd pull-right"
+					                                              update="msgs" 
+					                                              action="#{scheduleJava8View.addEvent}"
+					                                             oncomplete="PF('eventDialog').hide(); PF('myschedule').calendar.refetchEvents();"/>
+					                        </div>
+					                        </p:outputPanel>
+					                    </f:facet>
+					                    </sec:authorize>    
+					                        
+					                    <p:outputPanel rendered="#{bi.typedeclaration != null}">
+						                   <p:divider layout="horizontal" id="divider" rendered="true">
+								                <span class="btn btn-primary">END Bordereau : #{myVar.index +1}</span> 
+								            </p:divider>                   
+							            </p:outputPanel>
+					            </p:panelGrid>
+					        </ui:repeat>
+					                    
+					    </p:outputPanel>    
+					    </h:form>    
+					 </p:dialog>
+     
+      <!--     </div>
+        </div>
+       </div>
+    </div>
+ </h:form> -->
+ 
+ 
+   <h:form id="fremote" >
+       <p:remoteCommand name="checkRole" id="checkRole"  actionListener="#{scheduleJava8View.checkRole}"  
+          oncomplete="getResult(xhr,status,args)"/>
+    
+    </h:form>  
+<script type="text/javascript">
+//<![CDATA[
+function changeFakeImg(span) {
+	  var b = document.body;
+	  var hasPerm = false;
+
+	  // On appelle checkRole pour vérifier la permission (existant dans la page)
+	  // puis dans getResult on traite le span au lieu de l'img
+	  window._pendingSpan = span;
+	  checkRole();
+
+	  // Override temporaire de getResult pour gérer le span
+	  var _origGetResult = window.getResult;
+	  window.getResult = function(xhr, status, args) {
+	    window.getResult = _origGetResult; // restaure après
+	    var retV = args.ret;
+	    if (retV !== 'o') return;
+
+	    var sp = window._pendingSpan;
+	    var cur = sp.getAttribute('data-img');
+
+	    if (cur === 'b') {
+	      sp.className = sp.className.replace('ba-state-b','ba-state-g');
+	      sp.setAttribute('data-img','g');
+	      PrimeFaces.widgets.txt.jq.switchClass('blue','green').text('Traité');
+	      PrimeFaces.widgets.color.jq.val('green');
+	      PrimeFaces.widgets.eventDialog.jq.switchClass('box-info','box-success');
+	    } else if (cur === 'g') {
+	      sp.className = sp.className.replace('ba-state-g','ba-state-r');
+	      sp.setAttribute('data-img','r');
+	      PrimeFaces.widgets.txt.jq.switchClass('green','red').text('Rejeté ');
+	      PrimeFaces.widgets.color.jq.val('red');
+	      PrimeFaces.widgets.eventDialog.jq.switchClass('box-success','box-danger');
+	    } else if (cur === 'r') {
+	      sp.className = sp.className.replace('ba-state-r','ba-state-b');
+	      sp.setAttribute('data-img','b');
+	      PrimeFaces.widgets.txt.jq.switchClass('red','blue').text('Téléversé avec succès');
+	      PrimeFaces.widgets.color.jq.val('blue');
+	      PrimeFaces.widgets.eventDialog.jq.switchClass('box-danger','box-info');
+	    }
+	  };
+	}
+
+
+function change(x) {
+	//alert('x: '+x);
+	//alert('x: '+x.value);
+    //alert('cli: '+$(x).attr('id'));
+    checkRole();
+    
+    window.getResult= function(xhr, status, args) {
+    	var  retV = args.ret;
+    	//alert('ret: '+retV);
+    	
+    	if(retV==='o'){
+    		//alert('yes');
+    		var id=$(x).attr('id');
+    	    var srcI=$(x).attr('src');
+    	    //alert('srec: '+srcI);
+    	    //alert('pin: '+$('#f:pin').val());
+    	    //alert('pin: '+PrimeFaces.widgets['widget_f_pin'].id);  //f:pin
+    	    //var inp=PrimeFaces.widgets['widget_f_pin'].id;
+    	    //alert('inp: '+inp);
+    	    if(srcI.includes('b.png')){
+    	    	//alert('ok blue');
+    	    	$(x).attr('src','#{request.contextPath}/resources/images/fileUpload/g.png');
+    	    	PrimeFaces.widgets.txt.jq.switchClass('blue','green');
+    	    	PrimeFaces.widgets.txt.jq.text('Validé ');
+    	    	PrimeFaces.widgets.color.jq.val('green');
+    	    	PrimeFaces.widgets.eventDialog.jq.switchClass('box-info','box-success');
+    	    	//$(inp).text('red');
+    	    }else
+    	    
+    	    if(srcI.includes('g.png')){
+    	    	//alert('ok green');
+    	    	$(x).attr('src','#{request.contextPath}/resources/images/fileUpload/r.png');
+    	    	PrimeFaces.widgets.txt.jq.switchClass('green','red');
+    	    	PrimeFaces.widgets.txt.jq.text('Rejeté ');
+    	    	
+    	    	PrimeFaces.widgets.color.jq.val('red');
+    	    	
+    	    	PrimeFaces.widgets.eventDialog.jq.switchClass('box-success','box-danger');
+    	    	//$(inp).text('red');
+    	    }else if(srcI.includes('r.png')){
+    	    	//alert('ok red');
+    	    	$(x).attr('src','#{request.contextPath}/resources/images/fileUpload/b.png');
+    	    	PrimeFaces.widgets.txt.jq.switchClass('red','blue');
+    	    	PrimeFaces.widgets.txt.jq.text('Téléversé avec succès');
+    	    	PrimeFaces.widgets.color.jq.val('blue');
+    	    	PrimeFaces.widgets.eventDialog.jq.switchClass('box-danger','box-info');
+    	    	//$(inp).text('green');
+    	    }
+    	    
+    	}else{
+    		//alert('no');
+    	}
+    	
+    }
+    
+    
+}
+
+function handleMonthChang(xhr, status, args) {
+	
+	//alert('hand');
+	var h=$('#da').val();
+	var h1=$('#da').text();
+	//alert("val: "+$('#da').val());alert('text : '+$('#da').text());
+	
+	//PrimeFaces.widgets.myschedule.calendar.gotoDate(dat);
+	var dat=args.y;
+	//alert('dat: '+dat);
+	
+}
+
+function scheduleExtender() {
+    this.cfg.eventDidMount = function(info) {
+        if (info.event) {
+            // <-- ajout : identifiant de l'événement pour la recherche serveur
+			console.log('info event');
+            info.el.setAttribute('data-eid', info.event.id);
+        }
+            if (info.event.title) {
+                				console.log('info event TITLE');
+				// Applique le titre sur le conteneur principal de l'événement
+                info.el.setAttribute("title", info.event.title);
+
+                // Applique également le titre sur l'élément textuel interne (fc-event-title ou fc-event-main)
+                var titleEl = info.el.querySelector('.fc-event-title') || info.el.querySelector('.fc-event-main');
+                if (titleEl) {
+                    titleEl.setAttribute("title", info.event.title);
+                }
+            }
+       // }
+    };
+}
+//]]> 
+  </script>
+
+            
+            
+    </ui:define>
+    
+    
+   
+
+</ui:composition>
+

@@ -1,0 +1,284 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════
+   fileUploadTabView_dialog.css — dialog de téléversement (uploadNcstFileDialog)
+   À charger EN DERNIER (après fileUploadTabView_carousel.css).
+   Aucun id/classe JSF modifié : #disney (loadgo), #stepsWrapper/#pStep, #divBoxspX,
+   #statusText, #sp2, #divBoxD, #pan, #dialogRapport, #dialogRapportNew,
+   #outPanel, #outPanel1, #boolB3, #divBoxD1, #fileUpId1, #divProcessing conservés.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --dg-p:  var(--fu-blue, #123663);
+  --dg-g:  var(--fu-gold, #E1CD5E);
+  --dg-gw: var(--fu-gold-warm, #BC9E6E);
+  --dg-ink: #0c2347;
+  --dg-ease: cubic-bezier(.22,1,.36,1);
+  --dg-i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18z'/%3E%3Cpath d='M12 15v-5M9.5 12.5L12 10l2.5 2.5'/%3E%3C/svg%3E");
+  --dg-i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --dg-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23BC9E6E'/%3E%3Cstop offset='1' stop-color='%23123663'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 46h25a10 10 0 0 0 1.4-19.9A14 14 0 0 0 19 24.6 11 11 0 0 0 20 46z' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 40V26m-6 6 6-6 6 6' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ── 1. Fenêtre ─────────────────────────────────────────────── */
+#uploadNcstFileDialog.ui-dialog {
+  max-width: min(96vw, 980px);
+  padding: 0 !important; border: 0 !important; border-radius: 30px !important; overflow: hidden !important;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(225,205,94,.18), transparent 55%),
+    radial-gradient(90% 60% at 100% 100%, rgba(18,54,99,.06), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.98), rgba(250,247,241,.98)) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.5) !important; backdrop-filter: blur(30px) saturate(1.5) !important;
+  box-shadow: 0 70px 130px -44px rgba(6,18,44,.80), 0 30px 60px -30px rgba(6,18,44,.50), inset 0 0 0 1px rgba(255,255,255,.75) !important;
+  animation: dgIn .55s var(--dg-ease) both;
+}
+@keyframes dgIn { from { opacity: 0; translate: 0 30px; scale: .96; } }
+
+/* ── 2. Barre de titre ──────────────────────────────────────── */
+#uploadNcstFileDialog.ui-dialog .ui-dialog-titlebar {
+  position: relative; display: flex !important; align-items: center; justify-content: center;
+  min-height: 60px !important; padding: 0 70px !important; border: 0 !important; border-radius: 0 !important;
+  background:
+    radial-gradient(60% 150% at 100% 0%, rgba(225,205,94,.32), transparent 60%),
+    radial-gradient(70% 170% at 0% 0%, rgba(110,165,255,.34), transparent 60%),
+    linear-gradient(135deg, #031d3d 0%, var(--dg-p) 48%, #1d4f8a 100%) !important;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.08) !important;
+}
+#uploadNcstFileDialog .ui-dialog-title {
+  float: none !important; width: auto !important; margin: 0 !important; display: inline-flex; align-items: center; gap: 11px;
+  font-size: 13px !important; font-weight: 800 !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--dg-g) !important;
+}
+#uploadNcstFileDialog .ui-dialog-title::before {
+  content: ""; width: 20px; height: 20px; background: var(--dg-g);
+  -webkit-mask: var(--dg-i-upload) center / contain no-repeat; mask: var(--dg-i-upload) center / contain no-repeat;
+}
+#uploadNcstFileDialog .ui-dialog-title:empty::before { display: none; }
+#uploadNcstFileDialog .ui-dialog-titlebar-close {
+  position: absolute !important; right: 18px; top: 50%; translate: 0 -50%; float: none !important; margin: 0 !important;
+  width: 38px !important; height: 38px !important; border-radius: 50% !important;
+  display: inline-flex !important; align-items: center; justify-content: center;
+  color: var(--dg-g) !important; background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.22) !important;
+  transition: background .25s ease, transform .4s var(--dg-ease) !important;
+}
+#uploadNcstFileDialog .ui-dialog-titlebar-close:hover { background: rgba(225,205,94,.24) !important; transform: rotate(90deg); }
+
+/* ── 3. Contenu : colonne centrée, aucun cadre ──────────────── */
+#uploadNcstFileDialog .ui-dialog-content { background: transparent !important; padding: 30px 40px 36px !important; border-radius: 0 !important; }
+#uploadNcstFileDialog #uploadFileForm { max-width: 780px; margin: 0 auto; }
+#uploadNcstFileDialog .box,
+#uploadNcstFileDialog .box .box-header,
+#uploadNcstFileDialog .box .box-header.with-border,
+#uploadNcstFileDialog .ui-panel,
+#uploadNcstFileDialog .ui-panel .ui-panel-content {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important;
+}
+#uploadNcstFileDialog #uploadFileForm > br { display: none; }
+
+/* logo (jauge loadgo) : centré, taille inchangée */
+#uploadNcstFileDialog #uploadFileForm > .row:first-child { display: flex !important; justify-content: center; margin: 0 0 6px !important; }
+#uploadNcstFileDialog #uploadFileForm > .row:first-child > [class*="col-"] { float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; flex: 0 0 auto; }
+#uploadNcstFileDialog img.logo { display: block; margin: 0 auto !important; filter: drop-shadow(0 10px 16px rgba(18,54,99,.28)); }
+
+/* ── 4. Étapes ──────────────────────────────────────────────── */
+#uploadNcstFileDialog #pStep.ui-steps.custom { margin: 8px 0 34px !important; padding: 0 !important; background: transparent !important; border: 0 !important; }
+#uploadNcstFileDialog #pStep.ui-steps.custom > ul { display: flex !important; gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+#uploadNcstFileDialog #pStep .ui-steps-item {
+  position: relative; flex: 1 1 0 !important; float: none !important; width: auto !important; height: auto !important; min-height: 0 !important;
+  margin: 0 !important; padding: 50px 0 0 !important; border: 0 !important; background: transparent !important; text-align: center; opacity: 1 !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item::before {
+  content: ""; position: absolute; top: 17px; left: calc(-50% + 18px); right: calc(50% + 24px); height: 4px; border-radius: 99px; background: rgba(18,54,99,.14);
+}
+#uploadNcstFileDialog #pStep .ui-steps-item:first-child::before { display: none; }
+#uploadNcstFileDialog #pStep .ui-steps-item.ui-state-highlight::before { background: linear-gradient(90deg, var(--dg-p), var(--dg-g)); }
+#uploadNcstFileDialog #pStep .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight)::before { background: var(--dg-p); }
+#uploadNcstFileDialog #pStep .ui-steps-item .ui-menuitem-link {
+  display: block !important; height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item .ui-steps-number {
+  position: absolute !important; top: 0; left: 50%; translate: -50% 0; margin: 0 !important;
+  width: 38px !important; height: 38px !important; border-radius: 50% !important;
+  display: inline-flex !important; align-items: center; justify-content: center;
+  font-size: 14px !important; font-weight: 800 !important; background: #fff !important; color: #8a99ae !important;
+  border: 2px solid rgba(18,54,99,.14) !important; box-shadow: none !important; transform: none !important;
+  transition: background .35s ease, box-shadow .35s ease, color .35s ease !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item.ui-state-highlight .ui-steps-number {
+  background: linear-gradient(145deg, #f8edaa, var(--dg-g) 52%, var(--dg-gw)) !important; color: var(--dg-p) !important; border-color: rgba(255,255,255,.7) !important;
+  box-shadow: 0 0 0 6px rgba(225,205,94,.22), 0 12px 22px -6px rgba(188,158,110,.8) !important; transform: none !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight) .ui-steps-number {
+  background: linear-gradient(145deg, #1d4f8a, var(--dg-p)) !important; color: transparent !important; border-color: rgba(255,255,255,.35) !important;
+  box-shadow: 0 10px 18px -8px rgba(18,54,99,.7) !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight) .ui-steps-number::after {
+  content: "" !important; width: 18px !important; height: 18px !important; font-size: 0 !important; background: var(--dg-g) !important;
+  -webkit-mask: var(--dg-i-check) center / contain no-repeat; mask: var(--dg-i-check) center / contain no-repeat;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item .ui-steps-title {
+  display: block !important; margin: 0 !important; font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: .1em; text-transform: uppercase; color: #8a99ae !important;
+}
+#uploadNcstFileDialog #pStep .ui-steps-item.ui-state-highlight .ui-steps-title { color: var(--dg-p) !important; }
+#uploadNcstFileDialog #pStep .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight) .ui-steps-title { color: rgba(18,54,99,.7) !important; }
+
+/* ── 5. Traitement ALC : statut + progression ───────────────── */
+#uploadNcstFileDialog #divBoxspX { margin: 0 0 22px; }
+#uploadNcstFileDialog #statusAlert { margin: 0 0 14px !important; text-align: center; }
+#uploadNcstFileDialog #statusAlert .fa { color: var(--dg-gw); margin-right: 6px; }
+#uploadNcstFileDialog #statusText {
+  display: inline-block; padding: 7px 18px !important; border-radius: 999px !important;
+  font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--dg-g) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%), var(--dg-p) !important;
+  box-shadow: 0 12px 22px -10px rgba(18,54,99,.7), inset 0 1px 0 rgba(255,255,255,.2);
+}
+#uploadNcstFileDialog .progress {
+  height: 26px; margin: 0 !important; border: 0 !important; border-radius: 999px !important; overflow: hidden;
+  background: rgba(18,54,99,.09) !important; box-shadow: inset 0 2px 5px rgba(18,54,99,.12) !important;
+}
+#uploadNcstFileDialog .progress .progress-bar {
+  min-width: 6%; height: 100%; line-height: 26px; font-size: 11px; font-weight: 800; letter-spacing: .03em; color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  background-color: var(--dg-p) !important;
+  background-image: linear-gradient(90deg, var(--dg-p), #2560a0 62%, var(--dg-gw)) !important; box-shadow: none !important;
+}
+
+/* ── 6. Rapport sélectionné : texte centré, sans cadre ──────── */
+#uploadNcstFileDialog #divBoxD { margin: 0 0 26px !important; }
+#uploadNcstFileDialog #divBoxD h5 {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 20px !important; text-align: center;
+  font-size: 11px !important; font-weight: 800 !important; letter-spacing: .24em; text-transform: uppercase; color: var(--dg-gw) !important;
+}
+#uploadNcstFileDialog #divBoxD h5::before, #uploadNcstFileDialog #divBoxD h5::after { content: ""; flex: 0 1 70px; height: 1px; background: linear-gradient(90deg, transparent, rgba(188,158,110,.7)); }
+#uploadNcstFileDialog #divBoxD h5::after { transform: scaleX(-1); }
+#uploadNcstFileDialog #rspan { display: none !important; }
+
+#uploadNcstFileDialog #pan.ui-panelgrid, #uploadNcstFileDialog #pan > tbody, #uploadNcstFileDialog #pan tr, #uploadNcstFileDialog #pan td {
+  display: block; width: auto !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+#uploadNcstFileDialog #pan thead { display: none !important; }
+#uploadNcstFileDialog #pan tr { display: flex; flex-direction: column; align-items: center; gap: 7px; margin: 0 0 20px; text-align: center; }
+#uploadNcstFileDialog #pan tr:last-child { margin-bottom: 0; }
+#uploadNcstFileDialog #pan .ui-outputlabel {
+  display: block; font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: .2em; text-transform: uppercase; color: #7a8aa0 !important;
+}
+/* nom du rapport = titre */
+#uploadNcstFileDialog #dialogRapport {
+  display: block !important; width: auto !important; max-width: 100%; padding: 0 0 14px !important; margin: 0 auto;
+  font-size: clamp(18px, 2.6vw, 24px) !important; font-weight: 800 !important; letter-spacing: -.01em !important; line-height: 1.25;
+  white-space: normal !important; text-align: center !important; color: var(--dg-ink) !important;
+  background: linear-gradient(90deg, var(--dg-gw), var(--dg-g)) center bottom / 64px 3px no-repeat !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; text-overflow: clip !important;
+}
+/* nom du fichier généré = champ intégré */
+#uploadNcstFileDialog #dialogRapportNew {
+  width: min(100%, 560px) !important; padding: 6px 10px !important; text-align: center !important;
+  font: 600 13px/1.4 ui-monospace, Menlo, Consolas, monospace !important; color: #3b4d66 !important;
+  background: transparent !important; border: 0 !important; border-bottom: 1px dashed rgba(18,54,99,.28) !important; border-radius: 0 !important; box-shadow: none !important;
+  white-space: normal !important; letter-spacing: .01em !important;
+}
+/* statut définitif / provisoire */
+#uploadNcstFileDialog #outPanel, #uploadNcstFileDialog #outPanel1 { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+#uploadNcstFileDialog #outPanel .ui-outputlabel {
+  font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0; text-transform: none; color: var(--dg-ink) !important;
+}
+#uploadNcstFileDialog #outPanel1 .ui-outputlabel {
+  max-width: 520px; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0; text-transform: none; line-height: 1.5; color: #b45309 !important;
+}
+#uploadNcstFileDialog .ui-selectbooleanbutton.ui-button {
+  width: auto !important; min-width: 136px; height: 46px; padding: 0 24px 0 16px !important; border: 0 !important; border-radius: 999px !important;
+  font-weight: 800 !important; letter-spacing: .05em; background: rgba(18,54,99,.08) !important; color: #475569 !important; box-shadow: inset 0 0 0 1px rgba(18,54,99,.12) !important;
+  transition: transform .35s var(--dg-ease), box-shadow .35s ease, background .35s ease !important;
+}
+#uploadNcstFileDialog .ui-selectbooleanbutton.ui-button.ui-state-active {
+  background: linear-gradient(145deg, #f8edaa, var(--dg-g) 52%, var(--dg-gw)) !important; color: var(--dg-p) !important;
+  box-shadow: 0 16px 26px -10px rgba(188,158,110,.9), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+#uploadNcstFileDialog .ui-selectbooleanbutton.ui-button:hover { transform: translateY(-2px); }
+
+/* ── 7. Zone de dépôt + boutons ─────────────────────────────── */
+#uploadNcstFileDialog div.ui-fileupload {
+  display: flex; flex-direction: column; gap: 18px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content {
+  order: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  min-height: 200px; padding: 28px !important; text-align: center;
+  border: 2px dashed rgba(18,54,99,.24) !important; border-radius: 26px !important;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(225,205,94,.18), transparent 62%),
+    linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.38)) !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+  transition: border-color .3s ease, background .3s ease, transform .4s var(--dg-ease), box-shadow .3s ease !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content::before {
+  content: "Glissez-déposez votre fichier ici"; display: block; padding-top: 86px; text-align: center;
+  font-size: 15px; font-weight: 800; letter-spacing: .01em; color: var(--dg-ink);
+  background: var(--dg-cloud) top center / 70px 70px no-repeat;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content::after {
+  content: "ou utilisez le bouton ci-dessous"; display: block; margin-top: -6px; font-size: 12.5px; font-weight: 500; color: #6f8099;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:hover { border-color: rgba(188,158,110,.75) !important; }
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content.ui-fileupload-highlight {
+  border-color: var(--dg-g) !important; transform: scale(1.01);
+  background: radial-gradient(80% 90% at 50% 0%, rgba(225,205,94,.34), transparent 62%), linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.5)) !important;
+  box-shadow: 0 0 0 6px rgba(225,205,94,.22), 0 30px 50px -26px rgba(18,54,99,.5) !important;
+}
+@supports selector(:has(*)) {
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(tr),
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(.ui-fileupload-row) { min-height: 0; padding: 18px !important; }
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(tr)::before,
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(tr)::after,
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(.ui-fileupload-row)::before,
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content:has(.ui-fileupload-row)::after { display: none; }
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content table,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content tbody,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content tr,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content td { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content td { padding: 6px 12px !important; font-weight: 600; color: var(--dg-ink); }
+
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar {
+  order: 2; display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+  padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel {
+  height: 48px; padding: 0 26px !important; margin: 0 !important; border-radius: 999px !important; border: 0 !important;
+  font-size: 13px !important; font-weight: 800 !important; letter-spacing: .04em;
+  transition: transform .35s var(--dg-ease), box-shadow .35s ease, filter .3s ease, opacity .3s ease !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose {
+  color: #fff !important; background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,0) 50%), var(--dg-p) !important;
+  box-shadow: 0 18px 28px -12px rgba(18,54,99,.8), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload {
+  color: var(--dg-p) !important; background: linear-gradient(145deg, #f8edaa, var(--dg-g) 52%, var(--dg-gw)) !important;
+  box-shadow: 0 18px 28px -12px rgba(188,158,110,.95), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel {
+  color: #b42318 !important; background: rgba(180,35,24,.07) !important; box-shadow: inset 0 0 0 1px rgba(180,35,24,.28) !important;
+}
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose:hover,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload:not(.ui-state-disabled):hover,
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel:not(.ui-state-disabled):hover { transform: translateY(-3px); filter: brightness(1.06); }
+#uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar button.ui-state-disabled { opacity: .42 !important; filter: saturate(.5); box-shadow: none !important; }
+
+/* ── 8. Message « traitement en cours » ─────────────────────── */
+#uploadNcstFileDialog #divProcessing { margin: 18px 0 0 !important; }
+#uploadNcstFileDialog #divProcessing .ui-message, #uploadNcstFileDialog #divProcessing .ui-messages-warn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px !important; border: 0 !important; border-radius: 18px !important;
+  text-align: center; font-weight: 700; color: #92400e !important;
+  background: linear-gradient(160deg, rgba(251,191,36,.20), rgba(251,191,36,.08)) !important; box-shadow: none !important;
+}
+
+/* ── 9. Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  #uploadNcstFileDialog.ui-dialog { border-radius: 22px !important; }
+  #uploadNcstFileDialog .ui-dialog-content { padding: 22px 18px 26px !important; }
+  #uploadNcstFileDialog.ui-dialog .ui-dialog-titlebar { min-height: 54px !important; padding: 0 58px !important; }
+  #uploadNcstFileDialog #pStep .ui-steps-title { font-size: 9px !important; letter-spacing: .05em; }
+  #uploadNcstFileDialog #pStep .ui-steps-item .ui-steps-number { width: 32px !important; height: 32px !important; font-size: 12px !important; }
+  #uploadNcstFileDialog #pStep .ui-steps-item::before { top: 14px; }
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-content { min-height: 160px; padding: 20px !important; }
+  #uploadNcstFileDialog div.ui-fileupload .ui-fileupload-buttonbar > * { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #uploadNcstFileDialog, #uploadNcstFileDialog * { animation: none !important; transition: none !important; }
+}

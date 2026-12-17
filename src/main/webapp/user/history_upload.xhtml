@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>Agenda</title>
+        
+        
+        
+        
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        
+        
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        
+        
+        
+        <style type="text/css">
+		 </style>
+        
+      
+ 
+       <f:facet name="last">
+         <h:outputStylesheet name="css/datatables.min.css"/>
+          <h:outputStylesheet name="css/style_history.css"/>
+          
+       </f:facet>
+        
+        
+    </ui:define>
+
+<ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="true"/>
+    </ui:define>
+    <ui:define name="title">
+        #{adm['agenda.title']}
+    </ui:define>
+
+    <ui:define name="description">
+        
+    </ui:define>
+
+    <ui:define name="body">
+        <adm:breadcrumb title="#{adm['aganda.bread.title']}" link="Agenda.ba"/>
+        
+        <div class="main content row">
+  <div class="header">
+    <h1 class="page-header"><strong><center>Historique de Televersement</center></strong></h1>
+  </div>
+  <div class="table-header row col-md-12">
+    <div class="input-group input-daterange col-md-6 col-lg-6 col-sm-12">
+      <input type="text" class="form-control" id="startdate"></input>
+      <div class="input-group-addon">to</div>
+      <input type="text" class="form-control" id="enddate"></input>
+    </div>
+    <div class="col-md-6 col-lg-6 col-sm-12 actions" id="actions">
+    
+    </div>
+  </div>
+  
+  <table id="mytable" class="display" cellspacing="0" width="100%">
+    <thead style="background-color:  #c0c0c0">
+    <tr>
+      <th>id</th>
+      <th>Nom Banque</th>
+      <th>Fichier</th>
+      <th>Code Fichier</th>
+      <th>Date Debut</th>
+      <th>Nbre Tele</th>
+    </tr>
+    </thead>
+    <tfoot>
+    <tr>
+     <th>id</th>
+      <th>Nom Banque</th>
+      <th>Fichier</th>
+      <th>Code Fichier</th>
+      <th>Date Debut</th>
+      <th>Nbre Tele</th>
+    </tr>
+    </tfoot>
+    <tbody>
+    <tr>
+      <td>Tiger Nixon</td>
+      <td>System Architect</td>
+      <td>Edinburgh</td>
+      <td>61</td>
+      <td>2011/04/25</td>
+      <td>0320,800</td>
+    </tr>
+    <tr>
+      <td>Garrett Winters</td>
+      <td>Accountant</td>
+      <td>Tokyo</td>
+      <td>63</td>
+      <td>2011/07/25</td>
+      <td>0170,750</td>
+    </tr>
+    <tr>
+      <td>Ashton Cox</td>
+      <td>Junior Technical Author</td>
+      <td>San Francisco</td>
+      <td>66</td>
+      <td>2009/01/12</td>
+      <td>086,000</td>
+    </tr>
+    <tr>
+      <td>Cedric Kelly</td>
+      <td>Senior Javascript Developer</td>
+      <td>Edinburgh</td>
+      <td>22</td>
+      <td>2012/03/29</td>
+      <td>0433,060</td>
+    </tr>
+    <tr>
+      <td>Airi Satou</td>
+      <td>Accountant</td>
+      <td>Tokyo</td>
+      <td>33</td>
+      <td>2017/11/28</td>
+      <td>0162,700</td>
+    </tr>
+    <tr>
+      <td>Brielle Williamson</td>
+      <td>Integration Specialist</td>
+      <td>New York</td>
+      <td>61</td>
+      <td>2012/12/02</td>
+      <td>0372,000</td>
+    </tr>
+    <tr>
+      <td>Herrod Chandler</td>
+      <td>Sales Assistant</td>
+      <td>San Francisco</td>
+      <td>59</td>
+      <td>2012/08/06</td>
+      <td>0137,500</td>
+    </tr>
+    <tr>
+      <td>Rhona Davidson</td>
+      <td>Integration Specialist</td>
+      <td>Tokyo</td>
+      <td>55</td>
+      <td>2016/10/14</td>
+      <td>0327,900</td>
+    </tr>
+    <tr>
+      <td>Colleen Hurst</td>
+      <td>Javascript Developer</td>
+      <td>San Francisco</td>
+      <td>39</td>
+      <td>2009/09/15</td>
+      <td>0205,500</td>
+    </tr>
+    <tr>
+      <td>Sonya Frost</td>
+      <td>Software Engineer</td>
+      <td>Edinburgh</td>
+      <td>23</td>
+      <td>2017/12/13</td>
+      <td>0103,600</td>
+    </tr>
+    <tr>
+      <td>Jena Gaines</td>
+      <td>Office Manager</td>
+      <td>London</td>
+      <td>30</td>
+      <td>2017/12/19</td>
+      <td>090,560</td>
+    </tr>
+    <tr>
+      <td>Quinn Flynn</td>
+      <td>Support Lead</td>
+      <td>Edinburgh</td>
+      <td>22</td>
+      <td>2013/03/03</td>
+      <td>0342,000</td>
+    </tr>
+    <tr>
+      <td>Charde Marshall</td>
+      <td>Regional Director</td>
+      <td>San Francisco</td>
+      <td>36</td>
+      <td>2017/10/16</td>
+      <td>0470,600</td>
+    </tr>
+    <tr>
+      <td>Haley Kennedy</td>
+      <td>Senior Marketing Designer</td>
+      <td>London</td>
+      <td>43</td>
+      <td>2012/12/18</td>
+      <td>0313,500</td>
+    </tr>
+    <tr>
+      <td>Tatyana Fitzpatrick</td>
+      <td>Regional Director</td>
+      <td>London</td>
+      <td>19</td>
+      <td>2016/03/17</td>
+      <td>0385,750</td>
+    </tr>
+    <tr>
+      <td>Michael Silva</td>
+      <td>Marketing Designer</td>
+      <td>London</td>
+      <td>66</td>
+      <td>2012/11/27</td>
+      <td>0198,500</td>
+    </tr>
+    <tr>
+      <td>Paul Byrd</td>
+      <td>Chief Financial Officer (CFO)</td>
+      <td>New York</td>
+      <td>64</td>
+      <td>2016/06/09</td>
+      <td>0725,000</td>
+    </tr>
+    <tr>
+      <td>Gloria Little</td>
+      <td>Systems Administrator</td>
+      <td>New York</td>
+      <td>59</td>
+      <td>2009/04/10</td>
+      <td>0237,500</td>
+    </tr>
+    <tr>
+      <td>Bradley Greer</td>
+      <td>Software Engineer</td>
+      <td>London</td>
+      <td>41</td>
+      <td>2012/10/13</td>
+      <td>0132,000</td>
+    </tr>
+    <tr>
+      <td>Dai Rios</td>
+      <td>Personnel Lead</td>
+      <td>Edinburgh</td>
+      <td>35</td>
+      <td>2012/09/26</td>
+      <td>0217,500</td>
+    </tr>
+    <tr>
+      <td>Jenette Caldwell</td>
+      <td>Development Lead</td>
+      <td>New York</td>
+      <td>30</td>
+      <td>2011/09/03</td>
+      <td>0345,000</td>
+    </tr>
+    <tr>
+      <td>Yuri Berry</td>
+      <td>Chief Marketing Officer (CMO)</td>
+      <td>New York</td>
+      <td>40</td>
+      <td>2009/06/25</td>
+      <td>0675,000</td>
+    </tr>
+    <tr>
+      <td>Caesar Vance</td>
+      <td>Pre-Sales Support</td>
+      <td>New York</td>
+      <td>21</td>
+      <td>2011/12/12</td>
+      <td>0106,450</td>
+    </tr>
+    <tr>
+      <td>Doris Wilder</td>
+      <td>Sales Assistant</td>
+      <td>Sidney</td>
+      <td>23</td>
+      <td>2016/09/20</td>
+      <td>085,600</td>
+    </tr>
+    <tr>
+      <td>Angelica Ramos</td>
+      <td>Chief Executive Officer (CEO)</td>
+      <td>London</td>
+      <td>47</td>
+      <td>2009/10/09</td>
+      <td>01,200,000</td>
+    </tr>
+    <tr>
+      <td>Gavin Joyce</td>
+      <td>Developer</td>
+      <td>Edinburgh</td>
+      <td>42</td>
+      <td>2016/12/22</td>
+      <td>092,575</td>
+    </tr>
+    <tr>
+      <td>Jennifer Chang</td>
+      <td>Regional Director</td>
+      <td>Singapore</td>
+      <td>28</td>
+      <td>2016/11/14</td>
+      <td>0357,650</td>
+    </tr>
+    <tr>
+      <td>Brenden Wagner</td>
+      <td>Software Engineer</td>
+      <td>San Francisco</td>
+      <td>28</td>
+      <td>2011/06/07</td>
+      <td>0206,850</td>
+    </tr>
+    <tr>
+      <td>Fiona Green</td>
+      <td>Chief Operating Officer (COO)</td>
+      <td>San Francisco</td>
+      <td>48</td>
+      <td>2016/03/11</td>
+      <td>0850,000</td>
+    </tr>
+    <tr>
+      <td>Shou Itou</td>
+      <td>Regional Marketing</td>
+      <td>Tokyo</td>
+      <td>20</td>
+      <td>2011/08/14</td>
+      <td>0163,000</td>
+    </tr>
+    <tr>
+      <td>Michelle House</td>
+      <td>Integration Specialist</td>
+      <td>Sidney</td>
+      <td>37</td>
+      <td>2011/06/02</td>
+      <td>095,400</td>
+    </tr>
+    <tr>
+      <td>Suki Burks</td>
+      <td>Developer</td>
+      <td>London</td>
+      <td>53</td>
+      <td>2009/10/22</td>
+      <td>0114,500</td>
+    </tr>
+    <tr>
+      <td>Prescott Bartlett</td>
+      <td>Technical Author</td>
+      <td>London</td>
+      <td>27</td>
+      <td>2011/05/07</td>
+      <td>0145,000</td>
+    </tr>
+    <tr>
+      <td>Gavin Cortez</td>
+      <td>Team Leader</td>
+      <td>San Francisco</td>
+      <td>22</td>
+      <td>2017/10/26</td>
+      <td>0235,500</td>
+    </tr>
+    <tr>
+      <td>Martena Mccray</td>
+      <td>Post-Sales support</td>
+      <td>Edinburgh</td>
+      <td>46</td>
+      <td>2011/03/09</td>
+      <td>0324,050</td>
+    </tr>
+    <tr>
+      <td>Unity Butler</td>
+      <td>Marketing Designer</td>
+      <td>San Francisco</td>
+      <td>47</td>
+      <td>2009/12/09</td>
+      <td>085,675</td>
+    </tr>
+    <tr>
+      <td>Howard Hatfield</td>
+      <td>Office Manager</td>
+      <td>San Francisco</td>
+      <td>51</td>
+      <td>2017/12/16</td>
+      <td>0164,500</td>
+    </tr>
+    <tr>
+      <td>Hope Fuentes</td>
+      <td>Secretary</td>
+      <td>San Francisco</td>
+      <td>41</td>
+      <td>2016/02/12</td>
+      <td>0109,850</td>
+    </tr>
+    <tr>
+      <td>Vivian Harrell</td>
+      <td>Financial Controller</td>
+      <td>San Francisco</td>
+      <td>62</td>
+      <td>2009/02/14</td>
+      <td>0452,500</td>
+    </tr>
+    <tr>
+      <td>Timothy Mooney</td>
+      <td>Office Manager</td>
+      <td>London</td>
+      <td>37</td>
+      <td>2017/12/11</td>
+      <td>0136,200</td>
+    </tr>
+    <tr>
+      <td>Jackson Bradshaw</td>
+      <td>Director</td>
+      <td>New York</td>
+      <td>65</td>
+      <td>2017/09/26</td>
+      <td>0645,750</td>
+    </tr>
+    <tr>
+      <td>Olivia Liang</td>
+      <td>Support Engineer</td>
+      <td>Singapore</td>
+      <td>64</td>
+      <td>2011/02/03</td>
+      <td>0234,500</td>
+    </tr>
+    <tr>
+      <td>Bruno Nash</td>
+      <td>Software Engineer</td>
+      <td>London</td>
+      <td>38</td>
+      <td>2011/05/03</td>
+      <td>0163,500</td>
+    </tr>
+    <tr>
+      <td>Sakura Yamamoto</td>
+      <td>Support Engineer</td>
+      <td>Tokyo</td>
+      <td>37</td>
+      <td>2009/08/19</td>
+      <td>0139,575</td>
+    </tr>
+    <tr>
+      <td>Thor Walton</td>
+      <td>Developer</td>
+      <td>New York</td>
+      <td>61</td>
+      <td>2013/08/11</td>
+      <td>098,540</td>
+    </tr>
+    <tr>
+      <td>Finn Camacho</td>
+      <td>Support Engineer</td>
+      <td>San Francisco</td>
+      <td>47</td>
+      <td>2009/07/07</td>
+      <td>087,500</td>
+    </tr>
+    <tr>
+      <td>Serge Baldwin</td>
+      <td>Data Coordinator</td>
+      <td>Singapore</td>
+      <td>64</td>
+      <td>2012/04/09</td>
+      <td>0138,575</td>
+    </tr>
+    <tr>
+      <td>Zenaida Frank</td>
+      <td>Software Engineer</td>
+      <td>New York</td>
+      <td>63</td>
+      <td>2016/01/04</td>
+      <td>0125,250</td>
+    </tr>
+    <tr>
+      <td>Zorita Serrano</td>
+      <td>Software Engineer</td>
+      <td>San Francisco</td>
+      <td>56</td>
+      <td>2012/06/01</td>
+      <td>0115,000</td>
+    </tr>
+    <tr>
+      <td>Jennifer Acosta</td>
+      <td>Junior Javascript Developer</td>
+      <td>Edinburgh</td>
+      <td>43</td>
+      <td>2013/02/01</td>
+      <td>075,650</td>
+    </tr>
+    <tr>
+      <td>Cara Stevens</td>
+      <td>Sales Assistant</td>
+      <td>New York</td>
+      <td>46</td>
+      <td>2011/12/06</td>
+      <td>0145,600</td>
+    </tr>
+    <tr>
+      <td>Hermione Butler</td>
+      <td>Regional Director</td>
+      <td>London</td>
+      <td>47</td>
+      <td>2011/03/21</td>
+      <td>0356,250</td>
+    </tr>
+    <tr>
+      <td>Lael Greer</td>
+      <td>Systems Administrator</td>
+      <td>London</td>
+      <td>21</td>
+      <td>2009/02/27</td>
+      <td>0103,500</td>
+    </tr>
+    <tr>
+      <td>Jonas Alexander</td>
+      <td>Developer</td>
+      <td>San Francisco</td>
+      <td>30</td>
+      <td>2016/07/14</td>
+      <td>086,500</td>
+    </tr>
+    <tr>
+      <td>Shad Decker</td>
+      <td>Regional Director</td>
+      <td>Edinburgh</td>
+      <td>51</td>
+      <td>2017/11/13</td>
+      <td>0183,000</td>
+    </tr>
+    <tr>
+      <td>Michael Bruce</td>
+      <td>Javascript Developer</td>
+      <td>Singapore</td>
+      <td>29</td>
+      <td>2011/06/27</td>
+      <td>0183,000</td>
+    </tr>
+    <tr>
+      <td>Donna Snider</td>
+      <td>Customer Support</td>
+      <td>New York</td>
+      <td>27</td>
+      <td>2011/01/25</td>
+      <td>0112,000</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+        
+        
+   <h:outputScript name="js/datatables.min.js"/>
+           
+         <h:outputScript  name="js/j.js"/>     
+   
+
+            
+            
+    </ui:define>
+    
+    
+   
+
+</ui:composition>
+

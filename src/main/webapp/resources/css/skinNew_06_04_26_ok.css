@@ -1,0 +1,753 @@
+@charset "UTF-8";
+
+/* =============================================
+   skinNewGlass.css — AdminFaces Glassmorphism
+   Banque d'Algérie — Couleurs: #002f5c (bleu) + #E1CD5E/#BC9E6E (doré)
+   Compatible AdminFaces 1.3.0 + PrimeFaces 10
+   ============================================= */
+
+/* ---- CSS Variables ---- */
+:root {
+  --ba-blue: #002f5c;
+  --ba-blue-rgb: 0, 47, 92;
+  --ba-gold: #E1CD5E;
+  --ba-gold-warm: #BC9E6E;
+  --ba-gold-light: #FFF6E8;
+  --glass-blur: blur(20px) saturate(1.5);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 4px 30px rgba(0, 47, 92, 0.12);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ============= TOP NAVBAR — GLASS ============= */
+.skin-blue .main-header .navbar {
+  
+  /* border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;  pour la transparent
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.03) !important; */
+    
+   background: linear-gradient(135deg,   
+    rgba(188, 158, 110, 0.8) 0%,
+    rgba(255, 246, 232, 0.7) 50%,
+    rgba(188, 158, 110, 0.8) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(225, 205, 94, 0.25);
+  box-shadow: var(--glass-shadow), var(--glass-inset); 
+}
+
+.skin-blue .main-header .navbar .nav > li > a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 4px 2px;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover {
+  background: rgba(0, 47, 92, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.12);
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: var(--ba-blue);
+  border-radius: 12px;
+  margin: 4px;
+  transition: all 0.3s ease;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  color: var(--ba-gold);
+  background: var(--ba-blue);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4);
+}
+
+/* ============= LOGO ============= */
+.skin-blue .main-header .logo {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.85),
+    rgba(255, 246, 232, 0.75)) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ba-blue);
+  border-bottom: none;
+  border-right: 1px solid rgba(225, 205, 94, 0.3);
+  height: 61px;
+  width: 260px;
+}
+
+/* ============= DROPDOWN MENUS — GLASS ============= */
+.dropdown-menu {
+  background: rgba(0, 47, 92, 0.92) !important;
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(225, 205, 94, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0, 47, 92, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 8px !important;
+  margin-top: 8px !important;
+  animation: glassDropIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes glassDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-menu > li > a {
+  color: var(--ba-gold) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  transition: all 0.3s ease !important;
+  margin: 2px 0;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: rgba(225, 205, 94, 0.15) !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(225, 205, 94, 0.2);
+  transform: translateX(4px);
+}
+
+body.skin-blue ul.nav.navbar-nav ul.dropdown-menu li.active a {
+  border-left-color: var(--ba-gold);
+  border-left: 3px solid var(--ba-gold);
+  color: #fff !important;
+  font-weight: bold;
+  background: rgba(225, 205, 94, 0.12) !important;
+  border-radius: 10px;
+}
+
+/* ============= SIDEBAR — GLASS ============= */
+.skin-blue .main-sidebar {
+	 background: linear-gradient(135deg,   
+    rgba(188, 158, 110, 0.8) 0%,
+    rgba(255, 246, 232, 0.7) 50%,
+    rgba(188, 158, 110, 0.8) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(225, 205, 94, 0.25);
+  box-shadow: var(--glass-shadow), var(--glass-inset); 
+/*  height: 100% !important;  transparance
+    border-top-left-radius: 26px;
+    border-bottom-left-radius: 26px;
+background-color: transparent !important;
+    border: none !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.15) !important; */
+    
+}
+
+.skin-blue .sidebar a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 1px 4px;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  border-left: 3px solid transparent;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* added 01_04_26*/
+  display: flex; overflow: hidden;
+}
+
+/*  added 01_04_26*/
+
+.skin-blue .sidebar-menu > li > a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.skin-blue .sidebar-menu > li > a > .fa-angle-left { flex-shrink: 0; margin-left: 8px; }
+
+/**/
+
+.skin-blue .sidebar-menu > li:hover > a {
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.85),
+    rgba(20, 73, 120, 0.8)) !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-left-color: var(--ba-gold);
+  transform: translateX(2px);
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+	
+   border-left-color: var(--ba-gold) !important;
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.92),
+    rgba(20, 73, 120, 0.88)) !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 15px rgba(225, 205, 94, 0.1); 
+}
+
+.skin-blue .sidebar-menu > li.menu-open > a {
+  color: var(--ba-gold);
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.88),
+    rgba(20, 73, 120, 0.82)) !important;
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.25);
+}
+
+/* Treeview / submenu items */
+
+/* Couleur de la sidebar : rgba(188,158,110,0.8) → les sous-items ont ~20% de plus */
+
+.skin-blue .sidebar-menu > li > .treeview-menu {  /*added 01/04/26*/
+	/*
+	background: rgba(255,255,255,0.25) ;
+	border-left: 2px solid rgba(188,158,110,0.4);
+	border-radius: 0 12px 12px 0;
+	backdrop-filter: blur(10px);
+	*/
+	
+	background: linear-gradient(135deg,
+    rgba(160, 128, 80, 0.75) 0%,
+    rgba(210, 185, 140, 0.70) 50%,
+    rgba(160, 128, 80, 0.75) 100%) !important;
+  border-left: 3px solid rgba(0, 47, 92, 0.25);
+  border-radius: 0 0 12px 12px;
+  padding: 4px 0;
+	
+   /*  background:  #303a3e00;  removed 06/05/26 */ 
+	
+	}
+	
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+  color: var(--ba-gold) !important;
+  background: rgba(0, 47, 92, 0.8) !important;
+  border-left: 3px solid var(--ba-gold);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.2);
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  /* added 06/04/26 */
+  color: #002f5c !important;
+  font-weight: 600;
+  padding: 8px 16px 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+  background: rgba(0, 47, 92, 0.12) !important;
+  transform: translateX(4px);
+}
+
+.skin-blue .sidebar-menu > li.header {
+  color: var(--ba-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Sidebar search */
+.skin-blue .sidebar-form input[type="text"] {
+  box-shadow: none;
+  background-color: rgba(0, 47, 92, 0.08);
+  border: 1px solid rgba(0, 47, 92, 0.1);
+  border-radius: 12px;
+  height: 36px;
+  transition: all 0.3s ease;
+  color: var(--ba-blue);
+}
+
+.skin-blue .sidebar-form input[type="text"]:focus {
+  background-color: rgba(0, 47, 92, 0.12);
+  border-color: rgba(225, 205, 94, 0.4);
+  box-shadow: 0 0 15px rgba(225, 205, 94, 0.15),
+    inset 0 0 5px rgba(0, 47, 92, 0.05);
+}
+
+.skin-blue .sidebar-form .btn {
+  box-shadow: none;
+  background-color: var(--ba-blue);
+  color: var(--ba-gold);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.skin-blue .sidebar-form .btn:hover {
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.4);
+}
+
+/* ============= USER HEADER — GLASS ============= */
+.skin-blue .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(188, 158, 110, 0.85) 0%,
+    rgba(255, 246, 232, 0.7) 100%) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ============= CONTENT AREA — GLASS ============= */
+
+
+
+.content-wrapper {
+  background: linear-gradient(160deg,
+    #f6f6f9 0%,
+    #e8e4de 40%,
+    #d4c9b8 70%,
+    #033a35 100%) !important;
+    min-height: calc(100vh - 32px) !important; /* 32px = 16px haut + 16px bas */ /* 100vh !important; removed 06/04/26 */ 
+    height: auto !important;
+   /* Assure que la hauteur s'adapte au contenu, et non à l'écran */
+   /* min-height: 100vh ;*/ 
+    /*height: auto !important;*/
+    
+    /* Si des éléments transparents dépassent, ceci force le conteneur à les inclure */
+    /* overflow: hidden; 
+    display: flex;
+    flex-direction: column; */
+}
+
+
+
+/* ============= BOX / CARD — GLASS ============= */
+.box {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-left: 5px solid var(--ba-gold-warm) !important;
+  border-top: none;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 25px rgba(0, 47, 92, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 47, 92, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(188, 158, 110, 0.1) !important;
+}
+
+.box.box-info {
+  border-left-color: var(--ba-gold-warm) !important;
+}
+
+.box .box-header {
+  border-radius: 16px 16px 0 0;
+}
+
+/* ============= PrimeFaces MENU ITEMS — GLASS ============= */
+li.ui-menuitem > a.ui-menuitem-link {
+  margin-left: 8px;
+  color: var(--ba-gold);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+li.ui-menuitem a.ui-menuitem-link:hover {
+  background: rgba(225, 205, 94, 0.15) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(225, 205, 94, 0.2);
+  transform: translateX(3px);
+}
+
+/* ============= LAYOUT MENU BUTTONS ============= */
+#layout-menu_button,
+#layout-menu1_button {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 47, 92, 0.15);
+  color: var(--ba-blue);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.08);
+  border-radius: 0 5rem;
+  transition: all 0.3s ease;
+}
+
+#layout-menu_button:hover,
+#layout-menu1_button:hover {
+  background: var(--ba-blue);
+  color: var(--ba-gold);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4),
+    0 0 15px rgba(225, 205, 94, 0.15);
+}
+
+/* ============= BUTTONS ============= */
+.btngreen {
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  border: none;
+  color: var(--ba-gold) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btngreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 47, 92, 0.4),
+    0 0 15px rgba(225, 205, 94, 0.2);
+}
+
+.btn-success {
+  color: #000 !important;
+  background: linear-gradient(135deg, #A9E26F, #C8F46B) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(169, 226, 111, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(169, 226, 111, 0.4);
+}
+
+.btn-danger {
+  color: #010101 !important;
+  background: linear-gradient(135deg, #144978, #5CC0F9) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20, 73, 120, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(20, 73, 120, 0.4);
+}
+
+/* ============= FILE BACK BADGE ============= */
+.fileBack {
+  display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  color: var(--ba-gold) !important;
+  border: none !important;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 47, 92, 0.2);
+}
+
+.bg-down {
+  background: linear-gradient(135deg, var(--ba-gold), #BC9E6E) !important;
+  color: var(--ba-blue) !important;
+  border-radius: 10px;
+}
+
+/* ============= SKIN RED — GLASS ============= */
+.skin-red .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(255, 0, 0, 0.8),
+    rgba(66, 43, 43, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.skin-red a.dropdown-toggle {
+  background: none !important;
+}
+
+.skin-red .main-header .logo {
+  color: #fff;
+  border-bottom: 0 solid transparent;
+  background: linear-gradient(135deg,
+    rgba(255, 0, 0, 0.85),
+    rgba(66, 43, 43, 0.9)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+.skin-red .sidebar-menu .treeview-menu > li.active > a {
+  color: #eb5555d4;
+}
+
+.skin-red .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(255, 0, 0, 0.8),
+    rgba(66, 43, 43, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ============= SKIN PURPLE — GLASS ============= */
+.skin-purple .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(126, 52, 215, 0.8),
+    rgba(189, 168, 168, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+.skin-purple a.dropdown-toggle {
+  background: none !important;
+}
+
+.skin-purple .main-header .logo {
+  color: #fff;
+  border-bottom: 0 solid transparent;
+  background: linear-gradient(135deg,
+    rgba(126, 52, 215, 0.85),
+    rgba(189, 168, 168, 0.9)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+.skin-purple .sidebar-menu .treeview-menu > li.active > a {
+  color: #d23ee0;
+}
+
+.skin-purple .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(126, 52, 215, 0.8),
+    rgba(189, 168, 168, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ============= DIALOG TRANSPARENT ============= */
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#adminStatusDialog .ui-dialog-content {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+#adminStatusDialog .ui-widget-content {
+  background: transparent !important;
+}
+
+/* #adminStatusDialog{
+left: 556.7px;
+top: 45px;
+} */
+
+
+/* ============= GLOBAL TRANSITIONS ============= */
+.skin-blue .main-sidebar,
+.skin-blue .main-header .navbar,
+.skin-blue .main-header .logo,
+.dropdown-menu,
+.box {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ============= PrimeFaces DataTable — GLASS ============= */
+.ui-datatable .ui-datatable-header {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 12px 12px 0 0;
+}
+
+.ui-datatable .ui-datatable-data tr {
+  transition: all 0.3s ease;
+}
+
+.ui-datatable .ui-datatable-data tr:hover {
+  background: rgba(0, 47, 92, 0.04) !important;
+}
+
+.ui-datatable .ui-datatable-data tr.ui-state-highlight {
+  background: rgba(0, 47, 92, 0.1) !important;
+  color: var(--ba-blue) !important;
+}
+
+/* ============= PrimeFaces Panel — GLASS ============= */
+
+
+.ui-panel {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.06);
+}
+
+.ui-panel .ui-panel-titlebar {
+  background: rgba(0, 47, 92, 0.06) !important;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid rgba(0, 47, 92, 0.08);
+}
+
+/* ============= Scrollbar ============= */
+.main-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.main-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 47, 92, 0.15);
+  border-radius: 4px;
+}
+
+.main-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 47, 92, 0.3);
+}
+
+/* ============= Dropdown toggle fix ============= */
+.skin-blue a.dropdown-toggle {
+  background: none !important;
+}
+
+/*  ---------------           new added            02/04/26            */
+
+/* ═══ 1. FOND GLOBAL ═══════════════════════════════════════════════
+   Déclarez le fond UNE SEULE FOIS ici.
+   Option A = gradient  |  Option B = image (décommentez)
+   ═══════════════════════════════════════════════════════════════════ */
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  /* Option A — gradient photographique */
+  background:
+    radial-gradient(ellipse 110% 70% at 18% 28%,
+      #4a7fa0 0%, #2d5f80 28%, #133a5c 60%, #071528 100%) fixed !important;
+
+  /* Option B — votre image (décommentez + ajustez le chemin) : */
+  /* background:
+    linear-gradient(160deg,rgba(0,8,25,.82) 0%,rgba(0,20,55,.60) 50%,rgba(0,5,18,.78) 100%),
+    url('/portailBA/resources/images/vila7_1.jpg') no-repeat center / cover fixed !important;
+  
+  min-height: 100vh; overflow-x: hidden;
+   */
+}
+
+/* Annule la contrainte de hauteur du wrapper global d'AdminFaces */
+/* body .wrapper  removed 06/04/26 
+ {
+    height: auto !important;
+    min-height: 0 !important;
+} */
+
+.skin-blue .wrapper {   /* jai ajouter tous ce blok pour quelle fo,nctionne div globale*/
+
+position: relative !important; /* PAS fixed fixed !important; */
+    margin: 16px 20px 16px 16px;  /* margin pas inset */
+    min-height: calc(100vh - 32px); /* 32px = 16px haut + 16px bas */ /* removed 06/04/26 100vh; */
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.07) !important;
+   /*  backdrop-filter: blur(25px) saturate(180%) contrast(1.1);  removed 06/04/26 *//* Plus de contraste pour 2026 */
+   /*  -webkit-backdrop-filter: blur(25px) saturate(180%) contrast(1.1); removed 06/04/26 */
+    
+    /* L'effet "Edges Lumineux" */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    
+    /* Ombre multicouche : une portée et une intérieure (glow) */
+    box-shadow: 
+        0 8px 32px 0 rgba(0, 0, 0, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.05); 
+    
+   /*  overflow: hidden;  removed 06/04/26 */
+    
+ /* position: fixed !important;
+    inset: 16px 20px 16px 16px; Marges autour du panneau
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.05) !important; Transparence
+    backdrop-filter: blur(20px) saturate(1.5); L'effet de flou
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    overflow: hidden; */
+}
+
+/* GLASS GLOBAL derrière TOUT  dans le template admin jar  elle ete a content="" et position? donc peut etre a enlevez car elle naport rien? */  
+.skin-blue .wrapper::before {
+	
+	content: "";
+    position: absolute;
+    /* top: 0; left: 0; right: 0; height: 1px;  removed 06/04/26 */
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    z-index: -1 ; /* removed 06/04/26 1000;*/
+    backdrop-filter: blur(25px) saturate(180%) contrast(1.1);
+  -webkit-backdrop-filter: blur(25px) saturate(180%) contrast(1.1);
+  pointer-events: none; /* N'intercepte aucun clic */
+  inset: 0;
+   /*  content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(255,255,255,0.05);
+
+    z-index: -1; */
+}
+
+/* 3. Rendre les éléments internes transparents pour voir le verre , .skin-blue .main-sidebar, est en haut donc remlod  ici*/
+.skin-blue .main-header,  .skin-blue .content-wrapper, .skin-blue .main-footer {
+    background-color: transparent !important;
+    /*border: none !important;*/
+}
+
+/* Style des cartes de contenu (PrimeFaces Panels) removed 05/04/26  */  
+/* .ui-panel, .card {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 15px !important;
+    backdrop-filter: blur(5px);
+    
+} */
+
+/* AdminFaces définit width:230px dans theme.css — on l'augmente ici */
+.skin-blue .main-sidebar,
+.main-sidebar {
+  width: 260px !important; /* était 230px — +30px pour "Opérations sur les fichiers" */
+}
+
+/* Ajuster le content-wrapper et le header pour compenser */
+.skin-blue .content-wrapper,
+.skin-blue .main-footer {
+  margin-left: 260px !important;
+}
+.skin-blue .main-header .navbar {
+  margin-left: 260px !important;
+}
+
+.glass-panel {
+  position: fixed;
+  inset: 16px 20px 16px 16px;
+  border-radius: 26px;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(5px) saturate(1.15);
+  -webkit-backdrop-filter: blur(5px) saturate(1.15);
+  border-top: 1.5px solid rgba(255,255,255,0.50);
+  border-left: 1.5px solid rgba(255,255,255,0.38);
+  border-right: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 70px rgba(0,0,0,0.40), 0 0 0 1px rgba(255,255,255,0.05);
+  animation: panelIn .7s ease both;
+}

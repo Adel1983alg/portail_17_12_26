@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">  
+<html xmlns="http://www.w3.org/1999/xhtml"  
+xmlns:h="http://xmlns.jcp.org/jsf/html"  
+xmlns:f="http://xmlns.jcp.org/jsf/core">  
+<h:head>  
+             
+                  <div style="text-align: center; width:100%; height: 90px !important; margin-top:0px;margin-bottom: 150px">
+                 <h2 class="p1" style="padding-top: 50px; font-size: 50px;">Fichier a Telecharger</h2>
+                 <hr style="width: 20%;height:2%;box-shadow: 5px 5px 5px grey; margin-left: auto;margin-right: auto; margin-top: 0px;border:2px solid cornflowerblue;background-color:cornflowerblue"></hr> 
+                 </div> 
+               
+
+<style type="text/css">  
+table { 
+background-color:#ffffff; 
+margin-top:0%;
+margin-left:auto;
+margin-right:auto;
+border-collapse: collapse;  
+ border: 1px solid #cccccc;
+ width:1250px;
+
+}  
+th, td {  
+text-align: center;  
+padding: 8px;
+ border: 1px solid #cccccc; 
+
+}  
+  
+tr:nth-child(even){background-color: #fafafa;width: 10px !important; }  
+th {  
+background-color: #b3cfff;  
+color: black; 
+height:50px;
+ font-family: "Times New Roman", Times, serif;
+  font-size:13px; 
+ 
+} 
+.zoom {
+  
+  animation: zoom 2s ease-out infinite;
+}
+
+
+@keyframes zoom {
+  0% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.5, 1.5);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.p1 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 900;
+}
+.p2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size:20px;
+}
+.header{
+backgound-color:black;
+
+
+}
+</style>  
+</h:head>  
+<h:body style="background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(239,248,250,1) 76%, rgba(197,237,247,1) 100%)" >  
+    
+<h:form>  
+<center>  
+
+</center>  
+    <center><h:commandButton action = "createDownloadFile.xhtml?faces-redirect=true"   
+                             value="Creer Nouveau Fichier" class="p2" style="box-shadow: 20px 20px 20px grey;background:linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(126,126,126,1) 37%, rgba(125,125,125,1) 49%, rgba(120,120,120,1) 57%, rgba(115,115,115,1) 64%, rgba(0,0,0,1) 97%);;color:#ffffff;margin-bottom: 50px;width: 270px;height:50px;border-radius: 25px;font-weight:bold "></h:commandButton></center>
+      
+           <div  style="width:1250px;box-shadow: 20px 20px 20px grey;background:linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(126,126,126,1) 37%, rgba(125,125,125,1) 49%, rgba(120,120,120,1) 57%, rgba(115,115,115,1) 64%, rgba(0,0,0,1) 97%);border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;margin-left: auto;margin-right: auto;color: #ffffff;padding-left: 20px;padding-top: 1px;border-bottom: #000000 solid 1px"><h3><center class="p1">Paramètres Details</center></h3> </div>
+                           
+ <h:dataTable  binding="#{table}" value="#{download.downloadList()}" var="d" style="box-shadow: 20px 20px 20px grey; " >  
+<h:column >  
+<f:facet name="header">ID</f:facet>  
+<h:outputText value="#{d.ID_FILE_DOWNLOAD}"/>  
+</h:column>  
+<h:column>  
+<f:facet name="header">Description Fichier</f:facet>  
+<h:outputText value="#{d.DESCRIPTION_FILE_DOWNLOAD}"/>  
+</h:column>  
+<h:column>  
+<f:facet name="header">Label Fichier</f:facet>  
+<h:outputText value="#{d.LABEL_FILE_DOWNLOAD}"/>  
+</h:column>  
+<h:column>  
+<f:facet name="header">Nom Fichier</f:facet>  
+<h:outputText value="#{d.NAME_FILE_DOWNLOAD}"/>  
+</h:column>  
+  
+<h:column>  
+<f:facet name="header">Chemin Fichier</f:facet>  
+<h:outputText value="#{d.PATH_FILE_DOWNLOAD}"/>  
+</h:column> 
+ <h:column>  
+<f:facet name="header">Status</f:facet>  
+<h:outputText value="#{d.STATUS_FILE_DOWNLOAD}"/>  
+</h:column>        
+  <!--  <h:column>  
+<f:facet name="header">Type Fichier</f:facet>  
+<h:outputText value="#{d.TYPE_FILE_DOWNLOAD}"/>  
+</h:column> -->      
+ 
+<h:column >  
+<f:facet name="header">Secteur</f:facet>  
+<h:outputText   value="#{d.LIB_NATURE_DOCUMENT}"/>  
+</h:column>          
+        
+ <h:column>  
+<f:facet name="header">Update</f:facet>  
+<h:commandButton action = "#{download.edit(d.ID_FILE_DOWNLOAD)}" value="Update" class="zoom" image="../resources/images/pen1.svg" style=" width: 30px">  
+</h:commandButton>  
+</h:column> 
+<!-- Supprimer la col DELETE --> 
+<!--  <h:column>  
+<f:facet name="header">Delete</f:facet>  
+<h:commandButton action = "#{download.delete(d.ID_FILE_DOWNLOAD)}" value="Delete" class="zoom" image="resources/images/delete.png" style=" width: 25px">  
+</h:commandButton>  
+</h:column> -->        
+        
+</h:dataTable>  
+
+ <div class="footer" style="height:200px"></div>
+</h:form>  
+</h:body>  
+</html>  

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+	<ul class="nav navbar-nav">
+		<li><p:link outcome="/index" onclick="clearBreadCrumbs()">
+				<i class="fa fa-home"></i>
+				<span style="font-weight:bold">#{adm['menu.home']}</span>
+			</p:link></li>
+			
+			<li class="header">#{adm['menu.file']}</li>
+		
+		
+		<sec:authorize access="hasAnyRole('UPLOAD')" >
+		   <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.file.upload']} <span class="caret"></span> <i
+					class="fa fa-car"></i>
+			</a>
+				<ul class="dropdown-menu" role="menu">
+					<li><p:link id="linkUP3" outcome="/user/fileUploadTabView" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.file.up']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>
+					
+				</ul>
+				
+			</li>
+		   
+		   
+		   <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.file.upload']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkUP3" outcome="/user/fileUploadTabView" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.file.up']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Corriger les Complements</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('EDITCOMPLEMENT')" >
+		   <li class="treeview" style="display:none"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>Correct Complements</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					
+					
+					<li><p:link outcome="/user/editComplement">
+							<span>Corriger les Formules</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+			
+		<sec:authorize access="hasAnyRole('ADMIN', 'USER')">
+			<li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">Cars <span class="caret"></span> <i
+					class="fa fa-car"></i>
+			</a>
+				<ul class="dropdown-menu" role="menu">
+					<li><p:link outcome="/user/car-list">
+							<span>List</span>
+							<i class="fa fa-th-list"></i>
+						</p:link></li>
+					<li><p:link outcome="/user/car-form">
+							<span>New</span>
+							<i class="fa fa-plus-circle"></i>
+						</p:link></li>
+						
+					<li><p:link outcome="/user/fileUpload">
+							<span style="font-weight:bold">#{adm['menu.file.upload']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+				</ul></li>
+		</sec:authorize>
+		<sec:authorize access="hasRole('ADMIN')">
+			<li><p:link outcome="/admin/admin">
+					<span>Admin</span>
+					<i class="fa fa-user"></i>
+				</p:link></li>
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('BIGBOSS')" >
+		   <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.referentiel']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkUP3" outcome="/admin/listUsers" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.users']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>	
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Corriger les Complements</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('ADMIN', 'USER','UPLOAD','EDITCOMPLEMENT','CONSULT')">
+		         <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>#{adm['menu.statistiques']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				    <li><p:link id="linkUP1" outcome="/user/calendrier" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.uploaded']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+				</ul>
+				
+				</li>
+		
+		
+		</sec:authorize>
+		
+		<li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.deconection']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				
+		
+				    <li>
+					    <p:link href="#{request.contextPath}/logout">
+							
+							<span  style="font-weight:bold">#{adm['menu.deconect']}</span>
+							<i class="fa fa-sign-out fa-2x pull-right"></i>
+						</p:link>
+					</li>
+		       </ul>
+		</li>
+		
+	</ul>
+
+</ui:composition>

@@ -1,0 +1,1016 @@
+/* ═══════════════════════════════════════════════════════════════════
+   complement.css — VERSION COMPLÈTE CONSOLIDÉE
+   Contient :
+   §1  Classes couleur JS calendrier (inchangées)
+   §2  CSS migrés depuis <style> de index.xhtml (supprimer la balise)
+   §3  VERSION A — Bleu Marine #123663  (décommenter pour activer)
+   §4  VERSION B — Bronze/Or #a67d37   (décommenter pour activer)
+   §5  VERSION C — Biton Glass          (décommenter pour activer)
+   §6  Commun datepicker agenda4all (skinNew scope)
+   ═══════════════════════════════════════════════════════════════════
+
+   RÈGLE FONDAMENTALE JS COLORING :
+   Ne JAMAIS mettre color:xxx!important sur
+   span#dateP table td a  et  span#dateJ table td a
+   Ces cellules sont colorées exclusivement par les classes JS :
+   .blue .orange .green1 .red50 .red .whiteGround .orangeblue etc.
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §1 — CLASSES COULEUR JS (inchangées — NE PAS MODIFIER)
+   ════════════════════════════════════════════════════════════════════ */
+
+/* … conserver ici TOUT le contenu existant de complement.css …
+   (purple, red, redorange, redgreen, bluegreen, bluered, orangeblue,
+    orangebluered, redbluegreen, etc.)
+   Ces classes sont appliquées par le JS sur les <a> du calendrier.
+   Elles définissent background + border-radius, pas de color !important
+   car le background sombre rend le texte lisible par contraste. */
+
+/*  CSS originale depuis JS */
+
+/* .p-datepicker .ui-calendar{  removed 19/04/26 
+display: inline-block;
+} */
+
+/* =========================================================================
+   §1 - CLASSES DE COULEURS JS (PRIORITÉ ABSOLUE)
+   ========================================================================= */
+
+/* --- COULEURS AVEC ::BEFORE (Bicolores) --- */
+
+span#dateP .ui-datepicker table td a.purple, span#dateJ .ui-datepicker table td a.purple, .purple {
+  position: relative;
+  z-index: 9;
+  background: linear-gradient(135deg, #9b30d8 0%, #7a1daa 100%) !important;
+  border-radius: 45% !important;
+  color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.purple::before, span#dateJ .ui-datepicker table td a.purple::before, .purple::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #1594dd 0%, #0e78b8 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.red, span#dateJ .ui-datepicker table td a.red, .red {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.red::before, span#dateJ .ui-datepicker table td a.red::before, .red::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.redorange, span#dateJ .ui-datepicker table td a.redorange, .redorange {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.redorange::before, span#dateJ .ui-datepicker table td a.redorange::before, .redorange::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.redgreen, span#dateJ .ui-datepicker table td a.redgreen, .redgreen {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.redgreen::before, span#dateJ .ui-datepicker table td a.redgreen::before, .redgreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.bluegreen, span#dateJ .ui-datepicker table td a.bluegreen, .bluegreen {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.bluegreen::before, span#dateJ .ui-datepicker table td a.bluegreen::before, .bluegreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.bluered, span#dateJ .ui-datepicker table td a.bluered, .bluered {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.bluered::before, span#dateJ .ui-datepicker table td a.bluered::before, .bluered::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important; 
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.orangeblue, span#dateJ .ui-datepicker table td a.orangeblue, .orangeblue {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.orangeblue::before, span#dateJ .ui-datepicker table td a.orangeblue::before, .orangeblue::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;  
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+span#dateP .ui-datepicker table td a.orangegreen, span#dateJ .ui-datepicker table td a.orangegreen, .orangegreen {
+  position: relative; z-index: 9;
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.orangegreen::before, span#dateJ .ui-datepicker table td a.orangegreen::before, .orangegreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:70%!important;
+}
+
+/* --- COULEURS AVEC ::BEFORE & ::AFTER (Tricolores) --- */
+
+span#dateP .ui-datepicker table td a.orangebluered, span#dateJ .ui-datepicker table td a.orangebluered, .orangebluered {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.orangebluered::before, span#dateJ .ui-datepicker table td a.orangebluered::before, .orangebluered::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+span#dateP .ui-datepicker table td a.orangebluered::after, span#dateJ .ui-datepicker table td a.orangebluered::after, .orangebluered::after {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 60%;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important; 
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+
+span#dateP .ui-datepicker table td a.orangebluegreen, span#dateJ .ui-datepicker table td a.orangebluegreen, .orangebluegreen {
+  position: relative; z-index: 9;
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.orangebluegreen::before, span#dateJ .ui-datepicker table td a.orangebluegreen::before, .orangebluegreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+span#dateP .ui-datepicker table td a.orangebluegreen::after, span#dateJ .ui-datepicker table td a.orangebluegreen::after, .orangebluegreen::after {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 60%;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+
+span#dateP .ui-datepicker table td a.redbluegreen, span#dateJ .ui-datepicker table td a.redbluegreen, .redbluegreen {
+  position: relative; z-index: 9;
+  background: linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /*linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/ 
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.redbluegreen::before, span#dateJ .ui-datepicker table td a.redbluegreen::before, .redbluegreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+span#dateP .ui-datepicker table td a.redbluegreen::after, span#dateJ .ui-datepicker table td a.redbluegreen::after, .redbluegreen::after {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 60%;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+
+span#dateP .ui-datepicker table td a.orangeredgreen, span#dateJ .ui-datepicker table td a.orangeredgreen, .orangeredgreen {
+  position: relative; z-index: 9;
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  border-radius: 45% !important; color:#fff!important;
+}
+span#dateP .ui-datepicker table td a.orangeredgreen::before, span#dateJ .ui-datepicker table td a.orangeredgreen::before, .orangeredgreen::before {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+span#dateP .ui-datepicker table td a.orangeredgreen::after, span#dateJ .ui-datepicker table td a.orangeredgreen::after, .orangeredgreen::after {
+  content:""; position: absolute; z-index: -1;
+  top: 0; right: 0; bottom: 0; left: 60%;
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  border-radius: 100% !important; color:#fff!important; width:40%!important;
+}
+
+/* --- COULEURS SIMPLES --- */
+
+span#dateP .ui-datepicker table td a.green, span#dateJ .ui-datepicker table td a.green, .green {
+  background:linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  color: #000!important; border-radius: 50%!important;
+}
+
+span#dateP .ui-datepicker table td a.orange, span#dateJ .ui-datepicker table td a.orange, .orange {
+  background: linear-gradient(135deg, #f0d860 0%, #E1CD5E 100%) !important;
+  color: #fff!important; border-radius: 50%!important;
+}
+
+span#dateP .ui-datepicker table td a.purple1, span#dateJ .ui-datepicker table td a.purple1, .purple1 {
+  background: linear-gradient(135deg, #9b30d8 0%, #7a1daa 100%) !important;
+  color:white!important; border-radius: 20%!important;
+}
+
+span#dateP .ui-datepicker table td a.blue, span#dateJ .ui-datepicker table td a.blue, .blue {
+  color:white !important; border-radius: 50% !important;
+  background: linear-gradient(135deg, #1a4a90 0%, #254375 100%) !important;
+}
+
+span#dateP .ui-datepicker table td a.red1, span#dateJ .ui-datepicker table td a.red1, .red1 {
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  color:white!important; border-radius: 20%!important;
+}
+
+span#dateP .ui-datepicker table td a.red2, span#dateJ .ui-datepicker table td a.red2, .red2 {
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  color:white!important; border-radius: 50%!important;
+}
+
+span#dateP .ui-datepicker table td a.red50, span#dateJ .ui-datepicker table td a.red50, .red50 {
+  background: linear-gradient(135deg, #f03030 0%, #D61919 100%) !important;
+  color:white!important; border-radius: 50% !important;
+}
+
+span#dateP .ui-datepicker table td a.green1, span#dateJ .ui-datepicker table td a.green1, .green1 {
+  background: linear-gradient(135deg, #57881b 0%, #A9E26F 100%) !important; /* linear-gradient(135deg, #c0ee88 0%, #A9E26F 100%) !important;*/
+  color:#000!important; border-radius: 20%!important;
+}
+
+span#dateP .ui-datepicker table td a.white, span#dateJ .ui-datepicker table td a.white, .white {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%) !important; 
+  color:#000000!important; font-size: 1.2em!important; border-radius: 50%!important;
+}
+
+span#dateP .ui-datepicker table td a.whiteGround, span#dateJ .ui-datepicker table td a.whiteGround, .whiteGround {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%) !important;
+  color: #254375!important; font-size: 1.2em!important; border-radius: 50%!important;
+}
+
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §2 — CSS MIGRÉ DEPUIS <style> index.xhtml
+   Supprimer le bloc <style>...</style> dans index.xhtml après ajout ici
+   ════════════════════════════════════════════════════════════════════ */
+
+
+/* #ym — barre titre datepicker (fixe bleu officiel) */
+#ym {
+  border-radius:    4px 4px 0 0;
+  border:           1px solid #123663;
+  border-bottom:    none;
+  background:       linear-gradient(135deg, #123663, #1c4d85) !important;
+  line-height:      1.8em;
+  text-align:       center;
+  color:            #E1CD5E !important;
+  text-shadow:      none;
+  font-weight:      700;
+}
+
+#grid1 {
+  background: none;
+  border: none;
+}
+
+.ui-tagcloud {
+  width: auto !important;
+  background: #123663;
+  border: none;
+  color: #E1CD5E;
+}
+.ui-tagcloud li a {
+  text-decoration: none;
+  padding: 0 5px;
+  color: #E1CD5E;
+}
+
+/* Dans skinNew_patch_v6b.css — déjà chargé en dernier */
+span#dateP.ui-datepicker,
+span#dateP .ui-datepicker,
+span#dateP > .ui-datepicker {
+  width: auto !important;   /* ou une valeur fixe ex: 200px */
+}
+
+span#dateJ.ui-datepicker,
+span#dateJ .ui-datepicker,
+span#dateJ > .ui-datepicker {
+  width: auto !important;   /* ou une valeur fixe ex: 200px */
+}
+
+/* Suppression flèches navigation dateP et dateJ */
+span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all,
+span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all,
+span#dateP.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all,
+span#dateP.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all {
+  display: none !important;
+}
+
+/* Monthpicker — cacher calendrier et mois dans le jQuery datepicker */
+.hide-month .ui-datepicker-month,
+.hide-calendar .ui-datepicker-calendar {
+  display: none !important;
+}
+
+/* Dialog status loading — transparent */
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#adminStatusDialog .ui-dialog-content,
+#adminStatusDialog .ui-widget-content {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §3 — VERSION A : BLEU MARINE #123663
+   ════════════════════════════════════════════════════════════════════
+   Activer : décommenter cette section.
+   Désactiver §4 et §5 simultanément.                                */
+
+/* --- FOND et BORDER commun dateP et dateJ --- */
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: #f0f5ff !important;
+  border: 1px solid rgba(18, 54, 99, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 22px rgba(18, 54, 99, 0.14), 0 1px 4px rgba(0,0,0,0.06) !important;
+  overflow: hidden;
+}
+
+/* --- Header dateP et dateJ --- */
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #123663 0%, #1c4d85 100%) !important;
+  color: #e8c84a !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(232, 200, 74, 0.25) !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding: 10px 14px !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* --- Titre --- */
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #e8c84a !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px;
+}
+
+/* --- Sélecteurs mois/année --- */
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #e8c84a !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* --- En-têtes de jours (Lun, Mar…) --- */
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(18, 54, 99, 0.60) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 8px 2px 6px !important;
+  background: rgba(18, 54, 99, 0.04) !important;
+  border-bottom: 1px solid rgba(18, 54, 99, 0.08) !important;
+}
+
+/* --- Cellules FORME UNIQUEMENT (pas de color → laissé au JS) --- */
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: all 0.16s ease !important;
+  margin: auto !important;
+  border: none !important;
+  /* ⚠ PAS de color ici — le JS décide via .blue, .orange, etc. */
+}
+
+/* Hover neutre pour jours sans classe JS */
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(18, 54, 99, 0.09) !important;
+}
+
+/* Tableau — spacing interne */
+span#dateP table td,
+span#dateJ table td {
+  padding: 2px !important;
+}
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 6px 8px !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+}
+
+/* --- Grille mois dateP --- */
+span#dateP .ui-monthpicker {
+  padding: 8px 6px !important;
+}
+span#dateP .ui-monthpicker-month {
+  /* color: rgba(18, 54, 99, 0.82) !important; removed 19/04/26 */
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 7px 4px !important;
+  transition: all 0.16s ease !important;
+  border: 1px solid transparent !important;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(18, 54, 99, 0.10) !important;
+  border-color: rgba(18, 54, 99, 0.20) !important;
+}
+/* Mois sélectionné */
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #123663, #1c4d85) !important;
+  color: #e8c84a !important;
+  font-weight: 800 !important;
+  border-color: #123663 !important;
+  box-shadow: 0 0 12px rgba(18, 54, 99, 0.28) !important;
+}
+
+/* --- Légende --- */
+.my-legend {
+  box-shadow: 0 4px 14px rgba(18, 54, 99, 0.18) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.my-legend .legend-title {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 88%;
+  color: #e8c84a;
+  background: linear-gradient(135deg, #123663, #1c4d85);
+  padding: 10px;
+  letter-spacing: 0.8px;
+  text-shadow: none;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0;
+  padding: 0;
+  float: left;
+  list-style: none;
+  background-color: #f0f5ff !important;
+  font-size: 0.85em !important;
+  width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%;
+  list-style: none;
+  margin-left: 0;
+  line-height: 20px;
+  margin-bottom: 2px;
+  color: #1a3a6e;
+}
+.my-legend ul.legend-labels li span {
+  display: block;
+  float: left;
+  height: 16px;
+  width: 30px;
+  margin-right: 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+}
+.my-legend .legend-source {
+  font-size: 68%;
+  color: #999;
+  clear: both;
+  background: #f0f5ff;
+  padding: 4px 8px;
+}
+.my-legend a {
+  color: #1a3a6e;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §4 — VERSION B : BRONZE/OR #a67d37
+   ════════════════════════════════════════════════════════════════════
+   Activer : commenter §3 et §5, décommenter §4.                     */
+
+/*
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: #fdf8f0 !important;
+  border: 1px solid rgba(166, 125, 55, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 22px rgba(122, 90, 32, 0.16), 0 1px 4px rgba(0,0,0,0.06) !important;
+  overflow: hidden;
+}
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #7a5a20 0%, #a67d37 100%) !important;
+  color: #f5e8cc !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(245, 232, 204, 0.20) !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding: 10px 14px !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #f5e8cc !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px;
+}
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #f5e8cc !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(122, 90, 32, 0.65) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 8px 2px 6px !important;
+  background: rgba(122, 90, 32, 0.04) !important;
+  border-bottom: 1px solid rgba(122, 90, 32, 0.08) !important;
+}
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: all 0.16s ease !important;
+  margin: auto !important;
+  border: none !important;
+}
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(122, 90, 32, 0.10) !important;
+}
+span#dateP table td,
+span#dateJ table td { padding: 2px !important; }
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 6px 8px !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+}
+span#dateP .ui-monthpicker { padding: 8px 6px !important; }
+span#dateP .ui-monthpicker-month {
+  color: rgba(92, 61, 14, 0.85) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 7px 4px !important;
+  transition: all 0.16s ease !important;
+  border: 1px solid transparent !important;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(122, 90, 32, 0.12) !important;
+  border-color: rgba(122, 90, 32, 0.22) !important;
+}
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #7a5a20, #a67d37) !important;
+  color: #f5e8cc !important;
+  font-weight: 800 !important;
+  border-color: #7a5a20 !important;
+  box-shadow: 0 0 12px rgba(122, 90, 32, 0.28) !important;
+}
+.my-legend {
+  box-shadow: 0 4px 14px rgba(122, 90, 32, 0.18) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.my-legend .legend-title {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 88%;
+  color: #f5e8cc;
+  background: linear-gradient(135deg, #7a5a20, #a67d37);
+  padding: 10px;
+  letter-spacing: 0.8px;
+  text-shadow: none;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0;
+  padding: 0;
+  float: left;
+  list-style: none;
+  background-color: #fdf8f0 !important;
+  font-size: 0.85em !important;
+  width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%;
+  list-style: none;
+  margin-left: 0;
+  line-height: 20px;
+  margin-bottom: 2px;
+  color: #5c3d0e;
+}
+.my-legend ul.legend-labels li span {
+  display: block;
+  float: left;
+  height: 16px;
+  width: 30px;
+  margin-right: 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+}
+.my-legend .legend-source {
+  font-size: 68%;
+  color: #999;
+  clear: both;
+  background: #fdf8f0;
+  padding: 4px 8px;
+}
+.my-legend a { color: #5c3d0e; }
+*/
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §5 — VERSION C : BITON GLASS (#123663 → #a67d37)
+   ════════════════════════════════════════════════════════════════════
+   Activer : commenter §3 et §4, décommenter §5.                     */
+
+/*
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: rgba(248, 252, 255, 0.97) !important;
+  border: 1px solid rgba(18, 54, 99, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 22px rgba(18, 54, 99, 0.12), 0 1px 4px rgba(0,0,0,0.05) !important;
+  overflow: hidden;
+}
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #123663 0%, #7a5a20 100%) !important;
+  color: #f5e8cc !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(245, 232, 204, 0.18) !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding: 10px 14px !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #f5e8cc !important;
+  font-weight: 700 !important;
+}
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #f5e8cc !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(18, 54, 99, 0.55) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 8px 2px 6px !important;
+  background: rgba(18, 54, 99, 0.03) !important;
+  border-bottom: 1px solid rgba(18, 54, 99, 0.07) !important;
+}
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: all 0.16s ease !important;
+  margin: auto !important;
+  border: none !important;
+}
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(18, 54, 99, 0.08) !important;
+}
+span#dateP table td,
+span#dateJ table td { padding: 2px !important; }
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 6px 8px !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+}
+span#dateP .ui-monthpicker { padding: 8px 6px !important; }
+span#dateP .ui-monthpicker-month {
+  color: rgba(18, 54, 99, 0.82) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 7px 4px !important;
+  transition: all 0.16s ease !important;
+  border: 1px solid transparent !important;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(18, 54, 99, 0.09) !important;
+  border-color: rgba(18, 54, 99, 0.18) !important;
+}
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #123663 0%, #7a5a20 100%) !important;
+  color: #f5e8cc !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 12px rgba(18, 54, 99, 0.22) !important;
+}
+.my-legend {
+  box-shadow: 0 4px 14px rgba(18, 54, 99, 0.14) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.my-legend .legend-title {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 88%;
+  color: #f5e8cc;
+  background: linear-gradient(135deg, #123663 0%, #7a5a20 100%);
+  padding: 10px;
+  letter-spacing: 0.8px;
+  text-shadow: none;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0;
+  padding: 0;
+  float: left;
+  list-style: none;
+  background-color: rgba(248, 252, 255, 0.97) !important;
+  font-size: 0.85em !important;
+  width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%;
+  list-style: none;
+  margin-left: 0;
+  line-height: 20px;
+  margin-bottom: 2px;
+  color: #1a3a6e;
+}
+.my-legend ul.legend-labels li span {
+  display: block;
+  float: left;
+  height: 16px;
+  width: 30px;
+  margin-right: 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+}
+.my-legend .legend-source {
+  font-size: 68%;
+  color: #999;
+  clear: both;
+  background: rgba(248, 252, 255, 0.97);
+  padding: 4px 8px;
+}
+.my-legend a { color: #1a3a6e; }
+*/
+
+
+/* ════════════════════════════════════════════════════════════════════
+   §6 — DATEPICKER agenda4all.xhtml (skinNew scope — INCHANGÉ)
+   Appliqué uniquement aux datepickers HORS #dateP et #dateJ.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* .ui-datepicker,
+.p-datepicker {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(166, 125, 55, 0.28) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 20px rgba(18, 54, 99, 0.11), 0 1px 4px rgba(0,0,0,0.07) !important;
+  overflow: hidden;
+}
+.ui-datepicker .ui-datepicker-header,
+.p-datepicker .p-datepicker-header {
+  background: linear-gradient(135deg, #123663, #1c4d85) !important;
+  color: #e8c84a !important;
+  border: none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding: 10px 14px !important;
+  font-weight: 700;
+}
+.ui-datepicker .ui-datepicker-title,
+.p-datepicker .p-datepicker-title { color: #e8c84a !important; font-weight: 700; }
+.ui-datepicker .ui-datepicker-prev,
+.ui-datepicker .ui-datepicker-next,
+.p-datepicker .p-datepicker-prev,
+.p-datepicker .p-datepicker-next {
+  color: #e8c84a !important;
+  border-radius: 8px !important;
+  transition: background 0.18s !important;
+}
+.ui-datepicker .ui-datepicker-prev:hover,
+.ui-datepicker .ui-datepicker-next:hover {
+  background: rgba(232, 200, 74, 0.18) !important;
+}
+.ui-datepicker table th,
+.p-datepicker table th {
+  color: rgba(18, 54, 99, 0.55) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  padding: 8px 0 4px !important;
+}
+
+Cellules avec color — hors #dateP et #dateJ uniquement
+.ui-datepicker:not(#dateP):not(#dateJ) table td a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td span,
+.p-datepicker:not(#dateP):not(#dateJ) table td a,
+.p-datepicker:not(#dateP):not(#dateJ) table td span {
+  border-radius: 50% !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  color: #123663 !important;
+  transition: all 0.18s !important;
+  margin: auto !important;
+  border: none !important;
+}
+.ui-datepicker:not(#dateP):not(#dateJ) table td a:hover {
+  background: rgba(18, 54, 99, 0.10) !important;
+  color: #123663 !important;
+}
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-today a {
+  background: #e8c84a !important;
+  color: #123663 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(232, 200, 74, 0.35) !important;
+}
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-active a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-highlight a,
+.p-datepicker:not(#dateP):not(#dateJ) table td.p-highlight a {
+  background: #123663 !important;
+  color: #e8c84a !important;
+  font-weight: 700 !important;
+}
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-other-month a {
+  color: rgba(18, 54, 99, 0.28) !important;
+}
+ */
+/* myBtn scroll-to-top */
+#myBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 0;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 40%;
+}
+
+
+/* =========================================================================
+   §J-OVERRIDE — DATEPICKER span#dateP / span#dateJ per-skin
+   ========================================================================= */
+
+/* ─── SKIN-TAUPE ─── */
+body.skin-taupe span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #7a5a20, #a67d37) !important;
+  color:       #f5e8cc !important;
+  font-weight: 800 !important;
+  border-color: #7a5a20 !important;
+  box-shadow:  0 0 12px rgba(122,90,32,.28) !important;
+}
+body.skin-taupe span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  #a67d37 !important;
+  color:       #fff !important;
+  font-weight: 700 !important;
+  box-shadow:  0 2px 8px rgba(122,90,32,.30) !important;
+}
+
+/* ─── SKIN-BLUE ─── */
+body.skin-blue span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #123663, #1c4d85) !important;
+  color:       #E1CD5E !important;
+  font-weight: 800 !important;
+  box-shadow:  0 0 12px rgba(18,54,99,.40) !important;
+}
+body.skin-blue span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  #E1CD5E !important;
+  color:       #123663 !important;
+  font-weight: 700 !important;
+}
+
+/* ─── SKIN-DARK ─── */
+body.skin-dark span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #1c1c28, #2c2c40) !important;
+  color:       #E1CD5E !important;
+  font-weight: 800 !important;
+  box-shadow:  0 0 12px rgba(0,0,0,.50) !important;
+}
+body.skin-dark span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  #E1CD5E !important;
+  color:       #1c1c28 !important;
+  font-weight: 700 !important;
+}
+
+/* ─── SKIN-TEAL ─── */
+body.skin-teal span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #005a49, #1d9e75) !important;
+  color:       #e0fff6 !important;
+  font-weight: 800 !important;
+  box-shadow:  0 0 12px rgba(0,90,73,.35) !important;
+}
+body.skin-teal span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  #40C9A2 !important;
+  color:       #003d36 !important;
+  font-weight: 700 !important;
+}
+
+/* ─── SKIN-PURPLE ─── */
+body.skin-purple span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #5a26a0, #7a3fcf) !important;
+  color:       #E1CD5E !important;
+  font-weight: 800 !important;
+  box-shadow:  0 0 12px rgba(90,38,160,.40) !important;
+}
+body.skin-purple span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #5a26a0, #7a3fcf) !important;
+  color:       #E1CD5E !important;
+  font-weight: 700 !important;
+}
+
+/* ─── SKIN-RED ─── */
+body.skin-red span#dateP .ui-monthpicker-month.ui-state-active:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #a01818, #c83030) !important;
+  color:       #E1CD5E !important;
+  font-weight: 800 !important;
+  box-shadow:  0 0 12px rgba(160,24,24,.40) !important;
+}
+body.skin-red span#dateJ .ui-datepicker table td.ui-datepicker-today a:not(.blue):not(.red):not(.green):not(.orange):not(.purple):not(.red2):not(.red50):not(.bluegreen):not(.bluered):not(.redgreen):not(.redorange):not(.orangeblue):not(.orangegreen):not(.orangebluered):not(.orangebluegreen):not(.redbluegreen):not(.orangeredgreen):not(.white):not(.whiteGround):not(.purple1):not(.red1):not(.green1) {
+  background:  linear-gradient(135deg, #a01818, #c83030) !important;
+  color:       #E1CD5E !important;
+  font-weight: 700 !important;
+}
+/* ════ FIN §J-OVERRIDE ════ */

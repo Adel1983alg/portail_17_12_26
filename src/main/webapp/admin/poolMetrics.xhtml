@@ -1,0 +1,1559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="#{layoutMB.template}">
+<ui:define name="title">Dashboard Monitoring — PortailBA</ui:define>
+
+<ui:define name="head">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DASHBOARD MONITORING — CSS COMPLET
+   Design : glassmorphisme doux, fond sombre bancaire
+═══════════════════════════════════════════════════════════════ */
+
+body, .dashboard-root {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── En-tête statut global ── */
+.status-banner {
+    border-radius: 14px;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.status-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.status-badge {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.last-update {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+}
+
+/* ── Section titre ── */
+.section-title {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 8px 0 12px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    margin-bottom: 14px;
+}
+
+/* ── Grille adaptative ── */
+.grid-2  { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.grid-3  { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.grid-4  { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+
+/* ── Carte métrique ── */
+.metric-card {
+    border-radius: 12px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.metric-icon {
+    font-size: 18px;
+    margin-bottom: 6px;
+    opacity: 0.85;
+    color: #fff;
+}
+
+.metric-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.70);
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.metric-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.metric-unit {
+    font-size: 12px;
+    color: rgba(255,255,255,0.60);
+    margin-left: 3px;
+}
+
+.metric-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.metric-normal {
+    font-size: 10px;
+    color: rgba(255,255,255,0.40);
+    margin-top: 3px;
+    font-style: italic;
+}
+
+/* ── Barre de progression ── */
+.progress-wrap {
+    background: rgba(255,255,255,0.12);
+    border-radius: 6px;
+    height: 6px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.75);
+    transition: width 0.5s ease;
+    min-width: 2px;
+}
+
+/* ── Panel verre ── */
+.glass-panel {
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.09);
+    margin-bottom: 18px;
+}
+
+/* ── Diagnostics box ── */
+.diagnostics-box {
+    /* background: rgba(0,0,0,0.30);  removed 20/05/26 */
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    border: 1px solid rgba(255,255,255,0.08);
+    max-height: 350px;
+    overflow-y: auto;
+    
+   
+}
+
+/* ── JMX badge ── */
+.jmx-available {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    
+  
+    letter-spacing: 0.2px;
+}
+
+.jmx-ok   { 
+/* background: rgba(40,167,69,0.30);   removed 20/05/26
+color: #6ee7a0; 
+border: 1px solid rgba(40,167,69,0.50);  */
+
+background: rgba(40,167,69,0.16);
+    color: #166534;
+    border: 1px solid rgba(40,167,69,0.35);
+}
+.jmx-warn { 
+/* background: rgba(220,53,69,0.25);  removed 20/05/26
+color: #fca5a5; 
+border: 1px solid rgba(220,53,69,0.40);  */
+
+ background: rgba(220,53,69,0.12);
+    color: #991b1b;
+    border: 1px solid rgba(220,53,69,0.28);
+}
+
+/* ── Boutons d'action ── */
+.action-btn {
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin: 0 4px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: opacity 0.15s ease !important;
+}
+.action-btn:hover { opacity: 0.85 !important; }
+
+.btn-refresh { background: rgba(13,110,253,0.75)  !important; color: #fff !important; }
+.btn-warning { background: rgba(255,193,7,0.80)   !important; color: #1a1a1a !important; }
+.btn-danger  { background: rgba(220,53,69,0.80)   !important; color: #fff !important; }
+.btn-success { background: rgba(40,167,69,0.80)   !important; color: #fff !important; }
+
+/* ── Tableau JMX ── */
+.jmx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+}
+.jmx-table th {
+    background: rgba(255,255,255,0.08);
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.55);
+}
+.jmx-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.jmx-table tr:last-child td { border-bottom: none; }
+
+/* ── Polling badge ── */
+.poll-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.50);
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.10);
+}
+
+.poll-dot {
+    width: 7px; height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* =========================================================
+   FIX CONTRASTE THEMES CLAIRS (Taupe, crème, etc.)
+========================================================= */
+
+.glass-panel {
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.metric-label,
+.metric-sub,
+.metric-normal,
+.section-title,
+.poll-badge,
+.last-update {
+    color: rgba(15,23,42,0.78) !important;
+}
+
+.jmx-table {
+    color: rgba(15,23,42,0.88) !important;
+}
+
+.jmx-table th {
+    color: rgba(15,23,42,0.65) !important;
+}
+
+.metric-unit {
+    color: rgba(15,23,42,0.65) !important;
+}
+
+/* ── Executors @Async ── */
+.exec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.exec-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgb(0, 0, 0); /* removed 03/06/26 rgba(255,255,255,0.90);*/ 
+    letter-spacing: 0.3px;
+}
+.exec-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 10px;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+    border: 1px solid rgba(255,255,255,0.20);
+}
+.grid-exec {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.exec-card {
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,0.10);
+}
+.exec-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255); /* removed 03/06/26 ,0.58);*/
+    margin-bottom: 5px;
+}
+.exec-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+}
+.exec-unit {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-left: 2px;
+}
+.exec-sub {
+    font-size: 12px;
+    color: rgba(255,255,255); /*removed 03/06/26 ,0.45);*/
+    margin-top: 4px;
+    line-height: 1.4;
+}
+.progress-wrap-xs {
+    background: rgba(255,255,255,0.13);
+    border-radius: 4px;
+    height: 4px;
+    margin-top: 7px;
+    overflow: hidden;
+}
+.progress-fill-xs {
+    height: 100%;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.72);
+    transition: width 0.5s ease;
+    min-width: 2px;
+}
+.exec-separator {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 16px 0;
+}
+.exec-alert {
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+.exec-alert-warn {
+    background: rgba(220,53,69,0.16);
+    border: 1px solid rgba(220,53,69,0.35);
+    color: rgba(255,255,255,0.85);
+}
+.exec-alert-critical {
+    background: rgba(220,53,69,0.28);
+    border: 1px solid rgba(220,53,69,0.55);
+    color: #ffffff;
+    font-weight: 600;
+}
+.exec-legend {
+    margin-top: 12px;
+    padding: 9px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.07);
+    font-size: 11px;
+    color: rgb(0, 0, 0); /* removed 03/06/26 rgba(255,255,255,0.48);*/
+    line-height: 1.7;
+}
+
+</style>
+</ui:define>
+
+<ui:define name="body">
+<h:form id="dashboardForm">
+    <p:growl id="growl" showDetail="true" life="6000" />
+
+    <!-- Auto-refresh toutes les 10 secondes (allégé pour app bancaire) -->
+    <p:poll id="autoPoll"
+            interval="10"
+            listener="#{metricsDashboardMB.refreshMetrics}"
+            update="metricsPanel statusBanner"
+            global="false" />
+
+    <!-- ═══════════════════════════════════════════════════════════
+         BANNIÈRE STATUT GLOBAL
+    ═══════════════════════════════════════════════════════════ -->
+    <p:outputPanel id="statusBanner">
+    <div class="status-banner"
+         style="background: #{metricsDashboardMB.poolMetrics.overallColor}">
+        <div>
+            <div class="status-title">
+                <i class="pi pi-chart-bar" style="margin-right:8px"/>
+                Monitoring PortailBA — HikariCP · JVM · Tomcat
+            </div>
+            <div class="last-update">
+                Mis à jour : #{metricsDashboardMB.poolMetrics.lastUpdated}
+                &#160;&#160;
+                <span class="poll-badge">
+                    <span class="poll-dot"/>
+                    Auto-refresh 10s
+                </span>
+            </div>
+        </div>
+        <div>
+            <span class="status-badge">
+                #{metricsDashboardMB.poolMetrics.overallStatus}
+            </span>
+            <br/>
+            <span style="font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px;display:block">
+                #{metricsDashboardMB.poolMetrics.issueCount} problème(s) détecté(s)
+            </span>
+        </div>
+        <div>
+            <p:commandButton value="↺ Rafraîchir"
+                             icon="pi pi-refresh"
+                             actionListener="#{metricsDashboardMB.refreshMetrics}"
+                             update="metricsPanel statusBanner growl"
+                             styleClass="action-btn btn-refresh"
+                             title="Relecture immédiate de toutes les métriques"/>
+        </div>
+    </div>
+    </p:outputPanel>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PANNEAU PRINCIPAL — tout ce qui se rafraîchit
+    ═══════════════════════════════════════════════════════════ -->
+    <p:outputPanel id="metricsPanel">
+
+    <!-- ── SECTION 1 : HIKARICP POOL ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-database"/> &#160; HikariCP Connection Pool — PortailBA-Pool
+        </div>
+
+        <div class="grid-2">
+
+            <!-- Connexions Actives -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.activeColor}">
+                <div class="metric-icon"><i class="pi pi-bolt"/></div>
+                <div class="metric-label">Connexions Actives</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.active}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="metric-unit">/ <h:outputText value="#{metricsDashboardMB.poolMetrics.max}"><f:convertNumber pattern="#0"/></h:outputText></span>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-fill"
+                         style="width: #{metricsDashboardMB.poolMetrics.poolUtilBar}%"/>
+                </div>
+                <div class="metric-sub">
+                    Utilisation :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.poolUtilPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>%
+                </div>
+                <div class="metric-normal">Normal : &lt; 60% | Critique : &gt; 85%</div>
+            </div>
+
+            <!-- Connexions Idle -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.idleColor}">
+                <div class="metric-icon"><i class="pi pi-clock"/></div>
+                <div class="metric-label">Connexions Libres (Idle)</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.idle}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Min configuré :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.min}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-normal">Si idle &gt;&gt; actives → pool surdimensionné</div>
+            </div>
+
+            <!-- Threads en Attente — CRITIQUE -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.pendingColor}">
+                <div class="metric-icon"><i class="pi pi-hourglass"/></div>
+                <div class="metric-label">Threads en Attente 🔴</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.pending}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">Total connexions :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.total}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-normal">DOIT être = 0. &gt; 0 → risque "Connection not available"</div>
+            </div>
+
+            <!-- Timeouts cumulés -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.timeoutColor}">
+                <div class="metric-icon"><i class="pi pi-exclamation-triangle"/></div>
+                <div class="metric-label">Timeouts Connexion (Total)</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.timeoutCount}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">Depuis démarrage application</div>
+                <div class="metric-normal">Normal : 0 absolu. Chaque unité = 1 erreur user</div>
+            </div>
+
+        </div>
+
+        <!-- Timers HikariCP -->
+        <div class="grid-3">
+
+            <!-- Acquire Time -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.acquireColor}">
+                <div class="metric-icon"><i class="pi pi-stopwatch"/></div>
+                <div class="metric-label">Temps Obtention Connexion</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.acquireMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">ms moy.</span>
+                </div>
+                <div class="metric-sub">
+                    Pic :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.acquireMaxMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> ms
+                </div>
+                <div class="metric-normal">Normal : &lt;20ms | Alerte : &gt;100ms | Critique : &gt;500ms</div>
+            </div>
+
+            <!-- Usage Time -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.usageColor}">
+                <div class="metric-icon"><i class="pi pi-history"/></div>
+                <div class="metric-label">Durée Utilisation Connexion</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.usageMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">ms moy.</span>
+                </div>
+                <div class="metric-sub">Durée pendant laquelle la connexion est tenue</div>
+                <div class="metric-normal">Normal : &lt;2 000ms | Fuite : &gt;30 000ms</div>
+            </div>
+
+            <!-- Creation Time -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.creationColor}">
+                <div class="metric-icon"><i class="pi pi-link"/></div>
+                <div class="metric-label">Création Physique Connexion</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.creationMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">ms moy.</span>
+                </div>
+                <div class="metric-sub">Temps TCP réel vers la base de données</div>
+                <div class="metric-normal">Normal : &lt;500ms | Critique : &gt;2 000ms (réseau DB lent)</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── SECTION 2 : JMX HIKARICP DIRECT ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-cog"/> &#160; JMX HikariCP — Vue Basse Couche
+            &#160;
+            <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.jmxAvailable}">
+                <span class="jmx-available jmx-ok">JMX ✓ Actif</span>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not metricsDashboardMB.poolMetrics.jmxAvailable}">
+                <span class="jmx-available jmx-warn">JMX ✗ Inactif</span>
+            </h:panelGroup>
+        </div>
+
+        <h:panelGroup rendered="#{not metricsDashboardMB.poolMetrics.jmxAvailable}">
+            <div style="background:rgba(255,193,7,0.15);border:1px solid rgba(255,193,7,0.35);
+                        border-radius:8px;padding:12px;color:rgba(255,255,255,0.80);font-size:13px;">
+                ⚠ JMX non disponible. Ajouter dans application.yml :<br/>
+                <code style="color:#fbbf24">spring.datasource.hikari.register-mbeans: true</code><br/>
+                <code style="color:#fbbf24">spring.datasource.hikari.allow-pool-suspension: true</code>
+                (pour Suspend/Resume)
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.jmxAvailable}">
+            <table class="jmx-table">
+                <tr>
+                    <th>Métrique JMX</th>
+                    <th>Valeur en Temps Réel</th>
+                    <th>Valeur Micrometer</th>
+                    <th>Explication</th>
+                </tr>
+                <tr>
+                    <td>ActiveConnections</td>
+                    <td style="font-weight:700;color:#fbbf24">
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.jmxActive}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.active}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>Connexions remises à l'application</td>
+                </tr>
+                <tr>
+                    <td>IdleConnections</td>
+                    <td style="font-weight:700;color:#60a5fa">
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.jmxIdle}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.idle}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>Connexions disponibles immédiatement</td>
+                </tr>
+                <tr>
+                    <td><b>ThreadsAwaitingConnection</b></td>
+                    <td style="font-weight:700;color:#f87171">
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.jmxPending}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.pending}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>🔴 Indicateur #1 "Pool not available"</td>
+                </tr>
+                <tr>
+                    <td>TotalConnections</td>
+                    <td style="font-weight:700;color:#a3e635">
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.jmxTotal}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.total}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </td>
+                    <td>Total = Active + Idle</td>
+                </tr>
+            </table>
+            <div style="font-size:11px;color:rgba(255,255,255,0.40);margin-top:8px">
+                Statut JMX : #{metricsDashboardMB.poolMetrics.jmxStatus}
+            </div>
+        </h:panelGroup>
+
+        <!-- Boutons contrôle JMX -->
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+            <p:commandButton value="⟳ Soft Reset (Evict Idle)"
+                             icon="pi pi-refresh"
+                             actionListener="#{metricsDashboardMB.softResetPool}"
+                             update="metricsPanel statusBanner growl"
+                             styleClass="action-btn btn-warning"
+                             title="Évince les connexions idle — les connexions actives ne sont PAS coupées. Utile après un redémarrage DB."/>
+
+            <p:commandButton value="⏸ Suspendre Pool"
+                             icon="pi pi-pause"
+                             actionListener="#{metricsDashboardMB.suspendPool}"
+                             update="metricsPanel statusBanner growl"
+                             styleClass="action-btn btn-danger"
+                             onclick="return confirm('Suspendre le pool bloque toutes les nouvelles connexions. Les utilisateurs verront des erreurs. Continuer ?');"
+                             title="Bloque toutes les nouvelles connexions — Requiert allow-pool-suspension=true"/>
+
+            <p:commandButton value="▶ Reprendre Pool"
+                             icon="pi pi-play"
+                             actionListener="#{metricsDashboardMB.resumePool}"
+                             update="metricsPanel statusBanner growl"
+                             styleClass="action-btn btn-success"
+                             title="Réactive le pool après une suspension"/>
+        </div>
+    </div>
+
+    <!-- ── SECTION 3 : TOMCAT + HTTP ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-server"/> &#160; Tomcat 9 — Threads &amp; Requêtes HTTP
+        </div>
+
+        <div class="grid-3">
+
+            <!-- Busy Threads -->
+            <!-- ── Tomcat Threads card (UPDATED) ── -->
+        <div class="metric-card"
+             style="background: #{metricsDashboardMB.poolMetrics.busyThreadsColor}">
+            <div class="metric-icon"><i class="pi pi-cog"/></div>
+            <div class="metric-label">Threads Tomcat</div>
+
+            <!-- Main value: busy / max -->
+            <div class="metric-value">
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.busyThreads}">
+                    <f:convertNumber pattern="#0"/>
+                </h:outputText>
+                <span class="metric-unit"> occupés /
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.maxThreads}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    max
+                </span>
+            </div>
+
+            <!-- Progress bar: busy/max utilisation (unchanged — still uses threadUtilBar) -->
+            <div class="progress-wrap">
+                <div class="progress-fill"
+                     style="width: #{metricsDashboardMB.poolMetrics.threadUtilBar}%"/>
+            </div>
+
+            <!-- Sub line: allocated pool and idle count (NEW) -->
+            <div class="metric-sub">
+                Alloués :
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.currentThreads}">
+                    <f:convertNumber pattern="#0"/>
+                </h:outputText>
+                &#160;|&#160; En attente :
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.idleThreads}">
+                    <f:convertNumber pattern="#0"/>
+                </h:outputText>
+                &#160;|&#160; Util. :
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.threadUtilPct}">
+                    <f:convertNumber pattern="#0.0"/>
+                </h:outputText>%
+            </div>
+
+            <div class="metric-normal">
+                Util. = occupés / max&#160; | &#160;Normal : &lt;70% | Critique : &gt;90%
+            </div>
+        </div>
+           
+
+            <!-- HTTP Total -->
+            <div class="metric-card"
+                 style="background: rgba(13,110,253,0.55)">
+                <div class="metric-icon"><i class="pi pi-globe"/></div>
+                <div class="metric-label">Requêtes HTTP (Total)</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.httpRequestsTotal}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Temps moyen :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.httpAvgMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> ms
+                    | Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.httpMaxMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> ms
+                </div>
+                <div class="metric-normal">Depuis le démarrage de l'application</div>
+            </div>
+
+            <!-- HTTP Errors -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.httpErrorColor}">
+                <div class="metric-icon"><i class="pi pi-times-circle"/></div>
+                <div class="metric-label">Erreurs HTTP 5xx</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.httpErrorsTotal}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Taux :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.httpErrorRate}">
+                        <f:convertNumber pattern="#0.00"/>
+                    </h:outputText>%
+                </div>
+                <div class="metric-normal">Normal : 0 | Alerte : &gt;1% | Critique : &gt;5%</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── SECTION 4 : JVM MÉMOIRE ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-desktop"/> &#160; JVM — Mémoire, GC, Threads
+        </div>
+
+        <div class="grid-4">
+
+            <!-- Heap Used -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.memoryColor}">
+                <div class="metric-icon"><i class="pi pi-server"/></div>
+                <div class="metric-label">Heap JVM Utilisé</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.heapUsedMB}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-fill"
+                         style="width: #{metricsDashboardMB.poolMetrics.heapUsedBar}%"/>
+                </div>
+                <div class="metric-sub">
+                    Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.heapMaxMB}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText> MB
+                    (<h:outputText value="#{metricsDashboardMB.poolMetrics.heapUsedPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>%)
+                </div>
+                <div class="metric-normal">Alerte : &gt;75% | Critique : &gt;90%</div>
+            </div>
+
+            <!-- Non-Heap -->
+            <div class="metric-card"
+                 style="background: rgba(13,110,253,0.50)">
+                <div class="metric-icon"><i class="pi pi-box"/></div>
+                <div class="metric-label">Non-Heap (Metaspace)</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.nonHeapUsedMB}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="metric-sub">Classes chargées, Code Cache, etc.</div>
+                <div class="metric-normal">Stable = normal. Croissance continue = fuite</div>
+            </div>
+
+            <!-- GC Pause -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.gcColor}">
+                <div class="metric-icon"><i class="pi pi-trash"/></div>
+                <div class="metric-label">Pause GC Moyenne</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.gcPauseMs}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-sub">
+                    Live Data :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.gcLiveDataMB}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText> MB
+                </div>
+                <div class="metric-normal">Normal : &lt;50ms | Alerte : &gt;200ms | Critique : &gt;500ms</div>
+            </div>
+
+            <!-- JVM Threads globaux -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.threadsColor}">
+                <div class="metric-icon"><i class="pi pi-sitemap"/></div>
+                <div class="metric-label">Threads JVM Vivants</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.threadsLive}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Démon :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.threadsDaemon}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    | Pic :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.threadsPeak}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-normal">Normal : 50-200 | Anormal : &gt;500</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── SECTION 5 : SYSTÈME + LOGBACK ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-info-circle"/> &#160; Système &amp; Logs
+        </div>
+
+        <div class="grid-4">
+
+            <!-- CPU Processus -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.cpuColor}">
+                <div class="metric-icon"><i class="pi pi-microchip"/></div>
+                <div class="metric-label">CPU JVM Process</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.processCpuPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">%</span>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-fill"
+                         style="width: #{metricsDashboardMB.poolMetrics.cpuBar}%"/>
+                </div>
+                <div class="metric-sub">
+                    CPU Système :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.systemCpuPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>%
+                    |
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.cpuCount}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText> cores
+                </div>
+                <div class="metric-normal">Alerte : &gt;70% | Critique : &gt;90%</div>
+            </div>
+
+            <!-- Uptime -->
+            <div class="metric-card"
+                 style="background: rgba(13,110,253,0.45)">
+                <div class="metric-icon"><i class="pi pi-calendar"/></div>
+                <div class="metric-label">Uptime Application</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uptimeHours}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">h</span>
+                </div>
+                <div class="metric-sub">Depuis le dernier démarrage</div>
+            </div>
+
+            <!-- Log Errors -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.logErrorColor}">
+                <div class="metric-icon"><i class="pi pi-file"/></div>
+                <div class="metric-label">Erreurs Logback</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.logErrors}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Warn :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.logWarns}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    | Info :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.logInfos}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-normal">Depuis le démarrage. Erreurs = vérifier les logs</div>
+            </div>
+
+            <!-- Classes JVM -->
+            <div class="metric-card"
+                 style="background: rgba(107,114,128,0.45)">
+                <div class="metric-icon"><i class="pi pi-code"/></div>
+                <div class="metric-label">Classes JVM</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.classesLoaded}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">
+                    Déchargées :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.classesUnloaded}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-normal">Stable = normal. Croissance = fuite ClassLoader</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── SECTION 6 : JDBC (Spring DataSource) ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-filter"/> &#160; JDBC — Spring DataSource Abstraction
+        </div>
+        <div class="grid-3">
+
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.jdbcColor}">
+                <div class="metric-icon"><i class="pi pi-database"/></div>
+                <div class="metric-label">JDBC Connexions Actives</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.jdbcActive}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">Couche Spring DataSource</div>
+                <div class="metric-normal">Doit correspondre à HikariCP active</div>
+            </div>
+
+            <div class="metric-card"
+                 style="background: rgba(13,110,253,0.45)">
+                <div class="metric-icon"><i class="pi pi-arrow-up"/></div>
+                <div class="metric-label">JDBC Max</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.jdbcMax}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">Doit correspondre à HikariCP max</div>
+            </div>
+
+            <div class="metric-card"
+                 style="background: rgba(107,114,128,0.40)">
+                <div class="metric-icon"><i class="pi pi-arrow-down"/></div>
+                <div class="metric-label">JDBC Min</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.jdbcMin}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+                <div class="metric-sub">Minimum idle JDBC</div>
+            </div>
+
+        </div>
+    </div>
+    
+    <!--   Added 03/06/26  -->
+    
+    <!-- ── SECTION 8 : EXECUTORS @ASYNC — Mail & Upload ── -->
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-bolt"/> &#160; Executors @Async — Mail &amp; Upload
+        </div>
+
+        <!-- ════════════════ MAIL EXECUTOR ════════════════ -->
+        <div class="exec-header">
+            <div class="exec-name">
+                <i class="pi pi-envelope" style="margin-right:6px;opacity:0.70"/>
+                Mail Executor
+            </div>
+            <span class="exec-badge"
+                  style="background: #{metricsDashboardMB.poolMetrics.mailStatusColor}">
+                #{metricsDashboardMB.poolMetrics.mailStatusLabel}
+            </span>
+        </div>
+
+        <div class="grid-exec">
+
+            <!-- Threads actifs mail -->
+            <div class="exec-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.mailStatusColor}">
+                <div class="exec-label">Threads Actifs</div>
+                <div class="exec-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailActiveThreads}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="exec-unit">/
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.mailMaxPoolSize}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </span>
+                </div>
+                <div class="progress-wrap-xs">
+                    <div class="progress-fill-xs"
+                         style="width: #{metricsDashboardMB.poolMetrics.mailThreadUtilBar}%"/>
+                </div>
+                <div class="exec-sub">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailThreadUtilPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>% util.
+                    &#160;|&#160; Pool :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailPoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    vivants
+                </div>
+            </div>
+
+            <!-- Queue mail -->
+            <div class="exec-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.mailQueueFull
+                            ? 'rgba(220,53,69,0.72)'
+                            : 'rgba(13,110,253,0.70)'}">
+                <div class="exec-label">Tâches en Queue</div>
+                <div class="exec-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailQueuedTasks}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+
+                <!-- Queue bornée : afficher barre + capacité -->
+                <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.mailQueueCapacity gt 0}">
+                    <div class="progress-wrap-xs">
+                        <div class="progress-fill-xs"
+                             style="width: #{metricsDashboardMB.poolMetrics.mailQueueUtilBar}%"/>
+                    </div>
+                    <div class="exec-sub">
+                        Max :
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.mailQueueCapacity}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                        (<h:outputText value="#{metricsDashboardMB.poolMetrics.mailQueueUtilPct}">
+                            <f:convertNumber pattern="#0.0"/>
+                        </h:outputText>%)
+                    </div>
+                </h:panelGroup>
+
+                <!-- Queue non bornée -->
+                <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.mailQueueCapacity eq 0}">
+                    <div class="exec-sub">Queue non bornée</div>
+                </h:panelGroup>
+            </div>
+
+            <!-- Emails traités -->
+            <div class="exec-card" style="background: rgba(40,167,69,0.85)">
+                <div class="exec-label">Emails Traités</div>
+                <div class="exec-value" style="font-size:22px">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailCompletedTasks}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+                <div class="exec-sub">
+                    Soumis :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailTotalTasks}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+            </div>
+
+            <!-- Config pool mail -->
+            <div class="exec-card" style="background: rgba(107,114,128,0.84)">
+                <div class="exec-label">Config Pool</div>
+                <div class="exec-value" style="font-size:20px">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailCorePoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="exec-unit">core</span>
+                </div>
+                <div class="exec-sub">
+                    Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.mailMaxPoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    threads
+                </div>
+            </div>
+
+        </div><!-- fin grid-exec mail -->
+
+        <!-- Alertes mail -->
+        <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.mailQueueFull}">
+            <div class="exec-alert exec-alert-critical">
+                🔴 QUEUE MAIL PLEINE —
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.mailQueuedTasks}"/>
+                /
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.mailQueueCapacity}"/>
+                — Les nouveaux envois sont REJETÉS (RejectedExecutionException).
+                Vérifier les logs immédiatement.
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not metricsDashboardMB.poolMetrics.mailQueueFull
+                                   and metricsDashboardMB.poolMetrics.mailPoolExhausted}">
+            <div class="exec-alert exec-alert-warn">
+                ⛔ Pool mail saturé — tous les threads mail occupés
+                (<h:outputText value="#{metricsDashboardMB.poolMetrics.mailActiveThreads}"/>
+                /
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.mailMaxPoolSize}"/>).
+                Augmenter <code>mailExecutor.maxPoolSize</code>.
+            </div>
+        </h:panelGroup>
+
+        <div class="exec-separator"/>
+
+        <!-- ════════════════ UPLOAD EXECUTOR ════════════════ -->
+        <div class="exec-header">
+            <div class="exec-name">
+                <i class="pi pi-upload" style="margin-right:6px;opacity:0.70"/>
+                Upload Executor
+            </div>
+            <span class="exec-badge"
+                  style="background: #{metricsDashboardMB.poolMetrics.uploadStatusColor}">
+                #{metricsDashboardMB.poolMetrics.uploadStatusLabel}
+            </span>
+        </div>
+
+        <div class="grid-exec">
+
+            <!-- Threads actifs upload -->
+            <div class="exec-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.uploadStatusColor}">
+                <div class="exec-label">Threads Actifs</div>
+                <div class="exec-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadActiveThreads}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="exec-unit">/
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadMaxPoolSize}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                    </span>
+                </div>
+                <div class="progress-wrap-xs">
+                    <div class="progress-fill-xs"
+                         style="width: #{metricsDashboardMB.poolMetrics.uploadThreadUtilBar}%"/>
+                </div>
+                <div class="exec-sub">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadThreadUtilPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>% util.
+                    &#160;|&#160; Pool :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadPoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    vivants
+                </div>
+            </div>
+
+            <!-- Queue upload -->
+            <div class="exec-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.uploadQueueFull
+                            ? 'rgba(220,53,69,0.72)'
+                            : 'rgba(13,110,253,0.70)'}">
+                <div class="exec-label">Tâches en Queue</div>
+                <div class="exec-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadQueuedTasks}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                </div>
+
+                <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.uploadQueueCapacity gt 0}">
+                    <div class="progress-wrap-xs">
+                        <div class="progress-fill-xs"
+                             style="width: #{metricsDashboardMB.poolMetrics.uploadQueueUtilBar}%"/>
+                    </div>
+                    <div class="exec-sub">
+                        Max :
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadQueueCapacity}">
+                            <f:convertNumber pattern="#0"/>
+                        </h:outputText>
+                        (<h:outputText value="#{metricsDashboardMB.poolMetrics.uploadQueueUtilPct}">
+                            <f:convertNumber pattern="#0.0"/>
+                        </h:outputText>%)
+                    </div>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.uploadQueueCapacity eq 0}">
+                    <div class="exec-sub">Queue non bornée</div>
+                </h:panelGroup>
+            </div>
+
+            <!-- Uploads traités -->
+            <div class="exec-card" style="background: rgba(40,167,69,0.85)">
+                <div class="exec-label">Uploads Traités</div>
+                <div class="exec-value" style="font-size:22px">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadCompletedTasks}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+                <div class="exec-sub">
+                    Soumis :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadTotalTasks}">
+                        <f:convertNumber pattern="#,##0"/>
+                    </h:outputText>
+                </div>
+            </div>
+
+            <!-- Config pool upload -->
+            <div class="exec-card" style="background: rgba(107,114,128,0.84)">
+                <div class="exec-label">Config Pool</div>
+                <div class="exec-value" style="font-size:20px">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadCorePoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    <span class="exec-unit">core</span>
+                </div>
+                <div class="exec-sub">
+                    Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadMaxPoolSize}">
+                        <f:convertNumber pattern="#0"/>
+                    </h:outputText>
+                    threads
+                </div>
+            </div>
+
+        </div><!-- fin grid-exec upload -->
+
+        <!-- Alertes upload -->
+        <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.uploadQueueFull}">
+            <div class="exec-alert exec-alert-critical">
+                🔴 QUEUE UPLOAD PLEINE —
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadQueuedTasks}"/>
+                /
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadQueueCapacity}"/>
+                — Les nouveaux uploads sont REJETÉS.
+                Vérifier les logs pour RejectedExecutionException.
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not metricsDashboardMB.poolMetrics.uploadQueueFull
+                                   and metricsDashboardMB.poolMetrics.uploadPoolExhausted}">
+            <div class="exec-alert exec-alert-warn">
+                ⛔ Pool upload saturé — tous les threads occupés
+                (<h:outputText value="#{metricsDashboardMB.poolMetrics.uploadActiveThreads}"/>
+                /
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.uploadMaxPoolSize}"/>).
+                Risque OOM si plusieurs PDF générés simultanément en mémoire.
+            </div>
+        </h:panelGroup>
+
+        <!-- Légende -->
+        <div class="exec-legend">
+            <b style="color:rgba(9,62,145)">Lecture :</b>
+            <b>Actifs</b> = threads en cours d'exécution &#160;|&#160;
+            <b>Queue</b> = en attente d'un slot libre &#160;|&#160;
+            <b>Traités</b> = complétés depuis le démarrage &#160;|&#160;
+            <b style="color:rgba(220,53,69,0.85)">SATURÉ</b> = pool plein + file d'attente → risque de rejet
+        </div>
+
+    </div><!-- fin glass-panel section 8 -->
+    <!-- ── SECTION 9 : POOLS MÉMOIRE JVM INDIVIDUELS (ParallelGC / G1GC) ── -->
+    <!--
+        Masquée si psPoolsAvailable = false (GC non reconnu ou autre GC).
+        NE remplace PAS la section JVM existante — données complémentaires.
+        La référence OOM reste heapUsedMB / heapMaxMB de la section 4.
+        À insérer juste après la section 8 (Executors), toujours avant les Diagnostics.
+    -->
+    <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.psPoolsAvailable}">
+    <div class="glass-panel">
+        <div class="section-title">
+            <i class="pi pi-server"/> &#160; JVM — Détail Pools Mémoire Heap
+            <span style="font-size:11px;color:rgba(255,255,255,0.40);margin-left:10px;font-weight:400;font-style:italic">
+                ParallelGC / G1GC — complément à la section JVM ci-dessus
+            </span>
+        </div>
+
+        <div class="grid-4">
+
+            <!-- PS Eden Space -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.psEdenUsedPct >= 90
+                            ? 'rgba(220,53,69,0.65)'
+                            : metricsDashboardMB.poolMetrics.psEdenUsedPct >= 70
+                                ? 'rgba(255,193,7,0.60)'
+                                : 'rgba(40,167,69,0.50)'}">
+                <div class="metric-icon"><i class="pi pi-leaf"/></div>
+                <div class="metric-label">PS Eden Space</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psEdenUsedMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-fill"
+                         style="width: #{metricsDashboardMB.poolMetrics.psEdenUsedBar}%"/>
+                </div>
+                <div class="metric-sub">
+                    Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psEdenMaxMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> MB
+                    &#160;(
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psEdenUsedPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>%)
+                </div>
+                <div class="metric-normal">Objets jeunes. Se vide à chaque Minor GC</div>
+            </div>
+
+            <!-- PS Survivor Space -->
+            <div class="metric-card" style="background: rgba(13,110,253,0.50)">
+                <div class="metric-icon"><i class="pi pi-shield"/></div>
+                <div class="metric-label">PS Survivor Space</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psSurvivorUsedMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="metric-sub">
+                    Max :
+                    <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.psSurvivorMaxMB lt 0}">
+                        <span style="font-style:italic;opacity:0.70">dynamique</span>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.psSurvivorMaxMB ge 0}">
+                        <h:outputText value="#{metricsDashboardMB.poolMetrics.psSurvivorMaxMB}">
+                            <f:convertNumber pattern="#0.0"/>
+                        </h:outputText> MB
+                    </h:panelGroup>
+                </div>
+                <div class="metric-normal">Objets survivants au Minor GC. Max souvent dynamique</div>
+            </div>
+
+            <!-- PS Old Gen — indicateur clé OOM -->
+            <div class="metric-card"
+                 style="background: #{metricsDashboardMB.poolMetrics.psOldGenUsedPct >= 85
+                            ? 'rgba(220,53,69,0.70)'
+                            : metricsDashboardMB.poolMetrics.psOldGenUsedPct >= 65
+                                ? 'rgba(255,193,7,0.65)'
+                                : 'rgba(107,114,128,0.50)'}">
+                <div class="metric-icon"><i class="pi pi-database"/></div>
+                <div class="metric-label">PS Old Gen 🎯</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psOldGenUsedMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-fill"
+                         style="width: #{metricsDashboardMB.poolMetrics.psOldGenUsedBar}%"/>
+                </div>
+                <div class="metric-sub">
+                    Max :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psOldGenMaxMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> MB
+                    &#160;(
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.psOldGenUsedPct}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>%)
+                </div>
+                <div class="metric-normal">🎯 Indicateur OOM. Alerte &gt;65% | Critique &gt;85%</div>
+            </div>
+
+            <!-- Metaspace -->
+            <div class="metric-card" style="background: rgba(13,110,253,0.62)">
+                <div class="metric-icon"><i class="pi pi-box"/></div>
+                <div class="metric-label">Metaspace</div>
+                <div class="metric-value">
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.metaspaceUsedMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText>
+                    <span class="metric-unit">MB</span>
+                </div>
+                <div class="metric-sub">
+                    Committed :
+                    <h:outputText value="#{metricsDashboardMB.poolMetrics.metaspaceCommMB}">
+                        <f:convertNumber pattern="#0.0"/>
+                    </h:outputText> MB
+                </div>
+                <div class="metric-normal">Classes + Code Cache. Stable = normal</div>
+            </div>
+
+        </div><!-- fin grid-4 -->
+
+        <!-- Alerte Old Gen critique -->
+        <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.psOldGenUsedPct ge 85}">
+            <div style="background:rgba(220,53,69,0.22);border:1px solid rgba(220,53,69,0.45);
+                        border-radius:8px;padding:10px 14px;font-size:12px;
+                        color:rgba(255,255,255,0.90);margin-top:6px;font-weight:600">
+                🔴 PS Old Gen critique (
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.psOldGenUsedPct}">
+                    <f:convertNumber pattern="#0.0"/>
+                </h:outputText>%) —
+                Full GC imminent. Vérifier : PDF ByteArrayOutputStream non fermés,
+                cache non évicté, sessions JSF non invalidées.
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{metricsDashboardMB.poolMetrics.psOldGenUsedPct ge 65
+                                   and metricsDashboardMB.poolMetrics.psOldGenUsedPct lt 85}">
+            <div style="background:rgba(255,193,7,0.16);border:1px solid rgba(255,193,7,0.35);
+                        border-radius:8px;padding:10px 14px;font-size:12px;
+                        color:rgba(255,255,255,0.85);margin-top:6px">
+                ⚠️ PS Old Gen en hausse (
+                <h:outputText value="#{metricsDashboardMB.poolMetrics.psOldGenUsedPct}">
+                    <f:convertNumber pattern="#0.0"/>
+                </h:outputText>%) —
+                Surveiller la tendance. Un Major GC aura lieu prochainement.
+            </div>
+        </h:panelGroup>
+
+        <div style="margin-top:12px;padding:9px 14px;background:rgba(255,255,255,0.04);
+                    border-radius:8px;border:1px solid rgba(255,255,255,0.07);
+                    font-size:12px;color:rgba(0,0,0);line-height:1.7">
+            <b style="color:rgba(9,57,111)">Rappel :</b>
+            Total heap section JVM = Eden + Survivor + Old Gen via
+            <code>sumGaugesWithTag()</code> (fix BUG-HEAP ParallelGC).
+            Max = <code>Runtime.getRuntime().maxMemory()</code> = -Xmx.
+            Ces cartes sont complémentaires — la référence OOM reste la section JVM.
+        </div>
+
+    </div><!-- fin glass-panel section 9 -->
+    </h:panelGroup><!-- fin rendered psPoolsAvailable -->
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- ── SECTION 7 : DIAGNOSTICS ── -->
+    <div class="glass-panel">
+        <div class="section-title"
+             style="display:flex;justify-content:space-between;align-items:center">
+            <span><i class="pi pi-search"/> &#160; Diagnostics Automatiques</span>
+            <span style="font-size:12px;color:rgba(0,0,0,0.65)">
+                Mise à jour à chaque rafraîchissement
+            </span>
+        </div>
+        <div class="diagnostics-box">
+            <h:outputText value="#{metricsDashboardMB.poolMetrics.diagnostics}"
+                          escape="false"/>
+        </div>
+    </div>
+
+    </p:outputPanel><!-- fin metricsPanel -->
+
+</h:form>
+</ui:define>
+
+</ui:composition>

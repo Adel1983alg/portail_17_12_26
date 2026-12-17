@@ -1,0 +1,194 @@
+@charset "UTF-8";
+
+/* ===================================================================
+   scene.css — SCENE + ILES  (v3 : thème TAUPE d'abord)
+   -------------------------------------------------------------------
+   OBJECTIF : que les îles (top-bar, sidebar, cartes de page) FLOTTENT
+   réellement. Il faut pour cela deux choses que la v2 ne donnait pas :
+     1. un fond de scène ASSEZ SOMBRE par rapport aux îles : les îles
+        taupe sont crème (#FFFCF3 → #DEC696) ; un fond sable moyen
+        (#D6C5A2 → #A58D64) leur donne un vrai contraste, et le texte
+        marine posé directement dessus reste lisible (≈ 6,5 : 1) ;
+     2. PLUS DE CARTE GÉANTE derrière le contenu : le .content-wrapper
+        devient transparent, les cartes de chaque page deviennent donc
+        les îles, posées sur la scène.
+
+   PÉRIMÈTRE : tout ce qui est propre au taupe est dans §T et
+   n'est actif que sous body.skin-taupe. Les autres thèmes gardent
+   EXACTEMENT le comportement de la v2 (§1 à §5) ; on les traitera un
+   par un plus tard (copier §T en changeant le sélecteur et la palette).
+   =================================================================== */
+
+/* -------------------------------------------------------------------
+   §1  DEFAUTS
+   ------------------------------------------------------------------- */
+:root {
+  --scene-glass:        rgba(14, 38, 68, 0.66);
+  --scene-glass-nav:    rgba(14, 38, 68, 0.60);
+  --scene-glass-content:rgba(11, 30, 55, 0.52);
+  --scene-glass-footer: rgba(14, 38, 68, 0.58);
+  --scene-edge:         rgba(225, 205, 94, 0.26);
+  --scene-hairline:     rgba(255, 255, 255, 0.10);
+  --scene-shadow:       0 2px 6px rgba(0,0,0,0.55), 0 14px 32px rgba(4,14,30,0.50), 0 38px 80px rgba(28,77,133,0.30);
+  --scene-shadow-sm:    0 1px 3px rgba(0,0,0,0.45), 0 8px 20px rgba(4,14,30,0.38);
+  --scene-radius:       var(--sp-radius, 26px);
+}
+
+/* -------------------------------------------------------------------
+   §2  GRAIN (photographique, très léger) — fixe, GPU, aucun coût au scroll
+   ------------------------------------------------------------------- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+/* -------------------------------------------------------------------
+   §3  FILIGRANE — un par page, choisi par :has() sur un id du markup.
+   Dérive lente en transform (GPU). Immobile si l'utilisateur a coupé
+   les animations ou si le mode léger est actif.
+   ------------------------------------------------------------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: 88% 92%;
+  background-size: min(760px, 62vw) min(760px, 62vw);
+  background-image: var(--sp-watermark, none);
+  opacity: 0.10;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 78%);
+  transform: rotate(-10deg);
+  animation: scene-drift 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes scene-drift {
+  from { transform: rotate(-10deg) translate3d(0, 0, 0);       }
+  to   { transform: rotate(-6deg)  translate3d(2.5%, -2%, 0);  }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none !important; } }
+html.sh-lite body::before { animation: none !important; will-change: auto; }
+html.sh-lite body::after  { display: none !important; }
+
+body:has(#dateJ) {
+  --sp-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='18' y='34' width='164' height='146' rx='18' fill='none' stroke='%23E1CD5E' stroke-width='3'/%3E%3Cpath d='M18 74h164' stroke='%23E1CD5E' stroke-width='3'/%3E%3Cpath d='M58 20v28M142 20v28' stroke='%23E1CD5E' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='106' r='6' fill='%23E1CD5E'/%3E%3Ccircle cx='100' cy='106' r='6' fill='%23E1CD5E'/%3E%3Ccircle cx='136' cy='106' r='6' fill='%23E1CD5E'/%3E%3Ccircle cx='64' cy='142' r='6' fill='%23E1CD5E'/%3E%3Ccircle cx='100' cy='142' r='6' fill='%23E1CD5E'/%3E%3Ccircle cx='136' cy='142' r='6' fill='none' stroke='%23E1CD5E' stroke-width='2'/%3E%3C/svg%3E");
+}
+body:has(#mainFileUploadBox) {
+  --sp-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='24' y='58' width='152' height='106' rx='16' fill='none' stroke='%23E1CD5E' stroke-width='3'/%3E%3Cpath d='M24 66l76 52 76-52' fill='none' stroke='%23E1CD5E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M100 18v58' stroke='%23E1CD5E' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M76 44l24-26 24 26' fill='none' stroke='%23E1CD5E' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body:has(#eventDetails) {
+  --sp-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='104' r='58' fill='none' stroke='%23E1CD5E' stroke-width='3'/%3E%3Cpath d='M100 68v38l26 16' fill='none' stroke='%23E1CD5E' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M100 22v10M100 176v10M182 104h-10M28 104H18' stroke='%23E1CD5E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body:has(#fOrg9) {
+  --sp-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 22v76' stroke='%23E1CD5E' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M70 76l30 32 30-32' fill='none' stroke='%23E1CD5E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28 140v22a12 12 0 0012 12h120a12 12 0 0012-12v-22' fill='none' stroke='%23E1CD5E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------------------
+   §4  ILES DE VERRE — tous thèmes SAUF taupe (comportement v2 inchangé)
+   ------------------------------------------------------------------- */
+body:not(.skin-taupe) .main-sidebar.main-sidebar {
+  background: var(--sp-glass, var(--scene-glass)) !important;
+  border: 1px solid var(--sp-glass-edge, var(--scene-edge)) !important;
+  border-radius: var(--sp-radius, var(--scene-radius)) !important;
+  box-shadow: var(--sp-shadow, var(--scene-shadow)),
+              inset 0 1px 0 var(--sp-hairline, var(--scene-hairline)) !important;
+}
+body:not(.skin-taupe) .main-header .navbar.navbar {
+  background: var(--sp-glass-nav, var(--scene-glass-nav)) !important;
+  border: 1px solid var(--sp-glass-edge, var(--scene-edge)) !important;
+  border-radius: var(--sp-radius, var(--scene-radius)) !important;
+  box-shadow: var(--sp-shadow-sm, var(--scene-shadow-sm)),
+              inset 0 1px 0 var(--sp-hairline, var(--scene-hairline)) !important;
+}
+body:not(.skin-taupe) .content-wrapper.content-wrapper {
+  background: var(--sp-glass-content, var(--scene-glass-content)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  border: 1px solid var(--sp-glass-edge, var(--scene-edge)) !important;
+  border-radius: var(--sp-radius, var(--scene-radius)) !important;
+  box-shadow: var(--sp-shadow, var(--scene-shadow)),
+              inset 0 1px 0 var(--sp-hairline, var(--scene-hairline)) !important;
+}
+body:not(.skin-taupe) .main-footer.main-footer {
+  background: var(--sp-glass-footer, var(--scene-glass-footer)) !important;
+  border: 1px solid var(--sp-glass-edge, var(--scene-edge)) !important;
+  border-radius: var(--sp-radius, var(--scene-radius)) !important;
+  box-shadow: var(--sp-shadow-sm, var(--scene-shadow-sm)),
+              inset 0 1px 0 var(--sp-hairline, var(--scene-hairline)) !important;
+}
+body .content-wrapper.content-wrapper { position: relative; z-index: 1; }
+html.sh-lite body .content-wrapper.content-wrapper { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ===================================================================
+   §T  TAUPE — LA SCÈNE QUI FAIT FLOTTER LES ÎLES
+   -------------------------------------------------------------------
+   Le fond est peint par html::before (position:fixed, z-index:-1) : une
+   couche GPU qui ne se repeint JAMAIS au scroll — contrairement à
+   `background-attachment: fixed`, très coûteux sur les machines
+   modestes. Cinq couches, de haut en bas :
+     a. trame d'étoiles à 8 branches (Rub el Hizb), 6 % : la matière ;
+     b. lumière chaude en haut à droite : la source ;
+     c. ombre brune en bas à gauche : la profondeur ;
+     d. flaque claire au centre : détache les cartes de contenu ;
+     e. dégradé sable, de #D6C5A2 à #A58D64.
+   =================================================================== */
+html:has(body.skin-taupe) { background: #BFA97D; }
+html:has(body.skin-taupe)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.10' stroke-width='1'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 88px 88px,
+    radial-gradient(72% 56% at 86% 4%,  rgba(255, 238, 196, .62), transparent 62%),
+    radial-gradient(62% 62% at 4% 102%, rgba(96, 66, 30, .36),   transparent 66%),
+    radial-gradient(46% 42% at 56% 56%, rgba(255, 250, 236, .26), transparent 72%),
+    linear-gradient(158deg, #D6C5A2 0%, #BFA97D 48%, #A58D64 100%);
+}
+
+/* le corps et le wrapper ne repeignent plus rien : la scène se lit partout */
+/* skinNew peint le dégradé du thème sur le <body> avec un sélecteur plus fort que body.skin-taupe :
+   on passe donc au poids d'un id (`:not(#sh)` — l'id « sh » n'existe pas, le sélecteur est toujours vrai) */
+html body.skin-taupe:not(#sh) { background: transparent !important; background-image: none !important; }
+body.skin-taupe .wrapper { background: transparent !important; }
+
+/* PLUS DE FOND DE CONTENU : les cartes de page flottent directement sur la scène */
+body.skin-taupe .content-wrapper.content-wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* le texte posé DIRECTEMENT sur la scène (titre de page, sous-titre) : marine, avec un liseré clair */
+body.skin-taupe .content-header > h1 {
+  color: #0B2A52;
+  font-family: var(--sh-font, Georgia, serif);
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, .55);
+}
+body.skin-taupe .content-header > h1 > small { color: rgba(11, 42, 82, .62); }
+
+/* pied de page : une île crème comme la top-bar */
+body.skin-taupe .main-footer.main-footer {
+  background: var(--sh-bar-bg) !important;
+  border: 1px solid var(--sh-bar-edge) !important;
+  border-radius: var(--sp-radius, var(--scene-radius)) !important;
+  box-shadow: var(--sh-bar-shadow) !important;
+  color: #0B2A52;
+}
+
+/* filigrane : or sur sable, très discret */
+body.skin-taupe::before { opacity: .07; }

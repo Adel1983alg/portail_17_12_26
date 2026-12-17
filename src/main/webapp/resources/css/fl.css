@@ -1,0 +1,12 @@
+@charset "UTF-8";
+@page { 
+size: landscape;
+margin: 0.25in; 
+-fs-flow-top: "header";
+-fs-flow-bottom: "footer";
+-fs-flow-left: "left";
+-fs-flow-right: "right";
+border: thin solid black;
+padding: 1em;
+
+}

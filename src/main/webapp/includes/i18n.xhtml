@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	 xmlns:f="http://java.sun.com/jsf/core"
+	 
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+
+<ul class="nav navbar-nav">
+             <h:form  styleClass="nav navbar-nav" >
+        <li class="header align-center">
+          
+          
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="alg32.png" />
+	            <f:param name="local" value="ar" />
+          </h:commandLink>
+           
+        </li>
+        
+        <li class="header align-center">
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="fr32.png" />
+	            <f:param name="local" value="fr" />
+          </h:commandLink>
+           
+        </li>
+        <li class="header align-center">
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="en32.png" />
+	            <f:param name="local" value="en" />
+          </h:commandLink>
+           
+        </li>
+        </h:form>
+        </ul>
+</ui:composition>

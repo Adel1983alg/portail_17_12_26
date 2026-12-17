@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui" xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+    <ui:define name="title">
+        User form
+    </ui:define>
+
+   <ui:define name="head">
+   <style>
+   #text, #text1 {
+display:none;
+color:#ff7800;
+font-style: italic;
+font-family:  cursive;
+}
+   </style>
+   
+   <f:facet name="last">
+<h:outputStylesheet name="css/input.material.css"/>
+ <h:outputScript name="js/password.css.js"/>         
+       </f:facet>
+   </ui:define>
+    <ui:define name="body">
+        
+
+        <adm:breadcrumb title="#{usersForm.id ? 'New User' : 'User '.concat(usersForm.id)}" link="user-form.jsf?id=#{carFormMB.id}"/>
+        <h:form id="form" prependId="false">
+            <p:focus rendered="#{usersForm.id} ==0"/>
+
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                        <p:commandButton value="Save" action="#{usersForm.save}" 
+                                         icon="fa fa-check" styleClass="btn-primary"/>
+                        <p:spacer width="5" rendered="#{usersForm.isNew()}"/>
+                        <p:commandButton value="Clear" action="#{usersForm.clear}" process="@this"
+                                         icon="fa fa-refresh" styleClass="btn-success"
+                                         update="@form" rendered="#{usersForm.isNew()}" resetValues="true"/>
+                        <p:spacer width="5" rendered="#{not (usersForm.isNew())}"/>
+
+                        <p:commandButton value="Delete" action="#{usersForm.remove}" process="@this"
+                                         rendered="#{ usersForm.isNew() eq 'false'}" icon="fa fa-trash"
+                                         styleClass="btn-danger">
+                            <f:setPropertyActionListener value="true"
+                                                         target="#{facesContext.externalContext.flash.keepMessages}"/>
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        </p:commandButton>
+                        <p:spacer width="5"/>
+                        <p:commandButton value="Back" immediate="true"
+                                         action="index?faces-redirect=true"
+                                         process="@this"
+                                         icon="fa fa-reply"/>
+                    </div>
+                    <p:splitButton value="Save" action="#{usersForm.save}" update="@form"
+                                   icon="fa fa-check"
+                                   styleClass="hidden-md hidden-lg btn-primary">
+                        <p:menuitem value="Reset" action="#{usersForm.clear}"
+                                    process="@this" update="@form" rendered="#{usersForm.isNew()}"
+                                    resetValues="true" icon="fa fa-refresh"/>
+                        <p:menuitem value="Delete" action="#{usersForm.remove}" process="@this"
+                                    rendered="#{usersForm.isNew() == false}" icon="fa fa-trash"
+                                 >
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        </p:menuitem>
+                        <p:separator/>
+                        <p:menuitem value="Back" action="car-list?faces-redirect=true"
+                                    process="@this" immediate="true"
+                                    icon="fa fa-reply"/>
+                    </p:splitButton>
+
+                    <p:separator/>
+
+                 <div class="ui-g ui-fluid">
+                     
+                        <div class="ui-sm-12 ui-md-12 ui-lg-12">
+                            
+                           
+                             <div class="ui-material"> 
+                                 
+                            <p:inputText id="inptUsername" value="#{usersForm.username}" placeholder="#{adm['login.placeholde.usernamer']}">
+                            
+                           
+                            </p:inputText>
+                            <p:outputLabel for="inptUsername" value="#{adm['login.placeholde.usernamer']}"/>
+                            </div>
+                     </div>
+                       
+                      
+                        <div class="ui-sm-12 ui-md-6 ui-lg-6">
+                             
+                            <p:outputLabel value="Password" for="inptPassword"/>
+                            <p:password  id="inptPassword" placeholder="#{adm['login.placehold.passworder']}" required="true"
+			                          requiredMessage="required"   feedback="true" weakLabel="#{adm['login.password.weak']}"   match="inptPassword1" 
+			                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+			                          validatorMessage="Les 2 password sont different"  promptLabel="#{adm['login.password.prompt']}"  value="#{usersForm.password}" >
+			                            <i class=" fa fa-2x far fa-eye" id="passEye" onclick="myFunction()"/>
+                                
+                            </p:password>
+                            <p:outputLabel for="inptPassword" value="#{adm['login.placehold.passworder']}"/>
+                            <p id="text">#{adm['login.caps']}</p>
+                            
+                            <h:panelGroup>
+					            <p:message for="inptPassword" showDetail="true" />
+					            
+					        </h:panelGroup>
+                           
+                          
+                        </div>
+                        
+                        
+	                        <div class="ui-sm-12 ui-md-6 ui-lg-6">
+	                           
+	                            <p:outputLabel value="Confirm Password " for="inptPassword1"/>
+	                            <p:password  id="inptPassword1" placeholder="#{adm['login.placehold.passworder']}" required="true"
+				                            feedback="true" weakLabel="#{adm['login.password.weak']}"   
+				                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+				                            promptLabel="#{adm['login.password.prompt']}" >
+				                            <i class=" fa fa-2x far fa-eye" id="passEye" onclick="myFunction1()"
+				                            />
+	                                
+	                            </p:password>
+	                            <p id="text1">#{adm['login.caps']}</p>
+	                            
+	                            <h:panelGroup>
+						            <p:message for="inptPassword1" showDetail="true" />
+						            
+						        </h:panelGroup>
+	                           
+	                       
+                        </div>
+                         
+                        <div class="ui-sm-12 ui-md-6 ui-lg-6">
+                            
+                            <p:outputLabel value="Organisme" for="inptOrganisme"/>
+                              <p:selectOneMenu id="inptOrganisme" value="#{usersForm.organisme}"  panelStyle="width:32%" converter="entityConverter"
+					                     converterMessage="failed"    effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith">
+					            <f:selectItems value="#{usersForm.organismeList}" var="org" itemLabel="#{org.organismename}" itemValue="#{org}" />
+					              <p:ajax  event="valueChange" listener="#{usersForm.handlevalueChange()}" update="inptDirection" />
+					              
+					           
+					           
+					            <p:column style="width:10%">
+					                <h:graphicImage name="/images/banq/#{t.image_small}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t.organismename}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{usersForm.organismeList.size()} Organismes" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+                        
+                      </div>  
+                        
+                        <div class="ui-sm-12 ui-md-6 ui-lg-6">
+                            
+                            <p:outputLabel value="Direction" for="inptDirection"/>
+                        
+                            <p:selectOneMenu id="inptDirection" value="#{usersForm.direction}"  panelStyle="width:32%" converter="entityConverter"
+					                         effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith">
+					            <f:selectItems value="#{usersForm.directionList}" var="direction" itemLabel="#{direction.directionname}" itemValue="#{direction}" />
+					              
+					            <p:column style="width:10%">
+					                <h:graphicImage  alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t.directionname}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{usersForm.directionList.size()} Directions" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+                        
+                       </div> 
+                        
+                        
+                        
+                           <div class="ui-sm-12 ui-md-12 ui-lg-12">  
+                            <p:outputLabel value="Role" for="inptRole"/>
+                            <p:selectManyMenu id="advanced2" widgetVar="advanced2" value="#{usersForm.selectedSetRoles}" converter="entityConverter"
+					                          var="t" filter="true" filterMatchMode="contains" showCheckbox="true">
+					            <f:selectItems value="#{usersForm.liRoles}" var="role" itemLabel="#{role.roleName}" itemValue="#{role}" />
+					 
+					            <p:column>
+					                <h:outputText value="#{t.roleId}"  styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					                <h:outputText value="#{t.roleName}" />
+					            </p:column>
+					        </p:selectManyMenu>
+					        <p:outputPanel></p:outputPanel>
+					        <p:outputPanel>
+					            <p:commandButton value="selectAll" onclick="PF('advanced2').selectAll()" />
+					            <p:commandButton value="unselectAll" onclick="PF('advanced2').unselectAll()" />
+					        </p:outputPanel>
+					                             
+                                               
+			                <p:selectManyCheckbox id="inptRole" value="#{usersForm.selectedRoles}" layout="responsive" columns="3" 
+			               >
+						        <f:selectItems value="#{usersForm.roles}" var="role" itemLabel="#{role}" itemValue="#{role}" />
+						    </p:selectManyCheckbox>
+						    </div>
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+        
+        <div class="icheck-material-teal">
+    <input type="checkbox" id="someCheckboxId" />
+    <label for="someCheckboxId">Click to check</label>
+</div>
+<script>
+
+
+
+
+
+</script>
+
+    </ui:define>
+
+</ui:composition>

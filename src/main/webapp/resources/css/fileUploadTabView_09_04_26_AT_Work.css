@@ -1,0 +1,850 @@
+/* ================================================================
+   fileUploadTabView.css — Page Téléversements
+   Banque d'Algérie — v1.0 — 09/04/26
+   Chargé UNIQUEMENT sur fileUploadTabView.xhtml via :
+   <h:outputStylesheet library="css" name="fileUploadTabView.css"/>
+   dans le <ui:define name="head"> de la page.
+   NE PAS ajouter dans skinNew.css — CSS de page isolé.
+   ================================================================ */
+
+/* ── VARIABLES locales (hérite des variables de skinNew.css) ── */
+:root {
+  --fu-blue:      #002f5c;
+  --fu-gold:      #E1CD5E;
+  --fu-gold-warm: #BC9E6E;
+  --fu-green:     #A9E26F;
+  --fu-red:       #D61919;
+  --fu-radius:    14px;
+  --fu-glass:     rgba(255,255,255,0.88);
+}
+
+/* ================================================================
+   1. BOX — cards du contenu principal
+   (renforce le skinNew.css sur cette page)
+   ================================================================ */
+
+.content-wrapper .box {
+  background: var(--fu-glass) !important;
+  border-radius: var(--fu-radius) !important;
+  border: 1px solid rgba(255,255,255,0.72) !important;
+  border-left: 4px solid var(--fu-gold-warm) !important;
+  border-top: none !important;
+  box-shadow:
+    0 2px 5px  rgba(0,0,0,0.10),
+    0 12px 32px rgba(0,47,92,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.95) !important;
+  margin-bottom: 14px !important;
+  overflow: hidden;
+}
+
+.content-wrapper .box.box-success { border-left-color: var(--fu-green) !important; }
+.content-wrapper .box.box-warning { border-left-color: #f39c12 !important; }
+.content-wrapper .box.box-info    { border-left-color: var(--fu-gold-warm) !important; }
+
+.content-wrapper .box .box-header.with-border {
+  background: rgba(0,47,92,0.03) !important;
+  border-bottom: 1px solid rgba(0,47,92,0.07) !important;
+  padding: 10px 16px !important;
+  border-radius: var(--fu-radius) var(--fu-radius) 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Badge "List de rapport" */
+.box-header .label.label-default {
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 10px !important;
+  border-radius: 10px !important;
+  letter-spacing: 0.03em !important;
+}
+
+/* Bouton collapse (−) */
+.btn.btn-box-tool {
+  background: rgba(0,47,92,0.06) !important;
+  border: 1px solid rgba(0,47,92,0.12) !important;
+  border-radius: 6px !important;
+  color: rgba(0,47,92,0.45) !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.18s !important;
+}
+.btn.btn-box-tool:hover {
+  background: rgba(0,47,92,0.12) !important;
+  color: var(--fu-blue) !important;
+}
+
+/* ================================================================
+   2. TAB-VIEW GAUCHE (p:tabView orientation="left")
+   ================================================================ */
+
+/* Conteneur des onglets gauches */
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header {
+  border-right: 2px solid rgba(0,47,92,0.12) !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+}
+
+/* Chaque onglet */
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition: all 0.18s !important;
+}
+
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li a {
+  color: rgba(0,47,92,0.55) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 130px !important;
+  transition: all 0.18s !important;
+}
+
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li:hover a {
+  background: rgba(0,47,92,0.06) !important;
+  color: var(--fu-blue) !important;
+}
+
+/* Onglet ACTIF */
+body .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li.ui-state-active.box-info.box-solid {
+  background: linear-gradient(135deg,
+    rgba(188,158,110,0.88),
+    rgba(255,246,232,0.80)) !important;
+  border-right: 3px solid var(--fu-blue) !important;
+  border-radius: 8px 0 0 8px !important;
+  box-shadow: 2px 0 8px rgba(0,47,92,0.10) !important;
+}
+
+body .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li.ui-state-active.box-info.box-solid a {
+  color: var(--fu-blue) !important;
+  font-weight: 700 !important;
+}
+
+/* Onglet par défaut (inactif) */
+body .ui-tabs .ui-tabs-nav > li.ui-state-default {
+  background: rgba(0,47,92,0.05) !important;
+}
+
+/* Panneau de contenu de l'onglet */
+.ui-tabs.ui-tabs-left > .ui-tabs-panels {
+  padding: 10px 12px !important;
+}
+
+/* ================================================================
+   3. SELECT-ONE-LISTBOX (liste de fichiers)
+   ================================================================ */
+
+.ui-selectonelistbox {
+  border: 1px solid rgba(0,47,92,0.12) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,0.70) !important;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.04) !important;
+  overflow: hidden !important;
+}
+
+/* Conteneur de la liste */
+.ui-selectonelistbox .ui-selectlistbox-listcontainer {
+  height: auto !important;
+  min-height: 80px !important;
+  max-height: 340px !important;
+  overflow-y: auto !important;
+}
+
+/* Barre de filtrage */
+.ui-selectlistbox-filter.ui-inputfield {
+  width: 100% !important;
+  border-radius: 8px 8px 0 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(0,47,92,0.10) !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  background: rgba(0,47,92,0.04) !important;
+  color: var(--fu-blue) !important;
+}
+.ui-selectlistbox-filter.ui-inputfield::placeholder {
+  color: rgba(0,47,92,0.30) !important;
+}
+
+/* Chaque ligne */
+.ui-selectonelistbox .ui-selectlistbox-item {
+  border-bottom: 1px solid rgba(0,47,92,0.06) !important;
+  padding: 6px 10px !important;
+  transition: background 0.16s !important;
+}
+
+.ui-selectonelistbox .ui-selectlistbox-item:hover {
+  background: rgba(0,47,92,0.06) !important;
+}
+
+/* Ligne sélectionnée */
+.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight,
+.ui-widget-content .ui-state-highlight {
+  background: rgba(0,47,92,0.10) !important;
+  border-left: 3px solid var(--fu-gold) !important;
+  color: var(--fu-blue) !important;
+  font-weight: 600 !important;
+}
+
+/* En-tête des colonnes */
+.ui-selectonelistbox .ui-column-header {
+  background: rgba(0,47,92,0.06) !important;
+  color: rgba(0,47,92,0.50) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 5px 10px !important;
+}
+
+/* Badge nom de fichier dans la listbox */
+.fileBackN {
+  display: inline-block !important;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  border-radius: 6px !important;
+  border: none !important;
+  white-space: nowrap !important;
+  max-width: 200px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  vertical-align: middle !important;
+}
+
+/* Image type fichier dans la listbox */
+.ui-selectonelistbox img {
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: cover !important;
+  border: 1.5px solid rgba(0,47,92,0.15) !important;
+}
+
+/* ================================================================
+   4. P:STEPS — 4 étapes du workflow
+   ================================================================ */
+
+.ui-steps.custom {
+  margin: 16px 0 50px !important;
+  padding: 0 8px !important;
+}
+
+/* Ligne de connexion entre étapes */
+.ui-steps.custom .ui-steps-item .ui-menuitem-link {
+  height: 4px !important;
+  padding: 0 !important;
+  background: rgba(0,47,92,0.12) !important;
+  border: none !important;
+  border-radius: 2px !important;
+  margin-top: 11px !important;
+}
+
+/* Numéro de l'étape */
+.ui-steps.custom .ui-steps-item .ui-steps-number {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: rgba(0,47,92,0.12) !important;
+  color: rgba(0,47,92,0.40) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: -15px !important;
+  margin-bottom: 8px !important;
+  border: 2px solid transparent !important;
+  transition: all 0.22s !important;
+}
+
+/* Étape active (current) */
+.ui-steps.custom .ui-steps-item.ui-state-highlight .ui-steps-number {
+  background: var(--fu-gold) !important;
+  color: var(--fu-blue) !important;
+  border-color: var(--fu-gold) !important;
+  box-shadow: 0 0 0 4px rgba(225,205,94,0.22) !important;
+}
+
+/* Étapes complètes (avant l'active) */
+.ui-steps.custom .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight) .ui-steps-number {
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  border-color: var(--fu-blue) !important;
+}
+
+/* Ligne complète */
+.ui-steps.custom .ui-steps-item:not(.ui-state-disabled):not(.ui-state-highlight) .ui-menuitem-link {
+  background: var(--fu-blue) !important;
+}
+
+/* Titre de l'étape */
+.ui-steps.custom .ui-steps-item .ui-steps-title {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: rgba(0,47,92,0.45) !important;
+  text-align: center !important;
+}
+
+.ui-steps.custom .ui-steps-item.ui-state-highlight .ui-steps-title {
+  color: var(--fu-blue) !important;
+  font-weight: 700 !important;
+}
+
+/* Étapes désactivées */
+li.ui-steps-item.ui-state-default.ui-state-disabled.ui-corner-all {
+  border-color: rgba(0,47,92,0.10) !important;
+  height: auto !important;
+}
+
+/* ================================================================
+   5. PROGRESS BAR (div.progress + div.progress-bar)
+   ================================================================ */
+
+.progress {
+  background: rgba(0,47,92,0.07) !important;
+  border-radius: 20px !important;
+  height: 22px !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08) !important;
+}
+
+.progress .progress-bar {
+  background: linear-gradient(90deg, var(--fu-blue), #144978) !important;
+  color: var(--fu-gold) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px !important;
+  letter-spacing: 0.02em !important;
+  transition: width 0.6s ease !important;
+}
+
+/* Status alert */
+#statusAlert {
+  text-align: center !important;
+  margin-bottom: 12px !important;
+}
+
+#statusText {
+  display: inline-block !important;
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Mini progressbar dans la listbox fileUpload */
+.ui-fileupload-content .ui-progressbar {
+  height: 16px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: rgba(0,47,92,0.08) !important;
+  border: none !important;
+}
+
+.ui-progressbar .ui-progressbar-value {
+  background: linear-gradient(90deg, var(--fu-blue), #144978) !important;
+  border: none !important;
+  color: var(--fu-gold) !important;
+  font-size: 10px !important;
+  border-radius: 8px !important;
+}
+
+/* ================================================================
+   6. P:FILE-UPLOAD — boutons Choisir / Téléverser / Annuler
+   ================================================================ */
+
+div.ui-fileupload {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar {
+  background: rgba(0,47,92,0.04) !important;
+  border-bottom: 1px solid rgba(0,47,92,0.08) !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Bouton CHOISIR */
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose {
+  background: linear-gradient(135deg, var(--fu-blue), #144978) !important;
+  color: var(--fu-gold) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(0,47,92,0.25) !important;
+  transition: all 0.2s !important;
+}
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose:hover {
+  box-shadow: 0 5px 16px rgba(0,47,92,0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Icône + dans bouton Choisir */
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-icon-plusthick::before {
+  color: var(--fu-gold) !important;
+}
+
+/* Bouton TÉLÉVERSER (Upload) */
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload {
+  background: linear-gradient(135deg, #1a56e8, #5CC0F9) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(26,86,232,0.30) !important;
+  transition: all 0.2s !important;
+}
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload:hover,
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload.ui-state-hover {
+  background: linear-gradient(135deg, #5CC0F9, #1a56e8) !important;
+  box-shadow: 0 5px 16px rgba(26,86,232,0.40) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Icône flèche dans Upload */
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload span.ui-icon-arrowreturnthick-1-n::before {
+  color: var(--fu-gold) !important;
+}
+
+/* Bouton ANNULER */
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel {
+  background: linear-gradient(135deg, var(--fu-red), #ff5555) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 10px rgba(214,25,25,0.25) !important;
+  transition: all 0.2s !important;
+}
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel:hover {
+  box-shadow: 0 5px 16px rgba(214,25,25,0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Zone de drop */
+div.ui-fileupload .ui-fileupload-content {
+  background: rgba(0,47,92,0.02) !important;
+  border: 2px dashed rgba(0,47,92,0.15) !important;
+  border-radius: 0 0 10px 10px !important;
+  min-height: 80px !important;
+  padding: 16px !important;
+  transition: border-color 0.2s, background 0.2s !important;
+}
+div.ui-fileupload .ui-fileupload-content.ui-fileupload-highlight {
+  border-color: var(--fu-gold) !important;
+  background: rgba(225,205,94,0.06) !important;
+}
+
+/* ================================================================
+   7. DIALOG — fenêtre modale d'upload (uploadNcstFileDialog)
+   Le dialog est appendTo="@(body)" — cible via id
+   ================================================================ */
+
+#uploadNcstFileDialog.ui-dialog {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.20),
+    0 30px 80px rgba(0,47,92,0.25) !important;
+  border: 1px solid rgba(255,255,255,0.60) !important;
+}
+
+#uploadNcstFileDialog .ui-dialog-titlebar {
+  background: linear-gradient(135deg, var(--fu-blue), #144978) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+#uploadNcstFileDialog .ui-dialog-content {
+  background: rgba(248,244,238,0.98) !important;
+  padding: 16px !important;
+  border-radius: 0 0 20px 20px !important;
+}
+
+/* Logo dans le dialog */
+#uploadNcstFileDialog img.logo {
+  max-height: 50px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 12px rgba(0,47,92,0.12) !important;
+}
+
+/* PanelGrid dans le dialog (infos fichier) */
+#uploadNcstFileDialog .ui-panelgrid {
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+#uploadNcstFileDialog .ui-panelgrid td {
+  padding: 5px 8px !important;
+  border: none !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid rgba(0,47,92,0.06) !important;
+}
+
+#uploadNcstFileDialog .ui-panelgrid td:first-child label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: rgba(0,47,92,0.55) !important;
+}
+
+/* Champs readonly dans le dialog */
+#uploadNcstFileDialog .fileBack,
+#uploadNcstFileDialog input.fileBack,
+#uploadNcstFileDialog .ui-inputtext.fileBack {
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* ================================================================
+   8. P:PANEL-GRID dans divBoxD (infos fichier principal)
+   ================================================================ */
+
+#pan.ui-panelgrid {
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+#pan .ui-panelgrid-cell {
+  padding: 6px 8px !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(0,47,92,0.06) !important;
+  vertical-align: middle !important;
+}
+
+#pan .ui-outputlabel {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: rgba(0,47,92,0.55) !important;
+}
+
+/* Titre h5 dans divBoxD */
+#divBoxD h5 {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--fu-blue) !important;
+  margin-bottom: 8px !important;
+}
+
+#rspan {
+  background: var(--fu-green) !important;
+  color: #1a4a0a !important;
+  border-radius: 20px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+}
+
+/* ================================================================
+   9. SELECT BOOLEAN BUTTON (Définitif/Provisoire)
+   ================================================================ */
+
+.ui-selectbooleanbutton.ui-button.ui-state-default {
+  background: linear-gradient(135deg, rgba(0,47,92,0.08), rgba(0,47,92,0.12)) !important;
+  border: 1px solid rgba(0,47,92,0.20) !important;
+  color: var(--fu-blue) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.18s !important;
+}
+
+.ui-selectbooleanbutton.ui-button.ui-state-active {
+  background: linear-gradient(135deg, #2d7a2d, var(--fu-green)) !important;
+  border: 1px solid #2d7a2d !important;
+  color: #1a4a0a !important;
+  font-weight: 700 !important;
+}
+
+/* ================================================================
+   10. GROWL / TOAST NOTIFICATIONS
+   ================================================================ */
+
+div.ui-growl {
+  width: fit-content !important;
+  max-width: 420px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  top: 20px !important;
+  max-height: 500px !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+}
+
+div.ui-growl-item-container {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15) !important;
+  margin-bottom: 8px !important;
+}
+
+div.ui-growl-info > div.ui-growl-item {
+  background: linear-gradient(135deg, var(--fu-blue), #144978) !important;
+  color: var(--fu-gold) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+}
+
+div.ui-growl-warn > div.ui-growl-item {
+  background: linear-gradient(135deg, var(--fu-gold), #BC9E6E) !important;
+  color: var(--fu-blue) !important;
+  border: none !important;
+  border-radius: 12px !important;
+}
+
+div.ui-growl-error > div.ui-growl-item {
+  background: linear-gradient(135deg, var(--fu-red), #ff5555) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+}
+
+div.ui-growl-title {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+div.ui-growl-message {
+  font-size: 12px !important;
+  opacity: 0.90 !important;
+}
+
+/* ================================================================
+   11. PDF DOWNLOAD PANELS
+   ================================================================ */
+
+#pdfPanel,
+#pdfPanelFs {
+  background: var(--fu-glass) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,0.70) !important;
+  border-left: 4px solid var(--fu-blue) !important;
+  box-shadow: 0 2px 10px rgba(0,47,92,0.10) !important;
+  padding: 12px 16px !important;
+}
+
+#pdfPanel .ui-panel-titlebar,
+#pdfPanelFs .ui-panel-titlebar {
+  background: transparent !important;
+  border: none !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--fu-blue) !important;
+  padding: 0 0 8px 0 !important;
+  border-bottom: 1px solid rgba(0,47,92,0.08) !important;
+  margin-bottom: 10px !important;
+}
+
+/* Boutons PDF */
+#pdfPanel .ui-button,
+#pdfPanelFs .ui-button {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+  border: none !important;
+  transition: all 0.18s !important;
+  margin-right: 8px !important;
+  margin-bottom: 4px !important;
+}
+
+#pdfPanel .ui-button:hover,
+#pdfPanelFs .ui-button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.20) !important;
+}
+
+/* ================================================================
+   12. DIALOG matchConfirmDialog (vérification bénéficiaires)
+   ================================================================ */
+
+#matchConfirmDialog.ui-dialog {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18), 0 24px 60px rgba(0,47,92,0.22) !important;
+}
+
+#matchConfirmDialog .ui-dialog-titlebar {
+  background: linear-gradient(135deg, var(--fu-blue), #144978) !important;
+  color: var(--fu-gold) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+#matchConfirmDialog .ui-dialog-titlebar .ui-icon-closethick {
+  color: var(--fu-gold) !important;
+}
+
+/* Warn summary */
+.warn-summary {
+  background: rgba(255,243,205,0.95) !important;
+  border-left: 4px solid #f39c12 !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #7a5700 !important;
+  margin-bottom: 12px !important;
+}
+
+/* Panneaux bénéficiaires */
+#matchConfirmDialog .ui-panel {
+  background: rgba(255,255,255,0.90) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0,47,92,0.10) !important;
+  margin-bottom: 10px !important;
+}
+
+/* Champ interdit */
+.forbidden-field {
+  background: rgba(255,243,205,0.80) !important;
+  border-left: 3px solid #f39c12 !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+}
+
+/* Match status */
+.match-ok {
+  color: #2d7a2d !important;
+  font-weight: 700 !important;
+  background: rgba(169,226,111,0.15) !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+}
+.match-ko {
+  color: var(--fu-red) !important;
+  font-weight: 700 !important;
+  background: rgba(214,25,25,0.08) !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+}
+.selected-match {
+  border: 2px solid #2d7a2d !important;
+  background: rgba(169,226,111,0.08) !important;
+  border-radius: 8px !important;
+}
+.missing-field {
+  background: rgba(214,25,25,0.06) !important;
+  border: 1px solid rgba(214,25,25,0.30) !important;
+  padding: 2px 5px !important;
+  border-radius: 4px !important;
+}
+
+/* ================================================================
+   13. FIELDSET "File Uploaded" (zone résultat)
+   ================================================================ */
+
+.ui-fieldset {
+  border: 1px solid rgba(0,47,92,0.12) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,0.85) !important;
+  padding: 12px 14px !important;
+}
+
+.ui-fieldset .ui-fieldset-legend {
+  background: var(--fu-blue) !important;
+  color: var(--fu-gold) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 3px 12px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* ================================================================
+   14. STATIC MESSAGE avertissement
+   ================================================================ */
+
+.ui-staticmessage.ui-staticmessage-warn {
+  background: rgba(243,156,18,0.12) !important;
+  border: 1px solid rgba(243,156,18,0.40) !important;
+  border-left: 4px solid #f39c12 !important;
+  border-radius: 8px !important;
+  color: #7a5700 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* ================================================================
+   15. BOUTON SCROLL (myBtn — retour en haut)
+   ================================================================ */
+
+#myBtn {
+  display: none;
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 999 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  background: linear-gradient(135deg, var(--fu-blue), #144978) !important;
+  box-shadow: 0 4px 16px rgba(0,47,92,0.30) !important;
+  transition: all 0.22s !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+
+#myBtn:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 24px rgba(0,47,92,0.40) !important;
+}
+
+#myBtn img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}

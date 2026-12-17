@@ -1,0 +1,2366 @@
+@charset "UTF-8";
+
+/* =============================================
+   skinNew_floating.css — AdminFaces "Island UI"
+   Banque d'Algérie — v3.0 — 07/04/26
+   Chaque composant flotte comme une île séparée
+   Logo | Navbar | Sidebar | Content-wrapper
+   ============================================= */
+
+/* ---- Variables globales ---- */
+:root {
+  --ba-blue:        #002f5c;
+  --ba-gold:        #E1CD5E;
+  --ba-gold-warm:   #BC9E6E;
+  
+  --ba-gold-light:  #FFF6E8;
+  --glass-blur:     blur(18px) saturate(1.4);
+  /* Ombre multi-couches : une portée longue (30px) et une ombre de contact (2px) */
+  --glass-shadow:    0 20px 50px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.2);  /* removed 08/04/26 ,   0 8px 32px rgba(0, 47, 92, 0.18); */
+  
+  /* On renforce aussi l'éclat interne pour l'effet verre */
+  --glass-inset:    inset 0 1px 1px rgba(255, 255, 255, 0.5);  /* removed 08/04/26  ,   inset 0 1px 0 rgba(255, 255, 255, 0.35); */
+  
+  --header-h:       61px;
+  --sidebar-w:      260px;
+  --sidebar-mini-w: 52px;
+  --gap:            20px;       /* 12 px to 20 px espace entre les îles */
+  --radius:         20px;       /* 18 px to 20 px arrondi de chaque île */
+}
+
+/* =================================================================
+   FOND GLOBAL — le "ocean" derrière les îles
+   ================================================================= */
+
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  background:  /* radial-gradient(ellipse 120% 80% at 15% 25%,   #4a7fa0 0%, #2d5f80 25%, #133a5c 58%, #071528 100%) fixed !important; removed 08/04/26 */
+  
+  /*   radial-gradient(circle at 20% 30%, rgba(0, 47, 92, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(188, 158, 110, 0.15) 0%, transparent 40%),
+    linear-gradient(135deg, #050a14 0%, #001529 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;  removed 2 ; 08/04/26 */
+  radial-gradient(circle at 50% 50%, #0a192f 0%, #020c1b 100%) fixed !important;
+  background-color: #020c1b !important;
+  /* overflow reste auto pour que la page scroll si contenu long */
+}
+
+/* LE TRUC GÉNIAL : On ajoute un subtil grain de verre au fond */
+
+
+/* =================================================================
+   WRAPPER — invisible, juste un espace de respiration
+   PAS de background, PAS de border, PAS de backdrop-filter
+   Il laisse chaque île visible sur le fond
+   ================================================================= */
+
+.skin-blue .wrapper {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: var(--gap) !important;
+  min-height: 100vh;
+  height: auto !important;
+}
+
+.skin-blue .wrapper::before {
+  display: none !important; /* pas de pseudo-élément sur wrapper transparent */
+}
+
+/* =================================================================
+   MAIN-HEADER — conteneur du logo + navbar
+   Lui aussi transparent : chaque enfant est son propre île
+   ================================================================= */
+
+.skin-blue .main-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  /* height naturelle : calculée par les enfants */
+  position: relative;
+  z-index: 820;
+  /* Espace entre le header et le contenu en dessous */
+  margin-bottom: var(--gap);
+}
+
+/* =================================================================
+   ÎLE 1 — LOGO
+   Flotte en haut à gauche, arrondi, séparé de la navbar
+   ================================================================= */
+
+.skin-blue .main-header .logo {
+  background: /* linear-gradient(135deg, rgba(188, 158, 110, 0.92) 0%, rgba(255, 246, 232, 0.82) 100%) !important;  removed 09/04/26 car l'autre est plus beau  */
+             linear-gradient(160deg, rgba(188, 158, 110, 0.92) 0%, rgba(255, 246, 232, 0.82) 50%, rgba(188, 158, 110, 0.89) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  width: var(--sidebar-w) !important;
+  height: var(--header-h) !important;
+  line-height: var(--header-h) !important;
+  /* Espace à droite pour séparer du navbar */
+  margin-right: var(--gap);
+  /* Flotte légèrement */
+  float: left;
+  color: var(--ba-blue);
+  overflow: hidden;
+}
+
+.skin-blue .main-header .logo .logo-lg img {
+  height: 45px !important;
+  width: auto !important;
+  vertical-align: middle;
+}
+
+/* =================================================================
+   ÎLE 2 — NAVBAR
+   Flotte à droite du logo, arrondie, séparée
+   ================================================================= */
+
+.skin-blue .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.82) 0%,
+    rgba(255, 246, 232, 0.72) 50%,
+    rgba(188, 158, 110, 0.82) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  /* FIX HAUTEUR : fixe à exactement header-h — stoppe l'inflation par #lab2 */
+  height: var(--header-h) !important;
+  
+  /* La navbar commence après le logo + gap */
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  
+  /* Espace à droite pour ne pas toucher le bord du wrapper 
+  margin-right: 0;   Claude*/
+  
+  /* Gemini */
+  margin-right: var(--gap) !important; /* Ajout d'une marge à droite pour l'effet île */
+  
+  /* display flex pour centrer verticalement tous les éléments  les enfants*/
+  display: flex !important;
+  align-items: center !important;
+  /* Gemini */
+  justify-content: space-between !important; /* Pousse le titre à gauche et le menu à droite */
+    padding: 0 15px !important;
+    
+     overflow:  visible !important	; /* hidden;  removed  car le menu drop down de la top bar user pour ce deconnecter ne saffiche plus*/
+}
+
+/* #lab2 : centrage vertical dans la navbar hauteur fixe */
+#lab2 {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding-left: 12px;
+  
+  /* On retire le positionnement absolute qui cause le chevauchement  claude */
+    position: relative !important; 
+    left: auto !important;
+    top: auto !important;
+    
+    /* Effet Glassmorphism demandé Gimini */
+    background: linear-gradient(160deg, rgba(188, 158, 110, 0.92) 0%, rgba(255, 246, 232, 0.82) 50%, rgba(188, 158, 110, 0.89) 100%) !important; /* removed 14/04/26  rgba(255, 255, 255, 0.45) !important; */
+    backdrop-filter: blur(10px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 12px !important;
+    padding: 5px 20px !important;
+    height: fit-content !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+    
+    /* Alignement vertical du texte */
+    display: flex;
+    align-items: center;
+    
+    margin-left: 15px !important;  /* Petit espace après le bouton toggle */
+  white-space: nowrap;           /* Évite que le titre ne revienne à la ligne */
+}
+
+#lab5 {
+  line-height: 1;
+  margin: 0;
+  
+  /* Gemini */
+  font-size: 1.4em !important;
+    color: var(--ba-blue) !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    white-space: nowrap; /* Évite que le titre ne passe sur deux lignes */
+}
+
+/* sidebar-toggle centré verticalement */
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: var(--ba-blue);
+  border-radius: 10px;
+  /* height: var(--header-h);   removed 14/04/26 car apres avoir mis mle dernier css comme poussoir ,il est plus grand, si le poussoir est supperimer,rendre cette propriete*/
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  transition: all 0.3s ease;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  color: var(--ba-gold);
+  background: var(--ba-blue);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4);
+}
+
+.skin-blue .main-header .navbar .nav > li > a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 4px 2px;
+  display: flex;
+  align-items: center;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover {
+  background: rgba(0, 47, 92, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.12);
+}
+
+/* navbar-custom-menu aligné */
+.navbar-custom-menu,
+.navbar-custom-menu > .nav.navbar-nav {
+  display: flex !important;
+  align-items: center !important;
+  height: var(--header-h) !important;
+  
+  /* Gemini */
+  
+  display: flex !important;
+  margin-left: auto !important;  /* ca a marcher 47 % depuis console firefox mais auto *ca marche depui mon css*/
+  /* margin-right: auto !important;  removed 08/04/26 */ /* si ca ne marche pas enleve ca , mettre 15px ou 10px ca marche */
+  flex-direction: row !important;
+  
+  /* removed margin: 0 !important; Reset des marges par défaut */
+}
+
+.navbar-custom-menu {
+	float: right;
+flex: 1 !important;
+justify-content: flex-start;
+overflow: visible;
+display: flex;
+}
+
+/* =================================================================
+   ÎLE 3 — SIDEBAR
+   Flotte à gauche, arrondie, séparée du content
+   ================================================================= */
+
+.skin-blue .main-sidebar, .main-sidebar {
+  background: linear-gradient(160deg,
+    rgba(188, 158, 110, 0.88) 0%,
+    rgba(255, 246, 232, 0.78) 50%,
+    rgba(188, 158, 110, 0.85) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  border-radius: var(--radius) !important ;  /* removed 08/04/26 car la side bar en haut ete carre ,    0 0 var(--radius) var(--radius) !important; */ 
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  width: var(--sidebar-w) !important;
+  /* La sidebar part du bas du header (logo height + gap) */
+  top: calc(var(--header-h) + var(--gap) * 2) !important;
+  /* Espace à gauche et en bas pour flotter */
+  margin-left: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+  /* Hauteur calculée : écran - header - gaps */
+  height: calc(100vh - var(--header-h) - var(--gap) * 4) !important;
+  min-height: unset !important;
+ /*  overflow-y: auto;
+  overflow-x: hidden;    removed 13/04/26 
+  */
+  
+  /* Padding top = espace interne depuis le haut de l'île */
+  padding-top: 8px !important;
+  /* Séparation des éléments de menu du bord */
+  position: fixed !important;
+  z-index: 810;
+}
+
+/* Arrondi côté haut plat (raccord avec le logo) */
+/* Si vous voulez arrondi complet : changer en var(--radius) var(--radius) var(--radius) var(--radius) */
+
+/* =================================================================
+   ÎLE 4 — CONTENT-WRAPPER
+   Flotte à droite de la sidebar, arrondie
+   ================================================================= */
+
+.skin-blue .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(246, 246, 249, 0.88) 0%,
+    rgba(232, 228, 222, 0.85) 40%,
+    rgba(212, 201, 184, 0.82) 70%,
+    rgba(3, 58, 53, 0.78) 100%) !important;
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 8px 40px rgba(0, 47, 92, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  /* Décalage : sidebar (260) + gap gauche (12) + gap interne (12) */
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  /* Espace en haut (header flotte au-dessus, pris en compte par AdminFaces
+     via padding-top du wrapper, mais on ajoute un peu) */
+  margin-top: var(--gap) !important;
+  margin-right: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+  min-height: calc(100vh - var(--header-h) - var(--gap) * 4) !important;
+  height: auto !important;
+  padding: 20px !important;
+}
+
+/* =================================================================
+   MAIN-FOOTER — petite île en bas
+   ================================================================= */
+
+.skin-blue .main-footer {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.7) 0%,
+    rgba(255, 246, 232, 0.65) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow);
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  margin-right: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+}
+
+/* Rend transparents les fonds hérités qui casseraient l'effet */
+.skin-blue .main-header {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* =================================================================
+   SIDEBAR COLLAPSED (sidebar-toggle)
+   ================================================================= */
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-sidebar {
+  width: var(--sidebar-mini-w) !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .navbar {
+  margin-left: calc(var(--sidebar-mini-w) + var(--gap)) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .content-wrapper,
+body.skin-blue.sidebar-mini.sidebar-collapse .main-footer {
+  margin-left: calc(var(--sidebar-mini-w) + var(--gap) * 2) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .logo {
+  width: var(--sidebar-mini-w) !important;
+  padding: 0 !important;
+}
+
+/* body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span:not(.pull-right), removed 11/04/26  and add: ajout de :not(.sb-icon)
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li.header {
+  display: none !important;
+} */
+
+/* added 11/04/26  pour le side bar mini */
+
+/* AdminLTE handles span visibility in sidebar-mini natively */
+ 
+/* Force .sb-icon visible même si AdminLTE a body.sidebar-collapse a > span { display:none } */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > i.sb-icon {
+  display: inline-flex !important;
+  visibility: visible !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0,47,92,0.06) !important;
+  border-radius: 8px !important;
+  margin: 0 auto !important;
+  float: none !important;
+}
+ 
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > i.sb-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  stroke: #002f5c !important;
+  visibility: visible !important;
+}
+
+/* ── SIDEBAR-MINI: allow AdminLTE native tooltip on spans ──
+   AdminLTE shows spans on hover with position:absolute; left:50px
+   We must NOT set display:none here — let AdminLTE handle it.
+   We only reset flex so it doesn't cause layout issues. */
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li > a > span:not(.pull-right):not(.label) {
+  flex: none !important;      /* not a flex item when position:absolute */
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
+/* The <a> must not clip the absolutely-positioned tooltip span */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+  overflow: visible !important;
+}
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-link,
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-widget {
+  overflow: visible !important;
+}
+
+ 
+/* Centrer le <a> en mode mini */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a,
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-link,
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-widget {
+  justify-content: center !important;
+  padding: 10px 0 !important;
+  gap: 0 !important;
+  width: auto !important;
+}
+ ------------------------------------------------------------------------------------------------------------->---------------------> removed here
+
+/* État actif en mode mini */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li.active > a .sb-icon {
+  background: rgba(225,205,94,0.18) !important;
+}
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li.active > a .sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+
+
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li {
+ /*  will-change: transform; */   /* isolation GPU — élimine le reflow au hover */
+}
+
+/* Scrollbar sidebar */
+.main-sidebar::-webkit-scrollbar { width: 4px; }
+.main-sidebar::-webkit-scrollbar-track { background: transparent; }
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0,47,92,0.18);
+  border-radius: 4px;
+}
+
+
+/* ── Sidebar form de recherche ── */
+.skin-blue .sidebar-form {
+  margin: 6px 8px;
+}
+
+.skin-blue .sidebar-form input[type="text"] {
+  box-shadow: none;
+  background-color: rgba(0,47,92,0.08);
+  border: 1px solid rgba(0,47,92,0.12);
+  border-radius: 10px;
+  height: 34px;
+  transition: all 0.3s ease;
+  color: var(--ba-blue);
+}
+
+.skin-blue .sidebar-form input[type="text"]:focus {
+  background-color: rgba(0,47,92,0.12);
+  border-color: rgba(225,205,94,0.4);
+  box-shadow: 0 0 12px rgba(225,205,94,0.15);
+}
+
+.skin-blue .sidebar-form .btn {
+  box-shadow: none;
+  background-color: var(--ba-blue);
+  color: var(--ba-gold);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Scrollbar sidebar */
+.main-sidebar::-webkit-scrollbar { width: 4px; }
+.main-sidebar::-webkit-scrollbar-track { background: transparent; }
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0,47,92,0.18);
+  border-radius: 4px;
+}
+.main-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,47,92,0.30);
+}
+
+/* =================================================================
+   USER HEADER — dropdown
+   ================================================================= */
+
+.skin-blue .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(188,158,110,0.88) 0%,
+    rgba(255,246,232,0.75) 100%) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.20);
+}
+
+/* =================================================================
+   DROPDOWN MENUS
+   ================================================================= */
+
+.dropdown-menu {
+  background: rgba(0,47,92,0.93) !important;
+  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(225,205,94,0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0,47,92,0.38),
+              inset 0 1px 0 rgba(255,255,255,0.08);
+  padding: 8px !important;
+  margin-top: 8px !important;
+  animation: glassDropIn 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes glassDropIn {
+  from { opacity:0; transform:translateY(-10px) scale(0.96); }
+  to   { opacity:1; transform:translateY(0)     scale(1); }
+}
+
+.dropdown-menu > li > a {
+  color: var(--ba-gold) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  transition: all 0.3s ease !important;
+  margin: 2px 0;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: rgba(225,205,94,0.15) !important;
+  color: #fff !important;
+  transform: translateX(4px);
+}
+
+.skin-blue a.dropdown-toggle { background: none !important; }
+
+body.skin-blue ul.nav.navbar-nav ul.dropdown-menu li.active a {
+  border-left: 3px solid var(--ba-gold);
+  color: #fff !important;
+  font-weight: bold;
+  background: rgba(225,205,94,0.12) !important;
+  border-radius: 10px;
+}
+
+/* =================================================================
+   LAYOUT BUTTONS (Disposition / fr)
+   ================================================================= */
+
+#layout-menu_button,
+#layout-menu1_button {
+  background: rgba(255,255,255,0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,47,92,0.15);
+  color: var(--ba-blue);
+  box-shadow: 0 2px 10px rgba(0,47,92,0.08);
+  border-radius: 0 2rem;
+  transition: all 0.3s ease;
+}
+
+#layout-menu_button:hover,
+#layout-menu1_button:hover {
+  background: var(--ba-blue);
+  color: var(--ba-gold);
+  box-shadow: 0 4px 18px rgba(0,47,92,0.38);
+}
+
+/* =================================================================
+   BOX / CARD
+   ================================================================= */
+
+.box {
+  background: rgba(255,255,255,0.58) !important;
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(255,255,255,0.62) !important;
+  border-left: 5px solid var(--ba-gold-warm) !important;
+  border-top: none;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 24px rgba(0,47,92,0.07),
+              inset 0 1px 0 rgba(255,255,255,0.5) !important;
+  transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 38px rgba(0,47,92,0.12),
+              inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+
+.box.box-info { border-left-color: var(--ba-gold-warm) !important; }
+.box .box-header { border-radius: 14px 14px 0 0; }
+
+/* =================================================================
+   PrimeFaces MENU ITEMS
+   ================================================================= */
+
+li.ui-menuitem > a.ui-menuitem-link {
+  margin-left: 8px;
+  color: var(--ba-gold);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+li.ui-menuitem a.ui-menuitem-link:hover {
+  background: rgba(225,205,94,0.15) !important;
+  color: #fff !important;
+  transform: translateX(3px);
+}
+
+/* =================================================================
+   BUTTONS
+   ================================================================= */
+
+.btngreen {
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  border: none;
+  color: var(--ba-gold) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,47,92,0.28);
+  transition: all 0.3s ease;
+}
+.btngreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,47,92,0.38);
+}
+
+.btn-success {
+  color: #000 !important;
+  background: linear-gradient(135deg, #A9E26F, #C8F46B) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(169,226,111,0.28);
+  transition: all 0.3s ease;
+}
+
+.btn-danger {
+  color: #010101 !important;
+  background: linear-gradient(135deg, #144978, #5CC0F9) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(20,73,120,0.28);
+  transition: all 0.3s ease;
+}
+
+/* =================================================================
+   MISC BADGES
+   ================================================================= */
+
+.fileBack {
+  display: inline-block;
+  padding: 3px 7px;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  color: var(--ba-gold) !important;
+  border: none !important;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,47,92,0.20);
+}
+
+.bg-down {
+  background: linear-gradient(135deg, var(--ba-gold), #BC9E6E) !important;
+  color: var(--ba-blue) !important;
+  border-radius: 10px;
+}
+
+/* =================================================================
+   DIALOG (PrimeFaces)
+   ================================================================= */
+
+.ui-widget-overlay { z-index: 1000 !important; }
+.ui-dialog         { z-index: 1001 !important; }
+
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#adminStatusDialog .ui-dialog-content { background: transparent !important; padding: 0 !important; }
+#adminStatusDialog .ui-widget-content { background: transparent !important; }
+
+/* =================================================================
+   PrimeFaces DataTable
+   ================================================================= */
+
+.ui-datatable .ui-datatable-header {
+  background: rgba(255,255,255,0.40) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 12px 12px 0 0;
+}
+.ui-datatable .ui-datatable-data tr { transition: all 0.3s ease; }
+.ui-datatable .ui-datatable-data tr:hover { background: rgba(0,47,92,0.04) !important; }
+.ui-datatable .ui-datatable-data tr.ui-state-highlight {
+  background: rgba(0,47,92,0.10) !important;
+  color: var(--ba-blue) !important;
+}
+
+/* =================================================================
+   PrimeFaces Panel
+   ================================================================= */
+
+.ui-panel {
+  background: rgba(255,255,255,0.52) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.50) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 18px rgba(0,47,92,0.06);
+}
+.ui-panel .ui-panel-titlebar {
+  background: rgba(0,47,92,0.06) !important;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid rgba(0,47,92,0.08);
+}
+
+/* =================================================================
+   TRANSITIONS GLOBALES
+   ================================================================= */
+
+.skin-blue .main-sidebar,
+.skin-blue .main-header .navbar,
+.skin-blue .main-header .logo,
+.dropdown-menu,
+.box {
+  transition: all 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+/* Garde l'image officielle nette et bien centrée dans le logo-mini */
+.main-header .logo .logo-mini img {
+    max-width: 42px !important;   /* Laisse un peu de marge par rapport aux 52px du conteneur */
+    max-height: 42px !important;  
+    width: auto !important;       /* Écrase le width:100% par défaut */
+    height: auto !important;
+    object-fit: contain;          /* Conserve les proportions exactes (61x61) */
+    vertical-align: middle;
+}
+
+.lang-bar {
+  /* position: fixed; ENLEVÉ pour que ça reste dans la navbar */
+  display: inline-flex; 
+  gap: 5px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px; 
+  padding: 5px 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  
+  /* Gemini */
+  top:20px;right:20px;z-index:200;
+  display:flex;gap:5px; 
+}
+
+.lang-btn {
+  padding:5px 14px;border-radius:50px;border:none;
+  background:transparent;cursor:pointer;
+  font-size:12px;font-weight:500;
+  color:rgba(255,255,255,0.45);transition:all 0.2s;
+}
+.lang-btn:hover,.lang-btn.active {
+  background:var(--ba-gold);color:var(--ba-blue);
+  border:1px solid rgba(225,205,94,0.3);
+}
+
+/* Style Glassmorphism pour le Breadcrumb */
+.content-header > .breadcrumb {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 8px !important; /* Plus doux que 2px */
+  padding: 8px 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+  
+  /* Positionnement */
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+/* Ajouter l'icône 🏠 devant le premier élément */
+.content-header > .breadcrumb > li > form > a::before {
+  content: "🏠 ";
+  margin-right: 5px;
+  font-size: 14px;
+}
+
+/* Ajustement de la couleur du texte et des liens */
+.content-header > .breadcrumb > li > a {
+  color: var(--ba-blue, #002f5c) !important;
+  font-weight: 500;
+}
+.content-header > .breadcrumb > .active {
+  color: #666 !important;
+}
+/* Remplacement de l'icône FontAwesome par l'icône Unicode 🏠 */
+.content-header > .breadcrumb > li > form > a > i.fa-home {
+    display: none !important; /* Cache l'ancienne icône */
+}
+ 
+ /*                garder de la jusqua la fin                                                 ******************************** ******************************** */
+
+/* ================================================================
+   skinNew_patch.css — AJOUTS SEULEMENT — v4.1 — 09/04/26
+   Collez ce bloc EN BAS de votre skinNew.css existant.
+   Ne touchez à rien d'autre.
+   ================================================================ */
+
+/* ── 1. BODY BACKGROUND : fond crème chaud qui fait flotter les îles ── */
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%,
+      rgba(188,158,110,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 100%,
+      rgba(188,158,110,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 30%,
+      rgba(240,228,208,0.60) 0%, transparent 80%),
+    linear-gradient(160deg, #f5f0e8 0%, #ede5d8 40%, #e4d8c4 70%, #d8c8a8 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* ── 2. SIDEBAR MENU — items niveau 1 : fond clair, texte bleu foncé ── */
+.skin-blue .sidebar-menu > li > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 12px !important;
+  border-radius: 10px !important;
+  margin: 2px 6px !important;
+  border-left: 2px solid transparent !important;
+  color: #002f5c !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  overflow: visible !important;
+  transition: all .22s cubic-bezier(.25,.46,.45,.94) !important;
+}
+
+/* icône FA dans niveau 1 */
+.skin-blue .sidebar-menu > li > a > i.fa:first-child {
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 7px !important;
+  background: rgba(0,47,92,0.08) !important;
+  color: #002f5c !important;
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+  transition: all .22s !important;
+}
+
+/* SVG inline dans niveau 1 */
+.skin-blue .sidebar-menu > li > a .sb-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(0,47,92,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .22s;
+}
+.skin-blue .sidebar-menu > li > a .sb-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: #002f5c;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .22s;
+}
+
+/* Texte du span */
+/* .skin-blue .sidebar-menu > li > a > span:not(.pull-right):not(.label)   removed 13/04/26 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #002f5c !important;
+} */
+
+/* Flèche angle */
+.skin-blue .sidebar-menu > li > a > .fa-angle-left {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  color: rgba(0,47,92,0.35) !important;
+  font-size: 11px !important;
+}
+
+/* Hover niveau 1 */
+.skin-blue .sidebar-menu > li:hover > a {
+  background: linear-gradient(135deg, rgba(0,47,92,0.72), rgba(20,73,120,0.65)) !important;  /* removed 09/04/26 rgba(0,47,92,0.10) !important; */
+  border-left-color: rgba(225,205,94,0.60) !important; /* removed 09/04/26 transparent !important; */
+  transform: none !important;
+  box-shadow:  inset 0 1px 0 rgba(255,255,255,0.05) !important; /* removed 09/04/26  none !important; */
+}
+.skin-blue .sidebar-menu > li:hover > a > i.fa:first-child,
+.skin-blue .sidebar-menu > li:hover > a .sb-icon {
+  background: rgba(0,47,92,0.15) !important;
+}
+
+/* Actif niveau 1 */
+.skin-blue .sidebar-menu > li.active > a {
+  background: linear-gradient(135deg,rgba(0,47,92,0.88),rgba(20,73,120,0.82)) !important;
+  border-left-color: #E1CD5E !important;
+  padding-left: 10px !important;
+  color: #E1CD5E !important;
+  box-shadow: 0 4px 18px rgba(0,47,92,0.28), inset 0 1px 0 rgba(255,255,255,0.07) !important;
+}
+.skin-blue .sidebar-menu > li.active > a > span:not(.pull-right):not(.label) {
+  color: #E1CD5E !important;
+}
+.skin-blue .sidebar-menu > li.active > a > i.fa:first-child,
+.skin-blue .sidebar-menu > li.active > a .sb-icon {
+  background: rgba(225,205,94,0.18) !important;
+  color: #E1CD5E !important;
+}
+.skin-blue .sidebar-menu > li.active > a .sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+.skin-blue .sidebar-menu > li.active > a > .fa-angle-left {
+  color: rgba(225,205,94,0.55) !important;
+}
+
+/* Menu ouvert */
+.skin-blue .sidebar-menu > li.menu-open > a {
+  background: rgba(0,47,92,0.08) !important;
+  color: #002f5c !important;
+  box-shadow: none !important;
+}
+
+/* ── 3. TREEVIEW — sous-menus intégrés, fond léger ── */
+.skin-blue .sidebar-menu > li > .treeview-menu {
+  background: rgba(0, 47, 92, 0) !important;  /*rgba(0,47,92,0.05) !important; removed 11/04/26 */
+  border-left: none !important;
+  border-radius: 0 0 10px 10px !important;
+  margin: 0 20px 4px 20px !important; /*0 6px 4px 6px !important; removed 11/04/26 */  
+  padding: 3px 0 5px !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 10px 7px 18px !important;
+  border-radius: 8px !important;
+  margin: 1px 4px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(0,47,92,0.75) !important;
+  background: transparent !important;
+  transition: all .20s ease !important;
+  border-left: none !important;
+}
+
+/* icône FA dans treeview */
+.skin-blue .sidebar-menu .treeview-menu > li > a > i.fa:first-child {
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 5px !important;
+  background: rgba(0,47,92,0.07) !important;
+  color: rgba(0,47,92,0.55) !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+  transition: all .20s !important;
+}
+
+/* SVG dans treeview */
+.skin-blue .sidebar-menu .treeview-menu > li > a .sb-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(0,47,92,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.skin-blue .sidebar-menu .treeview-menu > li > a .sb-icon svg {
+  width: 11px;
+  height: 11px;
+  stroke: rgba(0,47,92,0.55);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .20s;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+  background: rgba(0,47,92,0.09) !important;
+  color: #002f5c !important;
+  transform: translateX(3px) !important;
+}
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover > i.fa:first-child,
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover .sb-icon {
+  background: rgba(0,47,92,0.13) !important;
+  color: #002f5c !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+  background: rgba(225,205,94,0.5) !important;  /* 0.5 au lieu de 0.18 */
+  color: #002f5c !important;
+  border-left: 4px solid #E1CD5E !important; /* 4px au lieu de 2px*/
+  padding-left: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.skin-blue .sidebar-menu .treeview-menu > li.active > a .sb-icon svg {
+  stroke: #002f5c !important;
+}
+
+/* Badge compteur */
+.skin-blue .sidebar-menu .treeview-menu .label.bg-down,
+.skin-blue .sidebar-menu .treeview-menu .sb-badge {
+  margin-left: auto !important;
+  background: #E1CD5E !important;
+  color: #002f5c !important;
+  border-radius: 20px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+}
+
+/* Section header */
+.skin-blue .sidebar-menu > li.header {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  color: rgba(0,47,92,0.38) !important;
+  padding: 10px 12px 3px !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+}
+
+/* ── 4. DISPOSITION BAR (remplace p:menuButton "Disposition") ── */
+.disp-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(0,47,92,0.08);
+  border: 1px solid rgba(0,47,92,0.15);
+  border-radius: 16px;
+  padding: 3px 4px;
+}
+.disp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0,47,92,0.50);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .22s ease;
+}
+.disp-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.disp-btn:hover {
+  color: #002f5c;
+  background: rgba(0,47,92,0.10);
+}
+.disp-btn.active,
+.disp-btn:disabled,
+.disp-btn[disabled] {
+  background: #002f5c;
+  color: #E1CD5E;
+  cursor: default;
+}
+
+/* ── 5. LANG BAR ── */
+.lang-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(0,47,92,0.08);
+  border: 1px solid rgba(0,47,92,0.15);
+  border-radius: 16px;
+  padding: 3px 4px;
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(0,47,92,0.55) !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+  transition: all .22s ease;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+.lang-btn:hover {
+  color: #002f5c !important;
+  background: rgba(0,47,92,0.10) !important;
+}
+.lang-btn.active {
+  background: #E1CD5E !important;
+  color: #002f5c !important;
+  box-shadow: 0 2px 6px rgba(225,205,94,0.40) !important;
+}
+
+/* ── 6. DATEPICKER MODERNE (index.xhtml / agenda4All.xhtml) ──   modfier le 15/04/26 */
+
+
+/*
+ * BACKGROUND et BORDER : s'appliquent à TOUS les datepickers.
+ * Aucun conflit ici car background ne gêne pas les classes JS.
+ */
+.ui-datepicker,
+.p-datepicker {
+  background: rgba(255,255,255,0.90) !important;
+  border: 1px solid rgba(188,158,110,0.30) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 20px rgba(0,47,92,0.12), 0 1px 4px rgba(0,0,0,0.08) !important;
+  overflow: hidden;
+}
+ 
+/* Header */
+.ui-datepicker .ui-datepicker-header,
+.p-datepicker .p-datepicker-header {
+  background: linear-gradient(135deg, #002f5c, #144978) !important;
+  color: #E1CD5E !important;
+  border: none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding: 10px 14px !important;
+  font-weight: 600;
+}
+ 
+/* Flèches prev / next */
+.ui-datepicker .ui-datepicker-prev,
+.ui-datepicker .ui-datepicker-next,
+.p-datepicker .p-datepicker-prev,
+.p-datepicker .p-datepicker-next {
+  color: #E1CD5E !important;
+  border-radius: 8px !important;
+  transition: background .2s !important;
+}
+.ui-datepicker .ui-datepicker-prev:hover,
+.ui-datepicker .ui-datepicker-next:hover {
+  background: rgba(225,205,94,0.20) !important;
+}
+ 
+/* Titre */
+.ui-datepicker .ui-datepicker-title,
+.p-datepicker .p-datepicker-title {
+  color: #E1CD5E !important;
+  font-weight: 600;
+}
+ 
+/* En-têtes de jours (Lun, Mar…) */
+.ui-datepicker table th,
+.p-datepicker table th {
+  color: rgba(0,47,92,0.55) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  padding: 8px 0 4px !important;
+}
+ 
+/*
+ * ── CELLULES : COULEUR DE TEXTE SCOPED ──────────────────────────
+ * On EXCLUT #dateP et #dateJ (index.xhtml) de la règle de couleur.
+ * Ainsi les classes JS (.blue, .orange, .green1 etc.) peuvent
+ * s'appliquer librement dans #dateJ et #dateP sans être écrasées.
+ *
+ * La syntaxe :not() exclus les spans contenant ces IDs PrimeFaces.
+ * span#dateP et span#dateJ sont les wrappers générés par p:datePicker.
+ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td span,
+.p-datepicker:not(#dateP):not(#dateJ) table td a,
+.p-datepicker:not(#dateP):not(#dateJ) table td span {
+  border-radius: 50% !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  color: #002f5c !important;        /* ← couleur seulement hors #dateP/#dateJ */
+  transition: all .18s !important;
+  margin: auto !important;
+  border: none !important;
+}
+ 
+/* Hover — hors #dateP/#dateJ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td a:hover,
+.p-datepicker:not(#dateP):not(#dateJ) table td a:hover {
+  background: rgba(0,47,92,0.10) !important;
+  color: #002f5c !important;
+}
+ 
+/* Aujourd'hui — hors #dateP/#dateJ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-today a,
+.p-datepicker:not(#dateP):not(#dateJ) table td.p-datepicker-today a {
+  background: #E1CD5E !important;
+  color: #002f5c !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(225,205,94,0.40) !important;
+}
+ 
+/* Sélectionné — hors #dateP/#dateJ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-active a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-highlight a,
+.p-datepicker:not(#dateP):not(#dateJ) table td.p-highlight a {
+  background: #002f5c !important;
+  color: #E1CD5E !important;
+  font-weight: 600 !important;
+}
+ 
+/* Autres mois — hors #dateP/#dateJ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-other-month a {
+  color: rgba(0,47,92,0.25) !important;
+}
+ 
+/*
+ * ── SECTION #dateP et #dateJ : FORM et taille seulement ─────────
+ * Pas de color ici → les classes JS du complement.css s'appliquent.
+ * On ne met que border-radius + dimensions pour l'arrondi des cases.
+ */
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  transition: all .18s !important;
+  margin: auto !important;
+  border: none !important;
+  /* PAS de color ici : laissé aux classes JS (.blue, .orange…) */
+}
+ 
+/* Hover neutre pour #dateJ/#dateP — les classes JS surchargent */
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(0,47,92,0.08) !important;
+}
+ 
+/* En-têtes de jours dans #dateP / #dateJ — fond clair → texte bleu */
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(0,47,92,0.65) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  padding: 8px 0 4px !important;
+  background: rgba(0,47,92,0.04) !important;  /* fond très léger pour lisibilité */
+}
+
+
+
+
+
+/* Mois FullCalendar (SchedulePF / p:schedule dans index) */
+.fc .fc-toolbar-title {
+  color: #002f5c !important;
+  font-weight: 700 !important;
+}
+.fc .fc-button-primary {
+  background: #002f5c !important;
+  border-color: #002f5c !important;
+  color: #E1CD5E !important;
+  border-radius: 8px !important;
+}
+.fc .fc-button-primary:hover {
+  background: #144978 !important;
+  border-color: #144978 !important;
+}
+.fc .fc-daygrid-day.fc-day-today {
+  background: rgba(225,205,94,0.15) !important;
+}
+.fc .fc-col-header-cell {
+  background: rgba(0,47,92,0.04) !important;
+  color: rgba(0,47,92,0.55) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .05em !important;
+}
+
+/* pour le probleme du span des svg et les p:link */
+/* ── FIX p:link dans sidebar-menu : forcer flex sur le <a> rendu ── */
+
+/* L'<a> généré par p:link reçoit les classes ui-link ui-widget,
+   il faut lui imposer flex pour que sb-icon et le span text s'alignent */
+.skin-blue .sidebar-menu > li > a.ui-link,
+.skin-blue .sidebar-menu > li > a.ui-widget {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  border-radius: 10px !important;
+  margin: 2px 6px !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+/* sb-icon : taille fixe, ne grandit jamais */
+.skin-blue .sidebar-menu > li > a.ui-link .sb-icon,
+.skin-blue .sidebar-menu > li > a.ui-widget .sb-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;   /* bloque le shrink */
+  flex: 0 0 28px !important;   /* ne grandit pas, ne rétrécit pas */
+  border-radius: 7px !important;
+  background: rgba(0,47,92,0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* SVG dans sb-icon : taille strictement 14x14 */
+.skin-blue .sidebar-menu > li > a.ui-link .sb-icon svg,
+.skin-blue .sidebar-menu > li > a.ui-widget .sb-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  flex-shrink: 0 !important;
+  stroke: #002f5c !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  display: block !important;
+}
+
+/* Span texte : prend le reste de l'espace, text tronqué */
+.skin-blue .sidebar-menu > li > a.ui-link > span:not(.sb-icon):not(.pull-right):not(.label),
+.skin-blue .sidebar-menu > li > a.ui-widget > span:not(.sb-icon):not(.pull-right):not(.label) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  /* color: #002f5c !important; removed 09/04/26  */
+}
+
+/* Même fix pour le treeview-menu */
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-link,
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-widget {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 7px 10px 7px 18px !important;
+  border-radius: 8px !important;
+  margin: 1px 4px !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-link .sb-icon,
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-widget .sb-icon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  flex: 0 0 22px !important;
+  border-radius: 5px !important;
+  background: rgba(0,47,92,0.07) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-link .sb-icon svg,
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-widget .sb-icon svg {
+  width: 11px !important;
+  height: 11px !important;
+  min-width: 11px !important;
+  flex-shrink: 0 !important;
+  stroke: rgba(0,47,92,0.55) !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  display: block !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-link > span:not(.sb-icon):not(.pull-right):not(.label),
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-widget > span:not(.sb-icon):not(.pull-right):not(.label) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(0,47,92,0.75) !important;
+}
+
+/* Label badge (nbrFileToDown) : collé à droite */
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-link .label,
+.skin-blue .sidebar-menu .treeview-menu > li > a.ui-widget .label {
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+/* Active states — reprennent les mêmes sélecteurs */
+.skin-blue .sidebar-menu > li.active > a.ui-link .sb-icon svg,
+.skin-blue .sidebar-menu > li.active > a.ui-widget .sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+.skin-blue .sidebar-menu > li.active > a.ui-link > span:not(.sb-icon),
+.skin-blue .sidebar-menu > li.active > a.ui-widget > span:not(.sb-icon) {
+  color: #E1CD5E !important;
+}
+.skin-blue .sidebar-menu > li:hover > a.ui-link .sb-icon svg,
+.skin-blue .sidebar-menu > li:hover > a.ui-widget .sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+
+/* ================================================================
+   skinNew_patch_v2.css — correctifs ciblés — 09/04/26
+   Collez EN BAS de skinNew.css, ne touchez à rien d'autre.
+   ================================================================ */
+
+/* ── 1. SPAN TEXTE actif → couleur gold
+   La règle générique (color:#002f5c) prenait le dessus sur active.
+   On l'écrase ici avec une spécificité plus haute.
+   ── */
+.skin-blue .sidebar-menu > li.active > a.ui-link > span:not(.sb-icon):not(.pull-right):not(.label),
+.skin-blue .sidebar-menu > li.active > a.ui-widget > span:not(.sb-icon):not(.pull-right):not(.label),
+.skin-blue .sidebar-menu > li.active > a > span:not(.sb-icon):not(.pull-right):not(.label) {
+  color: #E1CD5E !important;
+  font-weight: 600 !important;
+}
+
+/* Hover aussi → gold   removed 09/04/26 , il caus ele text et svg pas visible car le fond est deja en miel */
+/* .skin-blue .sidebar-menu > li:hover > a.ui-link > span:not(.sb-icon):not(.pull-right):not(.label),
+.skin-blue .sidebar-menu > li:hover > a.ui-widget > span:not(.sb-icon):not(.pull-right):not(.label) {
+  color: #E1CD5E !important;
+} */
+
+/* ── 2. <a> sidebar : supprimer width:100% qui déborde
+   La largeur est déjà contrainte par la sidebar.
+   margin: 2px 6px suffit, pas besoin de width explicite.
+   ── */
+.skin-blue .sidebar-menu > li > a.ui-link,
+.skin-blue .sidebar-menu > li > a.ui-widget,
+.skin-blue .sidebar-menu > li > a[href="#"].ui-link,
+.skin-blue .sidebar-menu > li > a[href="#"].ui-widget,
+.skin-blue .sidebar-menu > li > a[href="#"] {
+  width: auto !important;      /* supprime le 100% qui débordait */
+  max-width: calc(100% - 12px) !important; /* reste dans la sidebar */
+  box-sizing: border-box !important;
+}
+
+/* ── 3. ALIGNEMENT disp-bar / lang-bar dans la navbar
+   Les <li> de la navbar doivent être en flex vertical-center.
+   Le décalage vient des margin-top différents sur les h:form.
+   ──   ------------------------>>>>>>>>>    va etre modifier pour ajouter exclure (.hidden-xs):not(.hidden-sm)
+   car display:flex rend visible le li.messages-menu.hidden-xs du top-bar.xhtml      */
+   /* APRÈS — ajoute :not(.hidden-xs) pour ne pas casser Bootstrap */
+.skin-blue .main-header .navbar .nav.navbar-nav > li:not(.hidden-xs):not(.hidden-sm) {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Neutralise les marges parasites sur les h:form à l'intérieur des li */
+.skin-blue .main-header .navbar .nav.navbar-nav > li > form,
+.skin-blue .main-header .navbar .nav.navbar-nav > li > h\:form {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: var(--header-h, 61px) !important;
+}
+
+/* disp-bar et lang-bar : même hauteur, même alignement */
+.disp-bar,
+.lang-bar {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 4px !important;
+}
+
+/* disp-btn hauteur cohérente avec lang-btn */
+.disp-btn {
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 10px !important;
+  line-height: 1 !important;
+}
+
+.lang-btn {
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+/* ── 4. Ajout class .user-dropdown-menu pour cibler uniquement
+   le dropdown du menu user sans affecter les autres dropdowns.
+   Dans top-bar.xhtml ajoutez styleClass="user-dropdown-menu" sur le <ul>
+   OU utilisez le sélecteur .user-menu .dropdown-menu ci-dessous
+   (fonctionne sans modifier le XHTML).
+   ── */
+.skin-blue .user-menu .dropdown-menu,
+.skin-blue li.user.user-menu .dropdown-menu {
+  background: rgba(255, 252, 245, 0.96) !important;  /* fond crème chaud */
+  backdrop-filter: blur(24px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.5) !important;
+  border: 1px solid rgba(188, 158, 110, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 2px 6px  rgba(0, 0, 0, 0.14),
+    0 20px 50px rgba(0, 47, 92, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80) !important;
+  padding: 0 !important;
+  margin-top: 10px !important;
+  overflow: hidden;
+  width: 280px !important;
+}
+
+/* ── 5. USER-HEADER : zone avatar + nom + direction ── */
+.skin-blue .user-menu .dropdown-menu .user-header {
+  background: linear-gradient(160deg,
+    rgba(0,47,92,0.90) 0%,
+    rgba(0,30,65,0.95) 100%) !important;
+  border-radius: 18px 18px 0 0 !important;
+  padding: 20px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  border-bottom: 1px solid rgba(225,205,94,0.20) !important;
+}
+
+/* Cadre avatar "lang-bar style" — bleu doré */
+.skin-blue .user-menu .dropdown-menu .user-header .hidden-xs {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(225,205,94,0.15) !important;
+  border: 1px solid rgba(225,205,94,0.40) !important;
+  border-radius: 50% !important;
+  padding: 4px !important;
+  width: 80px !important;
+  height: 80px !important;
+  box-shadow: 0 0 0 4px rgba(225,205,94,0.10),
+              0 4px 20px rgba(0,0,0,0.25) !important;
+}
+
+.skin-blue .user-menu .dropdown-menu .user-header .hidden-xs img {
+  width: 68px !important;
+  height: 68px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+/* Nom utilisateur */
+.skin-blue .user-menu .dropdown-menu .user-header p {
+  color: #E1CD5E !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Direction */
+.skin-blue .user-menu .dropdown-menu .user-header small {
+  color: rgba(255,255,255,0.60) !important;
+  font-size: 12px !important;
+}
+
+/* ── 6. USER-FOOTER : boutons Mot de passe + Déconnexion ── */
+.skin-blue .user-menu .dropdown-menu .user-footer {
+  background: rgba(255,252,245,0.95) !important;
+  border-radius: 0 0 18px 18px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.skin-blue .user-menu .dropdown-menu .user-footer .pull-left,
+.skin-blue .user-menu .dropdown-menu .user-footer .pull-right {
+  float: none !important;
+  flex: 1 !important;
+}
+
+/* Bouton Mot de passe — vert → reste vert mais arrondi */
+.skin-blue .user-menu .dropdown-menu .user-footer .btn-success {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Bouton Déconnexion — bleu gradient */
+.skin-blue .user-menu .dropdown-menu .user-footer .btn-danger {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: linear-gradient(135deg, #002f5c, #144978) !important;
+  color: #E1CD5E !important;
+  border: none !important;
+}
+.skin-blue .user-menu .dropdown-menu .user-footer .btn-danger:hover {
+  background: linear-gradient(135deg, #003d7a, #1a5a9e) !important;
+}
+
+/* Icône utilisateur dans la navbar (avant le dropdown) */
+.skin-blue .user-menu > a.dropdown-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 10px !important;
+  border-radius: 20px !important;
+  background: rgba(0,47,92,0.08) !important;
+  border: 1px solid rgba(0,47,92,0.15) !important;
+  transition: all 0.22s ease !important;
+  height: 38px !important;
+}
+.skin-blue .user-menu > a.dropdown-toggle:hover {
+  background: rgba(0,47,92,0.14) !important;
+  border-color: rgba(188,158,110,0.40) !important;
+}
+.skin-blue .user-menu > a.dropdown-toggle img {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 1.5px solid rgba(225,205,94,0.50) !important;
+}
+
+
+
+/* ================================================================
+   CORRECTIF SIDEBAR MINI (ICÔNES SVG) - À METTRE DANS skinNew.css
+   ================================================================ */
+
+@media (min-width: 768px) {
+    /* Cache les textes par défaut d'AdminLTE */
+/* AdminLTE handles span visibility in sidebar-mini natively */
+
+    /* Force l'affichage de VOS spans contenant les SVG */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > i.sb-icon {
+        display: inline-flex !important;
+        visibility: visible !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 34px !important;
+        background: rgba(0,47,92,0.06) !important;
+        border-radius: 8px !important;
+        margin: 0 auto !important;
+        float: none !important;
+    }
+
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > i.sb-icon svg {
+        width: 18px !important;
+        height: 18px !important;
+        display: block !important;
+        stroke: #002f5c !important;
+    }
+
+    /* Centrer le lien lui-même */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+        text-align: center !important;
+        padding: 12px 0 !important;
+    }
+
+   
+}
+
+/* ================================================================
+   CORRECTIF DÉFINITIF SIDEBAR MINI — 12/04/26
+   À coller EN BAS de skinNew.css.
+   Neutralise AdminLTE theme.css.xhtml + corrige tooltip + sursaut.
+   ================================================================ */
+
+/* ── Supprimer dans skinNew.css les lignes 437 à 535 ──
+   (le bloc "MENU SIDEBAR — styles internes des îles" du milieu du fichier)
+   Ces règles sont dupliquées et écrasées par celles de la ligne 910+.
+   Gardez uniquement le bloc à partir de la ligne 896 jusqu'à la fin.
+   ── */
+
+
+/* ════════════════════════════════════════════════════
+   1. NEUTRALISATION DU THÈME ADMINLTE SUR .sb-icon
+   AdminLTE applique à TOUS les > span en mode mini :
+   position:absolute, top:0, margin-left:-3px, padding...
+   On annule ça spécifiquement sur .sb-icon.
+   ════════════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+
+  /* Annule le positionnement AbsoluteTooltip d'AdminLTE sur .sb-icon */
+  body.skin-blue.sidebar-mini.sidebar-collapse
+  .sidebar-menu > li > a > i.sb-icon,
+  body.skin-blue.sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse
+  .sidebar-menu > li:hover > a > i.sb-icon {
+    position: static !important;   /* remet dans le flux normal */
+    top: auto !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    float: none !important;
+    z-index: auto !important;
+  }
+
+  /* Annule le padding/margin de la ligne AdminLTE sur le <a> lui-même */
+  body.skin-blue.sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse
+  .sidebar-menu > li:hover > a {
+    padding: 10px 0 !important;
+  }
+
+  /* Cache le span TEXTE (pas .sb-icon) — déjà fait mais avec @media pour être sûr */
+/* AdminLTE handles span visibility in sidebar-mini natively */
+
+}
+
+/* ════════════════════════════════════════════════════
+   2. SVG — toujours visible et stable
+   ════════════════════════════════════════════════════ */
+
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li > a > i.sb-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  stroke: #002f5c !important;
+  visibility: visible !important;
+  position: static !important;
+  transform: none !important;
+}
+
+/* ════════════════════════════════════════════════════
+   3. CENTRAGE DU <a> en mode mini
+   ════════════════════════════════════════════════════ */
+
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a,
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-link,
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-widget {
+  justify-content: center !important;
+  padding: 10px 0 !important;
+  gap: 0 !important;
+  width: auto !important;
+  overflow: visible !important;
+}
+
+/* ════════════════════════════════════════════════════
+   4. TOOLTIP — position:fixed pour échapper à l'overflow
+   du conteneur .main-sidebar (overflow-x:hidden tue les
+   position:absolute qui dépassent).
+   position:fixed est relatif à la fenêtre, jamais coupé.
+   ════════════════════════════════════════════════════ */
+
+/* Reset propre — pas de bloc fantôme permanent */
+
+/* body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li::after   removed 13/04/26 {
+  content: none !important;
+  display: none !important;
+} */
+
+/* will-change sur le li crée un stacking context — on l'enlève */
+ 
+/* body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li    removed 13/04/26 {
+  will-change: auto !important;
+  position: static !important;
+} */
+
+/* Tooltip uniquement au hover, position fixed */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover::after {
+  /* content: attr(data-label) !important; removed 13/04/26 */
+  display: block !important;
+  position: fixed !important;    /* fixed = jamais coupé par overflow */
+  left: 62px !important;         /* sidebar-mini-w(52) + 10px */
+  top: auto !important;          /* vertical géré par le stacking naturel */
+  margin-top: -18px !important;  /* remonter légèrement pour aligner avec l'icône */
+  background: #002f5c !important;
+  color: #E1CD5E !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  z-index: 9999 !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22) !important;
+  pointer-events: none !important;
+}
+
+ /* L'infobulle au survol grâce au data-label ajouté dans le xhtml                                          en double                          */
+   /*  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover::after {
+        content: attr(data-label) !important;
+        position: absolute !important;
+        left: 56px !important; Décale à droite du menu réduit
+        top: 8px !important ; 50% !important;
+        transform: translateY(-50%);
+        background: #002f5c !important;
+        color: #E1CD5E !important;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 14px !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
+        z-index: 9999 !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+        pointer-events: none !important;
+    } */
+
+/* ════════════════════════════════════════════════════
+   5. ÉTAT ACTIF en mode mini
+   ════════════════════════════════════════════════════ */
+
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li.active > a .sb-icon {
+  background: rgba(225,205,94,0.18) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li.active > a .sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+
+/* ════════════════════════════════════════════════════
+   6. HOVER état normal (sidebar non réduite)
+   Correction : supprime le transform:translateX(2px)
+   qui causait aussi un micro-saut sur hover
+   ════════════════════════════════════════════════════ */
+
+.skin-blue .sidebar-menu > li:hover > a {
+  transform: none !important;  /* supprime translateX — source de saut */
+}
+
+
+
+/* =================================================================
+   SKIN RED / PURPLE — variantes (inchangées)
+   ================================================================= */
+
+
+/* ================================================================
+   SIDEBAR MINI — CORRECTIF DÉFINITIF (span→i résout le sursaut)
+   AdminLTE cible > span, jamais > i — les <i class="sb-icon"> 
+   sont immunisés contre le positionnement-tooltip d'AdminLTE.
+   Les <span> texte redeviennent les tooltips natifs d'AdminLTE.
+   ================================================================ */
+
+/* i.sb-icon visible et stable en mode mini */
+@media (min-width: 768px) {
+	
+  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > i.sb-icon {
+    display: inline-flex !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(0,47,92,0.06) !important;
+    border-radius: 8px !important;
+    margin: 0 auto !important;
+    float: none !important;
+    top: auto !important;
+    padding: 0 !important;
+  }
+  
+  body.skin-blue.sidebar-mini.sidebar-collapse
+  .sidebar-menu > li > a > i.sb-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+    stroke: #002f5c !important;
+    visibility: visible !important;
+  }
+
+  /* Centrer le <a> */
+  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a,
+  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-link,
+  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a.ui-widget {
+    justify-content: center !important;
+    padding: 10px 0 !important;
+    gap: 0 !important;
+  }
+}
+
+/* Actif en mode mini */
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li.active > a i.sb-icon {
+  background: rgba(225,205,94,0.18) !important;
+}
+body.skin-blue.sidebar-mini.sidebar-collapse
+.sidebar-menu > li.active > a i.sb-icon svg {
+  stroke: #E1CD5E !important;
+}
+
+/* =====================================================================
+   CORRECTIF FINAL : TOOLTIP SIDEBAR MINI
+   ===================================================================== */
+@media (min-width: 768px) {
+
+    /* 1. On prépare le LI pour être le point de référence du Tooltip */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li {
+        position: relative !important;
+    }
+
+    /* 2. On neutralise le span quand il n'est pas survolé */
+   /*  body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span:not(.sb-icon):not(.pull-right):not(.label)  removed 13/04/26  {
+        display: none !important; 
+        position: absolute !important;
+        z-index: -1;
+    } */
+
+    /* 3. AU HOVER : On force l'affichage en dehors du cadre de l'icône */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label) {
+        /* On change 'contents' ou 'flex' par 'block' pour casser l'alignement avec l'icône */
+        display: block !important; 
+        
+        /* Positionnement précis à droite de la sidebar */
+        position: absolute !important;
+        top: 0 !important;
+        left: 50px !important; /* Largeur de la sidebar mini */
+        
+        /* Dimensions et Style */
+        width: 180px !important;
+        height: 44px !important;
+        line-height: 44px !important; /* Centre le texte verticalement */
+        padding-left: 15px !important;
+        
+        background-color: #002f5c !important; /* Ton bleu BA */
+        color: #E1CD5E !important;           /* Ton doré BA */
+        
+        /* Design */
+        border-radius: 0 5px 5px 0 !important;
+        box-shadow: 5px 0 10px rgba(0,0,0,0.2) !important;
+        
+        /* On s'assure qu'il sort du cadre */
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 9999 !important;
+        white-space: nowrap !important;
+        /* pointer-events: none !important;   removed 13/04/26 */
+        padding: 0px 5px 12px 20px;
+    }
+
+    /* 4. Empêcher l'icône SVG de bouger au survol */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a {
+        display: flex !important;
+        justify-content: center !important;
+    }
+}
+
+/* =====================================================================
+   EFFET WOW : SOUS-MENUS FLOTTANTS (MODE MINI)
+   ===================================================================== */
+@media (min-width: 768px) {
+    /* On cible le menu qui s'ouvre au survol quand la sidebar est repliée */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+        display: block !important;
+        position: absolute;
+        /* Positionnement par rapport à l'icône */
+        top: 44px !important; 
+        left: 60px !important; /* Ajuste selon l'espace de ton gap */
+        
+        /* Design de l'île flottante */
+        width: 220px !important;
+        background: linear-gradient(135deg, rgba(0, 47, 92, 0.95), rgba(0, 30, 60, 0.98)) !important;
+        backdrop-filter: blur(15px) !important;
+        -webkit-backdrop-filter: blur(15px) !important;
+        
+        /* Bordure dorée lumineuse */
+        border: 1px solid rgba(225, 205, 94, 0.4) !important;
+        border-radius: 0 15px 15px 15px !important;
+        
+        /* Ombre portée pour l'effet de profondeur */
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 15px rgba(225, 205, 94, 0.1) !important;
+        
+        padding: 12px 8px !important;
+        margin: 0 !important;
+        z-index: 10000 !important;
+        
+        /* Animation d'apparition */
+        animation: slideInTooltip 0.25s ease-out;
+    }
+
+    /* Style des liens à l'intérieur du sous-menu flottant */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a {
+        background: transparent !important;
+        color: #ffffff !important;
+        padding: 10px 15px !important;
+        margin-bottom: 4px !important;
+        border-radius: 8px !important;
+        transition: all 0.2s ease !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* Effet de survol sur les éléments du sous-menu */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a:hover {
+        background: rgba(225, 205, 94, 0.15) !important;
+        color: #E1CD5E !important;
+        transform: translateX(5px);
+    }
+
+    /* État Actif dans le menu flottant */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li.active > a {
+        background: rgba(225, 205, 94, 0.25) !important;
+        color: #E1CD5E !important;
+        border-left: 3px solid #E1CD5E !important;
+    }
+
+    /* Masquer la petite flèche AdminLTE par défaut qui fait doublon */
+    body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu::before {
+        display: none !important;
+    }
+    
+    /* =====================================================================
+   COLORATION AU SURVOL (MODE MINI) : ICÔNE + TEXTE
+   ===================================================================== */
+
+    
+    /* 1. Changement de couleur de l'icône SVG au survol du menu */
+    body.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > i.sb-icon svg {
+        stroke: #E1CD5E !important; /* Ton doré BA */
+        filter: drop-shadow(0 0 5px rgba(225, 205, 94, 0.4)) !important; /* Optionnel : léger éclat */
+        transition: all 0.3s ease !important;
+    }
+
+    /* 2. Changement de couleur du texte (Tooltip) au survol */
+    body.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right) {
+        color: #E1CD5E !important; /* Ton doré BA */
+        font-weight: 600 !important;
+        transition: color 0.3s ease !important;
+    }
+
+    /* 3. Cas particulier : Empêcher le changement de couleur pour la Déconnexion si nécessaire */
+    /* Si tu veux que la déconnexion reste rouge même au survol : */
+    body.sidebar-mini.sidebar-collapse .sidebar-menu > li:last-child:hover > a > i.sb-icon svg {
+        stroke: rgba(180,40,40,0.9) !important;
+    }
+    
+    
+    
+    /* À ajouter DANS le bloc @media (min-width: 768px) existant, 
+   juste après la règle des liens de treeview (~ligne 1990-2000) */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a span:not(.pull-right):not(.label),
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a.ui-link > span:not(.pull-right):not(.label),
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a.ui-widget > span:not(.pull-right):not(.label) {
+    color: #ffffff !important;
+    flex: none !important;    /* pas de flex quand le flyout est position:absolute */
+}
+
+/* SVG dans le flyout aussi */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a i.sb-icon svg {
+    stroke: rgba(255,255,255,0.75) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu > li > a:hover i.sb-icon svg {
+    stroke: #E1CD5E !important;
+}
+
+}
+
+/* Petite animation fluide */
+@keyframes slideInTooltip {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ================================================================
+   EFFET POUSSOIR — Header Navbar (ajout pur, ne modifie rien)
+   Technique : double box-shadow inversée au :active
+   ================================================================ */
+
+/* ── LOGO — île qui s'enfonce au clic ── */
+.skin-blue .main-header .logo {
+  box-shadow:
+    0 1px 2px  rgba(0,0,0,0.14),
+    0 8px 24px rgba(0,47,92,0.18),
+    inset 0 1.5px 0 rgba(255,255,255,0.72),
+    inset 0 -1px 0 rgba(0,47,92,0.08) !important;
+  transition:
+    box-shadow 0.14s cubic-bezier(.2,.8,.4,1),
+    transform   0.14s cubic-bezier(.2,.8,.4,1) !important;
+  cursor: pointer !important;
+}
+
+.skin-blue .main-header .logo:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 2px 4px  rgba(0,0,0,0.16),
+    0 12px 32px rgba(0,47,92,0.22),
+    inset 0 1.5px 0 rgba(255,255,255,0.80),
+    inset 0 -1px 0 rgba(0,47,92,0.10) !important;
+}
+
+.skin-blue .main-header .logo:active {
+  transform: translateY(2px) scale(0.98) !important;
+  box-shadow:
+    inset 0 3px 8px  rgba(0,47,92,0.28),
+    inset 0 1px 3px  rgba(0,0,0,0.14),
+    0 0px 1px rgba(0,0,0,0.06) !important;
+  background: linear-gradient(160deg,
+    rgba(165,130,82,0.96) 0%,
+    rgba(235,220,195,0.90) 50%,
+    rgba(165,130,82,0.93) 100%) !important;
+}
+
+/* ── TOGGLE BUTTON (hamburger) ── */
+.skin-blue .main-header .navbar .sidebar-toggle {
+  border-radius: 12px !important;
+  background: linear-gradient(160deg, rgba(188, 158, 110, 0.92) 0%, rgba(255, 246, 232, 0.82) 50%, rgba(188, 158, 110, 0.89) 100%) !important;  /* removed 14/04/26  rgba(255,255,255,0.28) !important; */
+  border: 1px solid rgba(255,255,255,0.50) !important;
+  box-shadow:
+    0 1px 2px  rgba(0,0,0,0.10),
+    0 4px 12px rgba(0,47,92,0.12),
+    inset 0 1.5px 0 rgba(255,255,255,0.78),
+    inset 0 -1px 0 rgba(0,47,92,0.06) !important;
+  transition:
+    box-shadow 0.14s cubic-bezier(.2,.8,.4,1),
+    transform   0.14s cubic-bezier(.2,.8,.4,1),
+    background  0.14s !important;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  transform: translateY(-1px) !important;
+  background: rgba(255,255,255,0.38) !important;
+  color: var(--ba-blue) !important;
+  box-shadow:
+    0 2px 4px  rgba(0,0,0,0.14),
+    0 8px 18px rgba(0,47,92,0.18),
+    inset 0 1.5px 0 rgba(255,255,255,0.85) !important;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:active {
+  transform: translateY(2px) scale(0.96) !important;
+  background: rgba(255,255,255,0.15) !important;
+  color: var(--ba-gold) !important;
+  box-shadow:
+    inset 0 3px 8px  rgba(0,47,92,0.28),
+    inset 0 1px 3px  rgba(0,0,0,0.14) !important;
+}
+
+/* ── LAB2 (titre Portail) — lecture seule, éclat au hover ── */
+#lab2 {
+  box-shadow:
+    0 1px 2px  rgba(0,0,0,0.06),
+    0 4px 12px rgba(0,47,92,0.08),
+    inset 0 1.5px 0 rgba(255,255,255,0.82),
+    inset 0 -1px 0 rgba(0,47,92,0.04) !important;
+  transition: box-shadow 0.18s, transform 0.18s !important;
+}
+
+#lab2:hover {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 2px 6px  rgba(0,0,0,0.10),
+    0 8px 20px rgba(0,47,92,0.14),
+    inset 0 1.5px 0 rgba(255,255,255,0.90) !important;
+}
+
+/* ── DISP-BAR — les boutons actifs s'enfoncent ── */
+.disp-btn {
+  transition:
+    all 0.12s cubic-bezier(.2,.8,.4,1) !important;
+  position: relative !important;
+}
+
+.disp-btn:hover:not(.active):not([disabled]) {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 2px 6px rgba(0,47,92,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.60) !important;
+}
+
+.disp-btn:active {
+  transform: scale(0.93) translateY(1px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0,47,92,0.30) !important;
+}
+
+.disp-btn.active {
+  box-shadow:
+    0 1px 3px  rgba(0,0,0,0.18),
+    0 4px 10px rgba(0,47,92,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.12) !important;
+}
+
+/* ── LANG-BAR — les boutons de langue s'enfoncent ── */
+.lang-btn {
+  transition: all 0.12s cubic-bezier(.2,.8,.4,1) !important;
+}
+
+.lang-btn:hover:not(.active) {
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 2px 6px rgba(0,47,92,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.55) !important;
+}
+
+.lang-btn:active {
+  transform: scale(0.90) translateY(1px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,0.22) !important;
+}
+
+.lang-btn.active {
+  box-shadow:
+    0 1px 3px  rgba(0,0,0,0.16),
+    0 4px 10px rgba(225,205,94,0.40),
+    inset 0 1px 0 rgba(255,255,255,0.30) !important;
+}
+
+/* ── USER-MENU AVATAR — cercle qui s'enfonce ── */
+.skin-blue .user-menu > a.dropdown-toggle {
+  transition:
+    box-shadow 0.14s cubic-bezier(.2,.8,.4,1),
+    transform   0.14s cubic-bezier(.2,.8,.4,1) !important;
+}
+
+.skin-blue .user-menu > a.dropdown-toggle:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 2px 4px  rgba(0,0,0,0.16),
+    0 8px 20px rgba(0,47,92,0.20),
+    0 0 0 5px rgba(225,205,94,0.22),
+    inset 0 1.5px 0 rgba(255,255,255,0.80) !important;
+}
+
+.skin-blue .user-menu > a.dropdown-toggle:active {
+  transform: translateY(2px) scale(0.94) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(0,47,92,0.28),
+    0 0 0 4px rgba(225,205,94,0.18) !important;
+}
+
+/* ── ENGRENAGE (layout-setup) ── */
+#layout-setup {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  background: rgba(255,255,255,0.22) !important;
+  border: 1px solid rgba(255,255,255,0.40) !important;
+  box-shadow:
+    0 1px 2px  rgba(0,0,0,0.08),
+    0 3px 8px  rgba(0,47,92,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.65) !important;
+  transition: all 0.15s cubic-bezier(.2,.8,.4,1) !important;
+}
+
+#layout-setup:hover {
+  transform: rotate(30deg) translateY(-1px) !important;
+  background: rgba(255,255,255,0.35) !important;
+  box-shadow:
+    0 2px 4px  rgba(0,0,0,0.12),
+    0 6px 14px rgba(0,47,92,0.16),
+    inset 0 1px 0 rgba(255,255,255,0.75) !important;
+}
+
+#layout-setup:active {
+  transform: rotate(30deg) scale(0.90) translateY(1px) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0,47,92,0.24) !important;
+}
+
+
+.skin-red .main-header .navbar {
+  background: linear-gradient(135deg, rgba(255,0,0,0.82), rgba(66,43,43,0.88)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-red .main-header .logo {
+  background: linear-gradient(135deg, rgba(255,0,0,0.88), rgba(66,43,43,0.92)) !important;
+}
+.skin-red .main-header li.user-header {
+  background: linear-gradient(180deg, rgba(255,0,0,0.82), rgba(66,43,43,0.88)) !important;
+}
+
+.skin-purple .main-header .navbar {
+  background: linear-gradient(135deg, rgba(126,52,215,0.82), rgba(189,168,168,0.88)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-purple .main-header .logo {
+  background: linear-gradient(135deg, rgba(126,52,215,0.88), rgba(189,168,168,0.92)) !important;
+}
+.skin-purple .main-header li.user-header {
+  background: linear-gradient(180deg, rgba(126,52,215,0.82), rgba(189,168,168,0.88)) !important;
+}

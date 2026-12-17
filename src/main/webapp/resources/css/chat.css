@@ -1,0 +1,44 @@
+@charset "UTF-8";
+
+.container1 {
+  border: 2px solid #dedede;
+  background-color: #f1f1f1;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.darker1 {
+  border-color: #ccc;
+  background-color: #ddd;
+}
+
+.container1::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.container1 img {
+  float: left;
+  max-width: 60px;
+  width: 100%;
+  margin-right: 20px;
+  border-radius: 50%;
+}
+
+.container1 img.right1 {
+  float: right;
+  margin-left: 20px;
+  margin-right:0;
+}
+
+.time-right1 {
+  float: right;
+  color: #aaa;
+}
+
+.time-left1 {
+  float: left;
+  color: #999;
+}

@@ -1,0 +1,359 @@
+@charset "UTF-8";
+
+/* ════════════════════════════════════════════════════════════════════════
+   fileUploadTabView_neon-glass.css — Patch néon pour la page fileUpload
+   Banque d'Algérie — v1.0 — 30/04/26
+
+   Charger SUR fileUploadTabView.xhtml UNIQUEMENT, APRÈS :
+     1) skinNew.css
+     2) fileUploadTabView_v2.css
+     3) skin-neon-glass.css
+
+   Ne s'applique QUE quand <body> a la classe .skin-neon-glass.
+   Toutes les autres skins continuent à utiliser fileUploadTabView_v2.css inchangé.
+   ════════════════════════════════════════════════════════════════════════ */
+
+
+/* ── Variables locales pour la page (override fu-* en mode néon) ── */
+body.skin-neon-glass {
+  --fu-primary:    #ffffff;
+  --fu-primary2:   var(--neon-cyan);
+  --fu-gold:       var(--neon-cyan);
+  --fu-green:      #6effc8;
+  --fu-red:        var(--neon-magenta);
+  --fu-island:     linear-gradient(160deg,
+                     rgba(255,255,255,0.06) 0%,
+                     rgba(138,91,255,0.05) 50%,
+                     rgba(0,229,255,0.06) 100%);
+  --fu-border:     rgba(0,229,255,0.30);
+  --fu-text:       rgba(255,255,255,0.94);
+  --fu-text-muted: rgba(255,255,255,0.58);
+  --fu-glass:      rgba(10,8,22,0.55);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §1 — BOX PRINCIPALE (#mainFileUploadBox)
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass #mainFileUploadBox,
+body.skin-neon-glass div.box.box-success#mainFileUploadBox {
+  background: var(--fu-island) !important;
+  backdrop-filter: blur(22px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+  border: 1px solid var(--fu-border) !important;
+  border-left: 4px solid var(--neon-cyan) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 16px 50px rgba(0,0,0,0.55),
+    0 0 28px rgba(0,229,255,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  color: var(--fu-text) !important;
+}
+
+body.skin-neon-glass #mainFileUploadBox .box-header.with-border {
+  background: rgba(255,255,255,0.03) !important;
+  border-bottom: 1px solid rgba(0,229,255,0.20) !important;
+  color: #fff !important;
+}
+
+body.skin-neon-glass #mainFileUploadBox .label.label-default {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet)) !important;
+  color: #07060f !important;
+  border-radius: 10px !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 10px rgba(0,229,255,0.40);
+}
+
+body.skin-neon-glass .badge-secteur {
+  background: linear-gradient(135deg, rgba(0,229,255,0.25), rgba(138,91,255,0.20)) !important;
+  color: var(--neon-cyan) !important;
+  border: 1px solid rgba(0,229,255,0.45) !important;
+  text-shadow: 0 0 6px rgba(0,229,255,0.45);
+}
+
+body.skin-neon-glass #mainFileUploadBox .btn-box-tool {
+  background: rgba(255,255,255,0.06) !important;
+  color: var(--fu-text) !important;
+  border: 1px solid rgba(0,229,255,0.25) !important;
+}
+body.skin-neon-glass #mainFileUploadBox .btn-box-tool:hover {
+  background: rgba(0,229,255,0.14) !important;
+  color: var(--neon-cyan) !important;
+  box-shadow: 0 0 12px rgba(0,229,255,0.35) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §2 — UI-TABS LEFT (PrimeFaces tabView left)
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-tabs.ui-tabs-left {
+  background: transparent !important;
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 14px 0 0 14px !important;
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background: transparent !important;
+  border: none !important;
+  border-left: 3px solid transparent !important;
+  color: var(--fu-text) !important;
+  transition: all .22s ease;
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover {
+  background: rgba(0,229,255,0.08) !important;
+  border-left-color: rgba(0,229,255,0.45) !important;
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-state-active {
+  background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(138,91,255,0.14)) !important;
+  border-left-color: var(--neon-cyan) !important;
+  box-shadow: inset 0 0 18px rgba(0,229,255,0.18);
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-state-active a,
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li a {
+  color: var(--fu-text) !important;
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-state-active a {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 8px rgba(0,229,255,0.55);
+}
+body.skin-neon-glass .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 0 14px 14px 0 !important;
+  color: var(--fu-text) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §3 — UI-SELECTONELISTBOX (#advanced)
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-selectonelistbox,
+body.skin-neon-glass #advanced.ui-selectonelistbox {
+  background: rgba(10,8,22,0.55) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(0,229,255,0.25) !important;
+  color: var(--fu-text) !important;
+  border-radius: 12px;
+}
+body.skin-neon-glass .ui-selectonelistbox .ui-widget-header {
+  background: linear-gradient(135deg,
+    rgba(0,229,255,0.14), rgba(138,91,255,0.12)) !important;
+  border-bottom: 1px solid rgba(0,229,255,0.25) !important;
+  color: #fff !important;
+}
+body.skin-neon-glass .ui-selectonelistbox .ui-widget-header th,
+body.skin-neon-glass .ui-selectonelistbox .ui-widget-header .ui-outputtext {
+  color: #fff !important; text-shadow: 0 0 6px rgba(0,229,255,0.40);
+}
+body.skin-neon-glass .ui-selectlistbox-filter-container input[type="text"],
+body.skin-neon-glass .ui-selectonelistbox .ui-inputfield {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--fu-text) !important;
+  border: 1px solid rgba(0,229,255,0.25) !important;
+  border-radius: 10px;
+}
+body.skin-neon-glass .ui-selectonelistbox .ui-selectlistbox-item {
+  color: var(--fu-text) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+body.skin-neon-glass .ui-selectonelistbox .ui-selectlistbox-item:hover {
+  background: rgba(0,229,255,0.10) !important;
+  color: var(--neon-cyan) !important;
+}
+body.skin-neon-glass .ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight {
+  background: linear-gradient(135deg,
+    rgba(0,229,255,0.22), rgba(138,91,255,0.18)) !important;
+  color: var(--neon-cyan) !important;
+  border-left: 3px solid var(--neon-cyan) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §4 — UI-STEPS (wizard custom)
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-steps.custom {
+  background: transparent !important;
+}
+body.skin-neon-glass .ui-steps.custom .ui-steps-item .ui-menuitem-link {
+  background: transparent !important;
+  color: var(--fu-text-muted) !important;
+}
+body.skin-neon-glass .ui-steps.custom .ui-steps-item .ui-steps-number {
+  background: rgba(255,255,255,0.06) !important;
+  border: 2px solid rgba(255,255,255,0.18) !important;
+  color: var(--fu-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+body.skin-neon-glass .ui-steps.custom .ui-steps-item.ui-state-highlight .ui-steps-number {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet)) !important;
+  border-color: var(--neon-cyan) !important;
+  color: #07060f !important;
+  box-shadow: 0 0 18px rgba(0,229,255,0.60) !important;
+}
+body.skin-neon-glass .ui-steps.custom .ui-steps-item .ui-steps-title {
+  color: var(--fu-text-muted) !important;
+}
+body.skin-neon-glass .ui-steps.custom .ui-steps-item.ui-state-highlight .ui-steps-title {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 8px rgba(0,229,255,0.55);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §5 — UI-PROGRESSBAR
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-progressbar,
+body.skin-neon-glass .ui-fileupload-content .ui-progressbar {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(0,229,255,0.20) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+body.skin-neon-glass .ui-progressbar .ui-progressbar-value {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)) !important;
+  box-shadow: 0 0 18px rgba(0,229,255,0.55) !important;
+  border-radius: 12px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §6 — DIALOG #uploadNcstFileDialog
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass #uploadNcstFileDialog.ui-dialog,
+body.skin-neon-glass #uploadNcstFileDialog.ui-widget-content {
+  background: rgba(10,8,22,0.94) !important;
+  backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(0,229,255,0.40) !important;
+  border-radius: 18px !important;
+  color: var(--fu-text) !important;
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.65),
+    0 0 32px rgba(0,229,255,0.25) !important;
+}
+body.skin-neon-glass #uploadNcstFileDialog .ui-dialog-titlebar {
+  background: linear-gradient(135deg,
+    rgba(0,229,255,0.18), rgba(138,91,255,0.14)) !important;
+  border-bottom: 1px solid rgba(0,229,255,0.30) !important;
+  color: #fff !important;
+}
+body.skin-neon-glass #uploadNcstFileDialog .ui-dialog-titlebar-close {
+  color: rgba(255,255,255,0.65) !important;
+}
+body.skin-neon-glass #uploadNcstFileDialog .ui-dialog-titlebar-close:hover {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 8px rgba(0,229,255,0.55);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §7 — DIVS #divBoxD / #divBoxD1, #statusAlert, #pan
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass #divBoxD,
+body.skin-neon-glass #divBoxD1 {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 12px !important;
+  color: var(--fu-text) !important;
+}
+body.skin-neon-glass #divBoxD .box-header.with-border,
+body.skin-neon-glass #divBoxD1 .box-header.with-border {
+  background: rgba(255,255,255,0.03) !important;
+  border-bottom: 1px solid rgba(0,229,255,0.18) !important;
+  color: #fff !important;
+}
+body.skin-neon-glass #divBoxD h5 { color: #fff !important; }
+
+body.skin-neon-glass #statusAlert {
+  background: rgba(10,8,22,0.55) !important;
+  border: 1px solid rgba(0,229,255,0.30) !important;
+  color: var(--fu-text) !important;
+  border-radius: 10px;
+}
+body.skin-neon-glass #statusAlert #statusText {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 6px rgba(0,229,255,0.45);
+}
+
+body.skin-neon-glass #pan.ui-panelgrid,
+body.skin-neon-glass #pan .ui-panelgrid-cell {
+  background: transparent !important;
+  border: none !important;
+  color: var(--fu-text) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §8 — BOOLEAN BUTTON
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-selectbooleanbutton.ui-button.ui-state-default {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--fu-text-muted) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  text-shadow: none;
+}
+body.skin-neon-glass .ui-selectbooleanbutton.ui-button.ui-state-active {
+  background: linear-gradient(135deg, rgba(0,229,255,0.22), rgba(138,91,255,0.18)) !important;
+  color: var(--neon-cyan) !important;
+  border-color: rgba(0,229,255,0.55) !important;
+  text-shadow: 0 0 6px rgba(0,229,255,0.50);
+  box-shadow: 0 0 14px rgba(0,229,255,0.35) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §9 — UI-FILEUPLOAD CONTENT
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .ui-fileupload-content {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px dashed rgba(0,229,255,0.30) !important;
+  color: var(--fu-text) !important;
+  border-radius: 12px;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §10 — FICHIERS SVG (.ftype-icon, .file-svg) — couleurs néon
+   IMPORTANT : on garde les classes ftype-* pour PDF/XLS/XML mais on les
+   teinte légèrement néon. Les .file-bg/strip/corner par défaut deviennent
+   cyan/magenta pour cohérence.
+   ════════════════════════════════════════════════════════════════════════ */
+
+body.skin-neon-glass .ftype-icon { filter: drop-shadow(0 0 6px rgba(0,229,255,0.40)); }
+body.skin-neon-glass .file-svg {
+  /* contrainte taille : le SVG ne doit jamais déborder */
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Couleurs PAR DÉFAUT (sans ftype-*) : néon cyan/magenta */
+body.skin-neon-glass .file-bg     { fill: #0e1a2e !important; }
+body.skin-neon-glass .file-strip  { fill: var(--neon-cyan) !important; }
+body.skin-neon-glass .file-corner { fill: var(--neon-magenta) !important; }
+body.skin-neon-glass .file-ext    { fill: #ffffff !important; }
+
+/* On laisse les couleurs ftype-xlsx/pdf/xml/csv natives — elles donnent
+   un signal métier fort. On ajoute juste un halo néon discret. */
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   §11 — fileBackN / #emptyID / #rspan
+   ════════════════════════════════════════════════════════════════════════ */
+body.skin-neon-glass .fileBackN {
+  background: rgba(255,255,255,0.05) !important;
+  color: var(--fu-text) !important;
+  border: 1px solid rgba(0,229,255,0.20) !important;
+  border-radius: 10px;
+}
+body.skin-neon-glass #emptyID {
+  background: rgba(10,8,22,0.55) !important;
+  color: var(--fu-text-muted) !important;
+  border: 1px dashed rgba(0,229,255,0.25) !important;
+  border-radius: 12px;
+}
+body.skin-neon-glass #rspan {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 6px rgba(0,229,255,0.45);
+}

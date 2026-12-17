@@ -1,0 +1,2624 @@
+{
+ "name": "portail-ba-companion-kb",
+ "version": 5.2,
+ "lang": "en",
+ "description": "Surcouche EN : remplace les textes FR (ui, msg, tours, greetings, pageHints) et ajoute des mots-clés / motifs EN. Les entrées non traduites restent en français.",
+ "ui": {
+  "name": "BA Portal Assistant",
+  "online": "Online",
+  "placeholder": "Ask your question…",
+  "ariaBubble": "Open the BA Portal assistant",
+  "ariaWindow": "BA Portal assistant",
+  "ariaClose": "Close",
+  "ariaSend": "Send",
+  "ariaPrev": "Previous",
+  "ariaNext": "Next",
+  "ariaStrip": "Guided tours",
+  "ariaDemo": "Interactive demo",
+  "ariaTour": "Interactive guide",
+  "ariaInput": "Your question",
+  "next": "Next",
+  "prev": "Back",
+  "finish": "Finish",
+  "replay": "Replay",
+  "openPage": "Open the real page",
+  "tourPrefix": "Tour: ",
+  "helpBadgeTitle": "Need a hand?",
+  "helpBadgeSub": "I can guide you or do it for you.",
+  "returnBadgeTitle": "Need help?",
+  "returnBadgeSub": "Click to open the assistant.",
+  "welcomeFallback": "Welcome to the <strong>Bank of Algeria Portal</strong>.<br>Detected profile: <strong>{{role}}</strong>.",
+  "whatToDo": "What would you like to do?",
+  "userDefault": "User",
+  "chipOther": "Another tour",
+  "chipHelp": "Help",
+  "chipClose": "Close",
+  "roles": {
+   "BIGBOSS": "Administrator",
+   "VALIDER_FILES": "Validator",
+   "UPLOAD": "Submitter",
+   "METIER": "Business unit",
+   "CONSULTDGE": "DGE consultation",
+   "CONSULTDGIG": "DGIG consultation",
+   "CONSULTBP": "BP consultation",
+   "CONSULTFILES": "Files consultation",
+   "CONSULT": "Viewer",
+   "EDITCOMPLEMENT": "Supplements",
+   "MANAGER_BANK": "Bank manager",
+   "BANK_MANAGER": "Bank manager",
+   "ADD_BP": "Balance of payments",
+   "ADD_EVENTS": "Events"
+  },
+  "months": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "routes": {
+   "upload": "Upload",
+   "agenda": "Uploaded files",
+   "download": "Download",
+   "password": "Change password",
+   "home": "Home",
+   "avis": "Feedback",
+   "bp": "Bank transactions",
+   "bankManager": "Bank management"
+  },
+  "goThere": "Take me there",
+  "cardsAria": "Quick actions",
+  "sugAria": "Suggestions",
+  "pause": "Pause",
+  "play": "Play",
+  "prevStep": "Previous step",
+  "nextStep": "Next step"
+ },
+ "msg": {
+  "denyUpload": "Your profile <strong>{{role}}</strong> cannot <strong>upload</strong> files. You can view and download from the <strong>upload history</strong>.",
+  "denyGeneric": "This page is not available for your profile <strong>{{role}}</strong>.",
+  "unknownPage": "I don't know that page.",
+  "alreadyHere": "You are already on <strong>%label%</strong>.",
+  "goingTo": "Taking you to <strong>%label%</strong>…",
+  "needPage": "This action is done on the <strong>%label%</strong> page: I will take you there, then continue.",
+  "tourNeedPage": "This tour runs on the <strong>%label%</strong> page: taking you there…",
+  "loopGuard": "I detected several page changes in a row, so I stopped to avoid a loop. Please use the left menu, then ask me again.",
+  "mailOpen": ":ico-mail: Opening the <strong>BA mailbox</strong>.",
+  "mailNA": "The mailbox is not available on this page.",
+  "chatOpen": ":ico-chat: The <strong>chat</strong> is open.",
+  "chatNA": "Chat is not enabled for your account.",
+  "profilOpen": "Here is your <strong>personal menu</strong>: <em>Change password</em> and <em>Log out</em> are inside.",
+  "profilNA": "Click your name at the top right to open the personal menu.",
+  "themeOpen": ":ico-palette: The <strong>theme palette</strong> is open. Tell me which one you want (e.g. \"dark theme\").",
+  "themeNA": "The theme selector is not available here.",
+  "themeApplied": "Theme <strong>%name%</strong> applied.",
+  "themeAsk": "Which theme would you like?",
+  "logoutBye": "Logging out… see you soon.",
+  "topDone": "Back to the top of the page.",
+  "upNoField": "The report search field is not available.",
+  "upSearching": "Searching \"<strong>%term%</strong>\" in the reports. Click the result you want to open the upload window.",
+  "upCursor": "I put the cursor in the <strong>search box</strong>. Type the report name or code <small>(shortcut: <kbd>/</kbd> key)</small>.",
+  "upSecAsk": "Which <strong>sector</strong>?",
+  "upSecOpen": "Sector <strong>%name%</strong> opened. Now click the <strong>report</strong> to submit.",
+  "upRepFound": "Here is <strong>%name%</strong> (sector %sector%). <strong>Click it</strong>: the upload window opens.",
+  "upRepSecOpen": "Sector <strong>%sector%</strong> is open; look for \"%name%\" in the list.",
+  "upListHead": "Reports in sector <strong>%sector%</strong> (%n%):",
+  "upListMore": "… and %n% more (use search by code or name).",
+  "upListNone": "I can't find the report list on this page.",
+  "upListTip": "<br>Say \"search <em>name or code</em>\" to jump straight to a report.",
+  "chipOpenSector": "Open this sector",
+  "agNotInternal": "Your profile sees <strong>its own submissions directly</strong>: no need to pick a bank. Use search, year and month.",
+  "agFiltered": "I filtered the banks with \"<strong>%term%</strong>\". Click the card you want.",
+  "agPickHint": "Click the <strong>bank card</strong> to view (or type its name in the bank search).",
+  "agBankDone": "Bank <strong>%name%</strong> selected. Loading its reports: then pick the year / month or search a code.",
+  "agYearAsk": "Which <strong>year</strong>?",
+  "agNeedBank": "Pick a <strong>bank</strong> first: search, year and month unlock afterwards.",
+  "agYearDone": "Year <strong>%year%</strong> displayed.",
+  "agMonthAsk": "Which <strong>month</strong>?",
+  "agMonthDone": "<strong>%month%</strong> displayed.",
+  "agSearchNA": "The search bar is not available.",
+  "agSearching": "Searching \"<strong>%term%</strong>\" (code or name). Use the previous / next arrows to move between results.",
+  "agSearchCursor": "Type a <strong>code</strong> or a <strong>file name</strong> in the search bar.",
+  "agAllShown": "All statuses are displayed again.",
+  "agColorAsk": "Which colour?",
+  "agOnly": "Showing only <strong>%label%</strong> reports.",
+  "agRedNote": " Reminder: a red report cannot be downloaded.",
+  "agColor.blue": "blue (uploaded)",
+  "agColor.green": "green (processed)",
+  "agColor.red": "red (rejected)",
+  "chip.blue": "Blue reports",
+  "chip.green": "Green reports",
+  "chip.red": "Red reports",
+  "chip.all": "Show all",
+  "calNotReady": "The calendar is not ready yet.",
+  "calNext": "Next month displayed.",
+  "calPrev": "Previous month displayed.",
+  "calToday": "Back to the current month.",
+  "thanks": "You're welcome! I'm here if you need me.",
+  "thanksShort": "You're welcome!",
+  "suggestHead": "I don't have an exact answer, but these topics may help:",
+  "fallback": "I didn't quite get that. <em>Try other words</em> (e.g. \"upload a report\", \"badge colours\", \"password\") or choose:",
+  "noTourRole": "This tour is not available for your profile <strong>{{role}}</strong>.",
+  "noTourSteps": "Nothing to show here for your profile.",
+  "whichTour": "Which tour would you like?",
+  "tourDone": "Tour <strong>%title%</strong> finished. Want to explore something else?",
+  "demoNA": "Demo unavailable.",
+  "demoDenied": "This demo is not available for your profile <strong>{{role}}</strong>.",
+  "unknownAction": "Unknown action.",
+  "rsHead": "Your profile: <strong>{{role}}</strong>.<br>What you can do:",
+  "rsUpload": "Upload reports",
+  "rsCanevas": "Download the official templates",
+  "rsAgendaInt": "View the upload history <strong>bank by bank</strong>",
+  "rsAgendaUp": "Track your submissions in the upload history",
+  "rsValidate": "Change a report status (validate / reject) and save",
+  "rsAdmin": "Administer the reference data and supervise the platform",
+  "rsBp": "Manage balance-of-payments transactions",
+  "rsCommon": "Write messages (BA mailbox) and change theme",
+  "rsRights": "To change your rights: <a href=\"mailto:{{email}}\">{{email}}</a>",
+  "dm.upTitle": "Upload a file",
+  "dm.upTag": "The steps of a submission, one by one.",
+  "dm.upPage": "File upload",
+  "dm.agTitle": "Browse the upload history",
+  "dm.agTag": "Bank, search, badges and download.",
+  "dm.agPage": "Reports upload history",
+  "dm.sec1": "Banking supervision",
+  "dm.sec2": "Monthly frequency",
+  "dm.sec3": "Quarterly frequency",
+  "dm.sec4": "Balance of payments",
+  "dm.reports": "%n% reports",
+  "dm.search": "Search among 24 reports — by name or code…",
+  "dm.dlgTitle": "Report upload",
+  "dm.status": "Status",
+  "dm.def": "Final",
+  "dm.dropTitle": "Drop your file here",
+  "dm.dropSub": "or \"Choose\"",
+  "dm.choose": "Choose",
+  "dm.send": "Upload",
+  "dm.cancel": "Cancel",
+  "dm.received": "File received · notification e-mail sent",
+  "dm.agSearch": "File code or name…",
+  "dm.mJan": "Jan",
+  "dm.mFeb": "Feb",
+  "dm.blue": "Blue report",
+  "dm.green": "Green report",
+  "dm.red": "Red report",
+  "dm.download": "Download",
+  "dm.unavailable": "Unavailable",
+  "dm.up1": "Pick the <b>sector</b>: each card is a sector (e.g. Banking supervision, Supervision – monthly frequency…) with its number of reports.",
+  "dm.up2": "The <b>active sector's reports</b> appear right under the cards. Click the report to submit, or use the <b>search</b> by name or code.",
+  "dm.up3": "The <b>upload window</b> opens: check the report and, if asked, the status.",
+  "dm.up4": "<b>Drop your file</b> in the dotted area, or click \"Choose\".",
+  "dm.up5": "Click <b>Upload</b>: processing is <b>asynchronous</b> and the progress is shown.",
+  "dm.up6": "Your file is <b>received</b> and a <b>notification e-mail</b> is sent. Depending on the report, a <b>PDF</b> may be generated (success receipt, rejection PDF, or XML-to-PDF conversion); other reports have none. A PDF can be downloaded from the <b>Upload history</b> (History menu).",
+  "dm.ag1": "<b>Click the bank card</b>: internal roles always pick a bank first.",
+  "dm.ag2": "The bar unlocks: search a <b>code</b> or <b>name</b>, pick the <b>year</b> and <b>month</b>.",
+  "dm.ag2b": "Search a <b>code</b> or <b>name</b>, pick the <b>year</b> and <b>month</b>.",
+  "dm.ag3": "Reports appear as <b style=\"color:#7fb0ff\">blue</b>, <b style=\"color:#6fe0a0\">green</b> or <b style=\"color:#ff8d8d\">red</b> badges.",
+  "dm.ag4": "<b>Click a badge</b>: the detail sheet opens.",
+  "dm.ag5": "<b>Blue / green</b>: download available. <b>Red</b>: download unavailable.",
+  "dm.secT": "Supervision",
+  "dm.sectorHead": "Sector reports",
+  "dm.freq": "Quarterly",
+  "dm.rep1": "Balances with correspondents",
+  "dm.rep2": "Foreign exchange allowance",
+  "dm.rep3": "Postal current accounts balances",
+  "miniHint": "<span class=\"cp-note\">Collapsed menu: hover the icon to reveal the sub-menu.</span>",
+  "readonlyNote": "<span class=\"cp-note\">The status dot is <strong>informative</strong> for your role: only the <strong>validator</strong> can change the status (clicking it does nothing).</span>",
+  "dm.hTitle": "Browse uploaded files",
+  "dm.hTag": "Bank, search, badges and download.",
+  "dm.hTagV": "From picking the bank to validation.",
+  "dm.hPage": "History › Uploaded files",
+  "dm.optional": "optional",
+  "dm.assoc": "Associated file",
+  "dm.state": "Status",
+  "dm.descPh": "Description…",
+  "dm.motif": "Reason: format does not match the template",
+  "dm.save": "Save",
+  "dm.notif": "Notification sent: BA + the bank's users",
+  "dm.h1": "<b>Pick the bank</b> (required): click its card, its latest submissions appear.",
+  "dm.h2": "To go faster (<b>optional</b>): search by <b>code</b> or <b>name</b>, or choose the <b>year</b> and <b>month</b>.",
+  "dm.h3": "Reports appear as <b style=\"color:#7fb0ff\">blue</b>, <b style=\"color:#6fe0a0\">green</b> or <b style=\"color:#ff8d8d\">red</b> badges.",
+  "dm.h4": "<b>Click the badge</b> of the report: a dialog shows its details.",
+  "dm.h4ro": " The status dot is informative for your role: only the validator can change it.",
+  "dm.h5": "<b>Download</b>: possible for blue and green, <b>never for red</b> (nobody). <b>Associated files</b> can be downloaded too.",
+  "dm.h6": "<b>Click the colour dot</b> in the dialog to change the status: blue → green (processed) → red (rejected) → blue.",
+  "dm.h7": "<b>Rejection</b>: enter the <b>reason</b> in the description. If you put an already rejected report back to blue or green, <b>delete or edit</b> the description.",
+  "dm.h8": "Click <b>Save</b>: the calendar updates and a <b>notification</b> goes out internally (BA) and to the users of the bank that uploaded the report.",
+  "bankReq": ": only picking the bank is required.",
+  "ownBank": " You belong to a bank: <strong>you directly see your own uploads</strong>, with no bank card to pick.",
+  "dm.fdState": "Status",
+  "dm.fdName": "File name",
+  "dm.fdCode": "Code",
+  "dm.fdDate": "Upload date",
+  "dm.fdDesc": "Description",
+  "dm.fdDl": "Download",
+  "dm.fdRel": "Associated files",
+  "dm.fdMore": "Other information depending on the report…",
+  "dm.fdOk": "Uploaded successfully",
+  "dm.fdRules": "Download rule"
+ },
+ "tours": {
+  "welcome": {
+   "_t": "Welcome",
+   "brand": [
+    "Bank of Algeria Portal",
+    "Welcome! This portal handles the <strong>regulatory reports</strong> exchanged with the Bank of Algeria. I am your assistant: I guide you and can <strong>act for you</strong>."
+   ],
+   "sidebar": [
+    "Navigation menu",
+    "The side menu adapts to your <strong>{{role}}</strong> profile: you only see what you are allowed to use. I will open its sections one by one."
+   ],
+   "filesGroup": [
+    "File operations",
+    "This section groups the <strong>upload</strong> and <strong>download</strong> of regulatory files.{{miniHint}}"
+   ],
+   "upLink": [
+    "Upload",
+    "To <strong>submit your reports</strong>: pick a sector, then the report, then your file."
+   ],
+   "downLink": [
+    "Download",
+    "To get the official <strong>blank templates</strong> to fill in before uploading."
+   ],
+   "agendaGroup": [
+    "History",
+    "This section gives access to <strong>Uploaded files</strong>: the history of every report already submitted.{{miniHint}}"
+   ],
+   "agendaLink": [
+    "Uploaded files",
+    "A <strong>calendar</strong> where each report is a <span class=\"cp-dot-b\">blue</span>, <span class=\"cp-dot-g\">green</span> or <span class=\"cp-dot-r\">red</span> badge. Click a badge to see details and download (except red ones)."
+   ],
+   "adminGroup": [
+    "Reference data (administration)",
+    "Organisations, users, files, sectors, directorates, shipments, <strong>Pool Metrics</strong> and technical settings."
+   ],
+   "mail": [
+    "BA mailbox",
+    "The envelope opens the portal <strong>mailbox</strong> to write a message."
+   ],
+   "chat": [
+    "Chat",
+    "Chat live with the other connected users."
+   ],
+   "theme": [
+    "Themes",
+    "Change the portal look (including <strong>Navy &amp; Gold</strong> and <strong>Gold &amp; Navy</strong>). Your choice is remembered."
+   ],
+   "profile": [
+    "Your profile",
+    "Your name opens the personal menu: <strong>Change password</strong> and <strong>Log out</strong>."
+   ],
+   "logout": [
+    "Log out",
+    "This button closes your session safely. Remember to log out before leaving your desk."
+   ]
+  },
+  "upload": {
+   "_t": "Upload a file",
+   "hero": [
+    "Upload area",
+    "Three moves: <strong>① Select a sector</strong> → <strong>② Click a report</strong> → <strong>③ Upload your file</strong>."
+   ],
+   "search": [
+    "Quick search",
+    "Search <strong>all reports</strong> by <strong>name</strong> or <strong>code</strong>: handy when you no longer remember the sector. Shortcut: <kbd>/</kbd> key."
+   ],
+   "sectors": [
+    "Step 1 — The sector",
+    "Each <strong>card</strong> is a sector (e.g. <em>Banking supervision</em>, <em>Supervision – monthly frequency</em>…) with its <strong>number of reports</strong>. Click the one that concerns you."
+   ],
+   "reportsHead": [
+    "Sector reports",
+    "Right under the cards: the <strong>active sector</strong>'s reports. The \"Search a report…\" box filters <strong>within this sector</strong>."
+   ],
+   "list": [
+    "Step 2 — Click the report",
+    "Each card shows the file <strong>type</strong> (XLSX…), the <strong>name</strong> and the <strong>frequency</strong> (e.g. QUARTERLY). <strong>Click the exact report</strong>.<br><span class=\"cp-note\">On click, the upload window opens and your computer's <strong>file picker</strong> may open by itself: this is normal.</span>"
+   ],
+   "dialog": [
+    "Step 3 — The upload window",
+    "This is the <strong>\"Report upload\"</strong> window. The tour opens it without touching your files."
+   ],
+   "selected": [
+    "Selected report",
+    "Check the <strong>selected report</strong> and the <strong>file code</strong> that will be saved."
+   ],
+   "defprov": [
+    "Final or provisional",
+    "For some reports, choose whether the submission is <strong>final</strong> or <strong>provisional</strong>. Provisional is tolerated <strong>only once</strong> per reporting date."
+   ],
+   "file": [
+    "Step 4 — Choose the file",
+    "<strong>Drag and drop</strong> your file or click <em>Choose</em>. One file at a time; formats: <code>{{formats}}</code> (max <strong>{{maxMo}} MB</strong>)."
+   ],
+   "send": [
+    "Step 5 — Upload",
+    "Click <strong>Upload</strong>. Processing is <strong>asynchronous</strong>: progress is shown. For ALC, a window may ask you to <strong>confirm the matches</strong>."
+   ],
+   "result": [
+    "Step 6 — After upload",
+    "A <strong>reception notification e-mail</strong> is sent for every submission. Depending on the report, a <strong>PDF</strong> may also be offered here (success, rejection, or XML-to-PDF conversion); some reports have none. PDFs are found in the <strong>Upload history</strong>."
+   ],
+   "goFiles": [
+    "File operations",
+    "In the left menu, open <strong>File operations</strong>: its <strong>Upload</strong> sub-menu gives access to submission.{{miniHint}}"
+   ],
+   "goUpload": [
+    "Sub-menu \"Upload\"",
+    "Click <strong>Upload</strong>. The button below takes you there and the tour continues on the page."
+   ],
+   "goUploadMini": [
+    "Upload (collapsed menu)",
+    "Collapsed menu: <strong>hover</strong> the <strong>File operations</strong> icon to reveal <strong>Upload</strong>, then click. The button below takes you there."
+   ]
+  },
+  "download": {
+   "_t": "Download a template",
+   "goDown": [
+    "File operations",
+    "In the left menu, open <strong>File operations</strong>: its <strong>Download</strong> sub-menu gives access to the official <strong>blank templates</strong>.{{miniHint}}"
+   ],
+   "goDownLink": [
+    "Sub-menu \"Download\"",
+    "Click <strong>Download</strong>. The button below takes you there and the tour continues on the page."
+   ],
+   "goDownMini": [
+    "Download (collapsed menu)",
+    "Collapsed menu: <strong>hover</strong> the <strong>File operations</strong> icon to reveal <strong>Download</strong>, then click. The button below takes you there."
+   ],
+   "page": [
+    "The templates to download",
+    "Choose the <strong>template</strong> of your declaration and download it. Fill it in <strong>without changing its structure</strong>, then submit it from <strong>File operations → Upload</strong>."
+   ]
+  },
+  "validate": {
+   "_t": "Validate reports",
+   "find": [
+    "Find the report you want",
+    "Spot the <strong>report you want</strong> (code / name, year and month: optional). It can be <span class=\"cp-dot-b\">blue</span> (uploaded) <strong>but also</strong> <span class=\"cp-dot-r\">red</span> or <span class=\"cp-dot-g\">green</span>: a rejected report can be processed again, or go back to uploaded."
+   ],
+   "dialog": [
+    "Click the report badge",
+    "A <strong>dialog</strong> shows the <strong>report details</strong>."
+   ],
+   "state": [
+    "Change the status",
+    "In the dialog, <strong>click the colour dot</strong>: it cycles <span class=\"cp-dot-b\">blue</span> → <span class=\"cp-dot-g\">green (processed)</span> → <span class=\"cp-dot-r\">red (rejected)</span> → blue."
+   ],
+   "motif": [
+    "The description",
+    "<strong>Rejection</strong>: fill the description with the <strong>reason</strong>. For an already rejected report that you put back to <span class=\"cp-dot-b\">blue</span> (initial state) or <span class=\"cp-dot-g\">green</span> (processed): <strong>delete or edit</strong> the old description."
+   ],
+   "save": [
+    "Save and notify",
+    "Click <strong>Save</strong>: the calendar updates and a <strong>notification</strong> is sent internally (BA users) and to the <strong>bank users</strong> who uploaded this report."
+   ]
+  },
+  "admin": {
+   "_t": "Administration",
+   "group": [
+    "Reference data",
+    "Organisations, users, files, sectors, directorates, statistics, shipments, downloads, <strong>Pool Metrics</strong>, <strong>Param Tools</strong>."
+   ],
+   "pool": [
+    "Pool Metrics",
+    "Real-time monitoring of async executors (upload / mail). <strong>Check it first</strong> when things are slow."
+   ],
+   "params": [
+    "Param Tools",
+    "Technical settings of the platform."
+   ],
+   "history": [
+    "History",
+    "History of operations."
+   ],
+   "mail": [
+    "Mail",
+    "Send messages: general, per user, per organisation, per file."
+   ]
+  },
+  "profile": {
+   "_t": "Profile & password",
+   "menu": [
+    "Your personal menu",
+    "Click your name to open it."
+   ],
+   "change": [
+    "Change password",
+    "Choose a strong password (8 to 20 characters: lowercase, uppercase, digit, symbol)."
+   ],
+   "logout": [
+    "Log out",
+    "Closes your session securely."
+   ]
+  },
+  "theme": {
+   "_t": "Change theme",
+   "btn": [
+    "Theme selector",
+    "Click here to open the palette."
+   ],
+   "list": [
+    "Available themes",
+    "Taupe, Gold &amp; Navy, <strong>Navy &amp; Gold</strong>, Dark, Neon Glass… You can also tell me \"set the dark theme\"."
+   ]
+  },
+  "mail": {
+   "_t": "BA mailbox",
+   "icon": [
+    "The envelope",
+    "Click to <strong>write a message</strong> through the portal mailbox."
+   ]
+  },
+  "history": {
+   "_t": "Upload history",
+   "goHist": [
+    "History — the menu",
+    "In the left menu, open <strong>History</strong>: its <strong>Uploaded files</strong> sub-menu gives access to every report already uploaded (view and download).{{miniHint}}"
+   ],
+   "goHistLink": [
+    "Sub-menu \"Uploaded files\"",
+    "Click <strong>Uploaded files</strong>. The button below takes you there and the tour continues on the page."
+   ],
+   "goHistMini": [
+    "History (collapsed menu)",
+    "The menu is collapsed: the <strong>History</strong> icon is <strong>just below Home</strong>. <strong>Hover it</strong> to reveal the <strong>Uploaded files</strong> sub-menu, then click. The button below takes you there."
+   ],
+   "hero": [
+    "Upload history",
+    "Find <strong>every report already uploaded</strong>: its status, details and download.{{ownBank}}"
+   ],
+   "banks": [
+    "Step 1 — Pick the bank (required)",
+    "Your roles are <strong>internal to the BA</strong>: you view what banks uploaded. <strong>Picking the bank is required</strong>: click the card of the bank you want, its latest submissions appear."
+   ],
+   "banksSearch": [
+    "Find a bank",
+    "Many banks? Type its name in <strong>Search a bank…</strong> or scroll with the arrows."
+   ],
+   "bar": [
+    "Search aids (optional)",
+    "To find a report faster: search by <strong>code</strong> or <strong>name / label</strong>, or choose the <strong>year</strong> and <strong>month</strong>. <strong>These are only aids</strong>{{bankReq}}<span class=\"cp-note\" data-int=\"1\"> This bar unlocks after you click a bank card.</span>"
+   ],
+   "legend": [
+    "Legend & filters",
+    "<span class=\"cp-dot-b\">Blue</span> uploaded · <span class=\"cp-dot-g\">Green</span> processed · <span class=\"cp-dot-r\">Red</span> rejected. Click a colour to <strong>filter</strong>, <em>Show all</em> to reset."
+   ],
+   "calendar": [
+    "Calendar navigation",
+    "These buttons move through the <strong>months</strong> (previous / next / today). Uploaded reports then appear as <strong>badges</strong> in the calendar, just below."
+   ],
+   "event": [
+    "One badge = one report",
+    "Click a badge to open the report's <strong>detail dialog</strong>."
+   ],
+   "detail": [
+    "Detail & download",
+    "The dialog shows the <strong>status</strong> (colour dot), the file <strong>name</strong> and <strong>code</strong>, its upload date and a description; other information appears depending on the report. <strong>Download</strong> button: available for <span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> reports, <strong>never for red ones</strong> (nobody can download them). <strong>Associated files</strong>, if any, are listed below and <strong>can be downloaded too</strong>.{{readonlyNote}}"
+   ],
+   "noEvent": [
+    "No upload displayed",
+    "Nothing to show for this period: this is normal if nothing was uploaded (or if a colour filter is active). Change month with the arrows; reports will appear here as badges."
+   ]
+  },
+  "getReport": {
+   "_t": "Download an uploaded report",
+   "dl": [
+    "Download",
+    "In the dialog, click <strong>Download</strong>: possible for <span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> reports, impossible for <span class=\"cp-dot-r\">red</span> ones. <strong>Associated files</strong> can also be downloaded from this dialog."
+   ]
+  }
+ },
+ "greetings": {
+  "admin": "Hello <strong>{{user}}</strong>.<br>Welcome to the <strong>Bank of Algeria Portal</strong>. Profile: <strong>{{role}}</strong>.<br>I can open the reference data, <strong>Pool Metrics</strong>, or start a tour.",
+  "upload": "Hello <strong>{{user}}</strong>.<br>Welcome to the <strong>Bank of Algeria Portal</strong>. Profile: <strong>{{role}}</strong>.<br>You can <strong>submit your reports</strong> and follow their status in the <strong>upload history</strong>.",
+  "internal": "Hello <strong>{{user}}</strong>.<br>Welcome to the <strong>Bank of Algeria Portal</strong>. Profile: <strong>{{role}}</strong>.<br>You review reports submitted by banks: <strong>pick a bank</strong> in the upload history.",
+  "default": "Hello <strong>{{user}}</strong>.<br>Welcome to the <strong>Bank of Algeria Portal</strong>. Profile: <strong>{{role}}</strong>."
+ },
+ "pageHints": {
+  "fileuploadtabview": {
+   "default": "Pick a <strong>sector</strong>, then click a <strong>report</strong> to open the upload window. Tip: press <kbd>/</kbd> to search by code or name.",
+   "dialog": "Drop your file in the dotted area (or \"Choose\"), then click <strong>Upload</strong>."
+  },
+  "agenda4all": {
+   "internal": "First pick the <strong>bank</strong> (required): search, year and month (optional) unlock afterwards.",
+   "upload": "Find your submissions: search by <strong>code</strong> or <strong>name</strong>, then click a badge.",
+   "default": "Click a badge to see details and download (blue / green)."
+  },
+  "downloadfiles": {
+   "default": "Download the <strong>official templates</strong> here to fill in before uploading."
+  },
+  "default": "Tell me what you want to do: I can open a page, start a tour or answer your questions.",
+  "welcome": {
+   "upload": "Filter by report (optional), choose the <strong>year then the month</strong>, then click a <strong>coloured day</strong>: these are <strong>your uploads</strong>.",
+   "default": "The calendars on this page only show the uploads of the submitting bank (they stay on today's date for your role). To browse banks' reports: <strong>History › Uploaded files</strong>."
+  }
+ },
+ "cards": {
+  "upload": [
+   {
+    "i": "upload",
+    "t": "Upload a file",
+    "d": "See how to do it",
+    "do": "kb:file_upload"
+   },
+   {
+    "i": "clock",
+    "t": "My uploaded files",
+    "d": "History, PDF, download",
+    "do": "go:agenda"
+   },
+   {
+    "i": "play",
+    "t": "Watch the demo",
+    "d": "Step-by-step animation",
+    "do": "demo:auto"
+   },
+   {
+    "i": "landmark",
+    "t": "Guided tour",
+    "d": "Discover the portal",
+    "do": "tour:welcome"
+   }
+  ],
+  "internal": [
+   {
+    "i": "clock",
+    "t": "Uploaded files",
+    "d": "Pick a bank and browse",
+    "do": "go:agenda"
+   },
+   {
+    "i": "download",
+    "t": "Download a report",
+    "d": "Step by step from the history",
+    "do": "tour:getReport"
+   },
+   {
+    "i": "play",
+    "t": "Watch the demo",
+    "d": "Step-by-step animation",
+    "do": "demo:auto"
+   },
+   {
+    "i": "checkCircle",
+    "t": "Validate a report",
+    "d": "Change status and notify",
+    "do": "tour:validate",
+    "cap": "validate"
+   },
+   {
+    "i": "landmark",
+    "t": "Guided tour",
+    "d": "Discover the portal",
+    "do": "tour:welcome"
+   }
+  ],
+  "admin": [
+   {
+    "i": "sliders",
+    "t": "Reference data",
+    "d": "Organisations, users, sectors…",
+    "do": "tour:admin"
+   },
+   {
+    "i": "clock",
+    "t": "Pool Metrics",
+    "d": "Monitor the executors",
+    "do": "go:poolMetrics"
+   },
+   {
+    "i": "mail",
+    "t": "BA mailbox",
+    "d": "Write a message",
+    "do": "act:mail"
+   },
+   {
+    "i": "landmark",
+    "t": "Guided tour",
+    "d": "Discover the portal",
+    "do": "tour:welcome"
+   }
+  ],
+  "default": [
+   {
+    "i": "clock",
+    "t": "Uploaded files",
+    "d": "Browse and download",
+    "do": "go:agenda",
+    "cap": "agenda"
+   },
+   {
+    "i": "play",
+    "t": "Watch the demo",
+    "d": "Step-by-step animation",
+    "do": "demo:auto",
+    "cap": "agenda"
+   },
+   {
+    "i": "landmark",
+    "t": "Guided tour",
+    "d": "Discover the portal",
+    "do": "tour:welcome"
+   },
+   {
+    "i": "user",
+    "t": "My profile",
+    "d": "Password, theme",
+    "do": "act:profil"
+   }
+  ]
+ },
+ "synonyms": {
+  "deposer": [
+   "upload",
+   "submit",
+   "deposit",
+   "send",
+   "load",
+   "transmit",
+   "submission"
+  ],
+  "telecharger": [
+   "download",
+   "get",
+   "retrieve",
+   "export",
+   "save"
+  ],
+  "rapport": [
+   "report",
+   "reports",
+   "declaration",
+   "statement"
+  ],
+  "fichier": [
+   "file",
+   "files",
+   "document",
+   "documents",
+   "workbook"
+  ],
+  "canevas": [
+   "template",
+   "templates",
+   "model",
+   "models",
+   "blank"
+  ],
+  "banque": [
+   "bank",
+   "banks",
+   "organisation",
+   "organization",
+   "institution"
+  ],
+  "agenda": [
+   "calendar",
+   "schedule",
+   "planner",
+   "history",
+   "archive"
+  ],
+  "pastille": [
+   "badge",
+   "badges",
+   "dot",
+   "dots",
+   "pill",
+   "event"
+  ],
+  "couleur": [
+   "colour",
+   "color",
+   "colors",
+   "colours",
+   "legend"
+  ],
+  "rouge": [
+   "red",
+   "rejected",
+   "rejection",
+   "refused"
+  ],
+  "vert": [
+   "green",
+   "processed",
+   "accepted"
+  ],
+  "bleu": [
+   "blue"
+  ],
+  "valider": [
+   "validate",
+   "validation",
+   "approve",
+   "approval",
+   "process"
+  ],
+  "password": [
+   "pwd",
+   "secret"
+  ],
+  "profil": [
+   "profile",
+   "account",
+   "avatar"
+  ],
+  "deconnexion": [
+   "logout",
+   "signout",
+   "quit",
+   "exit",
+   "leave"
+  ],
+  "theme": [
+   "skin",
+   "appearance",
+   "palette",
+   "look"
+  ],
+  "aide": [
+   "help",
+   "assist",
+   "assistance",
+   "support",
+   "sos"
+  ],
+  "erreur": [
+   "error",
+   "bug",
+   "problem",
+   "issue",
+   "broken",
+   "failed",
+   "fail",
+   "crash"
+  ],
+  "recherche": [
+   "search",
+   "find",
+   "filter",
+   "locate",
+   "lookup"
+  ],
+  "code": [
+   "reference",
+   "ref",
+   "number",
+   "label"
+  ],
+  "annee": [
+   "year"
+  ],
+  "mois": [
+   "month"
+  ],
+  "secteur": [
+   "sector",
+   "category",
+   "tab",
+   "family"
+  ],
+  "messagerie": [
+   "mail",
+   "email",
+   "mailbox",
+   "message",
+   "messages",
+   "envelope"
+  ],
+  "chat": [
+   "discussion",
+   "conversation"
+  ],
+  "admin": [
+   "administrator",
+   "administration"
+  ],
+  "role": [
+   "right",
+   "rights",
+   "permission",
+   "permissions",
+   "access",
+   "privilege"
+  ],
+  "demo": [
+   "demonstration",
+   "video",
+   "tutorial",
+   "animation"
+  ],
+  "lent": [
+   "slow",
+   "lag",
+   "laggy"
+  ],
+  "associe": [
+   "associated",
+   "attachment",
+   "annex"
+  ],
+  "motif": [
+   "reason",
+   "cause",
+   "justification"
+  ],
+  "notification": [
+   "notifications",
+   "alert",
+   "alerts",
+   "notify",
+   "notified",
+   "warn"
+  ],
+  "reduit": [
+   "collapsed",
+   "collapse",
+   "mini",
+   "compact",
+   "small"
+  ],
+  "survol": [
+   "hover"
+  ],
+  "valideur": [
+   "validator",
+   "approver"
+  ],
+  "lecture": [
+   "read only",
+   "view only",
+   "consult",
+   "consultation"
+  ]
+ },
+ "phrases": {
+  "forgot password": "password",
+  "reset password": "password",
+  "log out": "logout",
+  "sign out": "logout",
+  "not working": "erreur",
+  "doesn t work": "erreur",
+  "does not work": "erreur",
+  "dark mode": "theme",
+  "night mode": "theme",
+  "need help": "aide",
+  "help me": "aide",
+  "blank page": "erreur",
+  "reporting date": "arrete",
+  "associated files": "associe",
+  "associated file": "associe",
+  "balance of payments": "balance paiement",
+  "payments balance": "balance paiement"
+ },
+ "stopwords": [
+  "how",
+  "do",
+  "does",
+  "i",
+  "you",
+  "we",
+  "it",
+  "is",
+  "are",
+  "am",
+  "a",
+  "an",
+  "the",
+  "to",
+  "of",
+  "in",
+  "on",
+  "at",
+  "for",
+  "and",
+  "or",
+  "my",
+  "me",
+  "can",
+  "could",
+  "would",
+  "please",
+  "want",
+  "need",
+  "what",
+  "why",
+  "where",
+  "when",
+  "which",
+  "this",
+  "that",
+  "with",
+  "by",
+  "be",
+  "there"
+ ],
+ "contextChips": {
+  "upload": [
+   "How do I upload?",
+   "Search a report",
+   "List a sector's reports",
+   "Start the demo",
+   "Upload tour"
+  ],
+  "agenda:internal": [
+   "Pick a bank",
+   "What the colours mean",
+   "Start the demo",
+   "Upload history tour",
+   {
+    "t": "How do I validate?",
+    "cap": "validate"
+   },
+   {
+    "t": "Why can't I validate?",
+    "cap": "!validate"
+   }
+  ],
+  "agenda:upload": [
+   "Search a file",
+   "What the colours mean",
+   "Download a report (step by step)",
+   "Start the demo",
+   "Upload history tour"
+  ],
+  "download": [
+   "Go to the Upload page",
+   "Go to the upload history",
+   "Help"
+  ],
+  "default:upload": [
+   "Upload a file",
+   "Start the demo",
+   "See my submissions",
+   "Where are the uploaded files?",
+   "Help"
+  ],
+  "default:internal": [
+   "See a bank's reports",
+   "Where are the uploaded files?",
+   "What the colours mean",
+   "Help"
+  ],
+  "default:admin": [
+   "Administration",
+   "Pool Metrics",
+   "Admin tour",
+   "Help"
+  ],
+  "default:default": [
+   "See my submissions",
+   "Edit my profile",
+   "Help"
+  ],
+  "default": [
+   "Edit my profile",
+   "Help"
+  ],
+  "welcome": [
+   {
+    "t": "Understand the legend",
+    "cap": "upload"
+   },
+   "Go to the upload history",
+   "Where are the uploaded files?",
+   "Tour: Welcome",
+   "Help"
+  ]
+ },
+ "defaultChips": [
+  {
+   "t": "Upload a file",
+   "cap": "upload"
+  },
+  {
+   "t": "Start the demo",
+   "cap": "upload"
+  },
+  {
+   "t": "See my submissions",
+   "cap": "agenda"
+  },
+  {
+   "t": "Validate submissions",
+   "cap": "validate"
+  },
+  {
+   "t": "Administration",
+   "cap": "admin"
+  },
+  "Edit my profile",
+  "Help"
+ ],
+ "chipActions": {
+  "How do I upload?": "kb:file_upload",
+  "Upload a file": "kb:file_upload",
+  "Search a report": "act:uploadSearch",
+  "Search a file": "act:search",
+  "Pick a bank": "act:agendaBank",
+  "See a bank's reports": "go:agenda",
+  "What the colours mean": "kb:agenda_tracking",
+  "Download a report": "kb:agenda_download_rules",
+  "See my submissions": "go:agenda",
+  "Get a PDF": "kb:pdf_retrieve",
+  "Récupérer un PDF rejeté": "kb:pdf_retrieve",
+  "Download a blank template": "go:download",
+  "See downloadable templates": "go:download",
+  "Télécharger le modèle": "kb:canevas_guide",
+  "Upload tour": "tour:upload",
+  "Upload history tour": "tour:history",
+  "Validation tour": "tour:validate",
+  "Admin tour": "tour:admin",
+  "Profile tour": "tour:profile",
+  "Theme tour": "tour:theme",
+  "Download tour": "tour:download",
+  "Tour: Welcome": "tour:welcome",
+  "Tour: BA mailbox": "tour:mail",
+  "Open the theme selector": "act:theme",
+  "Aller à Pool Metrics": "go:poolMetrics",
+  "Pool Metrics": "go:poolMetrics",
+  "Administration": "kb:admin_tech",
+  "Validate submissions": "kb:file_validation",
+  "Filtrer par banque": "kb:agenda_internal_flow",
+  "Comment redéposer ?": "kb:validation_status",
+  "Comment choisir le bon rapport ?": "kb:report_choice",
+  "Contact the admin": "kb:contact_admin",
+  "OK, thanks!": "say:Avec plaisir !",
+  "Help": "kb:help_general",
+  "Write a message": "act:mail",
+  "Open the chat": "act:chat",
+  "My rights": "kb:roles_permissions",
+  "Pick a year": "act:agendaYear",
+  "Log me out": "act:logout",
+  "Another tour": "tours",
+  "Go to the upload history": "go:agenda",
+  "How do I validate?": "kb:file_validation",
+  "Where are the uploaded files?": "kb:history_where",
+  "Download a report (step by step)": "tour:getReport",
+  "Understand the legend": "kb:home_legend",
+  "Demo: upload history": "demo:history",
+  "Demo: upload": "demo:upload",
+  "Why can't I validate?": "kb:internal_readonly",
+  "Collapsed menu: where do I click?": "kb:sidebar_mini",
+  "Who gets notified?": "kb:validation_notif",
+  "Close": "close",
+  "List a sector's reports": "act:uploadList",
+  "I don't remember the reports": "kb:upload_forgot_reports",
+  "Green reports": "act:agendaFilter:vert"
+ },
+ "intents": [
+  {
+   "id": "go_upload",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(upload|submit|deposit|upload page)\\b"
+   ]
+  },
+  {
+   "id": "go_agenda",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(agenda|calendar|schedule|my uploads|my submissions|history|uploaded files)\\b"
+   ]
+  },
+  {
+   "id": "go_download",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(templates?|downloads?|download page)\\b"
+   ]
+  },
+  {
+   "id": "go_avis",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(feedback|suggestions?|opinions?)\\b"
+   ]
+  },
+  {
+   "id": "go_bp",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(transactions?)\\b"
+   ]
+  },
+  {
+   "id": "go_home",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(home|dashboard)\\b"
+   ]
+  },
+  {
+   "id": "go_poolMetrics",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(pool( metrics)?|metrics)\\b"
+   ]
+  },
+  {
+   "id": "go_listUsers",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(users( list)?)\\b"
+   ]
+  },
+  {
+   "id": "go_activeUsers",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(active users)\\b"
+   ]
+  },
+  {
+   "id": "go_listOrganisme",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(organi[sz]ations?|banks list)\\b"
+   ]
+  },
+  {
+   "id": "go_historique",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(go|open|show|take|bring|navigate|display|access|launch|view)\\b.{0,32}\\b(admin history|operations history)\\b"
+   ]
+  },
+  {
+   "id": "tour_getReport",
+   "kx": [
+    "(tour|guide).{0,25}download.{0,12}report"
+   ]
+  },
+  {
+   "id": "tour_upload",
+   "kx": [
+    "(tour|guide|walkthrough).{0,20}(upload|deposit|submit)"
+   ]
+  },
+  {
+   "id": "tour_agenda",
+   "kx": [
+    "(tour|guide).{0,20}(agenda|calendar|history|uploaded files)"
+   ]
+  },
+  {
+   "id": "demo_history",
+   "kx": [
+    "demo.{0,25}(history|uploaded files|consultation)"
+   ]
+  },
+  {
+   "id": "tour_validate",
+   "kx": [
+    "(tour|guide).{0,20}valid"
+   ]
+  },
+  {
+   "id": "tour_admin",
+   "kx": [
+    "(tour|guide).{0,20}admin"
+   ]
+  },
+  {
+   "id": "tour_profile",
+   "kx": [
+    "(tour|guide).{0,20}(profile|password)"
+   ]
+  },
+  {
+   "id": "tour_theme",
+   "kx": [
+    "(tour|guide).{0,20}theme"
+   ]
+  },
+  {
+   "id": "tour_download",
+   "kx": [
+    "(tour|guide).{0,20}(download|template)"
+   ]
+  },
+  {
+   "id": "tour_welcome",
+   "kx": [
+    "(tour|guide).{0,20}(welcome|general|complete|full)"
+   ]
+  },
+  {
+   "id": "tour_mail",
+   "kx": [
+    "(tour|guide).{0,20}(mail|mailbox)"
+   ]
+  },
+  {
+   "id": "tours",
+   "kx": [
+    "^(tours?|guided tours?|walkthrough|all tours)$",
+    "(another|other|choose) tour"
+   ]
+  },
+  {
+   "id": "demo",
+   "kx": [
+    "(start|launch|play|show|run|watch|see).{0,25}(demo|demonstration|video|tutorial|animation)",
+    "^(the )?demo$"
+   ]
+  },
+  {
+   "id": "open_profile",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|show|access|go)\\b.{0,25}\\b(profile|account|personal menu)"
+   ]
+  },
+  {
+   "id": "theme_set",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(set|put|change|switch|apply|activate|use|choose)\\b.{0,25}\\b(theme|skin|mode)\\b",
+    "\\b(dark|navy|gold|taupe|neon|glass|sage|violet|ruby) theme\\b",
+    "^(dark mode|night mode)$"
+   ]
+  },
+  {
+   "id": "theme_open",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|show)\\b.{0,20}\\b(theme|themes|palette)"
+   ]
+  },
+  {
+   "id": "open_mail",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|write|send|compose|new|start)\\b.{0,25}\\b(mail|email|message|mailbox)"
+   ]
+  },
+  {
+   "id": "open_chat",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|start|launch|access)\\b.{0,20}\\bchat"
+   ]
+  },
+  {
+   "id": "logout",
+   "kx": [
+    "^(log me out|logout|log out|sign out|sign me out|leave the portal|end my session|close my session)$"
+   ]
+  },
+  {
+   "id": "password",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|go|access|show|change|edit|modify)\\b.{0,25}\\bpassword"
+   ]
+  },
+  {
+   "id": "scroll_top",
+   "kx": [
+    "(scroll to top|back to top|go to the top|top of (the )?page)"
+   ]
+  },
+  {
+   "id": "search",
+   "kx": [
+    "^(?!.*\\b(how|why|what|uploaded|history|menu)\\b).*\\b(search|find|look for|locate|filter)\\b.{0,40}\\b(report|file|declaration|alc|alu|monthly|balance|code)",
+    "^(?!.*(uploaded|history|menu)).*\\bwhere (is|can i find)\\b.{0,30}\\b(report|file|declaration)"
+   ]
+  },
+  {
+   "id": "upload_sector",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|show|select|choose|go|switch)\\b.{0,20}\\b(sector|tab|category)\\b"
+   ]
+  },
+  {
+   "id": "report_open",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|select|choose|take|show|find|highlight)\\b.{0,25}\\breport\\b.{3,}"
+   ]
+  },
+  {
+   "id": "agenda_bank",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(open|select|choose|show|go|view|click)\\b.{0,25}\\b(bank|organi[sz]ation)\\b"
+   ]
+  },
+  {
+   "id": "agenda_year",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\byear\\b.{0,12}\\b(19|20)\\d\\d\\b",
+    "^(?!.*\\b(how|why|what)\\b).*\\b(show|go|switch|set|choose|display)\\b.{0,20}\\b(19|20)\\d\\d\\b"
+   ]
+  },
+  {
+   "id": "agenda_month",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(show|go|switch|set|choose|open|display)\\b.{0,20}\\b(january|february|march|april|may|june|july|august|september|october|november|december)\\b"
+   ]
+  },
+  {
+   "id": "agenda_filter",
+   "kx": [
+    "^(?!.*\\b(how|why|what)\\b).*\\b(show|display|filter|only|just)\\b.{0,25}\\b(red|green|blue|rejected|processed)\\b",
+    "(show all|reset (the )?filters?|clear (the )?filters?)"
+   ]
+  },
+  {
+   "id": "agenda_nav",
+   "kx": [
+    "\\b(next|previous|prev)\\b.{0,8}\\bmonth",
+    "\\bmonth\\b.{0,6}\\b(next|previous)",
+    "(today|current month)"
+   ]
+  },
+  {
+   "id": "upload_list",
+   "kx": [
+    "(list|enumerate|show|what are|which|give).{0,30}reports?.{0,30}sector",
+    "reports? (of|in) (the )?sector",
+    "what does (the )?sector contain"
+   ]
+  }
+ ],
+ "kb": [
+  {
+   "id": "profile_password",
+   "t": "Profile & password",
+   "kw": [
+    "password",
+    "forgot password",
+    "change password",
+    "reset password",
+    "profile",
+    "account",
+    "my account",
+    "avatar",
+    "username"
+   ],
+   "r": "To manage your profile or change your password:<ol class=\"cp-steps\"><li>Click your <strong>name</strong> at the top right: the personal menu opens.</li><li>Click <strong>Change password</strong>.</li><li>Pick a password of <strong>8 to 20 characters</strong> with lowercase, uppercase, a digit and a symbol (<code>@ # $ %</code>).</li></ol>Password <strong>forgotten</strong> or account locked? Write to <a href=\"mailto:{{email}}\">{{email}}</a>.",
+   "c": [
+    "Open my profile",
+    "Change password",
+    "Profile tour",
+    "Contact the admin"
+   ]
+  },
+  {
+   "id": "login_security",
+   "t": "Security & session",
+   "kw": [
+    "session expired",
+    "timeout",
+    "inactivity",
+    "security",
+    "locked account",
+    "cannot log in",
+    "login failed",
+    "authentication",
+    "wrong credentials"
+   ],
+   "r": "Session security:<ul class=\"cp-list\"><li>The portal <strong>closes your session after inactivity</strong> (a timer warns you: click or move to extend it).</li><li>Password: <strong>8 to 20 characters</strong>, with lowercase, uppercase, digit and symbol.</li><li>Locked account / forgotten password → <a href=\"mailto:{{email}}\">{{email}}</a>.</li><li>Always log out before leaving your desk.</li></ul>",
+   "c": [
+    "Change password",
+    "Contact the admin"
+   ]
+  },
+  {
+   "id": "logout_security",
+   "t": "Log out",
+   "kw": [
+    "logout",
+    "log out",
+    "sign out",
+    "quit",
+    "leave",
+    "end session",
+    "exit"
+   ],
+   "r": "To log out safely:<ul class=\"cp-list\"><li>the <strong>red \"Log out\" button</strong> at the bottom of the side menu;</li><li>or the <strong>Log out</strong> button in the menu that opens when you click your name (top right).</li></ul>I can do it for you: say \"<em>log me out</em>\".",
+   "c": [
+    {
+     "t": "Log me out",
+     "do": "act:logout"
+    },
+    "Open my profile"
+   ]
+  },
+  {
+   "id": "contact_admin",
+   "t": "Contact the administrator",
+   "kw": [
+    "contact",
+    "contact admin",
+    "administrator",
+    "reach",
+    "email admin",
+    "phone",
+    "support",
+    "assistance"
+   ],
+   "r": "Contact the portal administrator: <a href=\"mailto:{{email}}\">{{email}}</a>.<br>Mention your <strong>name</strong>, your <strong>organisation</strong>, the <strong>page</strong> concerned and, if possible, a <strong>screenshot</strong>.",
+   "c": [
+    "Write a message",
+    "OK, thanks!"
+   ]
+  },
+  {
+   "id": "general_error",
+   "t": "Error or blocked",
+   "kw": [
+    "error",
+    "bug",
+    "problem",
+    "issue",
+    "not working",
+    "broken",
+    "blank page",
+    "slow",
+    "freezes",
+    "stuck",
+    "failed"
+   ],
+   "r": "If something goes wrong:<ol class=\"cp-steps\"><li><strong>Refresh</strong> the page (F5).</li><li>Clear the browser <strong>cache</strong> (Ctrl + Shift + Del).</li><li>Try another <strong>browser</strong>.</li><li>Still failing? Send a screenshot to <a href=\"mailto:{{email}}\">{{email}}</a>.</li></ol>",
+   "c": [
+    "Contact the admin",
+    "OK, thanks!"
+   ]
+  },
+  {
+   "id": "file_upload",
+   "t": "How to upload a report",
+   "kw": [
+    "upload",
+    "submit report",
+    "upload file",
+    "how to upload",
+    "send file",
+    "new submission",
+    "deposit",
+    "submit file"
+   ],
+   "r": "To <strong>upload</strong> a filled regulatory report (formats <code>{{formats}}</code>, max <strong>{{maxMo}} MB</strong>):<ol class=\"cp-steps\"><li>Menu <strong>File operations → Upload</strong>.</li><li><strong>Sector</strong>: click the sector card (e.g. External sector, Banking supervision, Banking supervision – monthly…).</li><li><strong>Report</strong>: click the exact report row (or type its name or code in the quick search).</li><li>In the window that opens: <strong>drop the file</strong> or \"Choose\", then <strong>Upload</strong>.</li><li>Processing is <strong>asynchronous</strong>; a <strong>reception notification e-mail</strong> is sent. Depending on the report, a <strong>PDF</strong> may be offered (see \"PDF after upload\").</li></ol>",
+   "c": [
+    "Start the demo",
+    "Go to the Upload page",
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "upload_flow",
+   "t": "Sector → report (steps 1 and 2)",
+   "kw": [
+    "sector",
+    "choose sector",
+    "tab",
+    "category",
+    "which sector",
+    "sector card",
+    "report list",
+    "click report",
+    "select report"
+   ],
+   "r": "On the <strong>Upload</strong> page:<ol class=\"cp-steps\"><li><strong>Pick the sector</strong>: each card shows its name and <strong>number of reports</strong> (e.g. External sector, Banking supervision…).</li><li>The active sector's reports are listed below (file <strong>type</strong>, <strong>name</strong>, <strong>schedule</strong> badge). A filter narrows the list.</li><li><strong>Click the report</strong>: the upload window opens.</li></ol>Tip: the <strong>quick search</strong> (<kbd>/</kbd> key) finds a report by code or name without knowing its sector.",
+   "c": [
+    "Search a report",
+    "Start the demo",
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "upload_search",
+   "t": "Quick report search",
+   "kw": [
+    "quick search",
+    "search report",
+    "find report",
+    "report code",
+    "report name",
+    "shortcut",
+    "slash key",
+    "search bar"
+   ],
+   "r": "The <strong>quick search</strong> (top of the Upload page) finds a report by <strong>name</strong>, <strong>code</strong>, <strong>sector</strong> or <strong>schedule</strong>.<br>Press <kbd>/</kbd> to put the cursor in it, type a few letters, then click the result: you are taken to the right sector.<br>I can run it for you: \"<em>search the ALC report</em>\".",
+   "c": [
+    {
+     "t": "Search a report",
+     "do": "act:uploadSearch"
+    },
+    "Start the demo"
+   ]
+  },
+  {
+   "id": "upload_dialog",
+   "t": "The upload window",
+   "kw": [
+    "upload window",
+    "dialog",
+    "popup",
+    "selected report",
+    "file code",
+    "generated name",
+    "window opened"
+   ],
+   "r": "The <strong>\"Report upload\"</strong> window contains:<ul class=\"cp-list\"><li>the <strong>selected report</strong> and the <strong>code</strong> of the file that will be saved;</li><li>for some reports, the <strong>Final / Provisional</strong> choice;</li><li>the <strong>drag-and-drop</strong> area with <em>Choose</em>, <em>Upload</em> and <em>Cancel</em>;</li><li>for ALC, a <strong>progress bar</strong> and the processing status.</li></ul>",
+   "c": [
+    "Start the demo",
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "upload_picker_auto",
+   "t": "The file picker opens by itself",
+   "kw": [
+    "file picker opens",
+    "explorer opens",
+    "windows dialog opens",
+    "browse opens automatically",
+    "why file window opens"
+   ],
+   "r": "This is <strong>normal</strong>: when you click a report, the upload window opens and your computer's <strong>file picker</strong> opens right away to save you a click. Choose your file, or close it and use <strong>drag and drop</strong>.",
+   "c": [
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "upload_def_prov",
+   "t": "Final or provisional",
+   "kw": [
+    "final",
+    "provisional",
+    "transitional",
+    "reporting date",
+    "report status"
+   ],
+   "r": "For some reports the window lets you mark the submission <strong>Final</strong> or <strong>Provisional</strong>. <strong>Provisional</strong> is accepted as a transitional measure and tolerated <strong>only once</strong> per <strong>reporting date</strong>. Click the Yes/No button to switch: the \"this report will be marked as…\" text updates.",
+   "c": [
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "upload_async",
+   "t": "Asynchronous processing & progress",
+   "kw": [
+    "asynchronous",
+    "progress",
+    "processing",
+    "pending",
+    "how long",
+    "progress bar",
+    "wait",
+    "slow upload"
+   ],
+   "r": "After <strong>Upload</strong>, the file is processed <strong>in the background</strong>: follow the progress (bar + status for ALC) without blocking the page. Wait until it finishes; the result appears by itself. A <strong>reception notification e-mail</strong> is sent for every submission, and a <strong>PDF</strong> may be offered depending on the report.",
+   "c": [
+    "Get a PDF",
+    "See my submissions"
+   ]
+  },
+  {
+   "id": "upload_connection_lost",
+   "t": "Connection interrupted",
+   "kw": [
+    "connection interrupted",
+    "vpn",
+    "network",
+    "disconnected",
+    "lost connection",
+    "nothing shows"
+   ],
+   "r": "If <strong>\"Connection interrupted\"</strong> appears: <strong>processing continues in the background</strong>. Wait, the result shows up by itself. If nothing appears after <strong>5 minutes</strong>, open the <strong>Upload history</strong>: your report is there if it was received (blue badge).",
+   "c": [
+    "Go to the upload history",
+    "Contact the admin"
+   ]
+  },
+  {
+   "id": "upload_alc_matching",
+   "t": "ALC: confirm the matches",
+   "kw": [
+    "matching",
+    "confirm matches",
+    "beneficiary",
+    "reconciliation",
+    "inconsistency",
+    "inconsistencies detected",
+    "continue",
+    "mismatch"
+   ],
+   "r": "For some <strong>ALC</strong> reports, the portal matches each <strong>beneficiary</strong> in the file with the database:<ul class=\"cp-list\"><li>The <strong>\"Confirm matches\"</strong> window lists the beneficiaries: check them then click <strong>Confirm</strong>.</li><li>The <strong>\"Inconsistencies detected\"</strong> window shows the gaps: read them, then <strong>Continue</strong> if you accept them, or fix the file and upload again.</li></ul>",
+   "c": [
+    "Upload tour",
+    "Start the demo"
+   ]
+  },
+  {
+   "id": "upload_pdf",
+   "t": "PDF after upload",
+   "kw": [
+    "pdf",
+    "success pdf",
+    "rejection pdf",
+    "xml to pdf",
+    "no pdf",
+    "generated pdf",
+    "alc pdf",
+    "irregularities pdf",
+    "upload history",
+    "history",
+    "download pdf"
+   ],
+   "r": "Every submission triggers a <strong>reception notification e-mail</strong>. For the PDF, it depends on the report:<ul class=\"cp-list\"><li>some produce a <strong>success PDF</strong> (submission accepted);</li><li>others a <strong>rejection PDF</strong> (submission rejected);</li><li>others a PDF from the <strong>XML-to-PDF transformation</strong>;</li><li>others <strong>no PDF</strong>: the file is simply uploaded.</li></ul>A generated PDF can be downloaded from the <strong>Upload history</strong> (History menu). For ALC: <em>ALC PDF</em> / <em>IRREGULARITIES PDF</em> buttons in the window.",
+   "c": [
+    "Get a PDF",
+    "Go to the upload history"
+   ],
+   "kx": [
+    "pdf.{0,25}(after|upload|submission|submit)"
+   ]
+  },
+  {
+   "id": "upload_not_allowed",
+   "t": "Why I cannot upload",
+   "kw": [
+    "why cannot upload",
+    "cannot upload",
+    "no right to upload",
+    "upload button missing",
+    "no drop zone",
+    "no access upload",
+    "upload menu missing"
+   ],
+   "r": "<strong>Uploading</strong> is reserved to <strong>Submitter</strong> profiles (UPLOAD role). Your profile: <strong>{{role}}</strong>.<br>Internal BA profiles (validator, business unit, consultation…) <strong>view</strong> what banks submitted from the <strong>Upload history</strong>. Missing a right? <a href=\"mailto:{{email}}\">{{email}}</a>.",
+   "c": [
+    "Go to the upload history",
+    "My rights"
+   ]
+  },
+  {
+   "id": "demo_upload",
+   "t": "Animated demo",
+   "kw": [
+    "demo",
+    "demonstration",
+    "video",
+    "tutorial",
+    "animation",
+    "show me",
+    "animated example"
+   ],
+   "r": "I am starting the <strong>animated demo</strong>: sector → report → upload window → send.",
+   "c": []
+  },
+  {
+   "id": "report_choice",
+   "t": "Which report to choose?",
+   "kw": [
+    "which report",
+    "right report",
+    "choose report",
+    "report difference",
+    "schedule",
+    "frequency",
+    "monthly",
+    "quarterly",
+    "annual",
+    "declaration type"
+   ],
+   "r": "The right report is the one for the <strong>declaration requested</strong> by the Bank of Algeria for the period:<ul class=\"cp-list\"><li>Each <strong>sector</strong> groups its reports.</li><li>The <strong>schedule</strong> badge on the row shows the expected frequency.</li><li>The <strong>name</strong> and <strong>code</strong> must match your template: type them in the quick search.</li></ul>Unsure? Compare with the downloaded <strong>official template</strong>.",
+   "c": [
+    "Search a report",
+    "Download a blank template",
+    "Start the demo"
+   ]
+  },
+  {
+   "id": "canevas_guide",
+   "t": "Templates (official models)",
+   "kw": [
+    "template",
+    "model",
+    "blank file",
+    "file structure",
+    "columns",
+    "official template",
+    "canvas"
+   ],
+   "r": "The <strong>template</strong> is the official model provided by the Bank of Algeria.<ol class=\"cp-steps\"><li>Download it: <strong>File operations → Download</strong>.</li><li>Fill it in at your bank, <strong>without changing its structure</strong> (column names, order, header rows).</li><li>Come back and <strong>upload</strong> it.</li></ol>A file whose structure differs is rejected at validation.",
+   "c": [
+    "Download a blank template",
+    "Go to the Upload page"
+   ]
+  },
+  {
+   "id": "file_download",
+   "t": "Download blank templates",
+   "kw": [
+    "download template",
+    "get template",
+    "templates gallery",
+    "blank form",
+    "model download"
+   ],
+   "r": "Before uploading, get the <strong>official models</strong>:<ol class=\"cp-steps\"><li>Menu <strong>File operations</strong>.</li><li>Sub-menu <strong>Download</strong>.</li><li>Pick the template of your declaration and download it.</li></ol>To download an <strong>already submitted report</strong>, use the <strong>Upload history</strong>.",
+   "c": [
+    "Download a blank template",
+    "Download tour"
+   ]
+  },
+  {
+   "id": "file_format",
+   "t": "Formats & size",
+   "kw": [
+    "file format",
+    "extension",
+    "xlsx",
+    "csv",
+    "excel",
+    "max size",
+    "file size",
+    "allowed type",
+    "type refused",
+    "file too big"
+   ],
+   "r": "Formats generally accepted: <code>{{formats}}</code>: maximum size <strong>{{maxMo}} MB</strong>, <strong>one file</strong> at a time. Allowed types depend on the report: the upload window refuses another type or an oversized file. The file must follow the <strong>official template exactly</strong>.",
+   "c": [
+    "Download a blank template",
+    "Go to the Upload page"
+   ]
+  },
+  {
+   "id": "alc_detail",
+   "t": "ALC reports",
+   "kw": [
+    "alc",
+    "allowance",
+    "foreign currency allowance",
+    "tourist allowance",
+    "nin",
+    "passport",
+    "border"
+   ],
+   "r": "<strong>ALC</strong> reports are foreign-currency allowance declarations entered <strong>per beneficiary</strong>. Specifics:<ul class=\"cp-list\"><li>a <strong>progress bar</strong> follows the processing;</li><li>the portal <strong>matches each beneficiary</strong> with the database: you may have to <strong>confirm the matches</strong>;</li><li>depending on the result, PDFs can be offered (declaration, irregularities).</li></ul>",
+   "c": [
+    "Start the demo",
+    "Go to the Upload page",
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "alu_info",
+   "t": "ALU reports",
+   "kw": [
+    "alu"
+   ],
+   "r": "The <strong>ALU</strong> report is submitted like the others: <strong>ALU</strong> sector → click the report → file → <strong>Upload</strong>. Check the result and the Upload history for a PDF if the report generates one.",
+   "c": [
+    "Start the demo",
+    "Go to the Upload page"
+   ]
+  },
+  {
+   "id": "balance_paiement",
+   "t": "Balance of payments",
+   "kw": [
+    "balance of payments",
+    "payments balance",
+    "bp",
+    "balance"
+   ],
+   "r": "<strong>Balance of payments</strong> reports are submitted from the sector of the same name on the Upload page: click the sector card, the report, then upload your file. If your profile manages <strong>balance-of-payments transactions</strong>, the dedicated menu is in the sidebar.",
+   "c": [
+    "Start the demo",
+    "Upload tour"
+   ]
+  },
+  {
+   "id": "agenda_tracking",
+   "t": "Badge colours & tracking",
+   "kw": [
+    "agenda",
+    "calendar",
+    "tracking",
+    "badge",
+    "badge colour",
+    "legend",
+    "blue",
+    "green",
+    "red",
+    "status",
+    "report status",
+    "my submissions",
+    "rejected report",
+    "processed report"
+   ],
+   "r": "In the <strong>Upload history</strong>, each report is a <strong>badge</strong> in the calendar:<ul class=\"cp-list\"><li><span class=\"cp-dot-b\">blue</span> — <strong>uploaded</strong> successfully;</li><li><span class=\"cp-dot-g\">green</span> — <strong>processed</strong> / validated;</li><li><span class=\"cp-dot-r\">red</span> — <strong>rejected</strong>.</li></ul>Click a badge to open the <strong>detail sheet</strong>. The coloured legend buttons (with counters) <strong>filter</strong> the displayed month.<br><span class=\"cp-note\">A <strong>red</strong> report cannot be downloaded; blue and green can.</span>",
+   "c": [
+    "Go to the upload history",
+    "Upload history tour",
+    "Start the demo"
+   ]
+  },
+  {
+   "id": "agenda_internal_flow",
+   "t": "History for internal roles (pick a bank)",
+   "kw": [
+    "pick bank",
+    "bank card",
+    "card",
+    "select bank",
+    "bank required",
+    "bank reports",
+    "view bank",
+    "internal role",
+    "latest submissions"
+   ],
+   "r": "<strong>BA-internal</strong> roles (validator, business unit, DGE/DGIG/BP/files consultation) do not upload: they <strong>view</strong> what banks submitted.<ol class=\"cp-steps\"><li><strong>Pick the bank</strong> — the only <strong>required</strong> step: click its card (\"Search a bank…\" box and arrows to browse).</li><li>That bank's <strong>latest submissions</strong> appear.</li><li><strong>Optional</strong>: search (code, name, label), <strong>year</strong> and <strong>month</strong> to go faster; they unlock after clicking the card.</li></ol>Say \"<em>open bank BEA</em>\" and I will click for you.",
+   "c": [
+    {
+     "t": "Pick a bank",
+     "do": "act:agendaBank"
+    },
+    "Start the demo",
+    "Upload history tour"
+   ]
+  },
+  {
+   "id": "agenda_upload_flow",
+   "t": "Submitter upload history (my reports)",
+   "kw": [
+    "my reports",
+    "my files",
+    "submitted files",
+    "find submission",
+    "search my file",
+    "already submitted",
+    "submitter agenda"
+   ],
+   "r": "Your Upload history shows <strong>your own submissions</strong>:<ol class=\"cp-steps\"><li>Search a file by <strong>code</strong> or <strong>name</strong>, or pick the <strong>year</strong> and <strong>month</strong>.</li><li>Reports appear as badges in the calendar.</li><li>Click a badge: detail sheet and <strong>Download</strong> (blue or green reports).</li></ol>",
+   "c": [
+    {
+     "t": "Search a file",
+     "do": "act:search"
+    },
+    "What the colours mean",
+    "Start the demo"
+   ]
+  },
+  {
+   "id": "agenda_search",
+   "t": "Search by code or name (optional)",
+   "kw": [
+    "file search",
+    "search code",
+    "search name",
+    "search label",
+    "previous result",
+    "next result",
+    "find file history",
+    "search bar"
+   ],
+   "r": "The <strong>\"File code or name…\"</strong> bar finds a report by <strong>code</strong>, <strong>name</strong> or <strong>label</strong>. The <strong>previous / next</strong> arrows move between results and the cross clears the search. <strong>It is optional</strong>: just an aid (internal roles: pick the <strong>bank</strong> first).<br>Try: \"<em>search BME</em>\".",
+   "c": [
+    {
+     "t": "Search a file",
+     "do": "act:search"
+    },
+    "Upload history tour"
+   ]
+  },
+  {
+   "id": "agenda_year_month",
+   "t": "Year and month (optional)",
+   "kw": [
+    "year",
+    "month",
+    "pick year",
+    "pick month",
+    "go to year",
+    "change month",
+    "previous month",
+    "next month",
+    "today",
+    "date",
+    "period"
+   ],
+   "r": "The <strong>year</strong> and <strong>month</strong> buttons (or the calendar arrows) help you <strong>go faster</strong>: they are <strong>optional</strong>. The <strong>\"Go to year\"</strong> selector jumps straight to a year.<br>Tell me for example \"<em>show March 2025</em>\" or \"<em>next month</em>\".",
+   "c": [
+    {
+     "t": "Next month",
+     "do": "act:agendaNav:suivant"
+    },
+    {
+     "t": "Current month",
+     "do": "act:agendaNav:aujourd hui"
+    }
+   ]
+  },
+  {
+   "id": "agenda_legend_filters",
+   "t": "Filter by status",
+   "kw": [
+    "filter colour",
+    "status filter",
+    "counter",
+    "show all",
+    "only red",
+    "only blue",
+    "only green",
+    "hide",
+    "show only",
+    "how many reports"
+   ],
+   "r": "The <strong>legend</strong> shows the <strong>number of reports for the month</strong> per status. Click <span class=\"cp-dot-b\">blue</span>, <span class=\"cp-dot-g\">green</span> or <span class=\"cp-dot-r\">red</span> to <strong>show/hide</strong> that status; <em>Show all</em> resets.<br>Try: \"<em>show only red reports</em>\".",
+   "c": [
+    {
+     "t": "Red reports",
+     "do": "act:agendaFilter:rouge"
+    },
+    {
+     "t": "Blue reports",
+     "do": "act:agendaFilter:bleu"
+    },
+    {
+     "t": "Show all",
+     "do": "act:agendaFilter:tout"
+    }
+   ]
+  },
+  {
+   "id": "agenda_event_detail",
+   "t": "A report's detail dialog",
+   "kw": [
+    "detail dialog",
+    "detail sheet",
+    "report detail",
+    "file details",
+    "description",
+    "file code",
+    "upload date",
+    "reception date",
+    "declaration type",
+    "report information"
+   ],
+   "r": "Clicking a badge opens a <strong>\"File Details\"</strong> dialog:<ul class=\"cp-list\"><li>the <strong>status</strong> (colour dot), the file <strong>name</strong> and <strong>code</strong>;</li><li>the <strong>upload date</strong> and a <strong>description</strong>;</li><li>depending on the report, other specific information (it varies from one report to another);</li><li>the <strong>Download</strong> button (<span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> ones) and, if any, the <strong>associated files</strong>, also downloadable.</li></ul>",
+   "c": [
+    "Download a report (step by step)",
+    "Upload history tour"
+   ]
+  },
+  {
+   "id": "agenda_download_rules",
+   "t": "Download a report (rules)",
+   "kw": [
+    "download report",
+    "download submitted file",
+    "download button",
+    "download unavailable",
+    "no download button",
+    "red download",
+    "why cannot download",
+    "download from history",
+    "get submitted report"
+   ],
+   "r": "From <strong>History › Uploaded files</strong>:<ol class=\"cp-steps\"><li>(Internal roles) click the <strong>bank card</strong>.</li><li>Click the report <strong>badge</strong>.</li><li>In the dialog, click <strong>Download</strong>.</li></ol><span class=\"cp-note\"><strong>Rule:</strong> <span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> reports can be downloaded; a <span class=\"cp-dot-r\">red</span> report <strong>can be downloaded by nobody</strong>. <strong>Associated files</strong> can be downloaded too.</span><br>For a <em>blank</em> template, use <strong>File operations → Download</strong> instead.",
+   "c": [
+    "Upload history tour",
+    "What the colours mean"
+   ],
+   "kx": [
+    "(can t|cannot|unable|impossible|not able).{0,15}download",
+    "download.{0,15}(unavailable|disabled|missing|greyed)"
+   ]
+  },
+  {
+   "id": "agenda_related",
+   "t": "Associated files",
+   "kw": [
+    "associated files",
+    "associated file",
+    "related report",
+    "attachment",
+    "annex",
+    "associated"
+   ],
+   "r": "When a submission has <strong>associated files</strong>, the detail dialog lists them: <strong>click a name to download it</strong> (like the main report).",
+   "c": [
+    "Download a report (step by step)"
+   ]
+  },
+  {
+   "id": "agenda_empty",
+   "t": "Nothing in the calendar",
+   "kw": [
+    "empty calendar",
+    "no report",
+    "no badge",
+    "nothing shown",
+    "cannot see report",
+    "missing report",
+    "submission not found",
+    "file not found",
+    "disappeared",
+    "not visible"
+   ],
+   "r": "If the calendar is empty, check in order:<ol class=\"cp-steps\"><li>Internal roles: did you click a <strong>bank card</strong>?</li><li>The right <strong>year</strong> and <strong>month</strong>?</li><li>The legend <strong>colour filters</strong>: click <em>Show all</em>.</li><li>The <strong>search</strong>: clear it (cross).</li></ol>Still nothing? For a recent submission, wait for the (<em>asynchronous</em>) processing to end, then refresh.",
+   "c": [
+    {
+     "t": "Show all",
+     "do": "act:agendaFilter:tout"
+    },
+    "Contact the admin"
+   ]
+  },
+  {
+   "id": "agenda_goto_year",
+   "t": "Go to year",
+   "kw": [
+    "go to year",
+    "year selector",
+    "jump year"
+   ],
+   "r": "The <strong>\"Go to year\"</strong> selector (above the calendar) jumps straight to the chosen year. The year buttons of the control bar do the same.",
+   "c": [
+    {
+     "t": "Pick a year",
+     "do": "act:agendaYear"
+    }
+   ]
+  },
+  {
+   "id": "file_validation",
+   "t": "Validate or reject a report",
+   "kw": [
+    "validate",
+    "validation",
+    "approve",
+    "reject",
+    "process submission",
+    "change status",
+    "status dot",
+    "save",
+    "decision",
+    "how to validate",
+    "put back to processed"
+   ],
+   "r": "With the <strong>Validator</strong> role:<ol class=\"cp-steps\"><li>In <strong>History › Uploaded files</strong>, <strong>click the card of the bank you want</strong> (required).</li><li><strong>Spot the report you want</strong> (code / name, year, month: optional). It can be <span class=\"cp-dot-b\">blue</span>, but also <span class=\"cp-dot-r\">red</span> or <span class=\"cp-dot-g\">green</span>: a rejected report can be processed again (<span class=\"cp-dot-g\">green</span>) or go back to uploaded (<span class=\"cp-dot-b\">blue</span>).</li><li><strong>Click the report badge</strong>: a dialog shows its details.</li><li><strong>Click the colour dot</strong> in the dialog to change the status: <span class=\"cp-dot-b\">blue</span> → <span class=\"cp-dot-g\">green</span> (processed) → <span class=\"cp-dot-r\">red</span> (rejected) → blue.</li><li><strong>Rejection</strong>: fill the description with the <strong>reason</strong>. For an already rejected report put back to <span class=\"cp-dot-b\">blue</span> (initial state) or <span class=\"cp-dot-g\">green</span> (processed): <strong>delete or edit</strong> the old description.</li><li>Click <strong>Save</strong>: the calendar updates and a <strong>notification</strong> goes out internally (BA users) and to the <strong>bank users</strong> who uploaded this report.</li></ol>",
+   "c": [
+    "Who gets notified?",
+    "Validation tour",
+    "Go to the upload history"
+   ]
+  },
+  {
+   "id": "validation_status",
+   "t": "My submission is rejected / pending",
+   "kw": [
+    "rejected",
+    "refused",
+    "resubmit",
+    "fix submission",
+    "replace file",
+    "submission refused",
+    "pending validation",
+    "submission status",
+    "why red"
+   ],
+   "r": "Your submission status is the badge colour: <span class=\"cp-dot-b\">blue</span> uploaded, <span class=\"cp-dot-g\">green</span> processed, <span class=\"cp-dot-r\">red</span> rejected.<br><strong>Rejected</strong>? Open the badge and read the <strong>description</strong>, fix the file according to the official template, then <strong>upload the same report again</strong>.",
+   "c": [
+    "Go to the upload history",
+    "Upload history tour"
+   ]
+  },
+  {
+   "id": "pdf_retrieve",
+   "t": "Get a PDF",
+   "kw": [
+    "get pdf",
+    "download pdf",
+    "missing pdf",
+    "lost pdf",
+    "pdf not received",
+    "allowance pdf",
+    "could not download"
+   ],
+   "r": "To get a generated PDF back: open <strong>Upload history</strong> (<strong>History</strong> menu) and download it from there. Not every report generates a PDF (success, rejection, XML-to-PDF conversion, or none).<br>To download the <strong>file you uploaded</strong> (blue or green report), use the <strong>Upload history</strong>: click the badge, then <strong>Download</strong>.",
+   "c": [
+    "Go to the upload history",
+    "Upload history tour"
+   ]
+  },
+  {
+   "id": "download_status",
+   "t": "Where to download what",
+   "kw": [
+    "where to download",
+    "download what",
+    "find file",
+    "get file"
+   ],
+   "r": "Depending on what you need:<ul class=\"cp-list\"><li><strong>A submitted report</strong> → Upload history, click the badge, <em>Download</em>.</li><li><strong>A generated PDF</strong> → <em>Upload history</em> (History menu).</li><li><strong>A blank template</strong> → File operations → Download.</li><li><strong>An associated file</strong> → detail sheet, \"Associated files\".</li></ul>",
+   "c": [
+    "Go to the upload history",
+    "See downloadable templates"
+   ]
+  },
+  {
+   "id": "email_notif",
+   "t": "E-mail notifications",
+   "kw": [
+    "email",
+    "mail received",
+    "notification",
+    "no email received",
+    "spam",
+    "alert"
+   ],
+   "r": "Every submission triggers a <strong>reception notification e-mail</strong>. Nothing received? Check your <strong>spam</strong> folder and compare with the badge colour in the Upload history.",
+   "c": [
+    "Go to the upload history",
+    "OK, thanks!"
+   ]
+  },
+  {
+   "id": "topbar_mail",
+   "t": "BA mailbox",
+   "kw": [
+    "mailbox",
+    "mail",
+    "message",
+    "write message",
+    "envelope",
+    "send message"
+   ],
+   "r": "The <strong>envelope</strong> at the top right opens the <strong>BA mailbox</strong>: write a message to a user or an organisation.",
+   "c": [
+    {
+     "t": "Write a message",
+     "do": "act:mail"
+    },
+    "Tour: BA mailbox"
+   ]
+  },
+  {
+   "id": "topbar_chat",
+   "t": "Chat",
+   "kw": [
+    "chat",
+    "discussion",
+    "conversation",
+    "online",
+    "forum"
+   ],
+   "r": "The <strong>chat</strong> (speech bubble at the top right) lets you talk live with connected users. If it does not appear, it is not enabled for your account.",
+   "c": [
+    {
+     "t": "Open the chat",
+     "do": "act:chat"
+    }
+   ]
+  },
+  {
+   "id": "sidebar_menu",
+   "t": "Side menu",
+   "kw": [
+    "menu",
+    "navigation",
+    "sidebar",
+    "where to find",
+    "section",
+    "collapse menu"
+   ],
+   "r": "The <strong>side menu</strong> adapts to your <strong>{{role}}</strong> profile. Click a section to expand it. Just tell me where you want to go (\"<em>open the upload history</em>\") and I will take you there.",
+   "c": [
+    "Tour: Welcome",
+    "Help"
+   ]
+  },
+  {
+   "id": "theme_customization",
+   "t": "Themes",
+   "kw": [
+    "theme",
+    "skin",
+    "appearance",
+    "palette",
+    "customise",
+    "dark mode",
+    "dark",
+    "taupe",
+    "neon",
+    "glass",
+    "navy",
+    "gold",
+    "look"
+   ],
+   "r": "The portal offers several <strong>themes</strong> (Taupe, Gold &amp; Navy, <strong>Navy &amp; Gold</strong>, Dark, Neon Glass…) from the selector in the top bar. Your choice is remembered.<br>Say \"<em>set the dark theme</em>\" and I will apply it.",
+   "c": [
+    {
+     "t": "Open the theme selector",
+     "do": "act:theme"
+    },
+    "Theme tour"
+   ]
+  },
+  {
+   "id": "roles_permissions",
+   "t": "My rights",
+   "kw": [
+    "role",
+    "right",
+    "permission",
+    "access",
+    "authorization",
+    "what can i do",
+    "my rights",
+    "privilege"
+   ],
+   "c": [
+    "OK, thanks!"
+   ]
+  },
+  {
+   "id": "admin_tech",
+   "t": "Administration & supervision",
+   "kw": [
+    "admin",
+    "administration",
+    "reference data",
+    "pool",
+    "metrics",
+    "active users",
+    "diagnostic",
+    "user management",
+    "organisation management",
+    "performance",
+    "saturation",
+    "overload",
+    "param tools",
+    "history"
+   ],
+   "r": "<strong>Administrator</strong> profile (BIGBOSS):<ul class=\"cp-list\"><li><strong>Reference data</strong>: organisations, users, files, sectors, directorates, statistics, shipments, downloads, <strong>Pool Metrics</strong>, <strong>Param Tools</strong>;</li><li><strong>History</strong>, <strong>Parameter table</strong>, <strong>Downloadable file</strong>;</li><li><strong>Mail</strong>: general, per user, per organisation, per file;</li><li><strong>Pool Metrics</strong>: check it first when things are slow.</li></ul>",
+   "c": [
+    {
+     "t": "Pool Metrics",
+     "do": "go:poolMetrics"
+    },
+    "Admin tour"
+   ]
+  },
+  {
+   "id": "help_general",
+   "t": "General help",
+   "kw": [
+    "help",
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good evening",
+    "assistance",
+    "what to do"
+   ],
+   "r": "Hello! I am the <strong>Bank of Algeria Portal</strong> assistant.<br>I can <strong>explain</strong> (upload, upload history, colours, download, password…), <strong>start a guided tour or a demo</strong>, and <strong>act for you</strong>: open a page, search a report, pick a bank, filter a colour, change theme, open the mailbox…<br>What would you like to do?",
+   "c": null
+  },
+  {
+   "id": "about_assistant",
+   "t": "Who am I",
+   "kw": [
+    "who are you",
+    "your name",
+    "assistant",
+    "what can you do",
+    "bot",
+    "robot"
+   ],
+   "r": "I am the <strong>BA Portal assistant</strong>. I <strong>explain</strong> every screen, run <strong>guided tours</strong> and <strong>animated demos</strong>, and <strong>act for you</strong>: open a page, search a report, pick a bank, filter a colour, change theme, open the mailbox…<br>My answers adapt to your <strong>{{role}}</strong> profile.",
+   "c": null
+  },
+  {
+   "id": "keyboard",
+   "t": "Keyboard shortcuts",
+   "kw": [
+    "keyboard shortcut",
+    "keyboard",
+    "key",
+    "escape",
+    "arrow"
+   ],
+   "r": "<kbd>/</kbd>: puts the cursor in the quick search (Upload page) · <kbd>Esc</kbd>: closes the assistant, demo or tour · <kbd>←</kbd> <kbd>→</kbd>: previous / next step during a tour · <kbd>Enter</kbd>: sends your question.",
+   "c": [
+    "Help"
+   ]
+  },
+  {
+   "id": "upload_forgot_reports",
+   "t": "I don't remember a sector's reports",
+   "kw": [
+    "forgot reports",
+    "do not remember",
+    "which reports",
+    "list reports",
+    "sector reports",
+    "sector content",
+    "what does sector contain",
+    "many sectors"
+   ],
+   "r": "Many sectors and cannot remember each one's reports? Three ways out:<ol class=\"cp-steps\"><li><strong>Search</strong> by code or name (<kbd>/</kbd> key): no need to know the sector.</li><li>Tell me \"<em>list the reports of the External sector</em>\" and I will <strong>list them here</strong>.</li><li>The animated <strong>demo</strong>, or I <strong>open the real page</strong> for you.</li></ol>",
+   "c": [
+    {
+     "t": "List a sector's reports",
+     "do": "act:uploadList"
+    },
+    "Search a report",
+    "Start the demo",
+    "Go to the Upload page"
+   ],
+   "kx": [
+    "(forgot|do not remember|dont remember|can t remember).{0,20}reports?"
+   ]
+  },
+  {
+   "id": "language",
+   "t": "Language",
+   "kw": [
+    "language",
+    "arabic",
+    "english",
+    "french",
+    "change language",
+    "translation",
+    "fr badge"
+   ],
+   "r": "The <strong>language badge</strong> in the top bar (FR / EN / AR) changes the portal language; the assistant follows the same language, otherwise your browser's.",
+   "c": [
+    "Help"
+   ]
+  },
+  {
+   "id": "history_where",
+   "t": "Where are the uploaded files (History)",
+   "kw": [
+    "where history",
+    "history menu",
+    "uploaded files",
+    "where is the agenda",
+    "where are my reports",
+    "where to see my files",
+    "uploaded files sub menu",
+    "history page",
+    "open history",
+    "where to browse reports"
+   ],
+   "r": "Reports already uploaded are browsed in <strong>History › Uploaded files</strong> (the page also known as the \"agenda\").<ul class=\"cp-list\"><li><strong>Expanded menu</strong>: on the left, open <strong>History</strong> then <strong>Uploaded files</strong>.</li><li><strong>Collapsed menu</strong>: the <strong>History</strong> icon is <strong>just below Home</strong>; hover it to see the sub-menu, then click.</li></ul>I can take you there or show you step by step.",
+   "c": [
+    {
+     "t": "Go to the upload history",
+     "do": "go:agenda"
+    },
+    "Download a report (step by step)",
+    "Collapsed menu: where do I click?"
+   ]
+  },
+  {
+   "id": "sidebar_mini",
+   "t": "Collapsed or expanded menu",
+   "kw": [
+    "collapsed menu",
+    "small menu",
+    "reduce menu",
+    "expand menu",
+    "menu icons",
+    "hover menu",
+    "hover",
+    "mini menu",
+    "sub menu not showing",
+    "where is the sub menu"
+   ],
+   "r": "The button at the top left of the bar (next to the logo) <strong>collapses</strong> or <strong>expands</strong> the menu. When collapsed, only icons remain; <strong>hover</strong> an icon to see its sub-menu (e.g. <em>History › Uploaded files</em>), then click.",
+   "c": [
+    "Where are the uploaded files?",
+    "Help"
+   ]
+  },
+  {
+   "id": "sidebar_search",
+   "t": "Search the menu",
+   "kw": [
+    "search menu",
+    "search in the menu",
+    "find a page",
+    "menu search box",
+    "search menu items"
+   ],
+   "r": "At the top of the expanded menu, the <strong>\"Search menu items\"</strong> box filters the sections: type a few letters (e.g. \"files\") to find a page.",
+   "c": [
+    "Help"
+   ]
+  },
+  {
+   "id": "home_overview",
+   "t": "Home page: upload tracking",
+   "kw": [
+    "home",
+    "home page",
+    "upload tracking",
+    "global view",
+    "all reports",
+    "day by day",
+    "welcome",
+    "period",
+    "day selection",
+    "filter by report",
+    "two calendars",
+    "months calendar",
+    "days calendar"
+   ],
+   "r": "The <strong>Home</strong> page (\"Upload tracking\") is the landing page after login. It has the <strong>report search / filter</strong> (<em>Global view · All reports</em> or one report) and <strong>two calendars</strong>: one for <strong>months</strong> (\"Period\" card, with the year) and one for the <strong>days</strong> of the month (\"Day selection\" card).<ol class=\"cp-steps\"><li><strong>Filter by report</strong> (optional): the filter applies to the calendars.</li><li><strong>Choose the year then the month.</strong></li><li><strong>Click a coloured day</strong> to see that day's reports. A <strong>ring</strong> = several reports the same day.</li></ol><span class=\"cp-note\">Only the <strong>Submitter</strong> profile sees colours there: they are <strong>its own uploads</strong>. Other roles see the calendars on today's date, without colour (they uploaded nothing); they browse files in <strong>History › Uploaded files</strong>.</span>",
+   "c": [
+    "Understand the legend",
+    "Go to the upload history",
+    "Help"
+   ]
+  },
+  {
+   "id": "home_legend",
+   "t": "Home page colour legend",
+   "kw": [
+    "home legend",
+    "ring",
+    "several reports same day",
+    "at least one rejected upload",
+    "at least one validated upload",
+    "upload done",
+    "coloured day"
+   ],
+   "r": "Home page colour legend: <span class=\"cp-dot-b\">blue</span> <strong>Upload done</strong>; <span class=\"cp-dot-r\">red</span> <strong>At least one rejected upload</strong>; <span class=\"cp-dot-g\">green</span> <strong>At least one validated upload</strong>. A <strong>ring</strong> = several reports the same day. Click the coloured day to see the reports.",
+   "c": [
+    "Help"
+   ],
+   "kx": [
+    "ring.{0,25}(legend|day|report)"
+   ]
+  },
+  {
+   "id": "internal_readonly",
+   "t": "Why I cannot validate (consultation role)",
+   "kw": [
+    "status dot does nothing",
+    "click status dot nothing",
+    "cannot validate",
+    "no right to validate",
+    "cannot change status",
+    "cannot change colour",
+    "business validate",
+    "consultation validate",
+    "read only",
+    "why cannot validate"
+   ],
+   "r": "Only the <strong>Validator</strong> role can <strong>change a report's status</strong>. For the other roles (business unit, files consultation, DGE, DGIG, BP…), the colour dot in the dialog is <strong>purely informative</strong>: clicking it does nothing.<br>You can <strong>view</strong> and <strong>download</strong> reports already uploaded (<span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> ones; <strong>never <span class=\"cp-dot-r\">red</span> ones</strong>, nobody can download them), as well as their associated files. Missing a right? <a href=\"mailto:{{email}}\">{{email}}</a>.",
+   "c": [
+    "Download a report (step by step)",
+    "Contact the admin"
+   ]
+  },
+  {
+   "id": "validation_notif",
+   "t": "Notification after validation",
+   "kw": [
+    "validation notification",
+    "who is notified",
+    "notification after save",
+    "mail after validation",
+    "warn the bank",
+    "inform bank users",
+    "who receives notification"
+   ],
+   "r": "After <strong>Save</strong>, a <strong>notification</strong> is sent: <strong>internally</strong> to the relevant BA users, and to the <strong>bank users</strong> who uploaded this report.",
+   "c": [
+    "How do I validate?",
+    "Help"
+   ],
+   "kx": [
+    "(who|whom).{0,14}(notif|inform|warn|receiv)",
+    "notified"
+   ]
+  },
+  {
+   "id": "rejection_reason",
+   "t": "Rejection reason / description",
+   "kw": [
+    "rejection reason",
+    "reason for rejection",
+    "rejection description",
+    "write reason",
+    "delete description",
+    "edit description",
+    "reason"
+   ],
+   "r": "<strong>Reject</strong>: set the dot to <span class=\"cp-dot-r\">red</span> and describe the <strong>reason</strong> in the description, then <strong>Save</strong>.<br><strong>Going back</strong> on an already rejected report (back to <span class=\"cp-dot-b\">blue</span> = initial state, or <span class=\"cp-dot-g\">green</span> = processed): <strong>delete or edit</strong> the old description before Save.",
+   "c": [
+    "Who gets notified?",
+    "How do I validate?"
+   ]
+  },
+  {
+   "id": "who_can_download",
+   "t": "Who can download?",
+   "kw": [
+    "who can download",
+    "right to download",
+    "download roles",
+    "nobody downloads red",
+    "can red be downloaded"
+   ],
+   "r": "All profiles that see <strong>History › Uploaded files</strong> (submitter, validator, business unit, consultation…) can <strong>download</strong> <span class=\"cp-dot-b\">blue</span> and <span class=\"cp-dot-g\">green</span> reports, plus their <strong>associated files</strong>. <span class=\"cp-dot-r\">red</span> reports can be downloaded by <strong>nobody</strong>.",
+   "c": [
+    "Download a report (step by step)",
+    "Help"
+   ]
+  },
+  {
+   "id": "demo_history",
+   "t": "Demo: upload history",
+   "kw": [
+    "demo history",
+    "demo uploaded files",
+    "demo consultation",
+    "demo validate",
+    "demo download",
+    "show me history"
+   ],
+   "r": "I am starting the <strong>animated demo</strong>: pick the bank → optional search → badges → dialog → download.",
+   "c": []
+  },
+  {
+   "id": "top_bar",
+   "t": "Top bar",
+   "kw": [
+    "top bar",
+    "header",
+    "bna badge",
+    "organisation badge",
+    "bank logo",
+    "organisation avatar",
+    "menu button"
+   ],
+   "r": "The <strong>top bar</strong> groups: the button that <strong>collapses / expands</strong> the menu, the <strong>mailbox</strong> (envelope), the <strong>theme</strong>, your <strong>profile</strong> (your organisation's avatar + name) and the <strong>language</strong>.",
+   "c": [
+    "Write a message",
+    "Tour: Welcome"
+   ]
+  },
+  {
+   "id": "comments_menu",
+   "t": "Your feedback",
+   "kw": [
+    "your feedback",
+    "comment",
+    "opinion",
+    "suggestion",
+    "feedback",
+    "give feedback",
+    "remark"
+   ],
+   "r": "The <strong>Your feedback</strong> menu lets you <strong>give your opinion</strong> or make a suggestion about the portal.",
+   "c": [
+    "Help"
+   ]
+  },
+  {
+   "id": "welcome_empty",
+   "t": "Why the Home page is empty / has no colour",
+   "kw": [
+    "home empty",
+    "empty calendar home",
+    "no colour home",
+    "no coloured day",
+    "home nothing",
+    "no upload home",
+    "why no colour",
+    "calendar without colour"
+   ],
+   "r": "This is normal: on the <strong>Home</strong> page, only the <strong>Submitter</strong> profile sees colours (its bank's uploads). Other roles (validator, business unit, consultation…) uploaded nothing: the calendars stay on <strong>today's date</strong>, without colour.<br>To browse what banks uploaded: <strong>History › Uploaded files</strong>.",
+   "c": [
+    "Go to the upload history",
+    "Where are the uploaded files?"
+   ]
+  }
+ ]
+}

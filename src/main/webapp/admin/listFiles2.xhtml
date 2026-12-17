@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:o="http://omnifaces.org/ui"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+       <f:facet name="last">
+          <!-- <h:outputStylesheet name="css/breadCrump.Button.css"/>
+          <h:outputStylesheet name="css/input.material.css"/> -->
+          <h:outputScript name="js/password.css.js"/>
+          
+       </f:facet>
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+                   
+                    .ui-selectbooleanbutton.ui-button.ui-state-default {
+ background: #E1CD5E;
+border: 1px solid #002f5c;
+font-weight: normal;
+color: #002f5c;
+border-radius: 3px;
+-moz-border-radius: 3px;
+-webkit-border-radius: 3px;
+ 
+ }
+ 
+ .ui-selectbooleanbutton.ui-button.ui-state-active {
+ background: #A9E26F;
+border: 1px solid #4a913b;
+color: #002f5c;
+ 
+ }
+        </style>
+    </ui:define>
+
+    <ui:define name="description">
+        #{adm['transaction.title']}
+    </ui:define>
+
+    <ui:define name="body">
+    <adm:breadcrumb title="#{adm['transaction.bread.title']}" link="Transaction.ba"/>
+    
+    <p:spacer height="25"/>
+       <f:facet name="last">
+          
+       </f:facet>
+    
+       <p:growl id="msgs" showDetail="true" keepAlive="5600" />
+        
+       
+        
+        <h:form id="fTR">
+        
+        
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <p:toolbar >
+                      <p:toolbarGroup >
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                                     
+                    <p:commandLink value="#{adm['transaction.view.button']}" update="@(.ui-dialog)" styleClass="btnsuccess"
+                                         disabled="#{empty fileForm.selectedTransaction }"
+                                         oncomplete="PF('selectedUsers').show()"  >
+                                         <i class="fa fa-search pull-left"/>
+                                         <f:setPropertyActionListener target="#{fileForm.selectedTransaction}" value="#{fileForm.selectedTransaction}"/>
+                                         </p:commandLink>
+                       <p:spacer width="10"/>                  
+                                         <p:commandLink value="#{fileForm.buttonName}" update="manage-product-content, btnN" styleClass="#{fileForm.className}"
+                                         actionListener="#{fileForm.openNew}" id="btnN"
+                                         oncomplete="PF('dlgLogin').show()" >
+                                         <i class="#{fileForm.iClass}"/>
+                                         <f:setPropertyActionListener target="#{fileForm.selectedTransaction}" value="#{fileForm.selectedTransaction}"/>
+                                         <p:resetInput target="manage-product-content"/>
+                                         
+                                         </p:commandLink>
+                                         
+                                     
+                        <p:spacer width="10"/>
+                        <p:commandLink value="#{adm['transaction.delete.button']}" styleClass=" btnDelete"
+                                         action="#{fileForm.delete}"
+                                         disabled="#{fileForm.canEdit=='n' or fileForm.selectedTransaction==null}"
+                                         process="@this" update="@form"
+                        >
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        <i class="fa fa-trash pull-left"/>
+                        </p:commandLink>
+                        
+                        
+                    
+                    </div>
+</p:toolbarGroup>
+</p:toolbar>
+                    
+
+                    <p:separator/>
+                    <p:dataTable widgetVar="carsTable" var="c" value="#{fileForm.transaBanques}" rows="10" id="table" 
+                                 rowKey="#{c.idfiles}" lazy="true" paginator="true" 
+                                 filteredValue="#{fileForm.filteredValue}" emptyMessage="Aucun Enregistrements Trouvés"
+                                 paginatorPosition="bottom" selection="#{fileForm.selectedTransaction}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[ {startRecord} to {endRecord} of {totalRecords} ]"
+                                 rowsPerPageTemplate="10,15,20,30" tableStyle="table-layout:auto;"
+                            >
+
+                        <p:ajax event="rowSelectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowSelect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        
+                        <p:ajax event="rowSelectRadio" update="@(.ui-button, .ui-confirm-dialog, .ui-dialog, .ui-commandlink)" 
+                        listener="#{fileForm.select}"/>
+                        
+                        <p:column selectionMode="single" width="5%" styleClass="align-center"/>
+
+                        
+                        <p:column headerText="ID" filterBy="#{c.idfiles}" sortBy="#{c.idfiles}"
+                                  filterMatchMode="contains" rendered="false" >
+                            
+                             <p:link value="#{c.idfiles}"  >
+                                <f:param name="id" value="#{c.idfiles}"/>
+                            </p:link>
+
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Code" filterBy="#{c.codeFile}" sortBy="#{c.codeFile}"
+                                  filterMatchMode="contains" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.codeFile}"/>
+                             
+
+                        </p:column>
+                        
+                                              
+                        <p:column headerText="Nom" sortBy="#{c.filesname}" filterBy="#{c.filesname}" >
+                            
+                            
+                              <h:outputText value="#{c.filesname}"/>
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Type" sortBy="#{c.filestype}" filterBy="#{c.filestype}" styleClass="centeredColumnContent" 
+                                  field="filestype">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <p:graphicImage value="/resources/images/#{c.filestype}.png"
+                             style="display: block; margin: 0px auto;"/>
+                            
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Nature" sortBy="#{c.natureDocument.libNatureDocument}" filterBy="#{c.natureDocument.libNatureDocument}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.natureDocument.libNatureDocument}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Typ Controle" sortBy="#{c.controleType}" filterBy="#{c.controleType}" filterMatchMode="contains">
+                            
+                            <h:outputText value="#{c.controleType}"/>
+                             
+                        </p:column>
+                        <p:column headerText="Nom Controle" sortBy="#{c.dtdName_schemaName}" filterBy="#{c.dtdName_schemaName}" filterMatchMode="contains">
+                            
+                            <h:outputText value="#{c.dtdName_schemaName}"/>
+                             
+                        </p:column>
+                        <p:column headerText="Path Controle" sortBy="#{c.dtdPath_schemaPath}" filterBy="#{c.dtdPath_schemaPath}" filterMatchMode="contains">
+                            
+                            <h:outputText value="#{c.dtdPath_schemaPath}"/>
+                             
+                        </p:column>
+                        
+                        <p:column headerText="Frequence" sortBy="#{c.idEcheancier.idecheancier}" filterBy="#{c.idEcheancier.idecheancier}" styleClass="centeredColumnContent" 
+                                  field="idEcheancier">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.idEcheancier.echeanciername}"/>
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Controle Frequence" sortBy="#{c.controleEcheancier}" filterBy="#{c.controleEcheancier}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                               
+                            </f:facet>
+                            <!-- <h:outputText value="#{c.controleEcheancier}"/> -->
+                           <p:graphicImage value="/resources/images/#{c.controleEcheancier}.png"/>
+                        </p:column>
+                        
+                        <p:column headerText="Fonction Upload" sortBy="#{c.copyFunction}" filterBy="#{c.copyFunction}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.copyFunction}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Type Calendrier" sortBy="#{c.calendarType}" filterBy="#{c.calendarType}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.calendarType}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Date début" sortBy="#{c.dateDebut}" filterBy="#{c.dateDebut}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                           <!-- <h:outputText value="#{c.dateDebut}"/>  -->
+                            <p:graphicImage value="/resources/images/#{c.dateDebut}.png" alt="#{c.dateDebut}"/>
+                        </p:column>
+                        <p:column headerText="Date Fin" sortBy="#{c.dateFin}" filterBy="#{c.dateFin}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <!-- <h:outputText value="#{c.dateFin}"/> -->
+                            <p:graphicImage value="/resources/images/#{c.dateFin}.png" alt="#{c.dateFin}"/>
+                        </p:column>
+                        <p:column headerText="Prov/Déf" sortBy="#{c.defProvNone}" filterBy="#{c.defProvNone}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <!-- <h:outputText value="#{c.defProvNone}"/> -->
+                            <p:graphicImage value="/resources/images/#{c.defProvNone}.png"/>
+                        </p:column>
+                        
+                        <p:column headerText="Path Upload" sortBy="#{c.pathEnvoi}" filterBy="#{c.pathEnvoi}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.pathEnvoi}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Active" sortBy="#{c.status}" filterBy="#{c.status}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <p:graphicImage id="status" value="/resources/images/fileUpload/#{c.status}.png"
+                            style="display: block; margin: 0px auto;"/>
+                        </p:column>
+                        
+                        
+                    </p:dataTable>
+                </div>
+            </div>
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+
+
+
+        
+
+
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="830px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" maximizable="true"
+                  minimizable="true"
+                   >
+         
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty fileForm.selectedTransaction}">
+            <h:form prependId="false" id="fdlgLogin">
+            
+            
+                
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{fileForm.buttonName}</h2>
+             </div>
+             
+             
+             <div class="card-body">    
+                <div class="row">
+	              <div class="col-lg-6 col-6" >
+	                <div class="form-group">
+	                 <span class="ui-float-label">
+	                 <p:inputText value="#{fileForm.selectedTransaction.codeFile}" id="ID"  
+	                              readonly="false" disabled="false" required="true" >
+	                 
+	                 <f:ajax event="change" render="id, msgs" listener="#{fileForm.changeCode}" execute="id, msgs"></f:ajax>
+	                 </p:inputText>
+	                 <p:outputLabel for="@previous" value="Code File"/>
+	                 </span>
+	                   <h:panelGroup>        <p:message for="ID" showDetail="true" />   </h:panelGroup>  
+	                </div>
+	              </div>
+	              <div class="col-lg-6 col-6">      
+	                 <div class="form-group">
+	                 
+	                 <span class="ui-float-label">
+	                 <p:inputText value="#{fileForm.selectedTransaction.filesname}" id="fileNameID" required="true" 
+	                              requiredMessage="le nom est requit" >
+	                 
+	                 <f:ajax event="change" render="fileNameID, msgs" listener="#{fileForm.changeName}" execute="fileNameID, msgs"></f:ajax>
+	                 </p:inputText>
+	                 <p:outputLabel for="@previous" value="Nom Fichier"/>
+	                 </span>
+	                  <h:panelGroup>        <p:message for="fileNameID" showDetail="true" />   </h:panelGroup>  
+	                </div>
+	              </div>
+                 </div>
+                 
+                 <div class="row">
+                     <div class="col-lg-6 col-6" >
+		                <div class="form-group">
+			               
+			                <p:selectOneMenu id="copyID" value="#{fileForm.selectedTransaction.copyFunction}" >
+			                    
+			                    <f:selectItem itemLabel="Select Upload function" itemValue="" noSelectionOption="false"/> 
+			                    <f:selectItems value="#{fileForm.listFunction}"/>
+			                </p:selectOneMenu>
+			              
+		                    
+		                    <h:panelGroup>        <p:message for="copyID" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+		              <div class="col-lg-6 col-6">      
+		                 <div class="form-group">
+			                
+			                 <p:selectOneMenu id="natureID" value="#{fileForm.selectedTransaction.natureDocument}" converter="omnifaces.SelectItemsConverter">
+				                    
+				                     <f:selectItem itemLabel="Select Nature Document" itemValue="" noSelectionOption="false"/>
+				                    <f:selectItems value="#{fileForm.listNatureDocument}" var="org" itemLabel="#{org.libNatureDocument}" itemValue="#{org}"/>
+				             </p:selectOneMenu>
+		                      
+		                  <h:panelGroup>        <p:message for="natureID" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+                 
+                 </div>
+                 
+                 <div class="row">
+                    <div class="col-lg-12 col-12" >
+                    <div class="form-group">
+                         <p:selectOneMenu id="mediaID" value="#{fileForm.selectedTransaction.mediaTypeFile}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"    effect="fade" var="t" style="width:100%" filter="true" 
+					                   styleClass="form-control" filterMatchMode="startsWith" required="true" requiredMessage="le type est requis">
+					           <p:ajax listener="#{fileForm.onMediaChange}" update="dtdPanelID"/>
+					           <f:selectItem   itemLabel="Selectionner le type du fichier" itemValue="" /> 
+					            
+					            <f:selectItems  value="#{fileForm.liMediaType}" var="org" itemLabel="#{org.mediaTypeLabel}" itemValue="#{org}" />
+					                        
+							            <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="Extention"/>
+							                </f:facet>
+							                <h:graphicImage name="/images/#{t.extention}.png" alt="#{t.extention}" styleClass="ui-theme" />
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="Type"/>
+							                </f:facet>
+							                <h:outputText value="#{t.mediaTypeLabel}" />
+							            </p:column>
+							             
+							            <f:facet name="footer">
+							               <p:separator />
+							               <h:outputText value="#{fileForm.liMediaType.size()} Types" style="font-weight:bold;"/>
+							            </f:facet>
+					        </p:selectOneMenu>
+					       
+					        
+					         <h:panelGroup>        <p:message for="mediaID" showDetail="true" />   </h:panelGroup>  
+                    </div>
+                    </div>
+                 </div>
+                
+                 <p:panel id="dtdPanelID"  visible="#{fileForm.show}" style="border: none;">
+                 <div class="row" >
+	               
+		              <div class="col-lg-4 col-4" >
+		                <div class="form-group">
+			               
+			                <p:selectOneMenu id="controleTypeID" value="#{fileForm.dtd_schema}" >
+			                    <p:ajax event="valueChange" listener="#{fileForm.onDTD_SCHEMAChange}" update="dtdName_schemaNameID, dtdPath_schemaPathID"/>
+			                   <f:selectItem itemLabel="Select Controle Type" itemValue="" noSelectionOption="false"/> 
+			                    <f:selectItems value="#{fileForm.DTD_SCHEMAs}"/>
+			                </p:selectOneMenu>
+			               
+		                            
+		                   <h:panelGroup>        <p:message for="controleTypeID" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+		              <div class="col-lg-4 col-4">      
+		                 <div class="form-group">
+		                 
+		                 <p:selectOneMenu id="dtdName_schemaNameID" value="#{fileForm.dtdName_schemaName}" required="true" converter="entityConverter"
+		                                  disabled="#{fileForm.display != 'o'}">
+			                    
+			                   <f:selectItem itemLabel="Select DTD Schema name" itemValue="" noSelectionOption="false"/>
+			                    <f:selectItems value="#{fileForm.DTD_SCHEMAs_Name}" var="d" itemValue="#{d}" itemLabel="#{d.dtd_schema_name}"/>
+			                    <p:ajax  event="valueChange" listener="#{fileForm.onDTD_SCHEMA_NameChange}" update="dtdPath_schemaPathID"/>
+			                </p:selectOneMenu>
+			               
+		               
+		                  <h:panelGroup>        <p:message for="dtdName_schemaNameID" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+		              <div class="col-lg-4 col-4">      
+		                 <div class="form-group">
+		                 <span class="ui-float-label">
+		                 <p:inputText  value="#{fileForm.selectedTransaction.dtdPath_schemaPath}" id="dtdPath_schemaPathID"  
+		                               disabled="#{fileForm.display != 'o'}"/>
+		                 <p:outputLabel for="@previous" value="DTD Schema Path"/>    
+		                 </span>             
+		                   <h:panelGroup>        <p:message for="dtdPath_schemaPathID" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+		            
+                  </div>               
+                  </p:panel>
+                  
+                  
+                
+                 
+                
+                
+                  <div class="form-group">
+                              <p:selectManyMenu  id="inptOrganisme2" value="#{fileForm.selectedTransaction.setOrganisme}"  
+                                                  showCheckbox="true" converter="entityConverter" scrollHeight="90" 
+					                      converterMessage="failed"    effect="fade" var="t" style="width:100%;" filter="true" 
+					                    filterMatchMode="startsWith"  >
+					           
+					            <f:attribute name="collectionType" value="java.util.HashSet"/>
+					            <f:selectItems  value="#{fileForm.organismeList1}" var="org1" itemLabel="#{org1.organismename}" itemValue="#{org1}" />
+					        
+                                       <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="Logo"/>
+							                </f:facet>
+							                <h:graphicImage name="/images/banq/#{t.image_small}.png" alt="vide" styleClass="ui-theme" />
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="Name"/>
+							                </f:facet>
+							                <h:outputText value="#{t.organismename}" />
+							            </p:column>	           
+					            
+					        </p:selectManyMenu>
+					        
+				
+				
+				</div>
+				                
+                 <div class="row" >
+                 <div class="col-lg-12 col-12"> 
+                  <div class="form-group">
+                             
+                              <p:selectOneMenu id="inptOrganisme" value="#{fileForm.selectedTransaction.idDirection}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"    effect="fade" var="t" style="width:100%" filter="true" 
+					                   styleClass="form-control" filterMatchMode="startsWith" required="true" requiredMessage="la banque est requise">
+					           <f:selectItem   itemLabel="Selectionner la Direction" itemValue="" /> 
+					            
+					            <f:selectItems  value="#{fileForm.liDirection}" var="org" itemLabel="#{org.directionname}" itemValue="#{org}" />
+					                        
+							            <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="Logo"/>
+							                </f:facet>
+							                <h:graphicImage name="/images/banq/#{t.idOrganisme.image_small}.png" alt="vide" styleClass="ui-theme" />
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="Name"/>
+							                </f:facet>
+							                <h:outputText value="#{t.directionname}" />
+							            </p:column>
+							             
+							            <f:facet name="footer">
+							               <p:separator />
+							               <h:outputText value="#{fileForm.liDirection.size()} Direction" style="font-weight:bold;"/>
+							            </f:facet>
+					        </p:selectOneMenu>
+					       
+					        
+					         <h:panelGroup>        <p:message for="inptOrganisme" showDetail="true" />   </h:panelGroup>  
+					</div>        
+                  </div>
+                  </div>
+                <div class="row">  
+                  <div class="col-lg-3 col-3">
+	                  <div class="form-group">
+		                
+		                  <p:selectOneMenu id="echeance" value="#{fileForm.selectedTransaction.idEcheancier}"  
+					                         effect="fade"  
+					                           converter="entityConverter">
+					            <!-- <f:selectItem   itemLabel="#{fileForm.selectedTransaction.idEcheancier.echeanciername}" itemValue="#{fileForm.selectedTransaction.idEcheancier}" /> -->
+					            
+					            <f:selectItems value="#{fileForm.echeancierList}" var="echeancier" itemLabel="#{echeancier.echeanciername}" itemValue="#{echeancier}" />
+					            
+					         </p:selectOneMenu>
+					      
+		               
+		                  <h:panelGroup>        <p:message for="echeance" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>    
+                  <div class="col-lg-3 col-3">
+	                  <div class="form-group">
+		                  <span class="ui-float-label">
+		                  <p:inputText  title="Controle Périodicité" required="true" requiredMessage="le controle sur la périodicité est obligatoire"
+		                                  id="mnt"  label="Montant"  
+		                                  value="#{fileForm.selectedTransaction.controleEcheancier}">
+		                  
+		                  </p:inputText>
+		                  <p:outputLabel for="@previous" value="Controle périodicité"/>
+		                  </span>
+		                  <h:panelGroup>        <p:message for="mnt" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>    
+	              <div class="col-lg-3 col-3">
+	                  <div class="form-group">
+		                  <span class="ui-float-label">
+		                  <p:inputText  title="Date Début" required="true" requiredMessage="Date debut est obligatoire"
+		                                  id="debutID" value="#{fileForm.selectedTransaction.dateDebut}">
+		                  
+		                  </p:inputText>
+		                  <p:outputLabel for="@previous" value="Date Début"/>
+		                  </span>
+		                  <h:panelGroup>        <p:message for="debutID" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>    
+	              <div class="col-lg-3 col-3">
+	                  <div class="form-group">
+		                  <span class="ui-float-label">
+		                  <p:inputText  title="Date Fin" required="true" requiredMessage="la Date Fin est obligatoire"
+		                                  id="finID"  value="#{fileForm.selectedTransaction.dateFin}">
+		                  
+		                  </p:inputText>
+		                  <p:outputLabel for="@previous" value="Date Fin"/>
+		                  </span>
+		                  <h:panelGroup>        <p:message for="finID" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>
+	                  
+                </div>  
+                  
+                <div class="row">
+                  <div class="col-lg-4 col-4">
+	                  
+	                  <div class="form-group">
+	                    
+		                  <!-- <p:inputText  title="si la notion Définitive / Provisoire est appliquée" required="true" requiredMessage="la notion Définitif ou Provisoire est obligatoire"
+		                                  id="defProvID"  value="#{fileForm.selectedTransaction.defProvNone}">
+		                  
+		                  </p:inputText> -->
+		                 <p:outputPanel>
+		                 <p:outputLabel value="Définitive/Provisoire"/>
+		                 </p:outputPanel>
+		                 
+		                  
+		                 <p:outputPanel>
+		                 <p:selectBooleanButton value="#{fileForm.defProv}" offLabel="Non" onLabel="Oui" style="width:8rem" id="boolB3" required="true" requiredMessage="la notion Définitif ou Provisoire est obligatoire"
+				                              widgetVar="bool"   title="Cliquez ici pour modifier" onIcon="pi pi-check" offIcon="pi pi-times" />
+				       
+		                 </p:outputPanel>
+		                 
+		                 <h:panelGroup>        <p:message for="boolB3" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>
+	              <div class="col-lg-4 col-4">
+	                  <div class="form-group">
+		                <span class="ui-float-label">        
+		                  <p:inputText  title="si le fichier doit etre téléversé à une destination autre que par défault" id="pathID"  
+		                                value="#{fileForm.selectedTransaction.pathEnvoi}">
+		                  
+		                  </p:inputText>
+		                  <p:outputLabel for="@previous" value="Chemin Upload"/>
+		                </span>
+		                  <h:panelGroup>        <p:message for="pathID" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>
+	              <div class="col-lg-4 col-4">
+	                  <div class="form-group">
+		                
+		                  <!-- <p:inputText  title="type Calendrier page d'acceuil" required="true" requiredMessage="la Date Fin est obligatoire"
+		                                  id="calendarID"   value="#{fileForm.selectedTransaction.calendarType}">
+		                  
+		                  </p:inputText> -->
+		                  <!-- <p:outputLabel for="@next" value="Weekend"/> -->
+		                   <p:selectOneMenu id="calendarID" value="#{fileForm.selectedTransaction.calendarType}"  required="true"
+		                                    requiredMessage="le weekend doit etre specifier">
+			                    <f:selectItem itemLabel="Weekend" itemValue=""/>
+			                    <f:selectItem itemLabel="Samedi et Dimanche avec complement " itemValue="c"/>
+			                    <f:selectItem itemLabel="Samedi et Dimanche sans complement" itemValue="cc"/>
+			                    <f:selectItem itemLabel="Vendredi et Samedi" itemValue="n"/>
+			                </p:selectOneMenu>
+		                  
+		                 
+		                  <h:panelGroup>        <p:message for="calendarID" showDetail="true" />   </h:panelGroup>
+		                  
+	                  </div>
+	              </div>
+	                              
+                </div>   
+                  
+                  
+                <div class="form-group mb-3">
+                                        
+                    <p:selectOneMenu id="transaction" value="#{fileForm.selectedTransaction.status}"  panelStyle="width:32%" 
+					                         effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+					                         placeholder="" rendered="#{fileForm.canEdit eq 'o'}">
+					            <f:selectItem   itemLabel="Activer ou Desactiver" itemValue="" />
+					            
+					            <f:selectItems value="#{fileForm.statusList}" var="stat" itemLabel="#{stat}" itemValue="#{stat}" />
+					              
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/fileUpload/#{t}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{fileForm.statusList.size()} etats" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+					 
+                 </div>     
+                   
+                 
+               
+              </div>
+              
+              <div class="card-footer">
+              
+              
+                <p:separator/>
+                
+                
+                
+                <p:commandLink id="addButton" value="Save" styleClass="btnAddSave" process="@form" update="manage-product-content, fTR:table"
+                                               actionListener="#{fileForm.save}"
+                                             
+                                 oncomplete="handleLoginRequest(xhr, status, args)"/>
+               
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+            
+        </p:dialog>
+
+
+
+
+        
+        
+       
+
+ <script type="text/javascript">
+            function handleLoginRequest(xhr, status, args) {
+                if (args.validationFailed || !args.loggedIn) {
+                    PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                } 
+            }
+                 </script>
+
+        
+    </ui:define>
+
+</ui:composition>

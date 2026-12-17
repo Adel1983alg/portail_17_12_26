@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['menu.file.upload']}</title>
+
+
+
+
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        <h:outputStylesheet library="css" name="complement.css"/>
+
+<style type="text/css">
+body div.ui-inputswitch.ui-inputswitch-checked{
+background-color: #f00;
+border-color: #c64f4f;
+}
+
+
+body div.ui-inputswitch.ui-inputswitch-checked .ui-inputswitch-handle{
+background-color: #f70707;
+border-color: #b91616;
+color: #fff;
+} 
+
+
+
+
+
+
+
+/* .p-datepicker .ui-calendar{
+display: inline-block;
+} */
+
+
+.ui-datatable-header {
+        height: 50px
+    }
+</style>
+       
+    </ui:define>
+
+
+    <ui:define name="title">
+         Complements
+    </ui:define>
+
+    <ui:define name="description">
+        Add
+    </ui:define>
+
+    <ui:define name="body">
+            <h2>Complement BP</h2>
+
+            <adm:breadcrumb title="Add Complement"/>
+
+<p:growl id="msgs" showDetail="true" skipDetailIfEqualsSummary="false" />
+ <h:form id="fdatePi" prependId="false">  
+ <div class="ui-g" style="text-align: center;font-size: 1.2em">  
+ 
+ <div class="ui-g-4">
+ <div class="my-legend">
+<div class="legend-title">légende des couleurs</div>
+<div class="legend-scale">
+  <ul class="legend-labels">
+    <li><span style="background:#00a4c9;"></span>Awaiting modification or validation</li>
+    <li><span style="background:#821a8b;"></span>Modify by agreed partners</li>
+    <li><span class="purple purple::before" ></span>Awaiting modification or validation and others Modified by agreed partners</li>
+    
+  </ul>
+</div>
+<div class="legend-source">Source: <a href="#link to source">Name of source</a></div>
+</div> 
+</div>
+
+       
+<div class="ui-g-4">
+
+
+                    <p:datePicker value="#{listFilesUploaded.date}" id="dateP" placeholder="date Complements"
+                    readonlyInput="true" selectOtherMonths="true"  showButtonBar="true" showIcon="true" showOtherMonths="true"
+                     title="select date to get the specific complement "
+                    widgetVar="datePW" yearNavigator="true" yearRange="2019:2050" pattern="MM/yyyy"  view="month" inline="true" 
+                   >
+                    
+                    <p:ajax event="dateSelect" listener="#{listFilesUploaded.handleMonthSelect}" oncomplete="handleMonthChang(xhr, status, args)" update="dateJ"></p:ajax>
+                    </p:datePicker>
+  </div>  
+  <div class="ui-g-4">               
+                    
+                    <p:datePicker value="#{listFilesUploaded.firstDate}" id="dateJ" placeholder="Jour Complements"
+                    readonlyInput="true" selectOtherMonths="true"  showButtonBar="true" showIcon="true" showOtherMonths="true"
+                     title="select date to get the specific complement "
+                    widgetVar="datePJ" yearNavigator="true" yearRange="2019:2050" pattern="dd/MM/yyyy"   inline="true" 
+                    >
+                    
+                    <p:ajax event="dateSelect" listener="#{listFilesUploaded.handleDateSelect}" ></p:ajax>
+                    </p:datePicker>
+                
+    </div>   
+    </div>  
+    </h:form>              
+    <h:form id="fremote">
+                    
+    <p:remoteCommand name="rc" update="dateP" action="#{listFilesUploaded.execute}" oncomplete="handleComplete(xhr, status, args)">
+    </p:remoteCommand>             
+    </h:form>           
+<div class="box box-danger">
+
+            <div class="box-header with-border">
+                          <!-- <p:poll id="poll"
+                        interval="2"
+                        update="availableCarsField"/> -->
+
+                                                <p:fieldset id="fUp" legend="File Uploaded" >
+
+<h:form id="fc">
+
+      <p:dataTable id="fUpTable" var="upB" value="#{listFilesUploaded.listOfBordComplementView}" styleClass="box-success box-solid"  stickyHeader="true"
+               >
+                                 
+				<f:facet name="header">
+					Bordereau
+					<p:commandButton id="toggler" type="button" value="Champs Bordereau" styleClass="btn bg-navy" style="float:right;color:white" icon="ui-icon-calculator" />
+                    <p:columnToggler datasource="fUpTable" trigger="toggler" />
+                    
+				</f:facet>
+				
+				<p:column exportable="false" width="5%">
+					<p:rowToggler />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Bordereau ID"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.bordereauId}" />
+					
+				</p:column>
+				
+				<p:column width="5%">
+					<f:facet name="header">
+						<h:outputText value="Status"></h:outputText>
+					</f:facet>
+					<p:graphicImage  value="/resources/images/fileUpload/#{upB.image}.png" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Type Declaration"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.typedeclaration}" />
+					
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Sens Flux"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.sensflux}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Banque"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.banque}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Monnaie"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.monnaie}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Montant Global"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.montantglobal}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Nbr Enregistrement"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.nbrenregistrement}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Date Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.datevaleur}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Cours"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.cours}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Contre Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.contrevaleur}" />
+				</p:column>
+				
+				           <!--                        Formules    -->
+				           
+				                <p:rowExpansion id="rListF" >
+										<p:dataTable  id="displayF" var="upF" value="#{upB.formulesc}" styleClass="box-info box-solid"
+										editable="true" editMode="cell" draggableColumns="true"   tableStyle="table-layout:auto;"
+										 resizableColumns="true" >
+							
+											<f:facet name="header">
+												<h:outputText value="Formules"></h:outputText>
+												<p:commandButton id="toggler1" type="button" value="Champs Formule" style="float:right" icon="ui-icon-calculator" />
+                                                <p:columnToggler datasource="displayF" trigger="toggler1" />
+											</f:facet>
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Formule ID"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.formulesId}" id="fid"/>
+												
+											</p:column>
+											
+											<p:column width="5%">
+												<f:facet name="header">
+													<h:outputText value="Status"></h:outputText>
+												</f:facet>
+												<p:graphicImage  value="/resources/images/fileUpload/#{upF.image}.png" />
+												
+											</p:column>
+											
+											<p:column id="copc" >
+												<f:facet name="header">
+													<h:outputText value="Opérateur"></h:outputText>
+												</f:facet>
+												<h:outputText  value="#{upF.operateur}" id="op" styleClass="#{upF.operateurColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.operateurC}"   >
+												  <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="op"  />
+												</p:inputSwitch>
+												
+											</p:column>
+											
+											<!-- <p:column id="copc1" >
+												<f:facet name="header">
+													<h:outputText value="OpÃ©rateur C"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.operateurC}" id="cop1c"/>
+												<p:colorPicker value="#{upF.operateurC}" id="operaC" />
+												<p:inputSwitch id="flatoperateur" value="#{upF.operateurC}"/>
+												<p:toggleSwitch  value="#{upF.operateurC}" />
+												
+											</p:column> -->
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Code Pays"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.codepays}" id="copay" styleClass="#{upF.codepaysColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.codepaysC}"   >
+												  <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="copay"  />
+												</p:inputSwitch>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Pays"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.designationpays}" id="despay" styleClass="#{upF.designationpaysColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.designationpaysC}"   >
+												   <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="despay"  />
+												</p:inputSwitch>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Rubrique"></h:outputText>
+												</f:facet>
+																			
+												<h:outputText value="#{upF.rubrique}" id="rub" styleClass="#{upF.rubriqColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.rubriqueC}"   >
+												   <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="rub"  />
+												</p:inputSwitch>
+												
+											</p:column>
+											<!-- <p:column>
+												<f:facet name="header">
+													<h:outputText value="Rubrique C"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.rubriqueC}" />
+												<p:colorPicker value="#{upF.rubriqueC}" id="rubriC" />
+												<p:inputSwitch  value="#{upF.rubriqueC}"  >
+												   <p:ajax listener="#{listFilesUploaded.changeColor}" oncomplete="handleComplete(xhr, status, args)"/>
+												</p:inputSwitch>
+												<p:inputSwitch id="flatrubriq" value="#{upF.rubriqueC}" offLabel="non" onLabel="oui" />
+											</p:column> -->
+											
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Tarif Douanier"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.tarifdouanier}" id="tarifdouan" />
+												
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opération"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.designationoperation}" id="desoperation" styleClass="#{upF.designationoperationColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.designationoperationC}"   >
+												   <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="desoperation"  />
+												</p:inputSwitch>
+											</p:column>
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="N° Domiciliation"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.numdomiciliation}" id="numdom" />
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opérateur"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.designationoperateur}" id="desoperateur" styleClass="#{upF.designationoperateurColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.designationoperateurC}"   >
+												   <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="desoperateur"  />
+												</p:inputSwitch>
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Code Opérateur"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.codeoperateur}" id="codoperateur" />
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Dob"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.designationdob}" id="desdob" styleClass="#{upF.designationdobColor}"/>
+												<p:spacer width="5px"/>
+												<p:inputSwitch  value="#{upF.designationdobC}"   >
+												   <p:ajax  listener="#{listFilesUploaded.changeColor(upF)}" update="desdob"  />
+												</p:inputSwitch>
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Référence Banque"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.referencebanque}" id="refbanq"/>
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Montant"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.montant}" id="montan" />
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Cours Formule"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.coursf}" id="courf" />
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Contre Valeur Formule"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.contrevaleurf}" id="contreval" />
+												
+											</p:column>
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Formule"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.formule}" id="formule" />
+												
+											</p:column>
+										</p:dataTable>
+							
+									</p:rowExpansion>
+				           
+				           <!--                        Fin Formules -->
+			
+
+		
+		<br></br>
+		<p:spacer height="10"/>
+		
+	</p:dataTable>
+
+
+<p:commandButton value="Submit"  update="fUpTable" style="margin-left: 20px"  action="#{listFilesUploaded.save}"/>
+
+<p:commandLink id="cl1" action="#{listFilesUploaded.save}"  update="fc, fUpTable" ajax="true">
+		<h:graphicImage library="images" name="ref_blu_rond332.png" />
+		</p:commandLink>
+</h:form>
+
+</p:fieldset>
+</div>
+</div>
+	
+	<p:spacer height="30" />
+<h:form>
+    <p:panel header="Export PDF and Excel">
+		<p:commandLink id="pdf1" ajax="false">
+			<p:graphicImage value="/resources/images/pdf.png" />
+			
+			<pe:exporter type="pdf" target="upTable" fileName="vehiclesTable" facetBackground="#AAFFBB" datasetPadding="4" orientation="Landscape" 
+			             />
+		</p:commandLink>
+
+		<p:spacer width="20" />
+
+		<p:commandLink id="xls1" ajax="false">
+			<p:graphicImage value="/resources/images/excel.png" />
+			
+			<pe:exporter type="xlsx" target="upTable" fileName="vehiclesTable" facetBackground="#AAFFBB" datasetPadding="4" />
+		</p:commandLink>
+	</p:panel>
+
+</h:form>
+	
+
+
+
+
+
+
+
+<script>
+
+$(document).ready(function () {
+    alert('load');
+    //ui-monthpicker-month ui-state-active
+   var datpik= PrimeFaces.widgets.datePW.id;
+    alert('da: '+datpik);
+//document.getElementByClassName('body ui-datepicker a ui-monthpicker-month ui-state-active').classList.add('last');
+
+
+    rc();
+
+
+});
+
+
+                                                            /* *****   handle moth chang   ***** */
+                                                            
+function handleMonthChang(xhr, status, args) {
+    alert('moth');
+    var nocol=args.noDay;
+    alert('no: '+nocol);
+    $('a:contains('+nocol+')').addClass('white');
+    
+   /* var test=args.mapM;
+   alert('map: '+test);
+   
+   $.each(test, function( k,v) {
+	    console.log(k +" "+v);
+	    var month=k;
+	    alert("1k "+k);
+	    alert("1v "+v.length);
+	    if(v.length > 1){
+	    	$('a:contains('+k+')').addClass('purple purple::before');
+	    }else{
+	    	if(v[0]=="b"){
+	    		alert('month b');
+	    		$('a:contains('+k+')').addClass('blue');
+	    	}else{
+	    		alert('month p');
+	    		$('a:contains('+k+')').addClass('purple1');
+	    	}
+	    	
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+	    
+	    
+	   
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      alert('v item '+v[item]);
+	    });
+	}); */
+    
+   var dayMonthChang=args.mapDayChangMonth;
+alert('map day moth chang: '+dayMonthChang);
+   
+   $.each(dayMonthChang, function( k,v) {
+	    console.log(k +" "+v);
+	    var days=k;
+	    alert("2k "+k);
+	    alert("2v "+v.length);
+	    //$('a:contains('+k+')').addClass('purple purple::before');
+	    
+	    if(v.length > 1){
+	    	alert('day len sup');
+	    	$('a:contains('+k+')').addClass('purple purple::before');
+	    }else{
+	    	alert('day len inf');
+	    	if(v[0]=="b"){
+	    		alert('day len inf b');	
+	    		$('a:contains('+k+')').addClass('blue');
+	    	}else{
+	    		alert('day len inf p');
+	    		$('a:contains('+k+')').addClass('purple1');
+	    	}
+	    	
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+	    
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      alert('2v item '+v[item]);
+	    });
+	});
+                                                
+ }                                                          
+                                            /*                        END MONTH CHANGE                             */
+
+
+function handleComplete(xhr, status, args) {
+    alert('befor');
+   var test=args.mapM;
+   alert('map: '+test);
+   
+   $.each(test, function( k,v) {
+	    console.log(k +" "+v);
+	    var month=k;
+	    alert("1k "+k);
+	    alert("1v "+v.length);
+	    if(v.length > 1){
+	    	$('a:contains('+k+')').addClass('purple purple::before');
+	    }else{
+	    	if(v[0]=="b"){
+	    		alert('month b');
+	    		$('a:contains('+k+')').addClass('blue');
+	    	}else{
+	    		alert('month p');
+	    		$('a:contains('+k+')').addClass('purple1');
+	    	}
+	    	
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+	    
+	    
+	   
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      alert('v item '+v[item]);
+	    });
+	});
+    
+   var day=args.mapD;
+alert('map day: '+test);
+   
+   $.each(day, function( k,v) {
+	    console.log(k +" "+v);
+	    var days=k;
+	    alert("2k "+k);
+	    alert("2v "+v.length);
+	    //$('a:contains('+k+')').addClass('purple purple::before');
+	    
+	    if(v.length > 1){
+	    	alert('day len sup');
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    	$('a').filter(function() {
+            	        return $(this).text() === k;
+            	        
+            	    }).addClass('purple purple::before');
+	    }else{
+	    	alert('day len inf');
+	    	if(v[0]=="b"){
+	    		alert('day len inf b');	
+	    		//$('a:contains('+k+')').addClass('blue');
+	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+            	        
+            	    }).addClass('blue');
+	    	}else{
+	    		alert('day len inf p');
+	    		//$('a:contains('+k+')').addClass('purple1');
+	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+            	        
+            	    }).addClass('purple1');
+	    	}
+	    	
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+	    
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      alert('2v item '+v[item]);
+	    });
+	});
+   
+    /////////////////////////////////////////////
+   /*  alert("1: "+args.month);
+    var m=args.month;
+    alert('m: '+m);
+    
+    var x=args.mon;
+    alert("x month: "+x.length);
+    alert('x1 month: '+x[0]);
+    
+    $.each(x, function( index, value ) {
+    	  alert( index + ": " + value );
+    	  $('a:contains('+value+')').addClass('purple');
+    	});
+    var y=args.days;
+    alert('y day: '+y.length);
+    alert('y1 day: '+y[0]);
+    $.each(y, function( index, value ) {
+  	  alert( index + ": " + value );
+  	  $('a:contains('+value+')').addClass('purple');
+  	}); */
+    
+    
+    
+    
+    ////////////////////////////////////////////
+    
+    //var jsonArray=JSON.parse(args.mon);
+    //alert('array: '+jsonArray[0]);
+    
+    //$('a:contains(args.month)').css('background-color', 'red');
+    //$("a:textEquals('Jun')").css('background-color', 'red');
+    
+    
+}
+
+
+function chang(x,y){
+	alert('change: '+x+' : '+y);
+	//$('#x').css('background','red');
+	
+}
+
+function changt(x){
+//alert('ce'+	$('img#fUpTable:0:green').attr('src'));
+    alert('x: '+x);
+    alert('cli: '+$(x).attr('id'));
+    var id=$(x).attr('id');
+    var srcI=$(x).attr('src');
+    alert('srec: '+srcI);
+    //alert('pin: '+$('#f:pin').val());
+    alert('pin: '+PrimeFaces.widgets['widget_f_pin'].id);  //f:pin
+    var inp=PrimeFaces.widgets['widget_f_pin'].id;
+    alert('inp: '+inp);
+    if(srcI.includes('green32.png')){
+    	alert('ok green');
+    	$(x).attr('src','#{request.contextPath}/resources/images/red32.png');
+    	$(inp).text('red');
+    }else if(srcI.includes('red32.png')){
+    	alert('ok red');
+    	$(x).attr('src','#{request.contextPath}/resources/images/green32.png');
+    	$(inp).text('green');
+    }
+    
+    //alert('pr: '+PrimeFaces.widgets['widget_fUpTable_0_green'].getJQ() );
+    
+    var sr=$(x).attr('src');
+    alert('new: '+sr);
+    if(id.includes("red")){
+            alert('red index: '+id.includes("red"));
+            var y=id.replace('red','green');
+            //$("#"+id).hide();
+
+            alert('y: '+y);
+            //$(id +"> img").src="/resources/images/green32.png";
+            //$('#divred').hide();
+           $(id).css('display','none');
+
+           //$(id +">img").css('display','none');
+    }
+}
+
+function chang1(){
+	alert('err');
+	
+}
+function chang2(){
+	alert('comp');
+	
+}
+</script>
+
+    </ui:define>
+
+
+     <ui:define name="footer">
+          <a target="_blank"
+           href="https://www.bank-of-algeria.dz/">
+           Banque d'Algérie - © 2020-2021
+        </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i></i>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

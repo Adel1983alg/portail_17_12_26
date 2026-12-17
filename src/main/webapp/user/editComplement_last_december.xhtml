@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['menu.file.upload']}</title>
+
+
+
+
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        <h:outputStylesheet library="css" name="complement.css"/>
+
+<style type="text/css">
+ .ui-datatable table tbody tr td .ui-row-editor .ui-icon-pencil  {
+        margin-left:8px;
+        background-image: url("#{resource['images/table/pencil.png']}");
+    }
+    .ui-icon-pencil{
+    text-indent: 0;
+    }
+    
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-check{
+/* background-image: url("#{resource['images/table/chek.png']}"); */
+display: table-row-group;
+}
+
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-close{
+/* background-image: url("#{resource['images/table/cancel.png']}"); */
+display: table-row-group;
+}
+
+.ui-datatable .ui-row-editor .ui-icon-check {
+    
+}
+
+.ui-datatable .ui-row-editor .ui-icon-close {
+    
+}
+    
+  
+
+
+
+
+
+
+
+/* body .ui-datepicker a.ui-monthpicker-month.ui-state-active {
+ background-color:#ff8f00;
+ color:#fff
+} */
+</style>
+       
+    </ui:define>
+
+
+    <ui:define name="title">
+        Edit Complements
+    </ui:define>
+
+    <ui:define name="description">
+        edit
+    </ui:define>
+
+    <ui:define name="body">
+            <h2>Complement Banque</h2>
+
+            <adm:breadcrumb title="Edit Complement" />
+
+
+ <h:form id="fdatePi" prependId="false">  
+ <div class="ui-g" style="text-align: center;font-size: 1.2em">         
+<div class="ui-g-4">
+ <div class="my-legend">
+<div class="legend-title">Legende des couleurs</div>
+<div class="legend-scale">
+  <ul class="legend-labels">
+    <li><span class="orange"></span>Bordereau to Complement</li>
+     
+  </ul>
+</div>
+<div class="legend-source">Source: <a href="#link to source">Name of source</a></div>
+</div> 
+</div>
+
+<div class="ui-g-4">
+
+
+                    <p:datePicker value="#{editComplement.date}" id="dateP" placeholder="date Complements"
+                    readonlyInput="true" selectOtherMonths="true"    showOtherMonths="true"
+                     title="select date to get the specific complement "
+                    widgetVar="datePW" yearNavigator="true" yearRange="2019:2050" pattern="MM/yyyy"  view="month" inline="true" 
+                   >
+                    
+                    <p:ajax event="dateSelect" listener="#{editComplement.handleMonthSelect}" update="dateJ"></p:ajax>
+                    </p:datePicker>
+  </div>  
+  <div class="ui-g-4">               
+                    
+                    <p:datePicker value="#{editComplement.firstDate}" id="dateJ" placeholder="Jour Complements"
+                    readonlyInput="true" selectOtherMonths="true"   showOtherMonths="false"
+                     title="select date to get the specific complement "
+                    widgetVar="datePJ" yearNavigator="true" yearRange="2019:2050" pattern="dd/MM/yyyy"   inline="true" 
+                    >
+                    
+                    <p:ajax event="dateSelect" listener="#{editComplement.handleDateSelect}" ></p:ajax>
+                    </p:datePicker>
+                
+    </div>   
+    </div>  
+    </h:form>              
+    <h:form id="fremote">
+                    
+    <p:remoteCommand name="rc" update="dateP"  action="#{editComplement.execute}" oncomplete="handleComplete(xhr, status, args)">
+    </p:remoteCommand>             
+    </h:form>           
+<div class="box box-danger">
+
+            <div class="box-header with-border">
+                          <!-- <p:poll id="poll"
+                        interval="2"
+                        update="availableCarsField"/> -->
+
+                                                <p:fieldset id="fUp" legend="File Uploaded" >
+
+<h:form id="f">
+<p:growl id="msgs" showDetail="true"  />
+       <p:dataTable id="displayB" var="upB" value="#{editComplement.liBordereauComplement}"  styleClass="box-fatal box-solid" stickyHeader="true"
+       expandedRow="true">
+
+				<f:facet name="header">
+					<h:outputText value="Bordereau"></h:outputText>
+				</f:facet>
+				
+				<p:column exportable="false" width="5%">
+					<p:rowToggler />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Bordereau ID"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.bordereauId}" />
+					
+				</p:column>
+				<p:column width="5%" >
+				  <f:facet name="header">
+				    Status		    
+				  </f:facet>
+				  <p:graphicImage id="status" value="/resources/images/fileUpload/#{upB.image}.png" binding="#{editComplement.imageB}"/>
+				    
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Type Declaration"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.typedeclaration}" />
+					
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Sens Flux"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.sensflux}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Banque"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.banque}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Monnaie"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.monnaie}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Montant Global"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.montantglobal}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Nbr Enregistrement"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.nbrenregistrement}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Date Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.datevaleur}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Cours"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.cours}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Contre Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.contrevaleur}" />
+				</p:column>
+				
+				           <!--                        Formules    -->
+				           
+				                <p:rowExpansion id="rListF" >
+										<p:dataTable  id="displayF" var="upF" value="#{upB.formulesc}" styleClass="box-warning box-solid"
+										editable="true"  draggableColumns="true"   tableStyle="table-layout:auto;"
+										 resizableColumns="true"  rowKey="#{upF.formulesId}">
+							                       <!-- <p:ajax event="cellEdit" listener="#{editComplement.onCellEdit}"  /> -->
+							                       <p:ajax event="rowEdit" listener="#{editComplement.onRowEdit}" update="f"  />
+							                      <!-- <p:ajax event="rowEditInit" listener="#{editComplement.onRowEditInit}" />  -->
+											
+											
+											<f:facet name="header">
+												<h:outputText value="Formules"></h:outputText>
+												<p:commandButton id="toggler1" type="button" value="Champs Formule" style="float:right" icon="ui-icon-calculator" />
+                                                <p:columnToggler datasource="displayF" trigger="toggler1" />
+											</f:facet>
+											
+											
+											<p:column style="width:40px; font-size: 20px;" >
+									            <p:rowEditor />
+									        </p:column>
+									        
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Formule ID"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.formulesId}" id="fid"/>
+												
+											</p:column>
+											<p:column width="5%" >
+											  <f:facet name="header" >
+											    Status		    
+											  </f:facet>
+											  <p:graphicImage id="status" value="/resources/images/fileUpload/#{upF.image}.png" binding="#{editComplement.imageF}"/>
+											    
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Code Pays"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.codepays}" style="background-color:##{upF.codepaysC}"/> -->
+												
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText binding="#{editComplement.codePays}" value="#{upF.codepays}" styleClass="#{upF.codepaysColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.codepays}" style="width:100%" label="Code Pays" rendered="#{upF.codepaysC}"/></f:facet>
+										       </p:cellEditor>
+												
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Designation Pays"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationpays}" style="background-color:##{upF.designationpaysC}"/> -->
+												
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText binding="#{editComplement.desPays}" value="#{upF.designationpays}" styleClass="#{upF.designationpaysColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.designationpays}" style="width:100%"  rendered="#{upF.designationpaysC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											
+											<p:column >
+												<f:facet name="header" >
+												<h:outputText value="Opérateur" ></h:outputText>
+												</f:facet>
+												<!-- <h:outputText  value="#{upF.operateur}" style="background-color:##{upF.operateurC}"/> -->
+												
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.operateur}" styleClass="#{upF.operateurColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.operateur}" style="width:100%"  rendered="#{upF.operateurC}"/></f:facet>
+										       </p:cellEditor>
+												
+											</p:column>
+															
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Rubrique"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.rubrique}" style="background-color:##{upF.rubriqueC}"/> -->
+												
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.rubrique}" styleClass="#{upF.rubriqColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.rubrique}" style="width:100%"  rendered="#{upF.rubriqueC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											
+											
+											
+											<!-- <p:column  >
+												<f:facet name="header">
+													<h:outputText value="Designation Pays c"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.designationpaysC}" />
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.designationpays}" style="background-color:##{upF.designationpaysC}" rendered="#{upF.designationpaysC=='vide'}"/></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.designationpays}" style="width:100%"  rendered="#{upF.designationpaysC!='vide'}"/></f:facet>
+										       </p:cellEditor>
+											</p:column> -->
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Tarif Douanier"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.tarifdouanier}" style="background-color:##{upF.tarifdouanierC}"/> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.tarifdouanier}" styleClass="#{upF.tarifdouanierColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.tarifdouanier}" style="width:100%"  rendered="#{upF.tarifdouanierC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Designation Opération"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationoperation}" style="background-color:##{upF.designationoperationC}"/> -->
+											    <p:cellEditor >
+										          <f:facet name="output"><h:outputText binding="#{editComplement.desOperation}"  value="#{upF.designationoperation}" styleClass="#{upF.designationoperationColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.designationoperation}" style="width:100%"  rendered="#{upF.designationoperationC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="N° Domiciliation"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.numdomiciliation}" style="background-color:##{upF.numdomiciliationC}"/> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.numdomiciliation}" styleClass="#{upF.numdomiciliationColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.numdomiciliation}" style="width:100%"  rendered="#{upF.numdomiciliationC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opérateur"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationoperateur}" style="background-color:##{upF.designationoperateurC}"/> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText binding="#{editComplement.desOperateur}" value="#{upF.designationoperateur}" styleClass="#{upF.designationoperateurColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.designationoperateur}" style="width:100%"  rendered="#{upF.designationoperateurC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opérateur BP"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationoperateur}" style="background-color:##{upF.designationoperateurC}"/> -->
+												
+										       <h:outputText  value="#{upF.designationOperateurBP}" styleClass="#{upF.designationoperateurColor}" />
+										          
+										      
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Code Opérateur"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.codeoperateur}" style="background-color:##{upF.codeoperateurC}"/> -->
+											    <p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.codeoperateur}" styleClass="#{upF.codeoperateurColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.codeoperateur}" style="width:100%"  rendered="#{upF.codeoperateurC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Dob"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationdob}" style="background-color:##{upF.designationdobC}"/> -->
+											    <p:cellEditor >
+										          <f:facet name="output"><h:outputText binding="#{editComplement.dob}" value="#{upF.designationdob}" styleClass="#{upF.designationdobColor}"/></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.designationdob}" style="width:100%"  rendered="#{upF.designationdobC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Référence Banque"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.referencebanque}" style="background-color:##{upF.referencebanqueC}"/> -->
+											  
+										        <h:outputText  value="#{upF.referencebanque}" styleClass="#{upF.referencebanqueColor}" />
+										         
+										      
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Montant"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.montant}" style="background-color:##{upF.montantC}"/> -->
+												
+										         <h:outputText  value="#{upF.montant}"  />
+										          <!-- <f:facet name="input"><p:inputText  value="#{upF.montant}" style="width:100%"  rendered="#{upF.montantC}"/></f:facet> -->
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Cours Formule"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.coursf}" style="background-color:##{upF.coursfC}"/> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.coursf}" styleClass="#{upF.coursfColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.coursf}" style="width:100%"  rendered="#{upF.coursfC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Contre Valeur Formule"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.contrevaleurf}" style="background-color:##{upF.contrevaleurfC}"/> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.contrevaleurf}" styleClass="#{upF.contrevaleurfColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.contrevaleurf}" style="width:100%"  rendered="#{upF.contrevaleurfC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header" >
+													<h:outputText value="Formule"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.formule}" style="background-color:##{upF.formuleC}" /> -->
+												<p:cellEditor >
+										          <f:facet name="output"><h:outputText  value="#{upF.formule}" styleClass="#{upF.formuleColor}" /></f:facet>
+										          <f:facet name="input"><p:inputText  value="#{upF.formule}" style="width:100%"  rendered="#{upF.formuleC}"/></f:facet>
+										       </p:cellEditor>
+											</p:column>
+											
+											
+											
+										</p:dataTable>
+							
+									</p:rowExpansion>
+				           
+				           <!--                        Fin Formules -->
+			</p:dataTable>
+
+	
+	
+	
+</h:form>
+
+</p:fieldset>
+</div>
+</div>
+	
+	<p:spacer height="30" />
+<h:form>
+    <p:panel header="Export PDF and Excel">
+		<p:commandLink id="pdf1" ajax="false">
+			<p:graphicImage value="/resources/images/pdf.png" />
+			
+			<pe:exporter type="pdf" target="upTable" fileName="vehiclesTable" facetBackground="#AAFFBB" datasetPadding="4" orientation="Landscape" 
+			             />
+		</p:commandLink>
+
+		<p:spacer width="20" />
+
+		<p:commandLink id="xls1" ajax="false">
+			<p:graphicImage value="/resources/images/excel.png" />
+			
+			<pe:exporter type="xlsx" target="upTable" fileName="vehiclesTable" facetBackground="#AAFFBB" datasetPadding="4" />
+		</p:commandLink>
+	</p:panel>
+
+</h:form>
+	
+
+
+
+
+
+
+
+<script>
+
+$(document).ready(function () {
+    alert('load');
+    //ui-monthpicker-month ui-state-active
+   var datpik= PrimeFaces.widgets.datePW.id;
+    alert('da: '+datpik);
+//document.getElementByClassName('body ui-datepicker a ui-monthpicker-month ui-state-active').classList.add('last');
+
+
+    rc();
+
+
+});
+
+function handleComplete(xhr, status, args) {
+    alert('befor');
+    alert("1: "+args.month);
+    var m=args.month;
+    alert('m: '+m);
+    
+    var x=args.mon;
+    alert("x: "+x.length);
+    alert('x1: '+x[0]);
+    
+    $.each(x, function( k, v ) {
+    	  //*****alert( index + ": " + value );
+    	  //$('a:contains('+value+')').addClass('orange');
+    	  console.log(k +" "+v);
+    	  $('a').filter(function() {
+  	        return $(this).text() == v;
+  	        
+  	    }).addClass('orange');
+    	});
+    var y=args.days;
+    alert('y: '+y.length);
+    alert('y1: '+y[0]);
+    $.each(y, function( k, v ) {
+  	  alert( "v: " + v );
+  	  alert('vv: '+v == 12);
+  	  //$('a:contains('+value+')').addClass('orange');
+  	  console.log(k +" "+v);
+  	$('a').filter(function() {
+        
+  		return $(this).text() == v;
+        
+    }).addClass('orange');
+  	});
+    
+    //var jsonArray=JSON.parse(args.mon);
+    //alert('array: '+jsonArray[0]);
+    
+    //$('a:contains(args.month)').css('background-color', 'red');
+    //$("a:textEquals('Jun')").css('background-color', 'red');
+    
+    
+}
+
+
+
+/* function dateTemplateFunc(date) {
+    alert('l');
+    rc();
+} */
+
+
+function handleModif(xhr, status, args){
+	// <![CDATA[
+	alert('fin');
+	var mod=args.modif;
+	
+	alert('mod: '+mod.length);
+    alert('mod: '+mod[0]);
+    
+    
+    
+    $.each(mod, function( k, v ) {
+  	  alert( "v: " + v );
+  	  alert('k: '+k);
+  	  //$('a:contains('+value+')').addClass('orange');
+  	  	  
+        //alert($(this).text());
+  		if($('span').text() === k){
+  			alert('k');
+  			$('span').filter(function() {
+  			return $(this).text() == v
+  			
+  			}).addClass('purple1');
+  		}
+        
+        //return $(this).text() == v && $(this).text() == k;
+        
+    
+  	 
+  	  
+  	  console.log(k +" "+v);
+    });
+   // ]]>
+}
+
+function chang(x,y){
+	alert('change: '+x+' : '+y);
+	//$('#x').css('background','red');
+	
+}
+
+function changt(x){
+//alert('ce'+	$('img#fUpTable:0:green').attr('src'));
+    alert('x: '+x);
+    alert('cli: '+$(x).attr('id'));
+    var id=$(x).attr('id');
+    var srcI=$(x).attr('src');
+    alert('srec: '+srcI);
+    //alert('pin: '+$('#f:pin').val());
+    alert('pin: '+PrimeFaces.widgets['widget_f_pin'].id);  //f:pin
+    var inp=PrimeFaces.widgets['widget_f_pin'].id;
+    alert('inp: '+inp);
+    if(srcI.includes('green32.png')){
+    	alert('ok green');
+    	$(x).attr('src','#{request.contextPath}/resources/images/red32.png');
+    	$(inp).text('red');
+    }else if(srcI.includes('red32.png')){
+    	alert('ok red');
+    	$(x).attr('src','#{request.contextPath}/resources/images/green32.png');
+    	$(inp).text('green');
+    }
+    
+    //alert('pr: '+PrimeFaces.widgets['widget_fUpTable_0_green'].getJQ() );
+    
+    var sr=$(x).attr('src');
+    alert('new: '+sr);
+    if(id.includes("red")){
+            alert('red index: '+id.includes("red"));
+            var y=id.replace('red','green');
+            //$("#"+id).hide();
+
+            alert('y: '+y);
+            //$(id +"> img").src="/resources/images/green32.png";
+            //$('#divred').hide();
+           $(id).css('display','none');
+
+           //$(id +">img").css('display','none');
+    }
+}
+
+function chang1(){
+	alert('err');
+	
+}
+function chang2(){
+	alert('comp');
+	
+}
+
+
+
+
+</script>
+
+    </ui:define>
+
+
+     <ui:define name="footer">
+          <a target="_blank"
+           href="https://www.bank-of-algeria.dz/">
+           Banque d'Algérie - © 2020-2021
+        </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i></i>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

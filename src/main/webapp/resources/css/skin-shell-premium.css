@@ -1,0 +1,3523 @@
+@charset "UTF-8";
+  @charset "UTF-8";
+/* ════════════════════════════════════════════════════════════════════
+   skin-shell-premium.css  —  REFONTE PREMIUM DU « SHELL » (îles)
+   Top-bar · Toggle · Marque · Sidebar · Rail réduit · Flyout
+   ────────────────────────────────────────────────────────────────────
+   À CHARGER EN DERNIER (après skin-layout-fix.css).
+   Pour revenir à l'état précédent : retirer la ligne h:outputStylesheet
+   de ce fichier — rien d'autre n'est modifié côté CSS.
+
+   COMMENT ÇA BAT LES AUTRES FEUILLES
+   Tous les sélecteurs commencent par  body:not(#sh)  : l'id « sh »
+   n'existe pas, donc :not(#sh) est toujours vrai et ajoute simplement
+   un poids « id » (1,0,0). Ça passe au-dessus de TOUT sélecteur à
+   classes du projet (y compris les (0,9,4) de skin-layout-fix.css) sans
+   empiler 8 fois .sidebar-menu. Le fichier est donc robuste à l'ordre
+   de chargement.
+
+   COULEURS : 100 % jetons --sh-*. Trois niveaux
+     1. bloc  body                → repli calculé depuis --sp-* (tout skin)
+     2. bloc  body.skin-taupe     → crème · navy lumineux · or dégradé
+     3. bloc  body.skin-navy-gold → verre marine · or lumineux
+   Pour ajuster une teinte : ne toucher QUE ces trois blocs.
+   ════════════════════════════════════════════════════════════════════ */
+html:root {
+  --sidebar-mini-w: 68px;
+/* rail réduit plus généreux (52 → 68) */
+  --sh-ease:   cubic-bezier(.22, .8, .24, 1);
+  --sh-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --sh-orb:    38px;
+}
+@property --sh-ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §0  JETONS
+   ═══════════════════════════════════════════════════════════════════ */
+/* ── 1. REPLI : dérivé de --sp-*, valable pour les 11 skins ───────── */
+body {
+  --sh-gold-text: linear-gradient(100deg, rgb(var(--k-G10t,255,243,196)) 0%, rgb(var(--k-G8t,240,217,106)) 38%, rgb(var(--k-G6t,214,174,69)) 68%, rgb(var(--k-G9t,247,227,154)) 100%);
+  --sh-panel:        var(--sp-glass, var(--sp-island, rgba(var(--k-whc,255,255,255),.72)));
+  --sh-panel-edge:   var(--sp-glass-edge, var(--sp-island-border, rgba(var(--k-whc,255,255,255),.4)));
+  --sh-panel-shadow: var(--sp-shadow, 0 18px 44px rgba(var(--k-bka,0,0,0),.22));
+  --sh-panel-blur:   none;
+  --sh-ink:          var(--sp-text, rgb(var(--k-N2t,0,47,92)));
+  --sh-ink-soft:     var(--sp-treeview-text, var(--sp-text, rgb(var(--k-N2t,0,47,92))));
+  --sh-tile:         var(--sp-icon-bg, rgba(var(--k-bka,0,0,0),.06));
+  --sh-tile-ring:    transparent;
+  --sh-tile-hover:   var(--sp-icon-bg-hover, rgba(var(--k-bka,0,0,0),.12));
+  --sh-hover-bg:     var(--sp-menu-hover-bg, rgba(var(--k-bka,0,0,0),.08));
+  --sh-hover-ink:    var(--sp-text, rgb(var(--k-N2t,0,47,92)));
+  --sh-active-bg:    var(--sp-layout-active-grad, var(--sp-menu-active-bg));
+  --sh-active-ink:   var(--sp-text-on-active, rgb(var(--k-wht,255,255,255)));
+  --sh-active-text:  linear-gradient(var(--sh-active-ink), var(--sh-active-ink));
+  --sh-active-stroke:var(--sp-text-on-active, rgb(var(--k-wht,255,255,255)));
+  --sh-active-tile:  rgba(var(--k-whc,255,255,255),.18);
+  --sh-active-glow:  0 10px 24px -8px rgba(var(--k-bka,0,0,0),.45), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.25);
+  --sh-marker:       var(--sp-accent, rgb(var(--k-G7h,225,205,94)));
+  --sh-sub-active-bg:  var(--sp-sub-active-bg, rgba(var(--k-bka,0,0,0),.08));
+  --sh-sub-active-ink: var(--sp-text, rgb(var(--k-N2t,0,47,92)));
+  --sh-guide:          var(--sp-island-border, rgba(var(--k-bka,0,0,0),.14));
+  --sh-fly-bg:       var(--sp-flyout-bg, var(--sp-dropdown-bg, rgb(var(--k-N1h,14,35,64))));
+  --sh-fly-edge:     var(--sp-flyout-border, var(--sp-island-border, rgba(var(--k-wha,255,255,255),.3)));
+  --sh-fly-ink:      var(--sp-text, rgb(var(--k-wht,255,255,255)));
+  --sh-fly-ink-hover:var(--sp-text, rgb(var(--k-wht,255,255,255)));
+  --sh-fly-hover:    var(--sp-icon-bg-hover, rgba(var(--k-wha,255,255,255),.12));
+  --sh-fly-tile:     var(--sp-icon-bg, rgba(var(--k-whc,255,255,255),.08));
+  --sh-fly-icon:     var(--sp-icon-stroke, currentColor);
+  --sh-head-bg:      var(--sp-text-grad, var(--sp-primary, rgb(var(--k-N5h,60,141,188))));
+  --sh-head-ink:     var(--sp-text-on-active, rgb(var(--k-wht,255,255,255)));
+  --sh-bar-bg:       var(--sp-glass-nav, var(--sp-island-nav, var(--sp-island)));
+  --sh-bar-edge:     var(--sp-glass-edge, var(--sp-island-border, rgba(var(--k-wha,255,255,255),.4)));
+  --sh-bar-shadow:   var(--sp-shadow-sm, 0 4px 14px rgba(var(--k-bka,0,0,0),.12));
+  --sh-shine:        rgba(var(--k-wha,255,255,255),.55);
+  --sh-orb-bg:       var(--sp-icon-bg, rgba(var(--k-bka,0,0,0),.06));
+  --sh-orb-edge:     var(--sp-island-border, rgba(var(--k-wha,255,255,255),.4));
+  --sh-orb-fg:       var(--sp-text, rgb(var(--k-N2t,0,47,92)));
+  --sh-orb-hover-bg: var(--sp-text-grad, var(--sp-primary, rgb(var(--k-N5h,60,141,188))));
+  --sh-orb-hover-fg: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255)));
+  --sh-toggle-fill:       var(--sp-island, rgb(var(--k-whh,255,255,255)));
+  --sh-toggle-hover-fill: var(--sp-text-grad, var(--sp-primary, rgb(var(--k-N5h,60,141,188))));
+  --sh-glyph:        linear-gradient(135deg, var(--sp-text, rgb(var(--k-N2t,0,47,92))), var(--sp-text, rgb(var(--k-N2t,0,47,92))));
+  --sh-glyph-hover:  linear-gradient(135deg, var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))), var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))));
+  --sh-brand-bg:     rgba(var(--k-whc,255,255,255),.10);
+  --sh-brand-edge:   var(--sp-island-border, rgba(var(--k-wha,255,255,255),.4));
+  --sh-brand-text:   linear-gradient(var(--sp-text, rgb(var(--k-N2t,0,47,92))), var(--sp-text, rgb(var(--k-N2t,0,47,92))));
+  --sh-emblem-1:     var(--sp-text, rgb(var(--k-N2h,0,47,92)));
+  --sh-emblem-2:     var(--sp-accent, rgb(var(--k-G7h,225,205,94)));
+  --sh-spine-a:   var(--sh-guide);
+  --sh-spine-b: var(--sh-guide);
+  --sh-spine-glow: transparent;
+  --sh-tick-a:    var(--sh-guide);
+  --sh-tick-b:  var(--sh-guide);
+  --sh-node-off:  var(--sh-guide);
+  --sh-node-on: var(--sp-accent, rgb(var(--k-G7h,225,205,94)));
+  --sh-node-ring: rgba(var(--k-wha,255,255,255),.35);
+  --sh-spot: rgba(var(--k-wha,255,255,255),.26);
+  --sh-emb-a: var(--sp-text, rgb(var(--k-N2h,10,47,99)));
+  --sh-emb-b: var(--sp-primary, rgb(var(--k-N5h,31,111,199)));
+  --sh-sw-fill:       var(--sp-island, rgb(var(--k-whh,255,255,255)));
+  --sh-crumb-tile:    linear-gradient(135deg, rgb(var(--k-N3h,20,81,143)) 0%, rgb(var(--k-N2h,6,42,85)) 100%);
+  --sh-crumb-tile-on: linear-gradient(135deg, rgb(var(--k-G10h,255,241,181)) 0%, rgb(var(--k-G6h,217,178,74)) 100%);
+  --sh-badge-bg:     linear-gradient(135deg, rgb(var(--k-rd8h,255,107,107)), rgb(var(--k-rd6h,214,48,49)));
+  --sh-badge-ink:    rgb(var(--k-wht,255,255,255));
+}
+/* ── 2. TAUPE (défaut) : crème chaud · navy LUMINEUX · or dégradé ──── */
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury) {
+  --sh-panel:        linear-gradient(168deg, rgba(var(--k-W11c,255,252,243),.96) 0%, rgba(var(--k-W10c,241,227,197),.93) 46%, rgba(var(--k-G8a,222,198,150),.95) 100%);
+  --sh-panel-edge:   rgba(var(--k-whc,255,255,255),.72);
+  --sh-panel-shadow: 0 28px 54px -16px rgba(var(--k-W1c,70,46,10),.50), 0 8px 20px rgba(var(--k-W1c,70,46,10),.18),
+                     inset 0 1px 0 rgba(var(--k-whc,255,255,255),.9), inset 0 0 0 1px rgba(var(--k-G6a,214,174,69),.30);
+  --sh-panel-blur:   none;
+  --sh-ink:          rgb(var(--k-N2t,11,42,82));
+  --sh-ink-soft:     rgba(var(--k-N2t,11,42,82),.80);
+  --sh-tile:         rgba(var(--k-N2a,0,47,92),.08);
+  --sh-tile-ring:    rgba(var(--k-N2a,0,47,92),.10);
+  --sh-tile-hover:   rgba(var(--k-N2a,0,47,92),.16);
+/* survol = verre navy un peu plus doux que l'actif */
+  --sh-hover-bg:     linear-gradient(135deg, rgba(var(--k-N2a,7,44,92),.92) 0%, rgba(var(--k-N4a,22,82,148),.86) 100%);
+  --sh-hover-ink:    rgb(var(--k-G9t,245,231,168));
+/* ACTIF = navy lumineux (3 arrêts + reflet), texte/icône OR dégradé */
+  --sh-active-bg:    radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%),
+                     linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%);
+  --sh-active-ink:   rgb(var(--k-G8t,244,222,123));
+  --sh-active-text:  linear-gradient(100deg, rgb(var(--k-G10t,255,243,196)) 0%, rgb(var(--k-G8t,240,217,106)) 42%, rgb(var(--k-G6t,217,178,74)) 72%, rgb(var(--k-G9t,247,227,154)) 100%);
+  --sh-active-stroke:url(#shGold) rgb(var(--k-G7t,232,210,106));
+  --sh-active-tile:  rgba(var(--k-whc,255,255,255),.12);
+  --sh-active-glow:  0 14px 28px -8px rgba(var(--k-N2a,8,52,110),.66), 0 2px 6px rgba(var(--k-N2a,8,52,110),.30),
+                     inset 0 1px 0 rgba(var(--k-wha,255,255,255),.36), inset 0 0 0 1px rgba(var(--k-G7a,232,208,106),.55);
+  --sh-marker:       linear-gradient(180deg, rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G6h,217,178,74)));
+  --sh-sub-active-bg:  linear-gradient(135deg, rgba(var(--k-N2a,7,44,92),.15), rgba(var(--k-N2a,7,44,92),.05));
+  --sh-sub-active-ink: rgb(var(--k-N2t,6,40,79));
+  --sh-guide:          rgba(var(--k-N2a,11,42,82),.18);
+  --sh-fly-bg:       linear-gradient(165deg, rgb(var(--k-N3h,16,66,126)) 0%, rgb(var(--k-N2h,8,43,87)) 55%, rgb(var(--k-N1h,6,31,64)) 100%);
+  --sh-fly-edge:     rgba(var(--k-G7a,232,208,106),.55);
+  --sh-fly-ink:      rgb(var(--k-G9t,241,227,164));
+  --sh-fly-ink-hover:rgb(var(--k-W10t,255,246,207));
+  --sh-fly-hover:    rgba(var(--k-G7a,232,208,106),.15);
+  --sh-fly-tile:     rgba(var(--k-G7a,232,208,106),.12);
+  --sh-fly-icon:     rgb(var(--k-G8h,235,214,124));
+  --sh-head-bg:      linear-gradient(120deg, rgb(var(--k-G10h,255,241,181)) 0%, rgb(var(--k-G7h,231,207,104)) 45%, rgb(var(--k-G6h,201,161,62)) 100%);
+  --sh-head-ink:     rgb(var(--k-N2t,11,42,82));
+  --sh-bar-bg:       linear-gradient(135deg, rgba(var(--k-W11c,255,252,243),.95) 0%, rgba(var(--k-W10c,241,227,197),.91) 55%, rgba(var(--k-G8a,226,203,156),.93) 100%);
+  --sh-bar-edge:     rgba(var(--k-wha,255,255,255),.78);
+  --sh-bar-shadow:   0 20px 42px -18px rgba(var(--k-W1a,70,46,10),.50), 0 4px 12px rgba(var(--k-W1a,70,46,10),.14),
+                     inset 0 1px 0 rgba(var(--k-wha,255,255,255),.92), inset 0 0 0 1px rgba(var(--k-G6a,214,174,69),.30);
+  --sh-shine:        rgba(var(--k-G6a,214,174,69),.85);
+  --sh-orb-bg:       linear-gradient(160deg, rgba(var(--k-whc,255,255,255),.82), rgba(var(--k-W11c,255,244,214),.55));
+  --sh-orb-edge:     rgba(var(--k-G6a,214,174,69),.48);
+  --sh-orb-fg:       rgb(var(--k-N2t,11,42,82));
+  --sh-orb-hover-bg: linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 55%, rgb(var(--k-N5h,45,123,203)) 100%);
+  --sh-orb-hover-fg: rgb(var(--k-G8t,244,222,123));
+  --sh-toggle-fill:       linear-gradient(160deg, rgb(var(--k-whh,255,255,255)) 0%, rgb(var(--k-W10h,246,235,207)) 100%);
+  --sh-toggle-hover-fill: linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 55%, rgb(var(--k-N5h,45,123,203)) 100%);
+  --sh-glyph:        linear-gradient(135deg, rgb(var(--k-N3t,12,66,131)), rgb(var(--k-N2t,11,42,82)));
+  --sh-glyph-hover:  linear-gradient(135deg, rgb(var(--k-G10t,255,243,196)), rgb(var(--k-G7t,225,205,94)));
+  --sh-brand-bg:     linear-gradient(135deg, rgba(var(--k-whc,255,255,255),.62), rgba(var(--k-W11c,255,244,214),.36));
+  --sh-brand-edge:   rgba(var(--k-G6a,214,174,69),.42);
+  --sh-brand-text:   linear-gradient(100deg, rgb(var(--k-N2t,6,40,79)) 0%, rgb(var(--k-N3t,12,66,131)) 32%, rgb(var(--k-N6t,58,138,224)) 50%, rgb(var(--k-N3t,12,66,131)) 68%, rgb(var(--k-N2t,6,40,79)) 100%);
+  --sh-emblem-1:     rgb(var(--k-N3h,12,66,131));
+  --sh-emblem-2:     rgb(var(--k-G6h,217,169,46));
+  --sh-spot: rgba(var(--k-wha,255,255,255),.34);
+  --sh-emb-a: rgb(var(--k-N2h,6,42,85));
+  --sh-emb-b: rgb(var(--k-N5h,31,111,199));
+  --sh-sw-fill:   linear-gradient(160deg, rgb(var(--k-whh,255,255,255)) 0%, rgb(var(--k-W10h,247,236,210)) 100%);
+  --sh-spine-a:   rgba(var(--k-N3a,12,66,131),.75);
+  --sh-spine-b: rgb(var(--k-G6h,217,178,74));
+  --sh-spine-glow: rgba(var(--k-G6a,217,178,74),.45);
+  --sh-tick-a:    rgba(var(--k-N3a,12,66,131),.55);
+  --sh-tick-b:  rgb(var(--k-G6h,201,161,62));
+  --sh-node-off:  rgb(var(--k-W11h,255,248,230));
+  --sh-node-on: linear-gradient(135deg, rgb(var(--k-G10h,255,241,181)), rgb(var(--k-G6h,217,178,74)));
+  --sh-node-ring: rgba(var(--k-N3a,12,66,131),.55);
+}
+/* ── 3. NAVY & GOLD : verre marine · or lumineux ──────────────────── */
+body.skin-navy-gold {
+  --sh-panel:        linear-gradient(170deg, rgba(var(--k-N3a,24,62,110),.80) 0%, rgba(var(--k-N1a,12,34,64),.84) 52%, rgba(var(--k-N1a,7,22,42),.90) 100%);
+  --sh-panel-edge:   rgba(var(--k-G7a,225,205,94),.34);
+  --sh-panel-shadow: 0 32px 62px -18px rgba(var(--k-bka,0,0,0),.70), 0 10px 26px rgba(var(--k-N0a,4,14,30),.45),
+                     inset 0 1px 0 rgba(var(--k-whc,255,255,255),.12);
+  --sh-panel-blur:   blur(18px) saturate(150%);
+  --sh-ink:          rgb(var(--k-G8t,232,215,122));
+  --sh-ink-soft:     rgba(var(--k-G8t,232,215,122),.82);
+  --sh-tile:         rgba(var(--k-G7a,225,205,94),.11);
+  --sh-tile-ring:    rgba(var(--k-G7a,225,205,94),.16);
+  --sh-tile-hover:   rgba(var(--k-G7a,225,205,94),.26);
+  --sh-hover-bg:     linear-gradient(135deg, rgba(var(--k-G7a,225,205,94),.24) 0%, rgba(var(--k-G7a,225,205,94),.07) 100%);
+  --sh-hover-ink:    rgb(var(--k-G10t,255,243,196));
+/* ACTIF = or lumineux (profond → or → lumière), texte/icône marine */
+  --sh-active-bg:    radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.55) 0%, transparent 50%),
+                     linear-gradient(135deg, rgb(var(--k-G3h,142,109,20)) 0%, rgb(var(--k-G7h,225,205,94)) 48%, rgb(var(--k-G10h,255,241,181)) 100%);
+  --sh-active-ink:   rgb(var(--k-N1t,11,27,48));
+  --sh-active-text:  linear-gradient(rgb(var(--k-N1t,11,27,48)), rgb(var(--k-N1t,11,27,48)));
+  --sh-active-stroke:rgb(var(--k-N1t,11,27,48));
+  --sh-active-tile:  rgba(var(--k-N1a,11,27,48),.14);
+  --sh-active-glow:  0 14px 30px -8px rgba(var(--k-G7a,225,205,94),.48), 0 2px 8px rgba(var(--k-bka,0,0,0),.40),
+                     inset 0 1px 0 rgba(var(--k-wha,255,255,255),.65), inset 0 0 0 1px rgba(var(--k-G10a,255,243,196),.55);
+  --sh-marker:       linear-gradient(180deg, rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)));
+  --sh-sub-active-bg:  linear-gradient(135deg, rgba(var(--k-G7a,225,205,94),.22), rgba(var(--k-G7a,225,205,94),.07));
+  --sh-sub-active-ink: rgb(var(--k-G10t,255,243,196));
+  --sh-guide:          rgba(var(--k-G7a,225,205,94),.24);
+  --sh-fly-bg:       linear-gradient(165deg, rgb(var(--k-N3h,23,57,106)) 0%, rgb(var(--k-N2h,13,37,72)) 55%, rgb(var(--k-N1h,8,26,51)) 100%);
+  --sh-fly-edge:     rgba(var(--k-G7a,225,205,94),.48);
+  --sh-fly-ink:      rgb(var(--k-G8t,234,217,127));
+  --sh-fly-ink-hover:rgb(var(--k-W10t,255,246,207));
+  --sh-fly-hover:    rgba(var(--k-G7a,225,205,94),.17);
+  --sh-fly-tile:     rgba(var(--k-G7a,225,205,94),.12);
+  --sh-fly-icon:     rgb(var(--k-G8h,232,215,122));
+  --sh-head-bg:      linear-gradient(120deg, rgb(var(--k-G10h,255,241,181)) 0%, rgb(var(--k-G7h,225,205,94)) 48%, rgb(var(--k-W7b,188,158,110)) 100%);
+  --sh-head-ink:     rgb(var(--k-N1t,11,27,48));
+  --sh-bar-bg:       linear-gradient(135deg, rgba(var(--k-N2a,22,58,104),.80) 0%, rgba(var(--k-N1a,11,32,60),.84) 100%);
+  --sh-bar-edge:     rgba(var(--k-G7a,225,205,94),.36);
+  --sh-bar-shadow:   0 26px 52px -20px rgba(var(--k-bka,0,0,0),.72), 0 6px 18px rgba(var(--k-N0a,4,14,30),.40),
+                     inset 0 1px 0 rgba(var(--k-wha,255,255,255),.12);
+  --sh-shine:        rgba(var(--k-G10a,255,243,196),.95);
+  --sh-orb-bg:       linear-gradient(160deg, rgba(var(--k-G7a,225,205,94),.20), rgba(var(--k-G7a,225,205,94),.06));
+  --sh-orb-edge:     rgba(var(--k-G7a,225,205,94),.40);
+  --sh-orb-fg:       rgb(var(--k-G8t,232,215,122));
+  --sh-orb-hover-bg: linear-gradient(135deg, rgb(var(--k-G3h,142,109,20)) 0%, rgb(var(--k-G7h,225,205,94)) 50%, rgb(var(--k-G10h,255,241,181)) 100%);
+  --sh-orb-hover-fg: rgb(var(--k-N1t,11,27,48));
+  --sh-toggle-fill:       linear-gradient(160deg, rgb(var(--k-N3h,26,67,120)) 0%, rgb(var(--k-N1h,11,34,67)) 100%);
+  --sh-toggle-hover-fill: linear-gradient(135deg, rgb(var(--k-G3h,142,109,20)) 0%, rgb(var(--k-G7h,225,205,94)) 50%, rgb(var(--k-G10h,255,241,181)) 100%);
+  --sh-glyph:        linear-gradient(135deg, rgb(var(--k-G10t,255,243,196)), rgb(var(--k-G7t,225,205,94)), rgb(var(--k-W7t,188,158,110)));
+  --sh-glyph-hover:  linear-gradient(135deg, rgb(var(--k-N1t,11,27,48)), rgb(var(--k-N1t,11,27,48)));
+  --sh-brand-bg:     linear-gradient(135deg, rgba(var(--k-G7a,225,205,94),.11), rgba(var(--k-G7a,225,205,94),.03));
+  --sh-brand-edge:   rgba(var(--k-G7a,225,205,94),.32);
+  --sh-brand-text:   linear-gradient(100deg, rgb(var(--k-G7t,225,205,94)) 0%, rgb(var(--k-G9t,246,232,164)) 35%, rgb(var(--k-wht,255,255,255)) 50%, rgb(var(--k-G9t,246,232,164)) 65%, rgb(var(--k-G7t,225,205,94)) 100%);
+  --sh-emblem-1:     rgb(var(--k-G7h,225,205,94));
+  --sh-emblem-2:     rgb(var(--k-N9h,156,199,245));
+  --sh-spot: rgba(var(--k-G10a,255,243,196),.30);
+  --sh-emb-a: rgb(var(--k-N2h,11,43,82));
+  --sh-emb-b: rgb(var(--k-N5h,42,111,192));
+  --sh-sw-fill:   linear-gradient(160deg, rgb(var(--k-N3h,23,63,114)) 0%, rgb(var(--k-N1h,11,34,67)) 100%);
+  --sh-spine-a:   rgba(var(--k-G10a,255,241,181),.95);
+  --sh-spine-b: rgba(var(--k-G7a,225,205,94),.30);
+  --sh-spine-glow: rgba(var(--k-G7a,225,205,94),.55);
+  --sh-tick-a:    rgba(var(--k-G7a,225,205,94),.55);
+  --sh-tick-b:  rgba(var(--k-G10a,255,241,181),.95);
+  --sh-node-off:  rgb(var(--k-N3h,18,59,110));
+  --sh-node-on: linear-gradient(135deg, rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)));
+  --sh-node-ring: rgba(var(--k-G7a,225,205,94),.65);
+}
+/* Pas d'animation parasite au premier affichage (repli auto du rail) */
+body.ba-pre *, body.ba-pre *::before, body.ba-pre *::after {
+  transition: none !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §S  STRUCTURE — ré-affirmée ici, avec le poids d'un id
+   POURQUOI : skinNew.css pose sur .skin-taupe/.skin-blue/… .main-sidebar
+       top:calc(header + gap*2) ; height:calc(100vh - …) ; min-height:unset
+   à (0,2,0) !important. Ça bat skin-layout-fix.css (0,1,0) sur top/height,
+   MAIS PAS sur transform:translateY(-50%) qui, lui, n'a pas de rival :
+   la sidebar se retrouve à top≈101px puis remontée de la moitié de sa
+   hauteur → hors cadre, invisible. Ici on impose les 4 propriétés
+   ENSEMBLE (top + transform + height + min-height), donc plus aucune
+   déclaration de skinNew ne peut les désaccoupler.
+   ═══════════════════════════════════════════════════════════════════ */
+/* uniquement ≥ 768 px : en dessous, AdminLTE garde sa sidebar hors-champ (layout-fix.css ne s'applique pas non plus) */
+@media (min-width: 768px) {
+  body:not(#sh) .main-sidebar.main-sidebar {
+    position:   fixed !important;
+    top:        50% !important;
+    bottom:     auto !important;
+    left:       0 !important;
+    transform:  translateY(-50%) !important;
+    height:     fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - var(--lf-gap, 20px) * 2 - var(--logo-h, var(--lf-logo-h, 58px)) - var(--logo-gap, var(--lf-logo-gap, 14px))) !important;
+    margin:     0 0 0 var(--gap, var(--lf-gap, 20px)) !important;
+    width:      var(--sidebar-w, var(--lf-sidebar-w, 260px)) !important;
+    overflow:   visible !important;
+  }
+  body.sidebar-collapse:not(#sh) .main-sidebar.main-sidebar {
+    width: var(--sidebar-mini-w, 68px) !important;
+  }
+  body:not(#sh) .main-header.main-header {
+    position: relative !important;
+    height: auto !important;
+  }
+  body:not(#sh) .main-header .navbar.navbar {
+    height: var(--header-h, 61px) !important;
+    margin-left: auto !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §1  SIDEBAR — l'île
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-sidebar {
+  background:      var(--sh-panel) !important;
+  border:          1px solid var(--sh-panel-edge) !important;
+  border-radius:   28px !important;
+  box-shadow:      var(--sh-panel-shadow) !important;
+  -webkit-backdrop-filter: var(--sh-panel-blur) !important;
+  backdrop-filter: var(--sh-panel-blur) !important;
+  padding-top:     8px !important;
+  padding-bottom:  10px !important;
+  transition: width .38s var(--sh-ease), border-radius .3s ease !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu {
+  padding: 6px 10px 4px !important;
+  margin:  0 !important;
+  background: transparent !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li {
+  position: relative !important;
+  margin:   3px 0 !important;
+  padding:  0 !important;
+  border:   0 !important;
+  background: transparent !important;
+}
+/* Défilement fin si le menu dépasse (mode étendu seulement) */
+body:not(#sh):not(.sidebar-collapse) .main-sidebar > .sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sp-scrollthumb, rgba(var(--k-bka,0,0,0),.25)) transparent;
+}
+/* ── Ligne de niveau 1 ───────────────────────────────────────────── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a, body:not(#sh) .sidebar-menu.sidebar-menu > li > a.ui-link {
+  position:      relative !important;
+  display:       flex !important;
+  align-items:   center !important;
+  gap:           12px !important;
+  min-height:    46px !important;
+  padding:       5px 12px 5px 6px !important;
+  border:        0 !important;
+  border-radius: 16px !important;
+  background:    transparent !important;
+  color:         var(--sh-ink) !important;
+  font-size:     13.5px !important;
+  font-weight:   600 !important;
+  letter-spacing: .1px !important;
+  text-decoration: none !important;
+  transform:     none !important;
+  box-shadow:    none !important;
+  transition:    background .25s var(--sh-ease), box-shadow .25s var(--sh-ease),
+                 color .2s ease !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+  transition: transform .25s var(--sh-ease) !important;
+}
+/* ── Tuile d'icône ───────────────────────────────────────────────── */
+body:not(#sh) .sidebar-menu.sidebar-menu .sb-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  flex: 0 0 34px !important;
+  border-radius: 12px !important;
+  background: var(--sh-tile) !important;
+  box-shadow: inset 0 0 0 1px var(--sh-tile-ring) !important;
+  color: var(--sh-ink) !important;
+  transition: background .25s var(--sh-ease), transform .3s var(--sh-spring), box-shadow .25s ease !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .sb-icon svg {
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
+  overflow: visible !important;
+  fill: none !important;
+  color: var(--sh-ink) !important;
+  stroke: var(--sh-ink) !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: stroke .2s ease, color .2s ease !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .sb-icon svg * {
+  stroke: inherit !important;
+  fill: none !important;
+}
+/* ── Chevron dessiné en CSS (remplace le glyphe FontAwesome) ─────── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a > i.fa-angle-left, body:not(#sh) .sidebar-menu.sidebar-menu > li > a > i.fa-angle-left.pull-right {
+  position: relative !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-left: auto !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  transform: none !important;
+  opacity: .75 !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a > i.fa-angle-left::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin: -5px 0 0 -6px !important;
+  border: solid currentColor !important;
+  border-width: 0 2px 2px 0 !important;
+  transform: rotate(-45deg) !important;
+  transition: transform .3s var(--sh-spring) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-open > a > i.fa-angle-left::before {
+  transform: rotate(45deg) !important;
+}
+/* ── SURVOL niveau 1 ─────────────────────────────────────────────── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a:hover, body:not(#sh) .sidebar-menu.sidebar-menu > li > a:focus-visible {
+  background: var(--sh-hover-bg) !important;
+  color: var(--sh-hover-ink) !important;
+  box-shadow: 0 8px 18px -10px rgba(var(--k-bka,0,0,0),.45) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a:hover > span:not(.sb-icon):not(.label) {
+  transform: translateX(2px) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a:hover .sb-icon {
+  background: var(--sh-tile-hover) !important;
+  transform: scale(1.07) rotate(-3deg) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li > a:hover .sb-icon svg {
+  color: var(--sh-hover-ink) !important;
+  stroke: var(--sh-hover-ink) !important;
+}
+/* ── Parent OUVERT mais sans page active : teinte discrète ───────── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-open:not(.active) > a {
+  background: var(--sh-tile) !important;
+  box-shadow: inset 0 0 0 1px var(--sh-tile-ring) !important;
+}
+/* ── ACTIF niveau 1 : dégradé lumineux, texte + icône dégradés ───── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a, body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a.ui-link, body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a:hover {
+  background: var(--sh-active-bg) !important;
+  color: var(--sh-active-ink) !important;
+  box-shadow: var(--sh-active-glow) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  background: var(--sh-active-text) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  font-weight: 700 !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a .sb-icon, body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a:hover .sb-icon {
+  background: var(--sh-active-tile) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-wha,255,255,255),.14) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a .sb-icon svg, body:not(#sh) .sidebar-menu.sidebar-menu > li.active > a:hover .sb-icon svg {
+  color: var(--sh-active-ink) !important;
+  stroke: var(--sh-active-stroke) !important;
+  filter: drop-shadow(0 0 5px rgba(var(--k-G9a,255,236,160),.35));
+}
+/* le liseré lumineux à gauche de la ligne active (étendu seulement) */
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu > li.active > a::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -10px !important;
+  top: 50% !important;
+  width: 4px !important;
+  height: 22px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: var(--sh-marker) !important;
+  box-shadow: 0 0 12px rgba(var(--k-G9a,255,236,160),.55) !important;
+  transform: translateY(-50%) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §2  SOUS-MENUS (mode étendu)
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu {
+  position: relative !important;
+  margin:  0 0 8px 23px !important;
+/* le filet tombe pile sous le centre de la tuile parent */
+  padding: 10px 0 6px 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* ── LE FILET, SES TRAITS ET SES NŒUDS ────────────────────────────────────────────────
+   État de repos = tout est dessiné (rien ne dépend d'une animation pour être lisible).
+   À CHAQUE ouverture, ba-shell.js pose la classe .sh-opening sur le <li> (≈ 2,2 s) et la
+   séquence rejoue : 1. le filet se dessine de haut en bas · 2. une étincelle le parcourt ·
+   3. chaque ligne reçoit son trait de liaison puis son nœud, qui s'allume au passage de
+   l'étincelle. (Mode lite/static : pas de séquence, le décor reste simplement affiché.) */
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -1.5px !important;
+  top: -2px !important;
+  bottom: 10px !important;
+  width: 3px !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background:
+    linear-gradient(180deg, transparent 0, rgb(var(--k-whb,255,255,255)) 50%, transparent 100%) 0 -70px / 100% 70px no-repeat,
+    linear-gradient(180deg, var(--sh-spine-a), var(--sh-spine-b)) !important;
+  box-shadow: 0 0 10px var(--sh-spine-glow), inset 0 0 0 .5px rgba(var(--k-wha,255,255,255),.4) !important;
+  -webkit-mask: linear-gradient(180deg, rgb(var(--k-bkh,0,0,0)) 0, rgb(var(--k-bkh,0,0,0)) calc(100% - 18px), transparent 100%);
+  mask: linear-gradient(180deg, rgb(var(--k-bkh,0,0,0)) 0, rgb(var(--k-bkh,0,0,0)) calc(100% - 18px), transparent 100%);
+  opacity: 1 !important;
+  transform-origin: 50% 0 !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu::after {
+  content: "" !important;
+  position: absolute !important;
+  left: -4.5px !important;
+  top: -6px !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  background: var(--sh-node-on) !important;
+  box-shadow: 0 0 0 2px var(--sh-node-ring), 0 0 10px var(--sh-spine-glow) !important;
+  border: 0 !important;
+  opacity: 1 !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li {
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li::before {
+/* trait de liaison */
+  content: "" !important;
+  position: absolute !important;
+  left: -19px !important;
+  top: 50% !important;
+  width: 15px !important;
+  height: 2px !important;
+  margin-top: -1px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(90deg, var(--sh-tick-a), var(--sh-tick-b)) !important;
+  transform-origin: 0 50% !important;
+  transition: width .25s var(--sh-ease), background .25s ease, box-shadow .25s ease !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li::after {
+/* nœud */
+  content: "" !important;
+  position: absolute !important;
+  left: -23px !important;
+  top: 50% !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin-top: -3.5px !important;
+  border-radius: 50% !important;
+  background: var(--sh-node-off) !important;
+  box-shadow: 0 0 0 2px var(--sh-node-ring) !important;
+  transition: transform .3s var(--sh-spring), background .25s ease, box-shadow .25s ease !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li:hover::before {
+  width: 19px !important;
+  background: linear-gradient(90deg, var(--sh-tick-b), var(--sh-node-on)) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li:hover::after {
+  background: var(--sh-node-on) !important;
+  transform: scale(1.25) !important;
+}
+/* — la séquence (plein effet uniquement ; voir §FX pour lite / static) — */
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu::before {
+  animation: shSpine .8s cubic-bezier(.65,0,.35,1) both, shSpark 1.15s .55s cubic-bezier(.5,0,.3,1) both !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu::after {
+  animation: shNode .55s .1s var(--sh-spring) both !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li::before {
+  animation: shTick .45s var(--sh-ease) both !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li::after {
+  animation: shNode .7s var(--sh-spring) both !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(1)::before {
+  animation-delay: 0.575s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(2)::before {
+  animation-delay: 0.650s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(3)::before {
+  animation-delay: 0.725s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(4)::before {
+  animation-delay: 0.800s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(5)::before {
+  animation-delay: 0.875s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(6)::before {
+  animation-delay: 0.950s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(7)::before {
+  animation-delay: 1.025s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(8)::before {
+  animation-delay: 1.100s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(9)::before {
+  animation-delay: 1.175s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(10)::before {
+  animation-delay: 1.250s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(11)::before {
+  animation-delay: 1.325s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(12)::before {
+  animation-delay: 1.400s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(13)::before {
+  animation-delay: 1.475s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(14)::before {
+  animation-delay: 1.550s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(1)::after {
+  animation-delay: 0.635s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(2)::after {
+  animation-delay: 0.710s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(3)::after {
+  animation-delay: 0.785s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(4)::after {
+  animation-delay: 0.860s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(5)::after {
+  animation-delay: 0.935s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(6)::after {
+  animation-delay: 1.010s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(7)::after {
+  animation-delay: 1.085s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(8)::after {
+  animation-delay: 1.160s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(9)::after {
+  animation-delay: 1.235s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(10)::after {
+  animation-delay: 1.310s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(11)::after {
+  animation-delay: 1.385s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(12)::after {
+  animation-delay: 1.460s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(13)::after {
+  animation-delay: 1.535s !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview.sh-opening > .treeview-menu > li:nth-child(14)::after {
+  animation-delay: 1.610s !important;
+}
+@keyframes shSpine {
+  from {
+    transform: scaleY(0);
+    opacity: .2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes shSpark {
+  from {
+    background-position: 0 -70px, 0 0;
+  }
+  to {
+    background-position: 0 calc(100% + 70px), 0 0;
+  }
+}
+@keyframes shTick {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes shNode {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+    background: var(--sh-node-on);
+  }
+  55% {
+    transform: scale(1.9);
+    opacity: 1;
+    background: var(--sh-node-on);
+    box-shadow: 0 0 0 3px var(--sh-node-ring), 0 0 16px 3px var(--sh-spine-glow);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .treeview-menu > li > a, body:not(#sh) .sidebar-menu.sidebar-menu .treeview-menu > li > a.ui-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 38px !important;
+  padding: 4px 10px 4px 5px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--sh-ink-soft) !important;
+  font-size: 12.8px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: background .22s var(--sh-ease), color .2s ease, transform .22s var(--sh-ease) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu .sb-icon {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  flex: 0 0 26px !important;
+  border-radius: 9px !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu .sb-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  max-width: 15px !important;
+  max-height: 15px !important;
+  stroke-width: 1.8 !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .treeview-menu > li > a > span:not(.sb-icon):not(.label) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  line-height: 1.3 !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li > a:hover {
+  background: var(--sh-hover-bg) !important;
+  color: var(--sh-hover-ink) !important;
+  transform: translateX(4px) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li > a:hover .sb-icon svg {
+  color: var(--sh-hover-ink) !important;
+  stroke: var(--sh-hover-ink) !important;
+}
+/* sous-ligne ACTIVE : pastille douce + tuile d'icône allumée */
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a {
+  background: var(--sh-sub-active-bg) !important;
+  color: var(--sh-sub-active-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon {
+  background: var(--sh-active-bg) !important;
+  box-shadow: var(--sh-active-glow) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon svg {
+  color: var(--sh-active-ink) !important;
+  stroke: var(--sh-active-stroke) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li.active::before {
+  width: 19px !important;
+  background: linear-gradient(90deg, var(--sh-tick-b), var(--sh-node-on)) !important;
+  box-shadow: 0 0 10px var(--sh-spine-glow) !important;
+}
+body:not(#sh):not(.sidebar-collapse) .sidebar-menu.sidebar-menu .treeview-menu > li.active::after {
+  background: var(--sh-node-on) !important;
+  box-shadow: 0 0 0 2px var(--sh-node-ring), 0 0 12px var(--sh-spine-glow) !important;
+  transform: scale(1.3) !important;
+}
+/* ── Badge compteur (fichiers à télécharger) ─────────────────────── */
+body:not(#sh) .sidebar-menu .label.pull-right, body:not(#sh) .sidebar-menu small.label {
+  min-width: 22px !important;
+  padding: 3px 7px !important;
+  border-radius: 999px !important;
+  background: var(--sh-head-bg) !important;
+  color: var(--sh-head-ink) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  box-shadow: 0 4px 10px -3px rgba(var(--k-bka,0,0,0),.45), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.55) !important;
+}
+/* ── Déconnexion ─────────────────────────────────────────────────── */
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-logout-item {
+  margin: 10px 0 2px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--sh-guide) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-logout-item > a.menu-logout-link {
+  color: var(--sp-logout, rgb(var(--k-rd5t,192,57,43))) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-logout-item > a.menu-logout-link > span {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .sb-icon.sb-icon-danger {
+  background: var(--sp-logout-bg, rgba(var(--k-rd5a,200,50,50),.12)) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-rd5a,200,50,50),.18) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu .sb-icon.sb-icon-danger svg {
+  color: var(--sp-logout, rgb(var(--k-rd5t,192,57,43))) !important;
+  stroke: var(--sp-logout, rgb(var(--k-rd5t,192,57,43))) !important;
+}
+body:not(#sh) .sidebar-menu.sidebar-menu > li.menu-logout-item > a.menu-logout-link:hover {
+  background: var(--sp-logout-bg, rgba(var(--k-rd5a,200,50,50),.12)) !important;
+  color: var(--sp-logout-hover, rgb(var(--k-rd4t,163,32,32))) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-rd5a,200,50,50),.22) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §3  RAIL RÉDUIT + FLYOUT
+   Le panneau est UNE carte : un chapeau lumineux (le <span> du libellé,
+   déjà fourni par le menu) posé sur une carte (.treeview-menu), alignés
+   au même left et à la même largeur. Le chapeau est à hauteur de l'icône
+   survolée ; sa pointe désigne l'icône.
+   ═══════════════════════════════════════════════════════════════════ */
+body.sidebar-collapse:not(#sh) .main-sidebar {
+  border-radius: 26px !important;
+  padding-top: 6px !important;
+  padding-bottom: 8px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu {
+  padding: 6px 0 2px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li {
+  margin: 4px 8px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li:hover {
+  z-index: 30 !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a, body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a.ui-link {
+  justify-content: center !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 16px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a .sb-icon {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  flex: 0 0 40px !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a .sb-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  min-height: 21px !important;
+  max-width: 21px !important;
+  max-height: 21px !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a > i.fa-angle-left, body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a > small.label {
+  display: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.menu-logout-item {
+  margin: 10px 8px 2px !important;
+}
+/* libellé niveau 1 : masqué au repos… */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  display: none !important;
+}
+/* pas de ligne ouverte « collée » en mode rail */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.menu-open:not(.active) > a {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li > .treeview-menu {
+  display: none !important;
+}
+/* Le <a> ne doit être ni repère de position ni contexte d'empilement :
+   sinon le chapeau (enfant du <a>) restait DERRIÈRE la carte (frère du <a>)
+   et se décalait de la marge du lien. Il se cale maintenant sur le <li>,
+   exactement comme la carte. */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li:hover > a {
+  position: static !important;
+  isolation: auto !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  will-change: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+/* un opacity:.82 au :hover (thème) créait le contexte d'empilement qui cachait le chapeau */
+  mix-blend-mode: normal !important;
+}
+/* ── …et révélé au survol : c'est le CHAPEAU du flyout ───────────── */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  display: block !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: calc(100% + 14px) !important;
+  box-sizing: border-box !important;
+  width: max-content !important;
+  min-width: 132px !important;
+  max-width: 252px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 20px 0 18px !important;
+  overflow: visible !important;
+  border-radius: 18px !important;
+  background: var(--sh-head-bg) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--sh-head-ink) !important;
+  -webkit-text-fill-color: var(--sh-head-ink) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .2px !important;
+  text-align: start !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: 0 14px 28px -10px rgba(var(--k-bka,0,0,0),.55), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6) !important;
+  z-index: 10002 !important;
+  animation: shFly .26s var(--sh-ease) both !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  width: 252px !important;
+  max-width: 252px !important;
+  border-radius: 20px 20px 0 0 !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6), inset 0 -1px 0 rgba(var(--k-bka,0,0,0),.12) !important;
+}
+/* la pointe : un losange qui « sort » du rail, à hauteur de l'icône */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.label):not(.pull-right)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -7px !important;
+  top: 50% !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 3px 0 4px 0 !important;
+  background: var(--sh-head-bg) !important;
+  box-shadow: -3px 3px 8px -3px rgba(var(--k-bka,0,0,0),.35), inset 1px -1px 0 rgba(var(--k-wha,255,255,255),.35) !important;
+  transform: translateY(-50%) rotate(45deg) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+/* léger reflet qui traverse le chapeau à l'ouverture */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.label):not(.pull-right)::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: linear-gradient(105deg, transparent 30%, rgba(var(--k-whc,255,255,255),.55) 48%, transparent 66%) !important;
+  background-size: 260% 100% !important;
+  animation: shGlint .9s .12s ease-out both !important;
+  pointer-events: none !important;
+}
+/* ── LA CARTE ────────────────────────────────────────────────────── */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu {
+  display: block !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: calc(100% + 14px) !important;
+  box-sizing: border-box !important;
+  width: 252px !important;
+  max-height: var(--sh-fly-max, none) !important;
+  margin: 0 !important;
+  padding: 52px 8px 8px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 1px solid var(--sh-fly-edge) !important;
+  border-radius: 20px !important;
+  background: var(--sh-fly-bg) !important;
+  box-shadow: 0 32px 64px -14px rgba(var(--k-bka,0,0,0),.62), 0 10px 22px rgba(var(--k-bka,0,0,0),.30),
+              inset 0 1px 0 rgba(var(--k-wha,255,255,255),.14) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--k-G7a,232,208,106),.4) transparent;
+  z-index: 10000 !important;
+  animation: shFly .28s var(--sh-ease) both !important;
+}
+/* PONT DE SURVOL : la bande entre le rail et la carte reste « dans le li » */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 100% !important;
+  top: 0 !important;
+  width: 18px !important;
+  height: 48px !important;
+  background: transparent !important;
+}
+/* lignes de la carte */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li {
+  display: block !important;
+  margin: 2px 0 !important;
+  padding: 0 !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li::before {
+  display: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 12px 0 7px !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+  color: var(--sh-fly-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: start !important;
+  box-shadow: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a > span:not(.sb-icon):not(.label) {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  flex: 1 1 auto !important;
+  animation: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a > span::before, body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a > span::after {
+  content: none !important;
+  display: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a .sb-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  flex: 0 0 28px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  background: var(--sh-fly-tile) !important;
+  box-shadow: none !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a .sb-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  max-width: 15px !important;
+  max-height: 15px !important;
+  color: var(--sh-fly-icon) !important;
+  stroke: var(--sh-fly-icon) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a:hover {
+  background: var(--sh-fly-hover) !important;
+  color: var(--sh-fly-ink-hover) !important;
+  transform: translateX(4px) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a:hover .sb-icon {
+  background: var(--sh-head-bg) !important;
+  transform: scale(1.06) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a:hover .sb-icon svg {
+  color: var(--sh-head-ink) !important;
+  stroke: var(--sh-head-ink) !important;
+}
+/* ligne ACTIVE de la carte : or lumineux, texte marine */
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a {
+  background: var(--sh-head-bg) !important;
+  color: var(--sh-head-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 18px -8px rgba(var(--k-bka,0,0,0),.5), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.55) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a .sb-icon {
+  background: rgba(var(--k-N1a,11,27,48),.14) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a .sb-icon svg {
+  color: var(--sh-head-ink) !important;
+  stroke: var(--sh-head-ink) !important;
+}
+body.sidebar-collapse:not(#sh) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a > small.label {
+  display: inline-block !important;
+}
+@keyframes shFly {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes shGlint {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §4  TOP-BAR — l'île
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar.navbar {
+  height: var(--header-h, 61px) !important;
+  padding: 0 14px 0 10px !important;
+  gap: 16px !important;
+  border-radius: 999px !important;
+  background: var(--sh-bar-bg) !important;
+  border: 1px solid var(--sh-bar-edge) !important;
+  box-shadow: var(--sh-bar-shadow) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+}
+/* filets de lumière haut et bas (les pseudo-éléments étaient coupés
+   par skin-layout-fix.css pour tuer le clearfix : on les réactive en
+   absolu, donc hors flux) */
+body:not(#sh) .main-header .navbar.navbar::before, body:not(#sh) .main-header .navbar.navbar::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 34px !important;
+  right: 34px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg, transparent, var(--sh-shine), transparent) !important;
+}
+body:not(#sh) .main-header .navbar.navbar::before {
+  top: 0 !important;
+  opacity: .9 !important;
+}
+body:not(#sh) .main-header .navbar.navbar::after {
+  bottom: 0 !important;
+  opacity: .35 !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §5  BOUTON TOGGLE — l'orbe
+   Deux icônes superposées (menu réduit / menu étendu) qui se croisent :
+   la bonne est toujours visible, avec une rotation de bascule.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle {
+  position: relative !important;
+  order: -1 !important;
+  float: none !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 50% !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  cursor: pointer !important;
+  background:
+    var(--sh-toggle-fill) padding-box,
+    conic-gradient(from var(--sh-ang), rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G3h,138,106,22)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G10h,255,243,196))) border-box !important;
+  box-shadow: 0 8px 18px -8px rgba(var(--k-bka,0,0,0),.5), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.45) !important;
+  transition: transform .28s var(--sh-spring), box-shadow .28s ease !important;
+  overflow: visible !important;
+}
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle > * {
+  display: none !important;
+}
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::before, body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: -11px 0 0 -11px !important;
+  font-family: inherit !important;
+  background: var(--sh-glyph) !important;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: opacity .3s ease, transform .45s var(--sh-spring), background .25s ease !important;
+}
+/* ::before = « replier » (visible quand la sidebar est étendue) */
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='4.5'/%3E%3Cpath d='M9.5 4v16'/%3E%3Cpath d='m16.5 9.2-2.8 2.8 2.8 2.8'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='4.5'/%3E%3Cpath d='M9.5 4v16'/%3E%3Cpath d='m16.5 9.2-2.8 2.8 2.8 2.8'/%3E%3C/svg%3E");
+  opacity: 1 !important;
+  transform: rotate(0) scale(1) !important;
+}
+/* ::after = « déplier » (visible quand la sidebar est réduite) */
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='4.5'/%3E%3Cpath d='M9.5 4v16'/%3E%3Cpath d='m13.5 9.2 2.8 2.8-2.8 2.8'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='4.5'/%3E%3Cpath d='M9.5 4v16'/%3E%3Cpath d='m13.5 9.2 2.8 2.8-2.8 2.8'/%3E%3C/svg%3E");
+  opacity: 0 !important;
+  transform: rotate(-90deg) scale(.6) !important;
+}
+body.sidebar-collapse:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::before {
+  opacity: 0 !important;
+  transform: rotate(90deg) scale(.6) !important;
+}
+body.sidebar-collapse:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle::after {
+  opacity: 1 !important;
+  transform: rotate(0) scale(1) !important;
+}
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover, body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:focus-visible {
+  transform: translateY(-2px) !important;
+  background:
+    var(--sh-toggle-hover-fill) padding-box,
+    conic-gradient(from var(--sh-ang), rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G3h,138,106,22)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G10h,255,243,196))) border-box !important;
+  box-shadow: 0 14px 26px -8px rgba(var(--k-bka,0,0,0),.55), 0 0 0 4px rgba(var(--k-G7a,225,205,94),.20),
+              inset 0 1px 0 rgba(var(--k-wha,255,255,255),.5) !important;
+  animation: shSpin 3.2s linear infinite !important;
+  outline: none !important;
+}
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover::before, body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover::after, body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:focus-visible::before, body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:focus-visible::after {
+  background: var(--sh-glyph-hover) !important;
+}
+body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:active {
+  transform: translateY(1px) scale(.94) !important;
+}
+@keyframes shSpin {
+  to {
+    --sh-ang: 360deg;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §6  MARQUE « Portail Banque d'Algérie »  (#lab2 > #lab5)
+   L'emblème est un blason : couronne de graduations qui tourne, étoile à
+   8 branches (deux carrés) qui tourne en sens inverse, médaillon « BA » fixe,
+   et un point lumineux qui orbite. Quatre mouvements, quatre vitesses, tous en
+   transform (compositeur GPU). Niveau lite : l'emblème reste complet mais
+   immobile. Niveau static : idem, sans aucune transition.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) #lab2.sh-brand {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  height: 50px !important;
+  margin: 0 !important;
+  padding: 0 26px 0 6px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(135deg, rgba(var(--k-whc,255,255,255),.62), rgba(var(--k-W11c,255,244,214),.22)) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--sh-brand-edge) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.55), inset 0 -10px 18px -12px rgba(var(--k-W3a,120,86,30),.28), 0 6px 16px -10px rgba(var(--k-W1a,70,46,10),.45) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  overflow: hidden !important;
+  flex: 0 0 auto !important;
+}
+body:not(#sh) #lab2.sh-brand::before {
+/* reflet qui balaie la pastille */
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  background: linear-gradient(105deg, transparent 38%, rgba(var(--k-whc,255,255,255),.6) 50%, transparent 62%) !important;
+  transform: translateX(-130%);
+  animation: shSweep 5.6s ease-in-out infinite !important;
+}
+body:not(#sh) #lab2.sh-brand::after {
+/* filet or sous le titre */
+  content: "" !important;
+  position: absolute !important;
+  left: 64px !important;
+  right: 26px !important;
+  top: auto !important;
+  bottom: 7px !important;
+  height: 1px !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, transparent, var(--sh-emblem-2), transparent) !important;
+  background-size: 220% 100% !important;
+  animation: shUnder 5.6s ease-in-out infinite !important;
+  opacity: .8 !important;
+}
+body:not(#sh) .sh-brand-emblem {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(var(--k-whc,255,255,255),.7), rgba(var(--k-whc,255,255,255),0) 62%);
+  box-shadow: 0 6px 14px -6px rgba(var(--k-N2a,10,47,99),.55);
+}
+body:not(#sh) .sh-brand-emblem svg {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  display: block;
+}
+body:not(#sh) .sh-brand-emblem .e-ticks, body:not(#sh) .sh-brand-emblem .e-star, body:not(#sh) .sh-brand-emblem .e-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+body:not(#sh) .sh-brand-emblem .e-ticks {
+  fill: none;
+  stroke: var(--sh-emblem-2);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: .85;
+  animation: shSpin2 26s linear infinite;
+}
+body:not(#sh) .sh-brand-emblem .e-star {
+  animation: shSpin2 34s linear infinite reverse;
+}
+body:not(#sh) .sh-brand-emblem .e-orbit {
+  animation: shSpin2 4.8s linear infinite;
+}
+body:not(#sh) .sh-brand-emblem .e-1 {
+  fill: url(#shEmbNavy);
+  fill-opacity: .95;
+  stroke: url(#shEmbGold);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+body:not(#sh) .sh-brand-emblem .e-2 {
+  fill: url(#shEmbNavy);
+  fill-opacity: .50;
+  stroke: url(#shEmbGold);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+body:not(#sh) .sh-brand-emblem .e-aura {
+  fill: var(--sh-emblem-2);
+  opacity: .22;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shAura 3.2s ease-in-out infinite;
+}
+body:not(#sh) .sh-brand-emblem .e-disc {
+  fill: url(#shEmbDisc);
+  stroke: url(#shEmbGold);
+  stroke-width: 1.3;
+}
+body:not(#sh) .sh-brand-emblem .e-ba {
+  font: 800 9.4px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.3px;
+  fill: url(#shEmbGold);
+}
+body:not(#sh) .sh-brand-emblem .e-dot {
+  fill: rgb(var(--k-G10t,255,243,196));
+  filter: drop-shadow(0 0 2.5px rgb(var(--k-G8h,255,216,107)));
+}
+@keyframes shSpin2 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shAura {
+  0%, 100% {
+    transform: scale(1);
+    opacity: .16;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: .38;
+  }
+}
+@keyframes shSweep {
+  0%, 55% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes shUnder {
+  0%, 100% {
+    background-position: 100% 0;
+    opacity: .5;
+  }
+  50% {
+    background-position: 0 0;
+    opacity: 1;
+  }
+}
+body:not(#sh) #lab2.sh-brand #lab5 {
+  margin: 0 !important;
+  padding: 0 0 3px !important;
+  font-size: clamp(14px, 1.25vw, 16.5px) !important;
+  font-weight: 700 !important;
+  letter-spacing: .03em !important;
+  text-transform: none !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  filter: none !important;
+  background: var(--sh-brand-text) !important;
+  background-size: 260% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: shShine 5s ease-in-out infinite !important;
+  transition: none !important;
+}
+body:not(#sh) #lab2.sh-brand #lab5:lang(ar), html[dir="rtl"] body:not(#sh) #lab2.sh-brand #lab5 {
+  letter-spacing: 0 !important;
+  font-size: clamp(15px, 1.35vw, 18px) !important;
+}
+@keyframes shShine {
+  0%, 10% {
+    background-position: 100% 0;
+  }
+  70%, 100% {
+    background-position: 0 0;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §7  ORBES D'ACTION (courrier, chat, réglages)
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar a.sh-act.sh-act, body:not(#sh) .main-header .navbar a#layout-setup.sh-act {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--sh-orb) !important;
+  height: var(--sh-orb) !important;
+  min-width: var(--sh-orb) !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--sh-orb-bg) !important;
+  border: 1px solid var(--sh-orb-edge) !important;
+  color: var(--sh-orb-fg) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+  transform: none !important;
+  text-decoration: none !important;
+  transition: background .25s ease, color .2s ease, transform .3s var(--sh-spring), box-shadow .25s ease !important;
+}
+@media (max-width: 991px) {
+  body:not(#sh) .main-header .navbar a.sh-act.hidden-sm {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  body:not(#sh) .main-header .navbar a.sh-act.hidden-xs {
+    display: none !important;
+  }
+}
+body:not(#sh) .main-header .navbar a.sh-act.sh-act:hover, body:not(#sh) .main-header .navbar a.sh-act.sh-act:focus-visible, body:not(#sh) .main-header .navbar a#layout-setup.sh-act:hover {
+  background: var(--sh-orb-hover-bg) !important;
+  color: var(--sh-orb-hover-fg) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 22px -8px rgba(var(--k-bka,0,0,0),.5), 0 0 0 3px rgba(var(--k-G7a,225,205,94),.18),
+              inset 0 1px 0 rgba(var(--k-wha,255,255,255),.4) !important;
+  outline: none !important;
+}
+body:not(#sh) .main-header .navbar a.sh-act.sh-act:active {
+  transform: translateY(0) scale(.94) !important;
+}
+body:not(#sh) .sh-act .sh-ico {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body:not(#sh) .sh-act .sh-ico .t {
+  fill: currentColor;
+  fill-opacity: .18;
+  stroke: none;
+}
+/* badges (#snot du chat, #mailBadge) */
+body:not(#sh) .sh-act .label, body:not(#sh) .sh-act .sh-badge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border: 2px solid var(--sh-orb-edge) !important;
+  border-radius: 999px !important;
+  background: var(--sh-badge-bg) !important;
+  color: var(--sh-badge-ink) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 14px !important;
+  text-align: center !important;
+  box-shadow: 0 4px 10px -2px rgba(var(--k-bka,0,0,0),.5) !important;
+}
+body:not(#sh) .sh-act .label:empty, body:not(#sh) .sh-act .sh-badge:empty, body:not(#sh) .sh-act .is-zero {
+  display: none !important;
+}
+body:not(#sh) .sh-act .label.heart {
+  animation: shBeat 1.2s ease-in-out infinite !important;
+}
+@keyframes shBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+/* ── Enveloppe qui s'ouvre ───────────────────────────────────────── */
+body:not(#sh) .sh-env .flap {
+  transform-origin: 12px 8.4px;
+  transition: transform .5s var(--sh-spring);
+}
+body:not(#sh) .sh-env .letter {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: transform .55s var(--sh-spring) .06s, opacity .25s ease .05s;
+  fill: currentColor;
+  fill-opacity: .16;
+}
+body:not(#sh) .sh-env .pocket {
+  opacity: 0;
+  transition: opacity .25s ease .08s;
+}
+body:not(#sh) .sh-env .body {
+  transition: transform .4s var(--sh-spring);
+}
+body:not(#sh) .sh-mail:hover .flap, body:not(#sh) .sh-mail:focus-visible .flap {
+  transform: scaleY(-1);
+}
+body:not(#sh) .sh-mail:hover .letter, body:not(#sh) .sh-mail:focus-visible .letter {
+  opacity: 1;
+  transform: translateY(-4.6px);
+}
+body:not(#sh) .sh-mail:hover .pocket, body:not(#sh) .sh-mail:focus-visible .pocket {
+  opacity: 1;
+}
+body:not(#sh) .sh-mail:hover .body {
+  transform: translateY(1px);
+}
+/* nouveau courrier : l'enveloppe s'entrouvre en boucle */
+body:not(#sh) .sh-mail.has-new .flap {
+  animation: shFlap 4.2s var(--sh-ease) infinite;
+}
+body:not(#sh) .sh-mail.has-new .letter {
+  animation: shLetter 4.2s var(--sh-ease) infinite;
+}
+@keyframes shFlap {
+  0%, 62%, 100% {
+    transform: scaleY(1);
+  }
+  70%, 88% {
+    transform: scaleY(-1);
+  }
+}
+@keyframes shLetter {
+  0%, 62%, 100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  72%, 88% {
+    opacity: 1;
+    transform: translateY(-4.6px);
+  }
+}
+/* ── Bulle de chat : les 3 points rebondissent au survol ─────────── */
+body:not(#sh) .sh-chat .dot {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+body:not(#sh) .sh-chat:hover .dot {
+  animation: shDot .9s ease-in-out infinite;
+}
+body:not(#sh) .sh-chat:hover .dot:nth-of-type(2) {
+  animation-delay: .15s;
+}
+body:not(#sh) .sh-chat:hover .dot:nth-of-type(3) {
+  animation-delay: .3s;
+}
+@keyframes shDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-2.6px);
+  }
+}
+body:not(#sh) .sh-chat .bubble {
+  transform-box: fill-box;
+  transform-origin: 30% 90%;
+  transition: transform .35s var(--sh-spring);
+}
+body:not(#sh) .sh-chat:hover .bubble {
+  transform: rotate(-6deg) scale(1.06);
+}
+/* ── Engrenage : seule l'icône tourne, pas le bouton ─────────────── */
+body:not(#sh) .sh-gear .gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .7s var(--sh-ease);
+}
+body:not(#sh) .sh-gear:hover .gear {
+  transform: rotate(120deg);
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §8  HARMONISATION DES AUTRES CONTRÔLES DE LA BARRE
+   (mêmes hauteur, mêmes pastilles : l'ensemble respire d'un seul bloc)
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .skin-switcher-btn.skin-switcher-btn {
+  height: var(--sh-orb) !important;
+  background: var(--sh-orb-bg) !important;
+  border: 1px solid var(--sh-orb-edge) !important;
+  color: var(--sh-orb-fg) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+}
+body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover {
+  background: var(--sh-orb-hover-bg) !important;
+  color: var(--sh-orb-hover-fg) !important;
+  border-color: var(--sh-orb-edge) !important;
+}
+body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover svg {
+  stroke: var(--sh-orb-hover-fg) !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle, body:not(#sh) .main-header .navbar .lf-lang {
+  background: var(--sh-orb-bg) !important;
+  border: 1px solid var(--sh-orb-edge) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+}
+/* bouton utilisateur : avatar cerclé d'un anneau or */
+body:not(#sh) .main-header .navbar a.sh-user-btn.sh-user-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  height: var(--sh-orb) !important;
+  padding: 0 12px 0 3px !important;
+  border-radius: 999px !important;
+  background: var(--sh-orb-bg) !important;
+  border: 1px solid var(--sh-orb-edge) !important;
+  color: var(--sh-orb-fg) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+  transition: background .25s ease, color .2s ease, transform .3s var(--sh-spring) !important;
+}
+body:not(#sh) .main-header .navbar a.sh-user-btn.sh-user-btn:hover {
+  background: var(--sh-orb-hover-bg) !important;
+  color: var(--sh-orb-hover-fg) !important;
+  transform: translateY(-2px) !important;
+}
+/* l'avatar du bouton : même plaque ivoire, miniature. Carrée pour un logo carré, elle s'élargit jusqu'à
+   60 px pour un logo large (150 px de large) : compromis sans rognage. */
+body:not(#sh) .sh-user-btn .ug-avatar {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  max-width: 62px;
+  height: 32px;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(var(--k-whb,255,255,255)), rgb(var(--k-W11b,246,240,224))) !important;
+  box-shadow: 0 0 0 1px rgba(var(--k-G6a,201,161,62),.6), 0 4px 9px -4px rgba(var(--k-bka,0,0,0),.5), inset 0 1px 0 rgb(var(--k-whh,255,255,255)) !important;
+}
+body:not(#sh) .sh-user-btn .ug-avatar img, body:not(#sh) .sh-user-btn img.ug-img-s {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 56px !important;
+  max-height: 28px !important;
+  min-width: 20px;
+  padding: 3px 6px !important;
+  box-sizing: content-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  object-fit: contain !important;
+}
+body:not(#sh) .sh-user-btn .ug-name, body:not(#sh) .sh-user-btn .ug-caret {
+  color: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §8b  MENU LAYOUT (.lf-toggle) + LANGUES (.lf-lang) — redessinés ICI
+   Géométrie ET couleurs sont désormais portées par ce fichier : les deux
+   segments ne dépendent plus d'aucune règle de skin-design-system.css /
+   skinNew_patch (qui se battaient entre elles et laissaient les boutons
+   superposés). Même hauteur que les orbes (38 px), même verre.
+   ACTIF = dégradé lumineux du thème (navy lumineux + or en taupe,
+   or lumineux + marine en navy/or) ; HOVER = teinte douce.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar .nav.navbar-nav > li > form {
+  margin: 0 8px !important;
+  padding: 0 !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle.lf-toggle, body:not(#sh) .main-header .navbar .lf-lang.lf-lang {
+  position: relative !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  box-sizing: border-box !important;
+  height: var(--sh-orb) !important;
+  min-height: var(--sh-orb) !important;
+  padding: 3px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+  border-radius: 999px !important;
+  background: var(--sh-orb-bg) !important;
+  border: 1px solid var(--sh-orb-edge) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.4), inset 0 -1px 0 rgba(var(--k-bka,0,0,0),.06), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+  overflow: visible !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle.lf-toggle::before, body:not(#sh) .main-header .navbar .lf-toggle.lf-toggle::after {
+  display: none !important;
+  content: none !important;
+}
+/* segments : toujours côte à côte, jamais superposés */
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg, body:not(#sh) .main-header .navbar .lf-lang .lf-lng.lf-lng {
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transform: none !important;
+  transition: background .25s ease, color .2s ease, box-shadow .25s ease, transform .25s var(--sh-spring) !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg {
+  width: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  color: var(--sh-orb-fg) !important;
+  opacity: .75;
+}
+body:not(#sh) .main-header .navbar .lf-lang .lf-lng.lf-lng {
+  min-width: 34px !important;
+  padding: 0 9px !important;
+  color: var(--sh-orb-fg) !important;
+  opacity: .72;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .4px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg svg {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  display: block !important;
+  margin: 0 !important;
+  flex: 0 0 18px !important;
+  transform: none !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  overflow: visible !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+}
+/* CAUSE du débordement : skin-design-system.css fixe width/height à 15-18 px sur « svg * »,
+   donc sur chaque <rect> de l'icône : les panneaux deviennent des carrés de 16 px qui
+   sortent du rond. On rend ici leurs vraies dimensions (viewBox 20×20). */
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg--left  svg rect:nth-of-type(1) {
+  width: 4.6px !important;
+  height: 15px  !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg--left  svg rect:nth-of-type(2) {
+  width: 9.4px !important;
+  height: 15px  !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg--top   svg rect:nth-of-type(1) {
+  width: 16px  !important;
+  height: 4.6px !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg--top   svg rect:nth-of-type(2) {
+  width: 16px  !important;
+  height: 8.5px !important;
+}
+/* survol */
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg:hover:not(.lf-tg--on), body:not(#sh) .main-header .navbar .lf-lang .lf-lng.lf-lng:hover:not(.is-on) {
+  background: var(--sh-tile-hover) !important;
+  opacity: 1;
+  transform: translateY(-1px) !important;
+}
+/* ACTIF : le dégradé lumineux de la sidebar, repris à l'identique */
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg.lf-tg--on, body:not(#sh) .main-header .navbar .lf-lang .lf-lng.lf-lng.is-on {
+  background: var(--sh-active-bg) !important;
+  color: var(--sh-active-ink) !important;
+  opacity: 1;
+  box-shadow: var(--sh-active-glow) !important;
+}
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg--on svg, body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg--on svg * {
+  stroke: var(--sh-active-stroke) !important;
+  filter: drop-shadow(0 0 4px rgba(var(--k-G9a,255,236,160),.4));
+}
+/* inactif désactivé (« bientôt ») : plat, atténué */
+body:not(#sh) .main-header .navbar .lf-toggle .lf-tg.lf-tg--off {
+  opacity: .45;
+  cursor: not-allowed !important;
+}
+/* ── marque : ne se fait jamais rogner ───────────────────────────── */
+body:not(#sh) #lab2.sh-brand {
+  flex: 0 0 auto !important;
+}
+body:not(#sh) .sh-user-btn .ug-name {
+  white-space: nowrap !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §8c  MENU UTILISATEUR (.user-menu > .ug-menu)
+   Carte marine/or identique au flyout de la sidebar. Tout est ici :
+   plus aucune dépendance à skinNew / skin-navy-gold pour .ug-*.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar .user-menu > .dropdown-menu.ug-menu {
+  position: absolute !important;
+  top: calc(100% + 16px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 312px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--sh-fly-edge) !important;
+  border-radius: 26px !important;
+  background: var(--sh-fly-bg) !important;
+  box-shadow: 0 36px 70px -16px rgba(var(--k-bka,0,0,0),.65), 0 12px 26px rgba(var(--k-bka,0,0,0),.32), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.14) !important;
+  overflow: visible !important;
+  float: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body:not(#sh) .main-header .navbar .user-menu.open > .dropdown-menu.ug-menu {
+  display: block !important;
+  animation: shDrop .34s var(--sh-ease) both;
+}
+@keyframes shDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* pointe vers l'avatar */
+body:not(#sh) .main-header .navbar .user-menu > .ug-menu::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -8px !important;
+  right: 34px !important;
+  left: auto !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 0 !important;
+  border-radius: 4px 0 0 0 !important;
+  background: var(--sh-head-bg) !important;
+  transform: rotate(45deg) !important;
+  box-shadow: none !important;
+}
+body:not(#sh) .main-header .navbar .user-menu > .ug-menu > li {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  list-style: none !important;
+}
+/* — en-tête : la PLAQUE de logo (au contenu, ≤ 200 px) puis nom et direction, centrés —
+   Les logos de banque n'ont pas tous les mêmes proportions (150×98, 150×150, 200×…) :
+   la plaque épouse l'image au lieu de la rogner. */
+body:not(#sh) .main-header .navbar .ug-menu > li.ug-head {
+  position: relative !important;
+  padding: 24px 22px 20px !important;
+  border-radius: 25px 25px 0 0 !important;
+  background:
+    radial-gradient(110% 120% at 50% -10%, rgba(var(--k-G10a,255,243,196),.22), transparent 60%),
+    linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.07), transparent) !important;
+}
+body:not(#sh) .main-header .navbar .ug-menu > li.ug-head::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sh-fly-edge), transparent);
+}
+body:not(#sh) .main-header .navbar .ug-head > form {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+}
+/* PLAQUE de logo. Pourquoi la garder : les logos de banque sont des PNG de provenances diverses (fonds
+   blancs, fonds transparents, 150×98, 150×150, 200×…). Sans plaque, un logo à fond blanc fait un carré
+   blanc brut sur la carte marine et un logo transparent sombre disparaît. Une plaque ivoire neutre les
+   ramène tous au même rendu. Ce qui a changé : plus de double anneau doré ni de halo (trop lourds) —
+   un liseré or d'un pixel, un relief doux et un reflet qui passe une fois à l'ouverture. La plaque
+   épouse l'image (jamais rognée, jamais déformée). */
+body:not(#sh) .main-header .navbar .ug-head-img {
+  position: relative;
+  display: inline-flex !important;
+  max-width: 100%;
+  padding: 0;
+  border-radius: 18px;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+body:not(#sh) .main-header .navbar .ug-head-img img, body:not(#sh) .main-header .navbar img.ug-img-l {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 200px !important;
+  max-height: 86px !important;
+  min-width: 64px;
+  min-height: 40px;
+  padding: 12px 18px !important;
+  box-sizing: content-box !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgb(var(--k-whb,255,255,255)) 0%, rgb(var(--k-W11b,247,241,226)) 100%) !important;
+  box-shadow: 0 0 0 1px rgba(var(--k-G7a,225,205,94),.6), 0 16px 28px -14px rgba(var(--k-bka,0,0,0),.7), inset 0 1px 0 rgb(var(--k-whh,255,255,255)), inset 0 -10px 16px -12px rgba(var(--k-G4a,140,110,50),.3) !important;
+  object-fit: contain !important;
+}
+body:not(#sh) .main-header .navbar .ug-head-img::before {
+/* reflet unique à l'ouverture */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 36%, rgba(var(--k-whc,255,255,255),.85) 50%, transparent 64%);
+  transform: translateX(-130%);
+}
+body:not(#sh) .main-header .navbar .user-menu.open .ug-head-img::before {
+  animation: shPlate .9s .3s ease-out both;
+}
+@keyframes shPlate {
+  to {
+    transform: translateX(130%);
+  }
+}
+body:not(#sh) .main-header .navbar .ug-head-img::after {
+  display: none;
+}
+body:not(#sh) .main-header .navbar .ug-head > form {
+  position: relative;
+}
+body:not(#sh) .main-header .navbar .ug-head > form::before {
+/* pastille « connecté » : au coin de l'en-tête */
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(var(--k-gn8h,124,242,168)), rgb(var(--k-gn4h,31,167,96)));
+  border: 2px solid rgb(var(--k-N2h,11,42,82));
+  box-shadow: 0 0 8px rgba(var(--k-gn6a,60,220,130),.7);
+}
+body:not(#sh) .main-header .navbar .ug-head-txt {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+body:not(#sh) .main-header .navbar .ug-head-txt strong {
+  display: block;
+  max-width: 100%;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--sh-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+body:not(#sh) .main-header .navbar .ug-head-txt small {
+  display: inline-flex !important;
+  max-width: 100%;
+  padding: 5px 13px !important;
+  border-radius: 999px;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .25px;
+  color: var(--sh-fly-ink) !important;
+  background: rgba(var(--k-G7a,225,205,94),.12) !important;
+  border: 1px solid rgba(var(--k-G7a,225,205,94),.28) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* — actions — */
+body:not(#sh) .main-header .navbar .ug-menu > li.ug-body {
+  padding: 16px 18px 18px !important;
+  border-radius: 0 0 25px 25px !important;
+}
+body:not(#sh) .main-header .navbar .ug-body > form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:not(#sh) .main-header .navbar .ug-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 0 !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn.ug-btn {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 13px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 40px 0 9px !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .2px !important;
+  text-decoration: none !important;
+  text-align: start !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transition: background .25s ease, color .2s ease, border-color .25s ease, box-shadow .25s ease, transform .3s var(--sh-spring) !important;
+}
+/* tuile d'icône */
+body:not(#sh) .main-header .navbar .ug-btn.ug-btn::before {
+  content: "" !important;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 17px !important;
+  transition: background-color .25s ease, transform .3s var(--sh-spring);
+}
+/* chevron à droite */
+body:not(#sh) .main-header .navbar .ug-btn.ug-btn::after {
+  content: "" !important;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  opacity: .55;
+  transition: transform .3s var(--sh-spring), opacity .2s ease;
+}
+body:not(#sh) .main-header .navbar .ug-btn.ug-btn:hover::after {
+  transform: translateX(4px) rotate(-45deg);
+  opacity: 1;
+}
+body:not(#sh) .main-header .navbar .ug-btn.ug-btn:hover::before {
+  transform: scale(1.08) rotate(-4deg);
+}
+/* changer le mot de passe : or */
+body:not(#sh) .main-header .navbar .ug-btn-change.ug-btn {
+  color: var(--sh-fly-ink) !important;
+  background: rgba(var(--k-G7a,225,205,94),.10) !important;
+  border: 1px solid rgba(var(--k-G7a,225,205,94),.30) !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-change.ug-btn::before {
+  background-color: rgba(var(--k-G7a,225,205,94),.16);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EBD67C' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='m10.8 12.2 9-9M16 6l3 3M14 8l2 2'/%3E%3C/svg%3E") !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-change.ug-btn:hover {
+  color: var(--sh-head-ink) !important;
+  background: var(--sh-head-bg) !important;
+  border-color: rgba(var(--k-G10a,255,243,196),.7) !important;
+  box-shadow: 0 14px 24px -10px rgba(var(--k-G7a,225,205,94),.6), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6) !important;
+  transform: translateY(-2px) !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-change.ug-btn:hover::before {
+  background-color: rgba(var(--k-N1a,11,27,48),.14);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='m10.8 12.2 9-9M16 6l3 3M14 8l2 2'/%3E%3C/svg%3E") !important;
+}
+/* déconnexion : rouge, discret puis plein */
+body:not(#sh) .main-header .navbar .ug-btn-logout.ug-btn {
+  color: rgb(var(--k-W10t,255,201,196)) !important;
+  background: rgba(var(--k-rd8a,255,90,90),.09) !important;
+  border: 1px solid rgba(var(--k-rd8a,255,120,120),.32) !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-logout.ug-btn::before {
+  background-color: rgba(var(--k-rd8a,255,90,90),.16);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF9A92' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H6a2 2 0 01-2-2V5a2 2 0 012-2h3'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-logout.ug-btn:hover {
+  color: rgb(var(--k-wht,255,255,255)) !important;
+  background: linear-gradient(135deg, rgb(var(--k-rd7h,240,85,90)) 0%, rgb(var(--k-rd5h,192,38,44)) 100%) !important;
+  border-color: rgba(var(--k-rd10a,255,190,185),.7) !important;
+  box-shadow: 0 14px 24px -10px rgba(var(--k-rd7a,240,85,90),.65), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35) !important;
+  transform: translateY(-2px) !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-logout.ug-btn:hover::before {
+  background-color: rgba(var(--k-whc,255,255,255),.2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H6a2 2 0 01-2-2V5a2 2 0 012-2h3'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") !important;
+}
+/* le caret du bouton se retourne à l'ouverture */
+body:not(#sh) .sh-user-btn .ug-caret {
+  transition: transform .35s var(--sh-spring);
+}
+body:not(#sh) .user-menu.open .sh-user-btn .ug-caret {
+  transform: rotate(180deg);
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §8d  FIL D'ARIANE (.content-header > .breadcrumb)
+   Pastille de verre ; chaque page visitée = une puce avec son icône ;
+   la page courante = dégradé lumineux du thème. L'icône est dessinée
+   en masque : elle prend la couleur du texte à chaque état (hover,
+   actif). ba-shell.js pose data-ico selon le libellé de chaque puce.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .content-header > .breadcrumb.breadcrumb {
+  position: absolute !important;
+  top: 14px !important;
+  right: 18px !important;
+  left: auto !important;
+  float: none !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  max-width: min(78%, 880px) !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  background: var(--sh-bar-bg) !important;
+  border: 1px solid var(--sh-bar-edge) !important;
+  box-shadow: var(--sh-bar-shadow) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  list-style: none !important;
+  overflow: hidden !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 14px 0 36px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .15px !important;
+  line-height: 1 !important;
+  color: var(--sh-orb-fg) !important;
+  white-space: nowrap !important;
+  transition: background .25s ease, color .2s ease, transform .3s var(--sh-spring), box-shadow .25s ease !important;
+  animation: shCrumb .5s var(--sh-spring) both;
+}
+body:not(#sh) .content-header > .breadcrumb > li:nth-child(2) {
+  animation-delay: .06s;
+}
+body:not(#sh) .content-header > .breadcrumb > li:nth-child(3) {
+  animation-delay: .12s;
+}
+body:not(#sh) .content-header > .breadcrumb > li:nth-child(4) {
+  animation-delay: .18s;
+}
+body:not(#sh) .content-header > .breadcrumb > li:nth-child(5) {
+  animation-delay: .24s;
+}
+@keyframes shCrumb {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* l'ancien séparateur « / » et l'emoji maison de skinNew disparaissent */
+body:not(#sh) .content-header > .breadcrumb > li + li::before {
+  content: "" !important;
+  padding: 0 !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li > a, body:not(#sh) .content-header > .breadcrumb > li > form > a, body:not(#sh) .content-header > .breadcrumb > li > form {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  text-decoration: none !important;
+  background: none !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+body:not(#sh) .content-header > .breadcrumb > li > form > a::before, body:not(#sh) .content-header > .breadcrumb > li > a::before {
+  content: none !important;
+  display: none !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li i.fa, body:not(#sh) .content-header > .breadcrumb > li > form > a > i.fa-home {
+  display: none !important;
+}
+/* icône : une petite tuile ronde (navy) + pictogramme or → lisible sur n'importe quel fond,
+   plus de pictogramme « bleu sur bleu ». */
+body:not(#sh) .content-header > .breadcrumb > li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 5px !important;
+  top: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin-top: -12px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 14px 14px, 100% 100% !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.55), 0 3px 7px -2px rgba(var(--k-bka,0,0,0),.45) !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  transition: transform .3s var(--sh-spring);
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="home"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.3 12 3.6l9 7.7'/%3E%3Cpath d='M5 9.8V19a1 1 0 001 1h12a1 1 0 001-1V9.8'/%3E%3Cpath d='M10 20v-5a2 2 0 014 0v5'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="upload"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'/%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='m7.5 8.5 4.5-4.5 4.5 4.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="download"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'/%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7.5 10.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="calendar"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h14A1.5 1.5 0 0120.5 6v13a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V6A1.5 1.5 0 015 4.5z'/%3E%3Cpath d='M3.5 10h17M8 2.8v3.4M16 2.8v3.4'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="clock"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="message"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="file"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z'/%3E%3Cpath d='M14 3v5h5'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="user"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li[data-ico="dot"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DE7B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3C/svg%3E"), var(--sh-crumb-tile) !important;
+}
+/* page courante : tuile inversée (or + pictogramme marine) sur le thème taupe, où la puce est navy */
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="home"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="home"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.3 12 3.6l9 7.7'/%3E%3Cpath d='M5 9.8V19a1 1 0 001 1h12a1 1 0 001-1V9.8'/%3E%3Cpath d='M10 20v-5a2 2 0 014 0v5'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="upload"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="upload"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'/%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='m7.5 8.5 4.5-4.5 4.5 4.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="download"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="download"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'/%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7.5 10.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="calendar"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="calendar"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h14A1.5 1.5 0 0120.5 6v13a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V6A1.5 1.5 0 015 4.5z'/%3E%3Cpath d='M3.5 10h17M8 2.8v3.4M16 2.8v3.4'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="clock"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="clock"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="message"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="message"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="file"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="file"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z'/%3E%3Cpath d='M14 3v5h5'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="user"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="user"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li:last-child[data-ico="dot"]::before, body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .content-header > .breadcrumb > li.active[data-ico="dot"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3C/svg%3E"), var(--sh-crumb-tile-on) !important;
+}
+/* séparateur : chevron entre les puces */
+body:not(#sh) .content-header > .breadcrumb > li:not(:last-child)::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 100% !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin: -3px 0 0 5px !important;
+  border: solid currentColor !important;
+  border-width: 0 1.8px 1.8px 0 !important;
+  transform: rotate(-45deg) !important;
+  opacity: .4 !important;
+  background: none !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li:not(.active):not(:last-child):hover {
+  background: var(--sh-tile-hover) !important;
+  transform: translateY(-1px) !important;
+  cursor: pointer;
+}
+body:not(#sh) .content-header > .breadcrumb > li:not(.active):not(:last-child):hover::before {
+  transform: scale(1.15) rotate(-6deg);
+}
+/* page courante */
+body:not(#sh) .content-header > .breadcrumb > li:last-child, body:not(#sh) .content-header > .breadcrumb > li.active {
+  background: var(--sh-active-bg) !important;
+  color: var(--sh-active-ink) !important;
+  box-shadow: var(--sh-active-glow) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+body:not(#sh) .content-header > .breadcrumb > li:last-child::after {
+  display: none !important;
+}
+@media (max-width: 1100px) {
+  body:not(#sh) .content-header > .breadcrumb > li:not(:first-child):not(:last-child):not(:nth-last-child(2)) {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  body:not(#sh) .content-header > .breadcrumb > li:not(:last-child) {
+    display: none !important;
+  }
+  body:not(#sh) .content-header > .breadcrumb.breadcrumb {
+    right: 10px !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §F  POLICE — Georgia pour tout le shell (barre, sidebar, fil d'Ariane,
+       menus déroulants, info-bulles, courrier)
+   ► POUR L'ENLEVER : ligne `--sh-font` ci-dessous → remplacer la valeur par `inherit`
+     (ou supprimer tout ce bloc §F). Une seule ligne, rien d'autre à toucher.
+   ► POUR L'APPLIQUER À TOUTE L'APPLICATION : décommenter la dernière règle du bloc.
+   Les compteurs (badges) restent en sans-serif : Georgia dessine les chiffres « bas de casse »
+   (le 3, 4, 5, 7, 9 descendent sous la ligne), illisibles dans une pastille.
+   ═══════════════════════════════════════════════════════════════════ */
+html:root {
+  --sh-font:    Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+  --sh-font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+body:not(#sh) :is(.main-header .navbar, .main-sidebar, .content-header > .breadcrumb), body:not(#sh) :is(.main-header .navbar, .main-sidebar, .content-header > .breadcrumb) :is(a, span, label, small, strong, div, li, em, button):not(.fa):not([class*="fa-"]):not(.label):not(.sh-badge), body:not(#sh) .bm-root :is(button, input, select, span, div, label):not(.bm-av), body:not(#sh) .bm-toast {
+  font-family: var(--sh-font) !important;
+}
+body:not(#sh) :is(.label, .sh-badge, .sidebar-menu small.label) {
+  font-family: var(--sh-font-ui) !important;
+}
+/* body, .content-wrapper, .main-footer { font-family: var(--sh-font); }     ← décommenter = toute l'application en Georgia */
+/* ═══════════════════════════════════════════════════════════════════
+   §T  INFO-BULLES (data-tip, .lf-tg, .lf-lng) — capsule marine/or
+   Apparition avec « intention » : 0,35 s de survol avant d'apparaître (plus de bulles
+   qui clignotent quand on traverse la barre), puis rebond doux. Disparition immédiate.
+   Pas de flou (backdrop-filter) : coût nul. Variantes :
+     data-tip-align="end"   bulle alignée à droite (éléments en bout de barre)
+     data-tip-pos="right"   bulle à droite de l'élément (ex. bouton de la sidebar)
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) [data-tip]::after, body:not(#sh) .lf-tg::after, body:not(#sh) .lf-lng::after {
+  position: absolute !important;
+  top: calc(100% + 13px) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: auto !important;
+  transform: translate(-50%, 8px) scale(.9) !important;
+  transform-origin: 50% -8px !important;
+  z-index: 4000 !important;
+  padding: 8px 13px !important;
+  border-radius: 12px !important;
+  background: var(--sh-fly-bg) !important;
+  border: 1px solid var(--sh-fly-edge) !important;
+  color: var(--sh-fly-ink-hover) !important;
+  font: 600 12.5px/1 var(--sh-font) !important;
+  letter-spacing: .15px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 18px 32px -12px rgba(var(--k-bka,0,0,0),.6), 0 4px 10px rgba(var(--k-bka,0,0,0),.25), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.16) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .12s ease, transform .12s ease, visibility 0s .12s !important;
+}
+body:not(#sh) [data-tip]:not(.lf-tg):not(.lf-lng)::after {
+  content: attr(data-tip) !important;
+}
+body:not(#sh) [data-tip]::before, body:not(#sh) .lf-tg::before, body:not(#sh) .lf-lng::before {
+  content: "" !important;
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 10px !important;
+  height: 10px !important;
+  z-index: 4001 !important;
+  border-radius: 3px 0 0 0 !important;
+  background: var(--sh-fly-bg) !important;
+  border: 0 !important;
+  border-left: 1px solid var(--sh-fly-edge) !important;
+  border-top: 1px solid var(--sh-fly-edge) !important;
+  transform: translate(-50%, 8px) rotate(45deg) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .12s ease, transform .12s ease, visibility 0s .12s !important;
+}
+body:not(#sh) [data-tip]:hover::after, body:not(#sh) [data-tip]:focus-visible::after, body:not(#sh) .lf-tg:hover::after, body:not(#sh) .lf-tg:focus-visible::after, body:not(#sh) .lf-lng:hover::after, body:not(#sh) .lf-lng:focus-visible::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, 0) scale(1) !important;
+  transition: opacity .2s ease .35s, transform .4s var(--sh-spring) .35s, visibility 0s .35s !important;
+}
+body:not(#sh) [data-tip]:hover::before, body:not(#sh) [data-tip]:focus-visible::before, body:not(#sh) .lf-tg:hover::before, body:not(#sh) .lf-tg:focus-visible::before, body:not(#sh) .lf-lng:hover::before, body:not(#sh) .lf-lng:focus-visible::before {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, 0) rotate(45deg) !important;
+  transition: opacity .2s ease .35s, transform .4s var(--sh-spring) .35s, visibility 0s .35s !important;
+}
+/* bulle alignée à droite */
+body:not(#sh) [data-tip-align="end"]::after {
+  left: auto !important;
+  right: -6px !important;
+  transform: translate(0, 8px) scale(.9) !important;
+  transform-origin: 85% -8px !important;
+}
+body:not(#sh) [data-tip-align="end"]:hover::after, body:not(#sh) [data-tip-align="end"]:focus-visible::after {
+  transform: translate(0, 0) scale(1) !important;
+}
+body:not(#sh) [data-tip-align="end"]::before {
+  left: auto !important;
+  right: 13px !important;
+  transform: translate(0, 8px) rotate(45deg) !important;
+}
+body:not(#sh) [data-tip-align="end"]:hover::before, body:not(#sh) [data-tip-align="end"]:focus-visible::before {
+  transform: translate(0, 0) rotate(45deg) !important;
+}
+/* bulle à droite */
+body:not(#sh) [data-tip-pos="right"]::after {
+  top: 50% !important;
+  left: calc(100% + 14px) !important;
+  transform: translate(-8px, -50%) scale(.9) !important;
+  transform-origin: -8px 50% !important;
+}
+body:not(#sh) [data-tip-pos="right"]:hover::after, body:not(#sh) [data-tip-pos="right"]:focus-visible::after {
+  transform: translate(0, -50%) scale(1) !important;
+}
+body:not(#sh) [data-tip-pos="right"]::before {
+  top: 50% !important;
+  left: calc(100% + 9px) !important;
+  border-radius: 0 0 0 3px !important;
+  border-top: 0 !important;
+  border-left: 1px solid var(--sh-fly-edge) !important;
+  border-bottom: 1px solid var(--sh-fly-edge) !important;
+  transform: translate(-8px, -50%) rotate(45deg) !important;
+}
+body:not(#sh) [data-tip-pos="right"]:hover::before, body:not(#sh) [data-tip-pos="right"]:focus-visible::before {
+  transform: translate(0, -50%) rotate(45deg) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §SW  SÉLECTEUR DE THÈME (.skin-switcher-wrapper)
+   Bouton : anneau ARC-EN-CIEL des couleurs de thèmes qui tourne au survol,
+   pastille qui respire. Menu : grille de cartes, chaque carte a sa vignette
+   dégradée ; le thème actif est marqué (liseré or + coche) — repéré par
+   body.skin-xxx, donc rien à brancher.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .skin-switcher-btn.skin-switcher-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  height: var(--sh-orb) !important;
+  padding: 0 12px 0 8px !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 999px !important;
+  background:
+    var(--sh-sw-fill) padding-box,
+    conic-gradient(from var(--sh-ang), var(--sh-orb-edge), var(--sh-orb-edge)) border-box !important;
+  color: var(--sh-orb-fg) !important;
+  font: 700 12.5px/1 var(--sh-font) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.4), 0 4px 10px -6px rgba(var(--k-bka,0,0,0),.45) !important;
+  transition: transform .3s var(--sh-spring), box-shadow .3s ease !important;
+}
+body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover, body:not(#sh) .skin-switcher-btn.skin-switcher-btn:focus-visible {
+  transform: translateY(-2px) !important;
+  background:
+    var(--sh-sw-fill) padding-box,
+    conic-gradient(from var(--sh-ang), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-rd6h,209,59,59)), rgb(var(--k-pu6h,138,79,214)), rgb(var(--k-N3h,28,77,133)), rgb(var(--k-gn4h,31,158,134)), rgb(var(--k-G7h,225,205,94))) border-box !important;
+  box-shadow: 0 12px 22px -8px rgba(var(--k-bka,0,0,0),.5), 0 0 0 3px rgba(var(--k-G7a,225,205,94),.16), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.5) !important;
+  color: var(--sh-orb-fg) !important;
+  animation: shSpin 2.6s linear infinite !important;
+  outline: none !important;
+}
+body:not(#sh) .skin-switcher-btn .sw-dot {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 22px;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  box-shadow: inset 0 0 0 2px rgba(var(--k-wha,255,255,255),.85), 0 2px 6px rgba(var(--k-bka,0,0,0),.35) !important;
+  transition: transform .45s var(--sh-spring);
+}
+body:not(#sh) .skin-switcher-btn .sw-dot::after {
+/* reflet vitré */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(var(--k-whc,255,255,255),.75), transparent 52%);
+}
+body:not(#sh) .skin-switcher-btn:hover .sw-dot {
+  transform: scale(1.22) rotate(-18deg);
+  animation: shBreath 1.6s ease-in-out infinite;
+}
+@keyframes shBreath {
+  0%, 100% {
+    box-shadow: inset 0 0 0 2px rgba(var(--k-wha,255,255,255),.85), 0 0 0 0 rgba(var(--k-G7a,225,205,94),.55);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(var(--k-wha,255,255,255),.85), 0 0 0 7px rgba(var(--k-G7a,225,205,94),0);
+  }
+}
+body:not(#sh) .skin-switcher-btn > svg {
+  flex: 0 0 auto;
+  transition: transform .4s var(--sh-spring);
+}
+body:not(#sh) .skin-switcher-btn:has(+ .skin-switcher-dropdown.sw-open) > svg {
+  transform: rotate(180deg);
+}
+/* le menu : grille de cartes */
+body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown {
+  display: none !important;
+  position: absolute !important;
+  top: calc(100% + 16px) !important;
+  left: 50% !important;
+  right: auto !important;
+  translate: -50% 0;
+  width: 472px !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border: 1px solid var(--sh-fly-edge) !important;
+  border-radius: 26px !important;
+  background: var(--sh-fly-bg) !important;
+  box-shadow: 0 36px 70px -16px rgba(var(--k-bka,0,0,0),.65), 0 12px 26px rgba(var(--k-bka,0,0,0),.32), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.14) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--k-G7a,232,208,106),.4) transparent;
+  z-index: 4200 !important;
+}
+body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown.sw-open {
+  display: grid !important;
+  animation: shDrop .34s var(--sh-ease) both;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-label {
+  grid-column: 1 / -1;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 4px !important;
+  font: 700 11px/1 var(--sh-font) !important;
+  letter-spacing: .22em !important;
+  text-transform: uppercase;
+  color: var(--sh-fly-ink) !important;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sh-fly-edge), transparent);
+}
+body:not(#sh) .skin-switcher-dropdown .sw-divider {
+  grid-column: 1 / -1;
+  height: 1px !important;
+  margin: 2px 6px !important;
+  background: linear-gradient(90deg, transparent, var(--sh-fly-edge), transparent) !important;
+}
+body:not(#sh) .skin-switcher-dropdown a.sw-item, body:not(#sh) .skin-switcher-dropdown .sw-item {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 8px 8px 11px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(var(--k-G7a,225,205,94),.18) !important;
+  border-radius: 17px !important;
+  background: rgba(var(--k-whc,255,255,255),.045) !important;
+  text-decoration: none !important;
+  overflow: hidden !important;
+  cursor: pointer;
+  animation: shCard .45s var(--sh-spring) both;
+  transition: transform .38s var(--sh-spring), border-color .25s ease, box-shadow .3s ease, background .25s ease !important;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item:hover {
+  transform: translateY(-4px) scale(1.025) !important;
+  border-color: rgba(var(--k-G10a,255,243,196),.7) !important;
+  background: rgba(var(--k-G7a,225,205,94),.12) !important;
+  box-shadow: 0 18px 30px -14px rgba(var(--k-bka,0,0,0),.7), 0 0 0 1px rgba(var(--k-G7a,225,205,94),.28) !important;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item .sw-swatch {
+  position: relative;
+  width: 100% !important;
+  height: 40px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-wha,255,255,255),.28), 0 6px 12px -6px rgba(var(--k-bka,0,0,0),.6) !important;
+  transition: transform .4s var(--sh-spring);
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item .sw-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(var(--k-whc,255,255,255),.42), transparent 46%);
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item:hover .sw-swatch {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item > div:not(.sw-swatch) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 3px;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item-name {
+  display: block !important;
+  font: 700 13px/1.15 var(--sh-font) !important;
+  color: var(--sh-fly-ink-hover) !important;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item-desc {
+  display: block !important;
+  font: 500 10.5px/1.25 var(--sh-font) !important;
+  color: rgba(var(--k-G10t,255,243,196),.62) !important;
+}
+/* coche du thème actif */
+body:not(#sh) .skin-switcher-dropdown .sw-item::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--k-G10h,255,241,181)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A52' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+  box-shadow: 0 3px 8px rgba(var(--k-bka,0,0,0),.45);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .25s ease, transform .4s var(--sh-spring);
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .skin-switcher-dropdown .sw-item:has(.sw-swatch-taupe) {
+  border-color: rgba(var(--k-G10a,255,243,196),.75) !important;
+  background: rgba(var(--k-G7a,225,205,94),.14) !important;
+  box-shadow: 0 0 0 1px rgba(var(--k-G10a,255,243,196),.35), 0 14px 26px -12px rgba(var(--k-G7a,225,205,94),.55) !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh) .skin-switcher-dropdown .sw-item:has(.sw-swatch-taupe)::after {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+body.skin-navy-gold:not(#sh) .skin-switcher-dropdown .sw-item:has(.sw-swatch-navy-gold) {
+  border-color: rgba(var(--k-G10a,255,243,196),.75) !important;
+  background: rgba(var(--k-G7a,225,205,94),.14) !important;
+  box-shadow: 0 0 0 1px rgba(var(--k-G10a,255,243,196),.35), 0 14px 26px -12px rgba(var(--k-G7a,225,205,94),.55) !important;
+}
+body.skin-navy-gold:not(#sh) .skin-switcher-dropdown .sw-item:has(.sw-swatch-navy-gold)::after {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+@keyframes shCard {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(1) {
+  animation-delay: 0.095s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(2) {
+  animation-delay: 0.130s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(3) {
+  animation-delay: 0.165s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(4) {
+  animation-delay: 0.200s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(5) {
+  animation-delay: 0.235s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(6) {
+  animation-delay: 0.270s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(7) {
+  animation-delay: 0.305s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(8) {
+  animation-delay: 0.340s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(9) {
+  animation-delay: 0.375s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(10) {
+  animation-delay: 0.410s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(11) {
+  animation-delay: 0.445s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(12) {
+  animation-delay: 0.480s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(13) {
+  animation-delay: 0.515s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(14) {
+  animation-delay: 0.550s;
+}
+body:not(#sh) .skin-switcher-dropdown.sw-open > :nth-child(15) {
+  animation-delay: 0.585s;
+}
+/* pointe vers le bouton */
+body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: var(--sh-head-bg);
+  border-radius: 4px 0 0 0;
+  transform: rotate(45deg);
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §E  BOUTON DE SIDEBAR À CHEVAL SUR LE BORD (créé par ba-shell.js)
+   Même langage que le bouton de la top-bar : orbe à anneau d'or, pictogramme « panneau + colonne
+   + chevron ». Au repos : navy lumineux, pictogramme or. Au survol : l'orbe se remplit d'or, le
+   pictogramme passe au marine, un anneau pulse, la lumière suit le pointeur. Le chevron se retourne
+   selon l'état. Le bouton de la top-bar reste en place ; pour retirer celui-ci : EDGE_TOGGLE = false.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle {
+  position: absolute !important;
+  top: -6px !important;
+  right: -19px !important;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+/* layout-fix impose height:auto aux enfants directs de la sidebar réduite */
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  background:
+    var(--sh-orb-hover-bg) padding-box,
+    conic-gradient(rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G3h,138,106,22)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G10h,255,243,196))) border-box;
+  color: var(--sh-orb-hover-fg);
+  box-shadow: 0 12px 22px -8px rgba(var(--k-bka,0,0,0),.6), 0 0 0 4px rgba(var(--k-wha,255,255,255),.18), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.45);
+  transition: transform .4s var(--sh-spring), box-shadow .3s ease, color .2s ease;
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle > svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle .chev {
+  transform-box: view-box;
+  transform-origin: 15.2px 12px;
+  transition: transform .5s var(--sh-spring);
+}
+body.sidebar-collapse:not(#sh) .main-sidebar > .sh-edge-toggle .chev {
+  transform: rotate(180deg);
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle::before {
+/* anneau qui pulse */
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgb(var(--k-G7h,225,205,94));
+  opacity: 0;
+  transform: scale(.82);
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle::after {
+  display: none;
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover, body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:focus-visible {
+  transform: scale(1.14);
+  background:
+    radial-gradient(34px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--k-whc,255,255,255),.75), transparent 62%) padding-box,
+    var(--sh-head-bg) padding-box,
+    conic-gradient(rgb(var(--k-G10h,255,243,196)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G3h,138,106,22)), rgb(var(--k-G7h,225,205,94)), rgb(var(--k-G10h,255,243,196))) border-box;
+  color: var(--sh-head-ink);
+  box-shadow: 0 16px 28px -8px rgba(var(--k-bka,0,0,0),.6), 0 0 0 5px rgba(var(--k-G7a,225,205,94),.28), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6);
+  outline: none;
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover::before, body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:focus-visible::before {
+  animation: shPing 1.5s ease-out infinite;
+}
+@keyframes shPing {
+  0% {
+    opacity: .85;
+    transform: scale(.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:active {
+  transform: scale(.9);
+}
+body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover .chev {
+  transform: translateX(-2px);
+}
+body.sidebar-collapse:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover .chev {
+  transform: rotate(180deg) translateX(-2px);
+}
+@media (max-width: 767px) {
+  body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle {
+    display: none;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §L  BARRE DU LOGO (pseudo-éléments de .main-sidebar) — même verre que l'île
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-sidebar::before {
+  background: var(--sh-panel) !important;
+  border: 1px solid var(--sh-panel-edge) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--sh-panel-shadow) !important;
+}
+body:not(#sh) .main-sidebar::after {
+  filter: var(--sp-logo-tint, none) drop-shadow(0 2px 3px rgba(var(--k-bka,0,0,0),.22)) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §I  ENTRÉE EN SCÈNE — jouée à CHAQUE page (≈ 1,3 s, 100 % transform/opacity/clip-path)
+   Chorégraphie : 1. la barre descend en se dépliant depuis son centre · 2. l'emblème fait un tour
+   de pirouette · 3. ses boutons arrivent un à un · 4. la sidebar glisse, la barre du logo tombe ·
+   5. les entrées du menu se lèvent en cascade · 6. le titre de page suit.
+   ► POUR LA DÉSACTIVER : dans template.xhtml, INTRO = false (le script pose alors html.sh-no-intro).
+     Elle est aussi coupée toute seule en mode « static » (préférence « réduire les animations »)
+     et simplifiée en simple fondu en mode « lite ».
+   Les animations utilisent animation-fill-mode: backwards : une fois jouées, l'élément retrouve
+   exactement son style normal (aucune propriété d'animation ne reste appliquée, donc aucun
+   clip-path ni transform résiduel qui rognerait les menus déroulants).
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes shNavIn {
+  0% {
+    opacity: 0;
+    translate: 0 -30px;
+    clip-path: inset(0 42% 0 42% round 34px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-80px -80px -80px -80px round 34px);
+  }
+}
+@keyframes shPop {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: .9;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes shSideIn {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+    scale: .95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes shLogoIn {
+  from {
+    opacity: 0;
+    translate: 0 -22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes shEmbIn {
+  from {
+    opacity: 0;
+    rotate: -200deg;
+    scale: .2;
+  }
+  to {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@keyframes shFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar.navbar {
+  animation: shNavIn .95s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .sh-brand-emblem {
+  animation: shEmbIn 1.05s .42s var(--sh-spring) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar #lab2 #lab5 {
+  animation: shPop .6s .55s var(--sh-ease) backwards, shShine 5s 1.4s ease-in-out infinite !important;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li {
+  animation: shPop .55s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(1) {
+  animation-delay: 0.575s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(2) {
+  animation-delay: 0.630s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(3) {
+  animation-delay: 0.685s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(4) {
+  animation-delay: 0.740s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(5) {
+  animation-delay: 0.795s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(6) {
+  animation-delay: 0.850s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(7) {
+  animation-delay: 0.905s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(8) {
+  animation-delay: 0.960s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(9) {
+  animation-delay: 1.015s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(10) {
+  animation-delay: 1.070s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(11) {
+  animation-delay: 1.125s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-header .navbar .nav.navbar-nav > li:nth-child(12) {
+  animation-delay: 1.180s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-sidebar.main-sidebar {
+  animation: shSideIn .85s .12s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-sidebar::before {
+  animation: shLogoIn .7s .3s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .main-sidebar::after {
+  animation: shLogoIn .7s .36s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li {
+  animation: shPop .5s var(--sh-ease) backwards;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(1) {
+  animation-delay: 0.45s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(2) {
+  animation-delay: 0.50s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(3) {
+  animation-delay: 0.55s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(4) {
+  animation-delay: 0.60s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(5) {
+  animation-delay: 0.65s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(6) {
+  animation-delay: 0.70s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(7) {
+  animation-delay: 0.75s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(8) {
+  animation-delay: 0.80s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(9) {
+  animation-delay: 0.85s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(10) {
+  animation-delay: 0.90s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(11) {
+  animation-delay: 0.95s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(12) {
+  animation-delay: 1.00s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(13) {
+  animation-delay: 1.05s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(14) {
+  animation-delay: 1.10s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .sidebar-menu.sidebar-menu > li:nth-child(15) {
+  animation-delay: 1.15s;
+}
+html:not(.sh-no-intro):not(.sh-lite) body:not(#sh) .content-header > h1 {
+  animation: shPop .6s .55s var(--sh-ease) backwards;
+}
+/* niveau lite : simple fondu, sans cascade */
+html.sh-lite:not(.sh-no-intro):not(.sh-static) body:not(#sh) .main-header .navbar.navbar, html.sh-lite:not(.sh-no-intro):not(.sh-static) body:not(#sh) .main-sidebar.main-sidebar {
+  animation: shFade .5s ease backwards;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §9  RESPONSIVE · ACCESSIBILITÉ
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1520px) {
+  body:not(#sh):not(.sidebar-collapse) .sh-user-btn .ug-name, body:not(#sh):not(.sidebar-collapse) #activeSkinName {
+    display: none !important;
+  }
+}
+@media (max-width: 1280px) {
+  body:not(#sh) .sh-user-btn .ug-name {
+    display: none !important;
+  }
+  body:not(#sh) #lab2.sh-brand #lab5 {
+    letter-spacing: .02em !important;
+  }
+}
+@media (max-width: 1100px) {
+  body:not(#sh) .main-header .navbar.navbar {
+    gap: 10px !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §R  RESPONSIVE — la barre se simplifie par paliers, rien ne déborde
+   1100 : disparaissent le sélecteur de disposition et le nom du thème
+    860 : la marque passe en emblème seul ; une seule langue visible
+    767 : mobile — barre pleine largeur, essentiel seulement
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  body:not(#sh) .main-header .navbar .lf-toggle.lf-toggle, body:not(#sh) #activeSkinName {
+    display: none !important;
+  }
+  body:not(#sh) .skin-switcher-btn.skin-switcher-btn {
+    padding: 0 10px 0 8px !important;
+  }
+}
+@media (max-width: 860px) {
+  body:not(#sh) #lab2.sh-brand #lab5, body:not(#sh) #lab2.sh-brand::after {
+    display: none !important;
+  }
+  body:not(#sh) #lab2.sh-brand {
+    padding: 0 4px 0 4px !important;
+    width: 46px;
+    justify-content: center;
+  }
+  body:not(#sh) .main-header .navbar .lf-lang.lf-lang .lf-lng:not(.is-on) {
+    display: none !important;
+  }
+  body:not(#sh) .sh-user-btn .ug-name, body:not(#sh) .sh-user-btn .ug-caret {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  body:not(#sh) .main-header .navbar.navbar {
+    width: calc(100vw - 20px) !important;
+    max-width: none !important;
+    margin: 10px !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 0 8px !important;
+  }
+  body:not(#sh) .main-header .navbar .nav.navbar-nav {
+    gap: 2px !important;
+  }
+  body:not(#sh) .skin-switcher-wrapper, body:not(#sh) .main-header .navbar a.sh-gear, body:not(#sh) .main-header .navbar .lf-lang.lf-lang {
+    display: none !important;
+  }
+  body:not(#sh) .main-header .navbar .user-menu > .dropdown-menu.ug-menu {
+    width: min(312px, calc(100vw - 24px)) !important;
+    right: -6px !important;
+  }
+  body:not(#sh) .content-header > .breadcrumb.breadcrumb {
+    position: static !important;
+    max-width: 100% !important;
+    margin: 0 0 10px !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §FX  NIVEAUX D'EFFETS — full · lite · static
+   Le niveau est décidé par le template (html[data-fx]) d'après les PRÉFÉRENCES du navigateur et de
+   l'utilisateur ; ba-shell.js ne le rétrograde qu'après une mesure réelle de fluidité. Rien n'est
+   supposé du matériel. Chaque niveau est une interface COMPLÈTE et utilisable :
+     full    tout : flou de verre, animations en boucle, intro en cascade, projecteur de survol
+     lite    même design, sans flou d'arrière-plan ni animation en boucle ; intro en simple fondu
+     static  rien ne bouge : pas d'intro, pas de boucle, transitions quasi instantanées
+   Les mêmes règles existent AUSSI en média-queries natives (prefers-reduced-motion,
+   prefers-reduced-transparency, prefers-reduced-data, update: slow) pour que le résultat soit
+   correct même si le JavaScript n'a pas tourné. `html:not([data-fx="full"])` permet à
+   l'utilisateur de reprendre la main (bouton « Rétablir » → localStorage 'ba.fx' = full).
+   ═══════════════════════════════════════════════════════════════════ */
+/* — lite, par classe — */
+html.sh-lite body:not(#sh) .main-header .navbar.navbar, html.sh-lite body:not(#sh) .content-header > .breadcrumb.breadcrumb, html.sh-lite body:not(#sh) .main-sidebar.main-sidebar, html.sh-lite body:not(#sh) .main-sidebar::before, html.sh-lite body:not(#sh) .main-header .navbar .user-menu > .ug-menu, html.sh-lite body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown, html.sh-lite body:not(#sh) .bm-backdrop, html.sh-lite body:not(#sh) .bm-x, html.sh-lite body:not(#sh) .bm-busy, html.sh-lite body:not(#sh) .sh-fxnote, html.sh-lite body:not(#sh) .sh-tip-t {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.sh-lite body:not(#sh) .sh-brand-emblem .e-ticks, html.sh-lite body:not(#sh) .sh-brand-emblem .e-star, html.sh-lite body:not(#sh) .sh-brand-emblem .e-orbit, html.sh-lite body:not(#sh) .sh-brand-emblem .e-aura, html.sh-lite body:not(#sh) #lab2.sh-brand::before, html.sh-lite body:not(#sh) #lab2.sh-brand::after, html.sh-lite body:not(#sh) #lab2.sh-brand #lab5, html.sh-lite body:not(#sh) .sh-mail.has-new .flap, html.sh-lite body:not(#sh) .sh-mail.has-new .letter, html.sh-lite body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover, html.sh-lite body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover, html.sh-lite body:not(#sh) .skin-switcher-btn:hover .sw-dot, html.sh-lite body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover::before {
+  animation: none !important;
+}
+html.sh-lite body:not(#sh) #lab2.sh-brand #lab5 {
+  background-position: 0 0 !important;
+}
+html.sh-lite body:not(#sh) #lab2.sh-brand::before {
+  display: none !important;
+}
+/* — static, par classe — */
+html.sh-static body:not(#sh) .main-header, html.sh-static body:not(#sh) .main-header *, html.sh-static body:not(#sh) .main-header *::before, html.sh-static body:not(#sh) .main-header *::after, html.sh-static body:not(#sh) .main-sidebar, html.sh-static body:not(#sh) .main-sidebar *, html.sh-static body:not(#sh) .main-sidebar *::before, html.sh-static body:not(#sh) .main-sidebar *::after, html.sh-static body:not(#sh) .content-header, html.sh-static body:not(#sh) .content-header *, html.sh-static body:not(#sh) .content-header *::before, html.sh-static body:not(#sh) .content-header *::after, html.sh-static body:not(#sh) .sh-tip, html.sh-static body:not(#sh) .sh-tip *, html.sh-static body:not(#sh) .sh-tip *::before, html.sh-static body:not(#sh) .sh-tip *::after, html.sh-static body:not(#sh) .sh-fxnote, html.sh-static body:not(#sh) .sh-fxnote *, html.sh-static body:not(#sh) .sh-fxnote *::before, html.sh-static body:not(#sh) .sh-fxnote *::after, html.sh-static body:not(#sh) .bm-root, html.sh-static body:not(#sh) .bm-root *, html.sh-static body:not(#sh) .bm-root *::before, html.sh-static body:not(#sh) .bm-root *::after, html.sh-static body:not(#sh) .bm-toast, html.sh-static body:not(#sh) .bm-toast *, html.sh-static body:not(#sh) .bm-toast *::before, html.sh-static body:not(#sh) .bm-toast *::after {
+  animation: none !important;
+  transition-duration: .01s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+/* — lite, préférences natives — */
+@media (prefers-reduced-transparency: reduce), (update: slow), (prefers-reduced-data: reduce) {
+  html:not([data-fx="full"]) body:not(#sh) .main-header .navbar.navbar, html:not([data-fx="full"]) body:not(#sh) .content-header > .breadcrumb.breadcrumb, html:not([data-fx="full"]) body:not(#sh) .main-sidebar.main-sidebar, html:not([data-fx="full"]) body:not(#sh) .main-sidebar::before, html:not([data-fx="full"]) body:not(#sh) .main-header .navbar .user-menu > .ug-menu, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown, html:not([data-fx="full"]) body:not(#sh) .bm-backdrop, html:not([data-fx="full"]) body:not(#sh) .bm-x, html:not([data-fx="full"]) body:not(#sh) .bm-busy, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote, html:not([data-fx="full"]) body:not(#sh) .sh-tip-t {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-ticks, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-star, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-orbit, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-aura, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::before, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::after, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand #lab5, html:not([data-fx="full"]) body:not(#sh) .sh-mail.has-new .flap, html:not([data-fx="full"]) body:not(#sh) .sh-mail.has-new .letter, html:not([data-fx="full"]) body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-btn:hover .sw-dot, html:not([data-fx="full"]) body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover::before {
+    animation: none !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand #lab5 {
+    background-position: 0 0 !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::before {
+    display: none !important;
+  }
+}
+/* — static, préférence native « réduire les animations » (inclut lite) — */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-fx="full"]) body:not(#sh) .main-header .navbar.navbar, html:not([data-fx="full"]) body:not(#sh) .content-header > .breadcrumb.breadcrumb, html:not([data-fx="full"]) body:not(#sh) .main-sidebar.main-sidebar, html:not([data-fx="full"]) body:not(#sh) .main-sidebar::before, html:not([data-fx="full"]) body:not(#sh) .main-header .navbar .user-menu > .ug-menu, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown, html:not([data-fx="full"]) body:not(#sh) .bm-backdrop, html:not([data-fx="full"]) body:not(#sh) .bm-x, html:not([data-fx="full"]) body:not(#sh) .bm-busy, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote, html:not([data-fx="full"]) body:not(#sh) .sh-tip-t {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-ticks, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-star, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-orbit, html:not([data-fx="full"]) body:not(#sh) .sh-brand-emblem .e-aura, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::before, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::after, html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand #lab5, html:not([data-fx="full"]) body:not(#sh) .sh-mail.has-new .flap, html:not([data-fx="full"]) body:not(#sh) .sh-mail.has-new .letter, html:not([data-fx="full"]) body:not(#sh) .main-header .navbar a.sidebar-toggle.sidebar-toggle:hover, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-btn.skin-switcher-btn:hover, html:not([data-fx="full"]) body:not(#sh) .skin-switcher-btn:hover .sw-dot, html:not([data-fx="full"]) body:not(#sh) .main-sidebar > .sh-edge-toggle.sh-edge-toggle:hover::before {
+    animation: none !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand #lab5 {
+    background-position: 0 0 !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) #lab2.sh-brand::before {
+    display: none !important;
+  }
+  html:not([data-fx="full"]) body:not(#sh) .main-header, html:not([data-fx="full"]) body:not(#sh) .main-header *, html:not([data-fx="full"]) body:not(#sh) .main-header *::before, html:not([data-fx="full"]) body:not(#sh) .main-header *::after, html:not([data-fx="full"]) body:not(#sh) .main-sidebar, html:not([data-fx="full"]) body:not(#sh) .main-sidebar *, html:not([data-fx="full"]) body:not(#sh) .main-sidebar *::before, html:not([data-fx="full"]) body:not(#sh) .main-sidebar *::after, html:not([data-fx="full"]) body:not(#sh) .content-header, html:not([data-fx="full"]) body:not(#sh) .content-header *, html:not([data-fx="full"]) body:not(#sh) .content-header *::before, html:not([data-fx="full"]) body:not(#sh) .content-header *::after, html:not([data-fx="full"]) body:not(#sh) .sh-tip, html:not([data-fx="full"]) body:not(#sh) .sh-tip *, html:not([data-fx="full"]) body:not(#sh) .sh-tip *::before, html:not([data-fx="full"]) body:not(#sh) .sh-tip *::after, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote *, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote *::before, html:not([data-fx="full"]) body:not(#sh) .sh-fxnote *::after, html:not([data-fx="full"]) body:not(#sh) .bm-root, html:not([data-fx="full"]) body:not(#sh) .bm-root *, html:not([data-fx="full"]) body:not(#sh) .bm-root *::before, html:not([data-fx="full"]) body:not(#sh) .bm-root *::after, html:not([data-fx="full"]) body:not(#sh) .bm-toast, html:not([data-fx="full"]) body:not(#sh) .bm-toast *, html:not([data-fx="full"]) body:not(#sh) .bm-toast *::before, html:not([data-fx="full"]) body:not(#sh) .bm-toast *::after {
+    animation: none !important;
+    transition-duration: .01s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-contrast: more) {
+  body:not(#sh) .main-header .navbar.navbar, body:not(#sh) .main-sidebar.main-sidebar, body:not(#sh) .content-header > .breadcrumb.breadcrumb {
+    border-width: 2px !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §T2  INFO-BULLES « PORTAIL » (#sh-tip, créée par ba-shell.js)
+   Une seule capsule rattachée à <body>, positionnée en JS : elle ne subit ni le z-index, ni les
+   overflow, ni les contextes d'empilement de la page (c'était la cause des bulles masquées), et passe
+   en couche supérieure du navigateur quand l'API Popover existe. Retournement automatique quand
+   l'espace manque ; la pointe suit le centre de l'élément. Les anciennes bulles en pseudo-éléments
+   (§T) ne servent plus que si le JavaScript n'a pas tourné.
+   ═══════════════════════════════════════════════════════════════════ */
+html.sh-tips body:not(#sh) [data-tip]:not(.sh-edge-toggle)::before, html.sh-tips body:not(#sh) [data-tip]:not(.sh-edge-toggle)::after, html.sh-tips body:not(#sh) .lf-tg::before, html.sh-tips body:not(#sh) .lf-tg::after, html.sh-tips body:not(#sh) .lf-lng::before, html.sh-tips body:not(#sh) .lf-lng::after {
+  display: none !important;
+  content: none !important;
+}
+.sh-tip {
+  position: fixed;
+  inset: auto;
+  left: var(--x, 0px);
+  top: var(--y, 0px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  height: auto;
+  background: none;
+  color: inherit;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .14s ease, transform .32s var(--sh-spring);
+}
+.sh-tip[data-side="bottom"] {
+  transform-origin: var(--ax, 50%) 0;
+}
+.sh-tip[data-side="top"] {
+  transform-origin: var(--ax, 50%) 100%;
+}
+.sh-tip[data-side="right"] {
+  transform-origin: 0 var(--ay, 50%);
+}
+.sh-tip[data-side="left"] {
+  transform-origin: 100% var(--ay, 50%);
+}
+.sh-tip.show {
+  opacity: 1;
+  transform: none;
+}
+.sh-tip-t {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 13px;
+  background: var(--sh-fly-bg, rgb(var(--k-N2h,11,42,82)));
+  color: var(--sh-fly-ink-hover, rgb(var(--k-W10t,255,246,207)));
+  border: 1px solid var(--sh-fly-edge, rgba(var(--k-G7a,225,205,94),.5));
+  font: 600 12.5px/1.3 var(--sh-font, Georgia, serif);
+  letter-spacing: .15px;
+  text-align: center;
+  box-shadow: 0 20px 36px -14px rgba(var(--k-bka,0,0,0),.65), 0 5px 12px rgba(var(--k-bka,0,0,0),.28), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.16);
+}
+.sh-tip-a {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sh-fly-bg, rgb(var(--k-N2h,11,42,82)));
+  border: 1px solid var(--sh-fly-edge, rgba(var(--k-G7a,225,205,94),.5));
+}
+.sh-tip[data-side="bottom"] .sh-tip-a {
+  top: -5px;
+  left: var(--ax);
+  margin-left: -5px;
+  transform: rotate(45deg);
+  border-right: 0;
+  border-bottom: 0;
+}
+.sh-tip[data-side="top"]    .sh-tip-a {
+  bottom: -5px;
+  left: var(--ax);
+  margin-left: -5px;
+  transform: rotate(45deg);
+  border-left: 0;
+  border-top: 0;
+}
+.sh-tip[data-side="right"]  .sh-tip-a {
+  left: -5px;
+  top: var(--ay);
+  margin-top: -5px;
+  transform: rotate(45deg);
+  border-right: 0;
+  border-top: 0;
+}
+.sh-tip[data-side="left"]   .sh-tip-a {
+  right: -5px;
+  top: var(--ay);
+  margin-top: -5px;
+  transform: rotate(45deg);
+  border-left: 0;
+  border-bottom: 0;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §Z  EMPILEMENT — les menus déroulants passent AU-DESSUS de tout
+   Cause des menus « derrière d'autres composants » : la top-bar vit dans un contexte d'empilement
+   à z-index 820, et la page contient des éléments fixes plus hauts (discussion, assistant, panneaux
+   PrimeFaces). Tant qu'un menu de la barre est ouvert, on hisse la barre au plafond. Hors menu
+   ouvert elle reste à 820, donc les boîtes de dialogue PrimeFaces (≥ 1000) la recouvrent toujours.
+   Même principe pour les sous-menus du rail réduit : la sidebar est hissée pendant le survol.
+   ═══════════════════════════════════════════════════════════════════ */
+html:has(.main-header .nav.navbar-nav > li.open, .main-header .skin-switcher-dropdown.sw-open) body:not(#sh) .main-header.main-header {
+  z-index: 2147483000 !important;
+}
+body.sidebar-collapse:not(#sh) .main-sidebar.main-sidebar:hover {
+  z-index: 2147483000 !important;
+}
+body:not(#sh) .main-header .navbar .nav.navbar-nav > li.open {
+  position: relative;
+  z-index: 60;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §DD  MENUS DÉROULANTS (utilisateur, thèmes) — finition « verre » haut de gamme
+   Fond marine à lumière dorée en tête, liseré en dégradé (clair en haut-gauche, fuyant ensuite),
+   ombre longue, entrée en flou-vers-net. Mode lite/static : entrée sans flou.
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .main-header .navbar .user-menu > .dropdown-menu.ug-menu, body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown {
+  border: 1px solid transparent !important;
+  background:
+    radial-gradient(120% 60% at 50% -12%, rgba(var(--k-G10a,255,243,196),.26), transparent 62%) padding-box,
+    var(--sh-fly-bg) padding-box,
+    linear-gradient(155deg, rgba(var(--k-G10a,255,243,196),.9), rgba(var(--k-G7a,225,205,94),.16) 38%, rgba(var(--k-G10a,255,243,196),.5) 100%) border-box !important;
+  box-shadow: 0 44px 80px -22px rgba(var(--k-W0a,30,18,4),.7), 0 18px 34px rgba(var(--k-W0a,30,18,4),.32), 0 0 0 1px rgba(var(--k-bka,0,0,0),.08), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.18) !important;
+}
+body:not(#sh) .main-header .navbar .user-menu.open > .dropdown-menu.ug-menu, body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown.sw-open {
+  animation: shDrop2 .42s var(--sh-ease) both !important;
+}
+@keyframes shDrop2 {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(.94);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+html.sh-lite body:not(#sh) .main-header .navbar .user-menu.open > .dropdown-menu.ug-menu, html.sh-lite body:not(#sh) .skin-switcher-dropdown.skin-switcher-dropdown.sw-open {
+  animation-name: shDrop !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §SP  PROJECTEUR DE SURVOL — la lumière suit le pointeur (--mx/--my posés par ba-shell.js ;
+        niveau full uniquement : sans JS ou en lite/static la tache reste au repos à gauche)
+   ═══════════════════════════════════════════════════════════════════ */
+body:not(#sh) .sidebar-menu.sidebar-menu > li:not(.active) > a:hover, body:not(#sh) .sidebar-menu.sidebar-menu .treeview-menu > li:not(.active) > a:hover {
+  background: radial-gradient(120px circle at var(--mx, 24%) var(--my, 50%), var(--sh-spot), transparent 68%), var(--sh-hover-bg) !important;
+}
+body:not(#sh) .main-header .navbar a.sh-act.sh-act:hover {
+  background: radial-gradient(60px circle at var(--mx, 50%) var(--my, 30%), var(--sh-spot), transparent 70%), var(--sh-orb-hover-bg) !important;
+}
+body:not(#sh) .skin-switcher-dropdown .sw-item:hover {
+  background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--k-G10a,255,243,196),.22), transparent 70%), rgba(var(--k-G7a,225,205,94),.12) !important;
+}
+body:not(#sh) .main-header .navbar .ug-btn-change.ug-btn:hover {
+  background: radial-gradient(130px circle at var(--mx, 30%) var(--my, 50%), rgba(var(--k-whc,255,255,255),.55), transparent 70%), var(--sh-head-bg) !important;
+}
+body:not(#sh) .content-header > .breadcrumb > li:not(.active):not(:last-child):hover {
+  background: radial-gradient(70px circle at var(--mx, 30%) var(--my, 50%), var(--sh-spot), transparent 70%), var(--sh-tile-hover) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   §NOTE  MESSAGE « EFFETS RÉDUITS » (créé par ba-shell.js, une fois par session)
+   ═══════════════════════════════════════════════════════════════════ */
+.sh-fxnote {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(480px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 9px 10px 9px 11px;
+  border-radius: 18px;
+  background: var(--sh-fly-bg, rgb(var(--k-N2h,11,42,82)));
+  color: var(--sh-fly-ink, rgb(var(--k-G9t,241,227,164)));
+  border: 1px solid var(--sh-fly-edge, rgba(var(--k-G7a,225,205,94),.5));
+  box-shadow: 0 24px 44px -16px rgba(var(--k-bka,0,0,0),.6), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.14);
+  font: 600 12.5px/1.35 var(--sh-font, Georgia, serif);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .35s ease, transform .5s var(--sh-spring);
+}
+.sh-fxnote.show {
+  opacity: 1;
+  transform: none;
+}
+.sh-fxnote-ico {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--k-G7a,225,205,94),.16);
+}
+.sh-fxnote-ico svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: rgb(var(--k-G8t,235,214,124));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.sh-fxnote-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sh-fxnote-act {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 800 11.5px/1 var(--sh-font, Georgia, serif);
+  color: rgb(var(--k-N2t,11,42,82));
+  background: linear-gradient(135deg, rgb(var(--k-G10h,255,241,181)), rgb(var(--k-G6h,217,178,74)));
+  box-shadow: 0 6px 12px -6px rgba(var(--k-bka,0,0,0),.5), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6);
+  transition: transform .25s var(--sh-spring);
+}
+.sh-fxnote-act:hover {
+  transform: translateY(-1px);
+}
+.sh-fxnote-x {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  color: var(--sh-fly-ink, rgb(var(--k-G9t,241,227,164)));
+  opacity: .65;
+}
+.sh-fxnote-x:hover {
+  opacity: 1;
+  background: rgba(var(--k-whc,255,255,255),.1);
+}
+.sh-fxnote-x svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['avis.page.title']}</title>
+    <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        <f:facet name="last">
+          <h:outputStylesheet name="css/breadCrump.Button.css"/>
+          <h:outputStylesheet name="css/input.material.css"/>
+          
+          
+       </f:facet>
+
+<style>
+
+.red{
+background-color: red;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+
+.green{
+background-color: green;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+</style>
+    
+       
+    </ui:define>
+
+
+    <ui:define name="title">
+       #{adm['avis.title']}
+    </ui:define>
+
+   
+
+    <ui:define name="body">
+ <sec:fullyAuthenticated>         
+
+            <adm:breadcrumb title="#{adm['avis.bread.title']}" link="Comments.ba"/>
+
+<p:growl id="msgs" showDetail="true" keepAlive="5600" />
+
+<p:outputPanel id="time" class="ui-fluid">
+
+ <h:form id="fTime" prependId="false">  
+  
+            <div id="divNew">
+              
+                <p:commandLink value="#{adm['dialog.add']}" update="manage-product-content" styleClass="btnAdd"
+                                         actionListener="#{avisController.openNew}" id="btnN"
+                                          >
+                                         <i class="fa fa-plus pull-left"/>
+                                         <f:setPropertyActionListener target="#{avisController.selectedAvis}" value="#{avisController.selectedAvis}"/>
+                                         </p:commandLink>
+            </div>
+            
+   <p:spacer height="50"/>         
+<ul class="timeline">
+ <p:repeat var="t" value="#{avisController.liAvis}">
+    <!-- timeline time label -->
+    <li class="time-label">
+        <span class="bg-#{t.color}" style="border-radius: 50%;">
+          Date Transmission:  #{t.date_avis} 
+        </span>
+    </li>
+    <!-- /.timeline-label -->
+
+    <!-- timeline item -->
+    <li>
+        <!-- timeline icon -->
+        <i class="fa fa-comments-o bg-#{t.color}"></i>
+        <div class="timeline-item">
+            <span class="time"><i class="fa fa-bookmark-o bg-#{t.color}"></i>Type Avis: #{t.type_avis.label}</span>
+
+            <h3 class="timeline-header">User : <span style="border-radius: 30%;">#{t.username}</span>  --- Organisme  <span class="bg-#{t.color}" style="border-radius: 30%;">#{t.organisme}</span>   </h3>
+
+            <div class="timeline-body">
+                
+                <p:inputTextarea   id="txt" autoResize="true" value="#{t.content_avis}"/>
+            </div>
+
+            
+        </div>
+    </li>
+    <!-- END timeline item -->
+
+</p:repeat>
+
+<li>
+<i class="fa fa-clock-o bg-purple"> </i>
+</li>
+</ul>
+
+
+
+
+</h:form>
+
+</p:outputPanel>
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="750px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" 
+                   blockScroll="true" maximizable="true" positionType="absolute" >
+            
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty avisController.selectedAvis}">
+            <h:form prependId="false" id="fdlgLogin">
+                     
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{adm['avis.dialog.title']}</h2>
+             </div>
+                        
+             <div class="card-body">    
+                                    
+                       <h5>#{adm['avis.dialog.text']}</h5>
+                       
+                       <p:separator />          
+                 
+                 <p:spacer height="5"/>
+                            <h5>#{adm['menu.avis.typeAvis']}</h5>
+                  <div class="form-group mb-3">
+                      <p:selectOneRadio id="type" value="#{avisController.selectedAvis.type_avis}" layout="responsive" columns="3" required="true"
+                                        requiredMessage="vous devez sélectionner un Type">
+				            <f:selectItems value="#{avisController.liTypeAvis}" var="c" itemLabel="#{c.label}" itemValue="#{c}"/>
+				      </p:selectOneRadio>
+				      <h:panelGroup>        <p:message for="type" showDetail="true" />   </h:panelGroup>
+                  </div>                      
+                    
+                  <p:spacer height="5"/>
+                  
+                  <h5>#{adm['avis.dialog.textArea']}</h5>
+                  <div class="form-group mb-3">
+                      <p:inputTextarea rows="10" cols="150" counter="display" maxlength="5000" id="txt"  counterTemplate="{0} characters remaining."
+                                       autoResize="true" styleClass="form-group" value="#{avisController.selectedAvis.content_avis}"
+                                       required="true" requiredMessage="vous devez ajouter une brève explication"/>
+                    <h:outputText id="display"  />
+                    <h:panelGroup>        <p:message for="txt" showDetail="true" />   </h:panelGroup>
+                  </div>
+                   
+                <p:separator/>
+                    
+                <p:commandLink id="addButton" value="Envoyé" styleClass="btnAddSave" process="@form" update="manage-product-content, msgs, time"
+                                               action="#{avisController.save}" oncomplete="handleLoginRequest(xhr, status, args) "
+                                             
+                                 />
+               
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+         <p:ajax event="close" listener="#{avisController.handleClose}"  update="manage-product-content"/>   
+        </p:dialog>
+
+</sec:fullyAuthenticated>
+<script type="text/javascript">
+            function handleLoginRequest(xhr, status, args) {
+                //alert('arg: '+args.validationFailed);
+            	if (args.validationFailed ) {
+                    
+                	PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                }else{
+                	PF('dlgLogin').hide();
+                } 
+            }
+                 </script>
+
+    </ui:define>
+
+
+     <ui:define name="footer">
+          <a target="_blank"
+           href="https://www.bank-of-algeria.dz/">
+           Banque d'Algérie - © 2020-2021
+        </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i></i>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

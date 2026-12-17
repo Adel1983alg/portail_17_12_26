@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['menu.file.upload']}</title>
+        
+        
+        
+        
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        
+        
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        
+        
+        
+        
+        
+        <h:outputScript >
+				        function calll(){
+				   alert("Hello World!");	
+				 
+				  
+				   alert("Hello !");
+				};
+        </h:outputScript> 
+ 
+       <f:facet name="last">
+          
+          <script type="text/javascript" src="../Progress/loadgo.js"></script>
+       </f:facet>
+        
+        
+    </ui:define>
+
+
+    <ui:define name="title">
+        Upload Files
+    </ui:define>
+
+    <ui:define name="description">
+        description
+    </ui:define>
+
+    <ui:define name="body">
+            <h2>UP</h2>
+       
+          
+
+          
+          
+          <div class="row" style="margin-top:10px;">
+            <div class="col-sm-4 col-sm-offset-4">
+              <img id="disney" src="../Progress/img/r_remp_test.png" alt="Logo Non disponible" class="img-responsive logo" style="margin: 0 auto;" />
+              <h3> <span id="sp" class="label label-danger " inputmode="text" style="margin: 40% ;">0 %</span> </h3>
+            </div>
+          </div>
+          
+                 
+            <adm:breadcrumb title="Upload"/>
+
+        <div class="progress">
+                <div id="sp1" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 10%" 
+                 aria-valuemin="0" aria-valuemax="100">0 %</div>
+       </div>
+                 
+                 
+        <div class="box box-info">
+            
+            <div class="box-header with-border">
+                 
+                <h:form>
+                     
+                       
+                    <p:fileUpload listener="#{fileUploadController.upload}" mode="advanced"
+                                  dragDropSupport="true" auto="false" onstart="mainDemo();" 
+                                  multiple="true" update="messages" fileLimit="3"
+                                  allowTypes="/(\.|\/)(xls|xlsx|mp4|docx|doc|war|zip|xml|png|jpg)$/"
+                                  label="#{adm['fileupload.label']}"
+                                  cancelLabel="#{adm['fileupload.cancelabel']}"
+                                  uploadLabel="#{adm['fileupload.uploader']}"
+                                  
+                                  fileLimitMessage="vous avez depasser le nbre"
+                                  validateContentType="true"
+                                  virusScan="true"
+                                  
+                                  />
+                                  
+                </h:form>
+               
+            </div>
+        </div>
+
+<div class="box box-success">
+            
+            <div class="box-header with-border">            
+      <h:form id="form">
+   <p:fieldset id="availableCarsField" legend="Available Cars">
+    <p:dataTable id="table" value="#{bean.data}" styleClass="box-success box-solid">
+        <p:column headerText="Id">
+            <h:outputText />
+         </p:column>
+         <p:column headerText="progression">
+             <span id="sp" class="label label-danger " inputmode="text" style="margin: 40% ;">0 %</span>
+          </p:column>
+     </p:dataTable>
+     </p:fieldset>
+</h:form>
+ </div>
+ </div>
+           <p:dialog id="picture" widgetVar="dlg" header="Picture of the Day" resizable="false" showEffect="clip" hideEffect="clip" modal="true" responsive="true"
+                       >
+			        
+			         
+			        <p:graphicImage id="disney" url="Progress/ba_dore_fn_bl.png"/>
+          </p:dialog>           
+
+
+     
+
+   
+    
+
+<script type="text/javascript">
+
+
+        	 $(document).ready(function () {
+         	      //$('#disney').loadgo();
+        	      alert("f");
+        	      $('#disney').loadgo({
+        	    	  
+         	    	 'opacity': 1,
+         	    	  'image'  : '../Progress/img/r_b_test.png'
+         	    	  
+         	    	  
+         	    	  
+         	    	});
+        	      
+        	      
+        	     
+        	      //$("#disney").loadgo('loop', 10);
+        	      alert('g');
+        	      /* $("#disney").load(function() {
+        	    	  $('#disney').loadgo();
+         	    	}).each(function() {
+        	    	  if(this.complete) $(this).load();
+        	    	}); */
+        	    	
+        	    	
+        	    	
+        	    	
+        	      
+        	    });
+
+        	    // We create an interval which will be removed when progress completes
+        	   
+        	    
+        	    
+        	var cocacolaInterval;
+    function mainDemo () {
+      //$('#picture').show();
+      alert("Hi, " + localStorage.getItem("layout.skin"));
+    	var p = 0;
+      $('#disney').loadgo('resetprogress');   // reset progress to start again
+      cocacolaInterval = window.setInterval(function (){
+        if ($('#disney').loadgo('getprogress') == 100) {
+          // When progress completes, we have to clear the interval
+          window.clearInterval(cocacolaInterval);
+          $('#sp').text('100 %');
+        }
+        else {
+          var prog = p*10;
+          $('#disney').loadgo('setprogress', prog);
+          $('#sp').text(prog+'%');
+          //aria-valuenow="10"
+          //$('#sp1').text(prog+'%');
+          //$('#sp1').aria-valuenow=prog+" %";
+          p++;
+        }
+      }, 150);
+    };    
+        	    
+      
+    /* function ends(){
+    	$('#picture').hide();
+    } */
+        	    
+        	    
+        	    
+        	
+           /*  alert("d");
+
+            var d1 = $("#duckbar1").progressBar({
+                imageUrl: '../Progress/i1.png',
+                imageHeight: 290,
+                imageWidth: 254
+            });
+            SimulateProgress(d1, 0);
+
+            
+            
+        });
+
+        function SimulateProgress(progressBar, currentValue) {
+            var increase = getRandomInt(0, 3);
+            var newValue = currentValue + increase;
+            if (newValue > 100) newValue = 100;
+            if (currentValue == 100) newValue = 0;
+            progressBar.SetPercentage(newValue);
+            setTimeout(function() {
+                SimulateProgress(progressBar, newValue);
+            }, 80);
+        }
+
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        } */
+    
+  </script>
+
+            
+            
+    </ui:define>
+    
+    
+   
+
+</ui:composition>
+

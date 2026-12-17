@@ -1,0 +1,128 @@
+/* ═════════════════════════════════════════════════════════════════════════════════════════════
+   taupe-sky-test.css — TEST UNIQUEMENT : thème TAUPE avec un baby blue (#8ec5ff) à la place du navy.
+   À charger TOUT EN DERNIER (après skin-dark-pack.css). Pour revenir : retire cette ligne du template.
+   Aucun de tes fichiers n'est modifié.
+   Principe : tes CSS convertis écrivent le navy sous forme de jetons --k-N* (navy par défaut).
+   On redéfinit ces jetons pour le seul thème taupe -> TOUT le navy des fonds change d'un coup (top-bar,
+   sidebar, index, upload, downloads, agenda). Les textes restent lisibles sur les surfaces claires.
+   ═════════════════════════════════════════════════════════════════════════════════════════════ */
+body.skin-taupe {
+  --k-N0a: 42,92,148;
+  --k-N0e: 96,165,242;
+  --k-N10a: 122,184,252;
+  --k-N11b: 214,233,255;
+  --k-N11h: 204,227,255;
+  --k-N1a: 48,104,166;
+  --k-N1h: 112,178,250;
+  --k-N1t: 38,84,136;
+  --k-N2a: 56,118,186;
+  --k-N2e: 125,186,253;
+  --k-N2h: 128,188,254;
+  --k-N2t: 44,96,154;
+  --k-N3a: 64,130,202;
+  --k-N3h: 142,197,255;
+  --k-N3t: 52,110,174;
+  --k-N4a: 72,142,216;
+  --k-N4h: 154,204,255;
+  --k-N4t: 58,122,190;
+  --k-N5a: 82,154,230;
+  --k-N5h: 168,211,255;
+  --k-N5t: 66,134,206;
+  --k-N6a: 94,166,242;
+  --k-N6e: 176,216,255;
+  --k-N6h: 180,218,255;
+  --k-N6t: 74,146,220;
+  --k-N7a: 108,176,248;
+  --k-N7h: 188,223,255;
+  --k-N7t: 84,158,234;
+  --k-N8a: 122,186,252;
+  --k-N8h: 198,229,255;
+  --k-N9a: 134,193,254;
+  --k-N9h: 208,234,255;
+
+  /* valeurs écrites en dur dans skin-dark-pack.css pour le taupe */
+  --st-panel: linear-gradient(145deg, #a8d4ff, #8ec5ff 55%, #65abfa);
+  --d-sel: linear-gradient(145deg, #a8d4ff, #78b8ff);
+  --d-sel-txt: #06283a;
+  --d-sel-txt2: rgba(6, 40, 58, .8);
+  --sh-fly-bg: linear-gradient(180deg, #a8d4ff, #78b8ff);
+  --sh-fly-ink-hover: #06283a;
+  --sh-fly-edge: rgba(6, 40, 58, .35);
+  --d-tip-bg: #a8d4ff;
+  --t-con-bg: linear-gradient(160deg, #bddcff, #8ec5ff 55%, #65abfa);
+  --t-con-sh: 0 10px 16px -4px rgba(32, 88, 152, .45), 0 3px 6px rgba(32, 88, 152, .25), inset 0 -5px 8px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .65);
+  --dl-med: linear-gradient(160deg, #8ec5ff, #65abfa);
+  --dl-glyph: #06283a;
+  --d-ring: rgba(94, 166, 242, .45);
+  --rail-sb: #65abfa;
+  --fly-rim: #65abfa;
+  --d-lang-txt: #0d3b52;
+  --d-chev: #0d3b52;
+  --st-ink: #06283a;
+  --st-ring: rgba(255, 255, 255, .6);
+  --st-kick: #0d3b52;
+  --st-nink: #0d3b52;
+  --logo-fill: linear-gradient(180deg, #8ec5ff, #4c96e8);
+  --logo-ring-in: rgba(94, 166, 242, .55);
+}
+
+/* textes posés SUR du baby blue : encre sombre au lieu de blanc/or */
+body.skin-taupe :is(.fu-steps, .bh-steps, .ba-steps) > li {
+  color: #06283a !important;
+}
+
+body.skin-taupe :is(.fu-hero, .bh-hero, .ba-dl-hero, .ba-ag .ba-hero) :is(.fu-hero-title, .fu-hero-sub, .bh-title, .bh-sub, .ba-dl-title, .ba-dl-sub, .ba-hero-title, .ba-hero-sub, .ba-hero-kicker, .fu-hero-kicker) {
+  color: #06283a !important;
+  -webkit-text-fill-color: #06283a !important;
+  text-shadow: none !important;
+  background: none !important;
+}
+
+body.skin-taupe :is(.fu-hero, .bh-hero, .ba-dl-hero, .ba-ag .ba-hero) :is(.fu-hero-title, .bh-title, .ba-dl-title, .ba-hero-title) :is(em, b, strong) {
+  color: #0b3f58 !important;
+  -webkit-text-fill-color: #0b3f58 !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+body.skin-taupe .box.box-success.fu-sectors .fu-hero .fu-search-bar {
+  background: linear-gradient(160deg, #98cbff, #6aaef9) !important;
+  box-shadow: 0 16px 24px -12px rgba(32, 88, 152, .45), inset 3px 4px 10px rgba(0, 0, 0, .18), 0 0 0 2px rgba(255, 255, 255, .55) !important;
+}
+
+body.skin-taupe .box.box-success.fu-sectors .fu-hero .fu-search-input {
+  color: #06283a !important;
+}
+
+body.skin-taupe .box.box-success.fu-sectors .fu-hero .fu-search-input::placeholder {
+  color: rgba(6, 40, 58, .62) !important;
+}
+
+body.skin-taupe #baDlSearch,
+body.skin-taupe .ba-search input {
+  color: #06283a !important;
+}
+
+body.skin-taupe #baDlSearch::placeholder,
+body.skin-taupe .ba-search input::placeholder {
+  color: rgba(6, 40, 58, .62) !important;
+}
+
+body.skin-taupe .ba-rail-nav {
+  background: linear-gradient(180deg, #bddcff, #65abfa);
+  color: #06283a;
+}
+
+body.sidebar-collapse.skin-taupe .sidebar-menu.sidebar-menu > li.active > a .sb-icon svg,
+body.sidebar-collapse.skin-taupe .sidebar-menu.sidebar-menu > li.active > a .sb-icon svg * {
+  color: #06283a !important;
+  stroke: #06283a !important;
+}
+
+body.skin-taupe #tabViewId#tabViewId li:not(.ui-state-active) {
+  --m-disc: linear-gradient(160deg, #bddcff, #65abfa);
+  --m-glyph: #06283a;
+  --pl-bg: linear-gradient(180deg, #bddcff, #8ec5ff 60%, #65abfa);
+  --pl-ink: #06283a;
+  --pl-ts: 0 1px 0 rgba(255, 255, 255, .75), 0 -1px 0 rgba(0, 0, 0, .15);
+}

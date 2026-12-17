@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<!--
+  menu.xhtml — data-label ajoutés sur TOUS les <li class="treeview">
+  et sur le <li> Accueil pour que le tooltip fonctionne en mode mini.
+  Aucun autre changement.
+-->
+
+<!-- ═══ SPRITE D'ICÔNES (duotone, 24px, trait 1.7) — référencé par <use href="#i-…"/> ═══
+     Gradient #shGold : utilisé par l'état ACTIF du thème taupe (trait or dégradé).
+     Placé hors écran (et non display:none, qui casse les dégradés dans certains navigateurs). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" focusable="false" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs><linearGradient id="shGold" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#F0D96A"/><stop offset="1" stop-color="#C9A13E"/></linearGradient></defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M5 10.6 12 4.6l7 6V19a1 1 0 01-1 1H6a1 1 0 01-1-1z"/><path d="M3 11.3 12 3.6l9 7.7"/><path d="M5 9.8V19a1 1 0 001 1h12a1 1 0 001-1V9.8"/><path d="M10 20v-5a2 2 0 014 0v5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M4 21V6.5A1.5 1.5 0 015.5 5h7A1.5 1.5 0 0114 6.5V21z"/><path d="M4 21V6.5A1.5 1.5 0 015.5 5h7A1.5 1.5 0 0114 6.5V21"/><path d="M14 10h4.5a1.5 1.5 0 011.5 1.5V21"/><path d="M2.5 21h19"/><path d="M8 9h2M8 13h2M8 17h2"/><path d="M17 14h.01M17 17.5h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16.2 4.7a3.6 3.6 0 010 6.6"/><path d="M18.5 14.4c1.9.8 3 2.6 3 5.6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M6 3h8l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6z"/><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M21 3 10 13"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M4 15h16v4a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M4 15h16v4a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M3.5 17a8.5 8.5 0 0117 0z"/><path d="M3.5 17a8.5 8.5 0 0117 0"/><path d="M12 17l3.8-5.6"/><path d="M12 8.4v1.2M6.6 11.2l.9.7M17.4 11.2l-.9.7"/><circle cx="12" cy="17" r="1.2"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.4" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="9" cy="17" r="2.4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M3.5 12a8.5 8.5 0 102.6-6.1L3.5 8.5"/><path d="M3.5 3.8v4.7h4.7"/><path d="M12 7.8V12l3 1.8"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M6 4h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3z"/><path d="M6 4h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3z"/><path d="M3 9.5h18M9.5 9.5V20"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M4 5.5h16A1.5 1.5 0 0121.5 7v10a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 17V7A1.5 1.5 0 014 5.5z"/><path d="M4 5.5h16A1.5 1.5 0 0121.5 7v10a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 17V7A1.5 1.5 0 014 5.5z"/><path d="m3 7.5 9 6 9-6"/></symbol>
+<symbol id="i-mail-plus" viewBox="0 0 24 24"><path d="M13 18.5H4A1.5 1.5 0 012.5 17V7A1.5 1.5 0 014 5.5h16A1.5 1.5 0 0121.5 7v4.5"/><path d="m3 7.5 9 6 9-6"/><path d="M19 15v6M16 18h6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M3 7a2 2 0 012-2h4.2l2 2.5H19a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 7a2 2 0 012-2h4.2l2 2.5H19a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5" y="11" width="3.4" height="9" rx="1" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="5" y="11" width="3.4" height="9" rx="1"/><rect x="10.3" y="5" width="3.4" height="15" rx="1" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="10.3" y="5" width="3.4" height="15" rx="1"/><rect x="15.6" y="14" width="3.4" height="6" rx="1" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="15.6" y="14" width="3.4" height="6" rx="1"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M3.5 10h17v9a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M5 4.5h14A1.5 1.5 0 0120.5 6v13a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V6A1.5 1.5 0 015 4.5z"/><path d="M3.5 10h17"/><path d="M8 2.8v3.4M16 2.8v3.4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M5 6h14a3 3 0 013 3v6a3 3 0 01-3 3H5a3 3 0 01-3-3V9a3 3 0 013-3z"/><path d="M5 6h14a3 3 0 013 3v6a3 3 0 01-3 3H5a3 3 0 01-3-3V9a3 3 0 013-3z"/><circle cx="12" cy="12" r="2.8"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M3 9.5 12 4l9 5.5z"/><path d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 12v6M9.8 12v6M14.2 12v6M18.5 12v6"/><path d="M3.5 20.5h17"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity=".2" stroke="none" d="M4 5a2 2 0 012-2h3v18H6a2 2 0 01-2-2z"/><path d="M9 21H6a2 2 0 01-2-2V5a2 2 0 012-2h3"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+</svg>
+
+<ul class="sidebar-menu tree" data-widget="tree">
+
+  <!-- ═══ ACCUEIL ═══ -->
+  <sec:fullyAuthenticated>
+    <li >
+      <p:link outcome="/index" onclick="clearBreadCrumbs()">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></i>
+        <span>#{adm['menu.home']}</span>
+      </p:link>
+    </li>
+  </sec:fullyAuthenticated>
+
+  <!-- ═══ BIGBOSS — RÉFÉRENTIEL ═══ -->
+  <sec:authorize access="hasAnyRole('BIGBOSS')">
+
+    <li class="treeview" data-label="#{adm['menu.referentiel']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></i>
+        <span>#{adm['menu.referentiel']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/listOrganisme">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"/></svg></i>
+          <span>Référentiel Organisme</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listUsers">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></i>
+          <span>#{adm['menu.users']}</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listFiles">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></i>
+          <span>Référentiel Fichiers</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listSecteur">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></i>
+          <span>Référentiel Secteurs</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listDirection">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></i>
+          <span>Référentiel Directions</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/History_Stat">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-activity"/></svg></i>
+          <span>History Upload</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listEnvois">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></i>
+           <span>List Envoi</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/downLoadFile">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg></i>
+          <span>Upload To System</span>
+        </p:link></li>
+
+        <li><p:link outcome="/admin/poolMetrics">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></i>
+                   <span>Pool Mtrics</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/paramTools">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg></i>
+                   <span>Param Tools</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Historique">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg></i>
+        <span>Historique</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/historique_1.xhtml">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-history"/></svg></i>
+          <span>Historique Téléchargement</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Table Paramètre">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-table"/></svg></i>
+        <span>Table Paramètre</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/parametre">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-table"/></svg></i>
+          <span>Table Paramètre</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Fichier Télécharger">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg></i>
+        <span>Fichier Télécharger</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/downloadindex">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg></i>
+          <span>Table Download</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Mail">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></i>
+        <span>Mail</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/Mail">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail-plus"/></svg></i>
+          <span>Création Mail</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailUser">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></i>
+          <span>Mail Utilisateurs</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailOrganisme">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"/></svg></i>
+          <span>Mail Organismes</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailFile">
+          <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></i>
+          <span>Mail Fichier</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+  </sec:authorize>
+
+  <!-- ═══ OPÉRATIONS SUR LES FICHIERS ═══ -->
+  <sec:authorize access="hasAnyRole('UPLOAD','EDITCOMPLEMENT','CONSULT')">
+    <li class="treeview" >
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg></i>
+        <span>#{adm['menu.file']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link id="linkUP3" outcome="/user/fileUploadTabView">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg></i>
+            <span>#{adm['menu.file.up']}</span>
+          </p:link>
+        </li>
+        <li>
+          <p:link id="linkDown" outcome="/user/downloadFiles">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg></i>
+            <span>#{adm['menu.download']}</span>
+            <small class="label pull-right bg-down">#{sessionMB.nbrFileToDown}</small>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ STATISTIQUES / AGENDA ═══ -->
+  <sec:authorize access="hasAnyRole('CONSULTDGE','CONSULTDGIG','UPLOAD','EDITCOMPLEMENT','CONSULTBP','MANAGER_BANK','VALIDER_FILES','CONSULTFILES','METIER')">
+    <li class="treeview" >
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></i>
+        <span>#{adm['menu.statistiques']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/agenda4all">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></i>
+            <span>#{adm['menu.uploaded']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ BALANCE PAIEMENT ═══ -->
+  <sec:authorize access="hasAnyRole('ADD_BP')">
+    <li class="treeview" data-label="#{adm['menu.transaction']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coins"/></svg></i>
+        <span>#{adm['menu.transaction']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/transactionBanque">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></i>
+            <span>#{adm['menu.transaction.span']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ COMMENTAIRES ═══ -->
+  <sec:fullyAuthenticated>
+    <li class="treeview" >
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg></i>
+        <span>#{adm['menu.avis.span']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/avis">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg></i>
+            <span>#{adm['menu.avis.span1']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:fullyAuthenticated>
+
+  <!-- ═══ BANK MANAGER ═══ -->
+  <sec:authorize access="hasAnyRole('BANK_MANAGER')">
+    <li class="treeview" data-label="#{adm['menu.referentiel']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></i>
+        <span>#{adm['menu.referentiel']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/bank/bankManager">
+            <i class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></i>
+            <span>#{adm['menu.users']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ DÉCONNEXION ═══ -->
+  <li class="tour-logout-sidebar menu-logout-item">
+    <a href="#{request.contextPath}/logout" class="ui-link ui-widget tour-logout-link menu-logout-link">
+      <i class="sb-icon sb-icon-danger"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logout"/></svg></i>
+      <span>#{adm['menu.deconnexion']}</span>
+    </a>
+  </li>
+
+</ul>
+
+</ui:composition>

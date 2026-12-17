@@ -1,0 +1,2631 @@
+{
+ "name": "portail-ba-companion-kb",
+ "version": 5,
+ "description": "Dictionnaire du Companion Portail BA v5. Tout le langage est ici : kb (réponses), intents (actions), synonyms, phrases, routes, chipActions, pageHints, greetings, contextChips. Texte HTML autorisé ; placeholders {{role}} {{user}} {{email}} {{maxMo}} {{formats}}. Les motifs 'kx' sont des regex en chaîne (accents ignorés) ; 'kw' = mots-clés (accents, pluriels, synonymes et 1 faute de frappe tolérés).",
+ "settings": {
+  "contactEmail": "belattar@bank-of-algeria.dz",
+  "limits": {
+   "maxMo": 50,
+   "formats": ".xlsx, .csv, .pdf"
+  },
+  "idle": {
+   "peekMs": 14000,
+   "nudgeMs": 32000,
+   "repeatMs": 75000,
+   "maxNudges": 3
+  },
+  "minScore": 6,
+  "autoOpen": true
+ },
+ "synonyms": {
+  "deposer": [
+   "depot",
+   "deposez",
+   "depose",
+   "deposant",
+   "televerser",
+   "televersement",
+   "uploader",
+   "upload",
+   "envoi",
+   "envoyer",
+   "envoie",
+   "charger",
+   "chargement",
+   "soumettre",
+   "soumission",
+   "importer",
+   "import",
+   "transmettre",
+   "transmission",
+   "poster",
+   "send",
+   "submit",
+   "رفع"
+  ],
+  "telecharger": [
+   "telechargement",
+   "telechargez",
+   "download",
+   "recuperer",
+   "recuperation",
+   "obtenir",
+   "exporter",
+   "export",
+   "sauvegarder",
+   "تحميل"
+  ],
+  "rapport": [
+   "rapports",
+   "declaration",
+   "declarations",
+   "report",
+   "bordereau",
+   "releve"
+  ],
+  "fichier": [
+   "fichiers",
+   "file",
+   "files",
+   "document",
+   "documents",
+   "doc",
+   "piece",
+   "classeur",
+   "ملف"
+  ],
+  "canevas": [
+   "canevas",
+   "cannevas",
+   "canvas",
+   "modele",
+   "modeles",
+   "gabarit",
+   "template",
+   "maquette"
+  ],
+  "banque": [
+   "banques",
+   "organisme",
+   "organismes",
+   "etablissement",
+   "bank",
+   "institution"
+  ],
+  "agenda": [
+   "calendrier",
+   "planning",
+   "calendar",
+   "scheduler",
+   "schedule"
+  ],
+  "pastille": [
+   "pastilles",
+   "puce",
+   "puces",
+   "evenement",
+   "evenements",
+   "event",
+   "tuile",
+   "pill",
+   "badge"
+  ],
+  "couleur": [
+   "couleurs",
+   "color",
+   "colour",
+   "teinte",
+   "legende",
+   "legend"
+  ],
+  "rouge": [
+   "red",
+   "rejete",
+   "rejetes",
+   "rejet",
+   "refuse",
+   "refus",
+   "rejeter"
+  ],
+  "vert": [
+   "green",
+   "traite",
+   "traites",
+   "accepte"
+  ],
+  "bleu": [
+   "blue"
+  ],
+  "valider": [
+   "validation",
+   "valide",
+   "approuver",
+   "approbation",
+   "traiter"
+  ],
+  "password": [
+   "mdp",
+   "passwd",
+   "pwd",
+   "pass",
+   "passe",
+   "secret",
+   "motdepasse",
+   "كلمة"
+  ],
+  "profil": [
+   "profile",
+   "compte",
+   "account",
+   "avatar",
+   "identite"
+  ],
+  "deconnexion": [
+   "deconnecter",
+   "deconnecte",
+   "logout",
+   "signout",
+   "quitter",
+   "sortir",
+   "exit"
+  ],
+  "theme": [
+   "skin",
+   "apparence",
+   "palette",
+   "look",
+   "personnaliser",
+   "personnalisation"
+  ],
+  "aide": [
+   "aider",
+   "help",
+   "assistance",
+   "secours",
+   "sos",
+   "support",
+   "مساعدة"
+  ],
+  "erreur": [
+   "bug",
+   "bugs",
+   "probleme",
+   "problemes",
+   "panne",
+   "souci",
+   "incident",
+   "anomalie",
+   "plante",
+   "echec",
+   "error",
+   "fail",
+   "bloque",
+   "bloquee",
+   "bloquer"
+  ],
+  "recherche": [
+   "rechercher",
+   "chercher",
+   "cherche",
+   "trouver",
+   "trouve",
+   "filtrer",
+   "filtre",
+   "search",
+   "find",
+   "localiser",
+   "retrouver"
+  ],
+  "code": [
+   "codification",
+   "reference",
+   "ref",
+   "numero",
+   "identifiant",
+   "libelle",
+   "intitule"
+  ],
+  "annee": [
+   "year",
+   "exercice",
+   "annuel"
+  ],
+  "mois": [
+   "month"
+  ],
+  "secteur": [
+   "categorie",
+   "categories",
+   "nature",
+   "onglet",
+   "onglets",
+   "rubrique",
+   "famille",
+   "domaine",
+   "tab"
+  ],
+  "messagerie": [
+   "mail",
+   "email",
+   "courriel",
+   "message",
+   "messages",
+   "courrier",
+   "enveloppe",
+   "ecrire"
+  ],
+  "chat": [
+   "tchat",
+   "discussion",
+   "conversation",
+   "forum",
+   "messenger"
+  ],
+  "admin": [
+   "administrateur",
+   "administration",
+   "bigboss",
+   "superviseur"
+  ],
+  "role": [
+   "droit",
+   "droits",
+   "permission",
+   "permissions",
+   "acces",
+   "autorisation",
+   "privilege",
+   "habilitation"
+  ],
+  "demo": [
+   "demonstration",
+   "video",
+   "tutoriel",
+   "tuto",
+   "animation"
+  ],
+  "lent": [
+   "lenteur",
+   "ralenti",
+   "longue",
+   "long"
+  ],
+  "associe": [
+   "associes",
+   "associee",
+   "annexe",
+   "annexes"
+  ]
+ },
+ "phrases": {
+  "mot de passe": "password",
+  "mots de passe": "password",
+  "code secret": "password",
+  "mot passe": "password",
+  "log out": "logout",
+  "sign out": "logout",
+  "se deconnecter": "logout",
+  "ne marche pas": "erreur",
+  "ne fonctionne pas": "erreur",
+  "marche pas": "erreur",
+  "fonctionne pas": "erreur",
+  "page blanche": "erreur",
+  "ca bug": "erreur",
+  "ecran blanc": "erreur",
+  "mode nuit": "theme",
+  "mode sombre": "theme",
+  "dark mode": "theme",
+  "besoin d aide": "aide",
+  "au secours": "aide",
+  "que faire": "aide",
+  "pas compris": "aide",
+  "comprends pas": "aide",
+  "date d arrete": "arrete",
+  "fichiers associes": "associe",
+  "fichier associe": "associe",
+  "rapport associe": "associe",
+  "balance de paiement": "balance paiement",
+  "tableau de bord": "accueil"
+ },
+ "routes": {
+  "avis": {
+   "path": "/user/avis",
+   "label": "Avis"
+  },
+  "bp": {
+   "path": "/user/transactionBanque",
+   "cap": "bp",
+   "label": "Transactions banque"
+  },
+  "bankManager": {
+   "path": "/bank/bankManager",
+   "cap": "bankManager",
+   "label": "Gestion banque"
+  },
+  "listOrganisme": {
+   "path": "/admin/listOrganisme",
+   "cap": "admin",
+   "label": "Organismes"
+  },
+  "listUsers": {
+   "path": "/admin/listUsers",
+   "cap": "admin",
+   "label": "Utilisateurs"
+  },
+  "listFiles": {
+   "path": "/admin/listFiles",
+   "cap": "admin",
+   "label": "Fichiers"
+  },
+  "listSecteur": {
+   "path": "/admin/listSecteur",
+   "cap": "admin",
+   "label": "Secteurs"
+  },
+  "listDirection": {
+   "path": "/admin/listDirection",
+   "cap": "admin",
+   "label": "Directions"
+  },
+  "historyStat": {
+   "path": "/admin/History_Stat",
+   "cap": "admin",
+   "label": "Statistiques"
+  },
+  "listEnvois": {
+   "path": "/admin/listEnvois",
+   "cap": "admin",
+   "label": "Envois"
+  },
+  "adminDownload": {
+   "path": "/admin/downLoadFile",
+   "cap": "admin",
+   "label": "Téléchargements admin"
+  },
+  "poolMetrics": {
+   "path": "/admin/poolMetrics",
+   "cap": "admin",
+   "label": "Pool Metrics"
+  },
+  "paramTools": {
+   "path": "/admin/paramTools",
+   "cap": "admin",
+   "label": "Param Tools"
+  },
+  "historique": {
+   "path": "/admin/historique_1",
+   "cap": "admin",
+   "label": "Historique"
+  },
+  "parametre": {
+   "path": "/admin/parametre",
+   "cap": "admin",
+   "label": "Table Paramètre"
+  },
+  "downloadIndex": {
+   "path": "/admin/downloadindex",
+   "cap": "admin",
+   "label": "Fichier Télécharger"
+  },
+  "mailAll": {
+   "path": "/admin/Mail",
+   "cap": "admin",
+   "label": "Mail"
+  },
+  "mailUser": {
+   "path": "/admin/MailUser",
+   "cap": "admin",
+   "label": "Mail utilisateur"
+  },
+  "mailOrganisme": {
+   "path": "/admin/MailOrganisme",
+   "cap": "admin",
+   "label": "Mail organisme"
+  },
+  "mailFile": {
+   "path": "/admin/MailFile",
+   "cap": "admin",
+   "label": "Mail fichier"
+  },
+  "activeUsers": {
+   "path": "/admin/activeUsers",
+   "cap": "admin",
+   "label": "Utilisateurs actifs"
+  }
+ },
+ "greetings": {
+  "admin": "Bonjour <strong>{{user}}</strong> 👋<br>Bienvenue sur le <strong>Portail Banque d'Algérie</strong>. Profil : <strong>{{role}}</strong>.<br>Je peux ouvrir le référentiel, <strong>Pool Metrics</strong> ou lancer une visite.",
+  "upload": "Bonjour <strong>{{user}}</strong> 👋<br>Bienvenue sur le <strong>Portail Banque d'Algérie</strong>. Profil : <strong>{{role}}</strong>.<br>Vous pouvez <strong>déposer vos rapports</strong> et suivre leur état dans l'<strong>agenda</strong>.",
+  "internal": "Bonjour <strong>{{user}}</strong> 👋<br>Bienvenue sur le <strong>Portail Banque d'Algérie</strong>. Profil : <strong>{{role}}</strong>.<br>Vous consultez les rapports déposés par les banques : <strong>choisissez une banque</strong> dans l'agenda.",
+  "default": "Bonjour <strong>{{user}}</strong> 👋<br>Bienvenue sur le <strong>Portail Banque d'Algérie</strong>. Profil : <strong>{{role}}</strong>."
+ },
+ "pageHints": {
+  "fileuploadtabview": {
+   "default": "Choisissez un <strong>secteur</strong>, puis cliquez sur un <strong>rapport</strong> pour ouvrir la fenêtre de dépôt. Astuce : touche <kbd>/</kbd> pour chercher.",
+   "dialog": "Glissez votre fichier dans la zone pointillée (ou « Choisir »), puis cliquez <strong>Envoyer</strong>."
+  },
+  "agenda4all": {
+   "internal": "Cliquez d'abord sur la <strong>carte d'une banque</strong> : la recherche, l'année et le mois se débloquent ensuite.",
+   "upload": "Retrouvez vos dépôts : cherchez par <strong>code</strong> ou <strong>nom</strong>, puis cliquez une pastille.",
+   "default": "Cliquez une pastille pour voir le détail et télécharger (bleu/vert)."
+  },
+  "downloadfiles": {
+   "default": "Téléchargez ici les <strong>canevas officiels</strong> à remplir avant de téléverser."
+  },
+  "default": "Dites-moi ce que vous voulez faire : je peux ouvrir une page, lancer une visite ou répondre à vos questions."
+ },
+ "contextChips": {
+  "upload": [
+   "Comment déposer ?",
+   "Chercher un rapport",
+   "Lancer la démo",
+   "Visite guidée Upload"
+  ],
+  "agenda:internal": [
+   "Choisir une banque",
+   "Signification des couleurs",
+   "Lancer la démo",
+   "Visite guidée Agenda"
+  ],
+  "agenda:upload": [
+   "Chercher un fichier",
+   "Signification des couleurs",
+   "Télécharger un rapport",
+   "Visite guidée Agenda"
+  ],
+  "download": [
+   "Aller à la page Upload",
+   "Aller à l'agenda",
+   "Aide"
+  ],
+  "default:upload": [
+   "Déposer un fichier",
+   "Lancer la démo",
+   "Voir mes dépôts",
+   "Modifier mon profil",
+   "Aide"
+  ],
+  "default:internal": [
+   "Voir les rapports d'une banque",
+   "Signification des couleurs",
+   "Modifier mon profil",
+   "Aide"
+  ],
+  "default:admin": [
+   "Administration",
+   "Pool Metrics",
+   "Visite guidée Admin",
+   "Aide"
+  ],
+  "default:default": [
+   "Voir mes dépôts",
+   "Modifier mon profil",
+   "Aide"
+  ],
+  "default": [
+   "Modifier mon profil",
+   "Aide"
+  ]
+ },
+ "defaultChips": [
+  {
+   "t": "Déposer un fichier",
+   "cap": "upload"
+  },
+  {
+   "t": "Lancer la démo",
+   "cap": "upload"
+  },
+  {
+   "t": "Voir mes dépôts",
+   "cap": "agenda"
+  },
+  {
+   "t": "Valider des dépôts",
+   "cap": "validate"
+  },
+  {
+   "t": "Administration",
+   "cap": "admin"
+  },
+  "Modifier mon profil",
+  "Aide"
+ ],
+ "chipActions": {
+  "Comment déposer ?": "kb:file_upload",
+  "Déposer un fichier": "kb:file_upload",
+  "Chercher un rapport": "act:uploadSearch",
+  "Chercher un fichier": "act:search",
+  "Choisir une banque": "act:agendaBank",
+  "Voir les rapports d'une banque": "go:agenda",
+  "Signification des couleurs": "kb:agenda_tracking",
+  "Télécharger un rapport": "kb:agenda_download_rules",
+  "Voir mes dépôts": "go:agenda",
+  "Récupérer un PDF": "kb:pdf_retrieve",
+  "Récupérer un PDF rejeté": "kb:pdf_retrieve",
+  "Télécharger un canevas vide": "go:download",
+  "Voir les modèles à télécharger": "go:download",
+  "Télécharger le modèle": "kb:canevas_guide",
+  "Visite guidée Upload": "tour:upload",
+  "Visite guidée Agenda": "tour:agenda",
+  "Visite guidée Validation": "tour:validate",
+  "Visite guidée Admin": "tour:admin",
+  "Visite guidée Profil": "tour:profile",
+  "Visite guidée Thème": "tour:theme",
+  "Visite guidée Téléchargement": "tour:download",
+  "Visite : Bienvenue": "tour:welcome",
+  "Visite : Messagerie BA": "tour:mail",
+  "Ouvrir le sélecteur de thème": "act:theme",
+  "Aller à Pool Metrics": "go:poolMetrics",
+  "Pool Metrics": "go:poolMetrics",
+  "Administration": "kb:admin_tech",
+  "Valider des dépôts": "kb:file_validation",
+  "Filtrer par banque": "kb:agenda_internal_flow",
+  "Comment redéposer ?": "kb:validation_status",
+  "Comment choisir le bon rapport ?": "kb:report_choice",
+  "Contacter l'admin": "kb:contact_admin",
+  "OK, merci !": "say:Avec plaisir !",
+  "Aide": "kb:help_general",
+  "Écrire un message": "act:mail",
+  "Ouvrir le chat": "act:chat",
+  "Mes droits": "kb:roles_permissions",
+  "Choisir une année": "act:agendaYear",
+  "Me déconnecter": "act:logout",
+  "Autre visite": "tours"
+ },
+ "intents": [
+  {
+   "id": "go_upload",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(upload|depot|deposer|televers\\w*|page de depot)\\b"
+   ],
+   "do": "go:upload"
+  },
+  {
+   "id": "go_agenda",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(agenda|calendrier|planning|suivi|mes depots)\\b"
+   ],
+   "do": "go:agenda"
+  },
+  {
+   "id": "go_download",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(canevas|modeles?|gabarits?|telechargements?)\\b"
+   ],
+   "do": "go:download"
+  },
+  {
+   "id": "go_avis",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(avis|suggestions?)\\b"
+   ],
+   "do": "go:avis"
+  },
+  {
+   "id": "go_bp",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(transactions?( banque)?)\\b"
+   ],
+   "do": "go:bp"
+  },
+  {
+   "id": "go_bankManager",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(gestion de la banque|bank ?manager|gestionnaire de banque)\\b"
+   ],
+   "do": "go:bankManager"
+  },
+  {
+   "id": "go_home",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(accueil|home|tableau de bord)\\b"
+   ],
+   "do": "go:home"
+  },
+  {
+   "id": "go_listOrganisme",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(liste des (organismes|banques)|organismes)\\b"
+   ],
+   "do": "go:listOrganisme"
+  },
+  {
+   "id": "go_listUsers",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(liste des utilisateurs|gestion des utilisateurs|utilisateurs)\\b"
+   ],
+   "do": "go:listUsers"
+  },
+  {
+   "id": "go_activeUsers",
+   "p": 9,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(utilisateurs actifs|sessions actives)\\b"
+   ],
+   "do": "go:activeUsers"
+  },
+  {
+   "id": "go_listFiles",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(liste des fichiers|gestion des fichiers)\\b"
+   ],
+   "do": "go:listFiles"
+  },
+  {
+   "id": "go_listSecteur",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(liste des secteurs|gestion des secteurs)\\b"
+   ],
+   "do": "go:listSecteur"
+  },
+  {
+   "id": "go_listDirection",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(directions?)\\b"
+   ],
+   "do": "go:listDirection"
+  },
+  {
+   "id": "go_historyStat",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(statistiques?|history stat)\\b"
+   ],
+   "do": "go:historyStat"
+  },
+  {
+   "id": "go_listEnvois",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(envois)\\b"
+   ],
+   "do": "go:listEnvois"
+  },
+  {
+   "id": "go_poolMetrics",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(pool( metrics)?|metrics)\\b"
+   ],
+   "do": "go:poolMetrics"
+  },
+  {
+   "id": "go_paramTools",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(param ?tools|parametrage technique)\\b"
+   ],
+   "do": "go:paramTools"
+  },
+  {
+   "id": "go_historique",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(historique)\\b"
+   ],
+   "do": "go:historique"
+  },
+  {
+   "id": "go_parametre",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(table parametre)\\b"
+   ],
+   "do": "go:parametre"
+  },
+  {
+   "id": "go_mailAll",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(aller|allez|(?:^| )va(?:s)?(?: |$)|ouvr\\w*|acced\\w*|emmen\\w*|amen\\w*|dirig\\w*|redirig\\w*|naviguer|afficher|affich\\w*|montr\\w*|direction)\\b.{0,32}\\b(mail admin|envoi de mails?)\\b"
+   ],
+   "do": "go:mailAll"
+  },
+  {
+   "id": "tour_upload",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(upload|depot|televers|deposer)",
+    "guide.{0,15}(upload|depot|televers)"
+   ],
+   "do": "tour:upload",
+   "q": true
+  },
+  {
+   "id": "tour_agenda",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(agenda|calendrier)",
+    "guide.{0,15}agenda"
+   ],
+   "do": "tour:agenda",
+   "q": true
+  },
+  {
+   "id": "tour_validate",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}valid"
+   ],
+   "do": "tour:validate",
+   "q": true
+  },
+  {
+   "id": "tour_admin",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}admin"
+   ],
+   "do": "tour:admin",
+   "q": true
+  },
+  {
+   "id": "tour_profile",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(profil|mot de passe|password)",
+    "guide.{0,15}profil"
+   ],
+   "do": "tour:profile",
+   "q": true
+  },
+  {
+   "id": "tour_theme",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}theme"
+   ],
+   "do": "tour:theme",
+   "q": true
+  },
+  {
+   "id": "tour_download",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(telecharg|canevas|modele|download)"
+   ],
+   "do": "tour:download",
+   "q": true
+  },
+  {
+   "id": "tour_welcome",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(accueil|bienvenue|generale|complete)"
+   ],
+   "do": "tour:welcome",
+   "q": true
+  },
+  {
+   "id": "tour_mail",
+   "p": 9,
+   "kx": [
+    "visite.{0,20}(mail|messagerie|courrier)"
+   ],
+   "do": "tour:mail",
+   "q": true
+  },
+  {
+   "id": "tours",
+   "p": 9,
+   "kx": [
+    "^(visites?|tour|guide|guidee|toutes les visites|visite guidee)$",
+    "(autre|choisir) visite"
+   ],
+   "do": "tours",
+   "q": true
+  },
+  {
+   "id": "demo",
+   "p": 9,
+   "kx": [
+    "(lanc\\w*|voir|montr\\w*|rejou\\w*|demarr\\w*|faire|regarder|passe).{0,25}(demo|demonstration|video|tutoriel|animation|exemple anime)",
+    "^(la )?(demo|demonstration)$",
+    "^lancer la demo$"
+   ],
+   "do": "demo:auto",
+   "q": true
+  },
+  {
+   "id": "open_profile",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|affich\\w*|acced\\w*|montr\\w*|aller|va)\\b.{0,25}\\b(profil|compte|menu personnel)"
+   ],
+   "do": "act:profil"
+  },
+  {
+   "id": "theme_set",
+   "p": 8,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(met\\w*|mett\\w*|chang\\w*|passe\\w*|applique\\w*|active\\w*|utilis\\w*|choisi\\w*)\\b.{0,25}\\b(theme|skin|mode)\\b",
+    "\\b(theme|skin) (sombre|dark|navy|gold|taupe|neon|glass|sauge|violet|rubis|bleu|marine)",
+    "^(mode nuit|dark mode|mode sombre)$"
+   ],
+   "do": "act:setTheme"
+  },
+  {
+   "id": "theme_open",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|affich\\w*|montr\\w*)\\b.{0,20}\\b(theme|themes|palette|skin)"
+   ],
+   "do": "act:theme"
+  },
+  {
+   "id": "open_mail",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|ecri\\w*|envoy\\w*|rediger|nouveau|composer|lancer)\\b.{0,25}\\b(mail|email|message|courrier|messagerie|courriel)"
+   ],
+   "do": "act:mail"
+  },
+  {
+   "id": "open_chat",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|lancer|aller|acced\\w*)\\b.{0,20}\\b(chat|tchat|discussion)"
+   ],
+   "do": "act:chat"
+  },
+  {
+   "id": "logout",
+   "p": 9,
+   "kx": [
+    "^(me )?(deconnect\\w*|deconnexion|logout|log out|quitter le portail|fermer ma session|fermer la session)( moi)?$",
+    "^deconnect(e|ez)( moi)?$"
+   ],
+   "do": "act:logout"
+  },
+  {
+   "id": "password",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|aller|acced\\w*|affich\\w*|change\\w*|modifi\\w*)\\b.{0,25}\\b(mot de passe|password|mdp)"
+   ],
+   "do": "go:password"
+  },
+  {
+   "id": "scroll_top",
+   "p": 6,
+   "kx": [
+    "(remonter|haut de page|retour en haut|tout en haut)"
+   ],
+   "do": "act:top"
+  },
+  {
+   "id": "search",
+   "p": 6,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(cherch\\w*|recherch\\w*|trouv\\w*|localis\\w*|retrouv\\w*|filtr\\w*)\\b.{0,40}\\b(rapport|fichier|declaration|alc|alu|mensuel|balance|code)",
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\bou (est|se trouve)\\b.{0,30}\\b(rapport|fichier|declaration)"
+   ],
+   "do": "act:search"
+  },
+  {
+   "id": "upload_sector",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|affich\\w*|montr\\w*|selectionn\\w*|choisi\\w*|aller|va|bascul\\w*|passe\\w*)\\b.{0,20}\\b(secteur|onglet|categorie)\\b"
+   ],
+   "do": "act:uploadSector"
+  },
+  {
+   "id": "report_open",
+   "p": 5,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|selectionn\\w*|choisi\\w*|prend\\w*|montr\\w*|repere\\w*|surlign\\w*)\\b.{0,25}\\brapport\\b.{3,}"
+   ],
+   "do": "act:report"
+  },
+  {
+   "id": "agenda_bank",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(ouvr\\w*|selectionn\\w*|choisi\\w*|affich\\w*|montr\\w*|aller|va|consult\\w*|clique\\w*)\\b.{0,25}\\b(banque|organisme)\\b"
+   ],
+   "do": "act:agendaBank"
+  },
+  {
+   "id": "agenda_year",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(annee|exercice)\\b.{0,12}\\b(19|20)\\d\\d\\b",
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(affich\\w*|montr\\w*|aller|va|passe\\w*|met\\w*|choisi\\w*)\\b.{0,20}\\b(19|20)\\d\\d\\b"
+   ],
+   "do": "act:agendaYear"
+  },
+  {
+   "id": "agenda_month",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(affich\\w*|montr\\w*|aller|va|passe\\w*|met\\w*|choisi\\w*|ouvr\\w*)\\b.{0,20}\\b(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\\b"
+   ],
+   "do": "act:agendaMonth"
+  },
+  {
+   "id": "agenda_filter",
+   "p": 7,
+   "kx": [
+    "^(?!.*\\b(comment|pourquoi)\\b).*\\b(montr\\w*|affich\\w*|filtr\\w*|seulement|uniquement|que les)\\b.{0,25}\\b(rouges?|verts?|bleus?|rejete\\w*|trait\\w*)",
+    "(tout afficher|reinitialiser.{0,12}filtres?|enlever.{0,8}filtres?)"
+   ],
+   "do": "act:agendaFilter"
+  },
+  {
+   "id": "agenda_nav",
+   "p": 7,
+   "kx": [
+    "\\b(mois|calendrier)\\b.{0,6}\\b(suivant|precedent|prochain)",
+    "\\b(suivant|prochain|precedent)\\b.{0,6}\\bmois",
+    "(aujourd hui|mois en cours|mois courant)"
+   ],
+   "do": "act:agendaNav"
+  }
+ ],
+ "kb": [
+  {
+   "id": "profile_password",
+   "t": "Profil & mot de passe",
+   "kw": [
+    "password",
+    "profil",
+    "compte",
+    "photo",
+    "password oublie",
+    "changer password",
+    "modifier password",
+    "nouveau password",
+    "ancien password",
+    "identifiant",
+    "avatar",
+    "informations compte"
+   ],
+   "a": "reply",
+   "kx": [
+    "mon compte",
+    "qui suis-?je",
+    "mes informations",
+    "fiche utilisateur",
+    "(acc[eé]der|ouvrir|voir).{0,10}profil",
+    "\\bpass\\b",
+    "passeword",
+    "passwd",
+    "\\bpasse\\b",
+    "\\bpw\\b",
+    "mot de passe",
+    "password",
+    "modifier.{0,15}mot de passe",
+    "changer.{0,15}(pass|password|mdp)",
+    "\\bmdp\\b",
+    "reset",
+    "nouveau.{0,10}(pass|mot de passe)",
+    "ancien.{0,10}(pass|mot de passe)",
+    "\\bprofil\\b",
+    "\\bphoto\\b",
+    "informations? compte",
+    "accéder.{0,10}profil",
+    "ouvrir.{0,10}profil",
+    "voir.{0,10}profil"
+   ],
+   "r": "Pour gérer votre profil ou changer votre mot de passe :<ol class=\"cp-steps\"><li>Cliquez sur votre <strong>nom</strong> en haut à droite : le menu personnel s'ouvre.</li><li>Cliquez sur <strong>Changer mot de passe</strong>.</li><li>Choisissez un mot de passe de <strong>8 à 20 caractères</strong> avec minuscule, majuscule, chiffre et symbole (<code>@ # $ %</code>).</li></ol>Mot de passe <strong>oublié</strong> ou compte bloqué ? Écrivez à <a href=\"mailto:{{email}}\">{{email}}</a>.",
+   "c": [
+    "Accéder au profil",
+    "Modifier mot de passe",
+    "Visite guidée Profil",
+    "Contacter l'admin"
+   ],
+   "w": 1.1
+  },
+  {
+   "id": "login_security",
+   "t": "Sécurité & session",
+   "kw": [
+    "session",
+    "expiree",
+    "inactivite",
+    "timeout",
+    "securite",
+    "reconnexion",
+    "bloque compte",
+    "compte bloque",
+    "verrouille",
+    "connexion impossible",
+    "authentification",
+    "identifiants incorrects"
+   ],
+   "a": "reply",
+   "r": "Sécurité de session :<ul class=\"cp-list\"><li>Le portail <strong>ferme la session après inactivité</strong> (un minuteur vous prévient : cliquez ou bougez pour la prolonger).</li><li>Mot de passe : <strong>8 à 20 caractères</strong>, avec minuscule, majuscule, chiffre et symbole.</li><li>Compte bloqué / mot de passe oublié → <a href=\"mailto:{{email}}\">{{email}}</a>.</li><li>Déconnectez-vous toujours avant de quitter votre poste.</li></ul>",
+   "c": [
+    "Modifier mot de passe",
+    "Contacter l'admin"
+   ],
+   "kx": [
+    "connexion sécurisée",
+    "session.{0,10}sécurisée",
+    "mot de passe.{0,10}(fort|sécurisé|oublié)",
+    "réinitialiser.{0,10}mot de passe",
+    "compte.{0,10}bloqué",
+    "verrouillé"
+   ]
+  },
+  {
+   "id": "logout_security",
+   "t": "Déconnexion",
+   "kw": [
+    "deconnexion",
+    "logout",
+    "quitter",
+    "sortir",
+    "fermer session",
+    "exit",
+    "quitter portail",
+    "terminer session"
+   ],
+   "a": "reply",
+   "kx": [
+    "session expir[eé]e",
+    "sign.?out",
+    "quitter.{0,10}poste",
+    "fermer.{0,10}compte",
+    "cl[oô]turer.{0,10}session",
+    "déconnexion",
+    "quitter",
+    "déconnecter",
+    "logout",
+    "fermer.{0,10}session",
+    "sécurité",
+    "sortir",
+    "se déconnecter",
+    "exit",
+    "clôturer.{0,10}session",
+    "session expirée",
+    "timeout",
+    "inactivité",
+    "reconnexion",
+    "\\bquitter\\b",
+    "\\blogout\\b",
+    "\\bsécurité\\b",
+    "\\bsortir\\b",
+    "\\bexit\\b",
+    "quitter.{0,10}portail"
+   ],
+   "r": "Pour vous déconnecter en toute sécurité :<ul class=\"cp-list\"><li>le <strong>bouton rouge « Déconnexion »</strong> tout en bas du menu latéral ;</li><li>ou le bouton <strong>Déconnexion</strong> du menu qui s'ouvre en cliquant sur votre nom (en haut à droite).</li></ul>Je peux aussi le faire pour vous : dites « <em>déconnecte-moi</em> ».",
+   "c": [
+    {
+     "t": "Me déconnecter",
+     "do": "act:logout"
+    },
+    "Accéder au profil"
+   ]
+  },
+  {
+   "id": "contact_admin",
+   "t": "Contacter l'administrateur",
+   "kw": [
+    "contact",
+    "contacter admin",
+    "administrateur",
+    "joindre",
+    "email admin",
+    "telephone",
+    "ecrire admin",
+    "support",
+    "assistance"
+   ],
+   "a": "reply",
+   "kx": [
+    "contacter.{0,8}admin"
+   ],
+   "r": "Contactez l'administrateur du portail : <a href=\"mailto:{{email}}\">{{email}}</a>.<br>Précisez votre <strong>nom</strong>, votre <strong>organisme</strong>, la <strong>page</strong> concernée et, si possible, une <strong>capture d'écran</strong>.",
+   "c": [
+    "Écrire un message",
+    "OK, merci !"
+   ]
+  },
+  {
+   "id": "general_error",
+   "t": "Erreur ou blocage",
+   "kw": [
+    "erreur",
+    "bug",
+    "probleme",
+    "panne",
+    "souci",
+    "incident",
+    "anomalie",
+    "bloque",
+    "echec",
+    "plante",
+    "ecran blanc",
+    "chargement infini",
+    "lent",
+    "lenteur"
+   ],
+   "a": "reply",
+   "kx": [
+    "page blanche",
+    "chargement infini",
+    "erreur",
+    "bug",
+    "problème",
+    "ne fonctionne pas",
+    "bloqué",
+    "\\berreur\\b",
+    "\\bbug\\b",
+    "\\bproblème\\b",
+    "\\bbloqué\\b"
+   ],
+   "r": "En cas d'erreur :<ol class=\"cp-steps\"><li><strong>Rafraîchissez</strong> la page (F5).</li><li>Videz le <strong>cache</strong> du navigateur (Ctrl + Maj + Suppr).</li><li>Réessayez avec un autre <strong>navigateur</strong>.</li><li>Persistant ? Envoyez une capture d'écran à <a href=\"mailto:{{email}}\">{{email}}</a>.</li></ol>",
+   "c": [
+    "Contacter l'admin",
+    "OK, merci !"
+   ],
+   "w": 0.9
+  },
+  {
+   "id": "file_upload",
+   "t": "Comment téléverser un rapport",
+   "kw": [
+    "deposer",
+    "deposer rapport",
+    "deposer fichier",
+    "nouveau depot",
+    "soumettre rapport",
+    "envoyer fichier",
+    "comment deposer",
+    "upload rapport",
+    "charger fichier",
+    "transmettre rapport"
+   ],
+   "a": "reply",
+   "kx": [
+    "upload",
+    "téléverser",
+    "uploader",
+    "déposer",
+    "envoyer.{0,10}fichier",
+    "fichier.{0,15}(envoyer|déposer)",
+    "rapport",
+    "mensuel",
+    "alc",
+    "alu",
+    "balance.{0,10}paiement",
+    "soumettre",
+    "nouveau.{0,10}dépôt",
+    "allocation touristique",
+    "touristique",
+    "comment.{0,15}déposer",
+    "catégorie.{0,10}rapport",
+    "onglet.{0,10}rapport",
+    "choisir.{0,10}rapport",
+    "quel rapport",
+    "\\bupload\\b",
+    "\\bdéposer\\b",
+    "\\bfichier\\b.{0,15}(envoyer|déposer)",
+    "\\brapport\\b",
+    "\\bmensuel\\b",
+    "\\balc\\b",
+    "\\balu\\b",
+    "\\bsoumettre\\b"
+   ],
+   "r": "Pour <strong>téléverser</strong> un rapport réglementaire rempli (formats <code>{{formats}}</code>, max <strong>{{maxMo}} Mo</strong>) :<ol class=\"cp-steps\"><li>Menu <strong>Opérations sur les fichiers → Téléverser</strong>.</li><li><strong>Secteur</strong> : cliquez la carte du secteur à gauche (Rapport mensuel, ALC, ALU, Balance Paiement…).</li><li><strong>Rapport</strong> : cliquez sur la ligne du rapport exact (ou tapez son nom dans la recherche rapide).</li><li>Dans la fenêtre qui s'ouvre : <strong>glissez le fichier</strong> ou « Choisir », puis <strong>Envoyer</strong>.</li><li>Le traitement est <strong>asynchrone</strong> ; le <strong>PDF</strong> est proposé à la fin et reste disponible dans l'<strong>Agenda</strong>.</li></ol>",
+   "c": [
+    "Lancer la démo",
+    "Aller à la page Upload",
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ],
+   "w": 1.2
+  },
+  {
+   "id": "upload_flow",
+   "t": "Secteur → rapport (étapes 1 et 2)",
+   "kw": [
+    "secteur",
+    "choisir secteur",
+    "onglet",
+    "categorie",
+    "quel secteur",
+    "quel onglet",
+    "cliquer rapport",
+    "liste rapports",
+    "carte secteur",
+    "selectionner rapport"
+   ],
+   "a": "reply",
+   "kx": [
+    "rapport mensuel.{0,30}téléverser",
+    "téléverser.{0,20}(rapport mensuel|mensuel)",
+    "choisir.{0,15}(le secteur|le rapport)",
+    "secteur.{0,15}rapport",
+    "dans quel secteur",
+    "quelle catégorie",
+    "quel onglet",
+    "onglet.{0,15}(choisir|sélectionner|cliquer)",
+    "comment choisir.{0,15}rapport",
+    "sélectionner.{0,10}le rapport",
+    "cliquer.{0,10}sur.{0,10}(le rapport|la ligne|le fichier dans la liste)",
+    "liste.{0,15}rapports"
+   ],
+   "r": "Sur la page <strong>Téléverser</strong> :<ol class=\"cp-steps\"><li><strong>Choisissez le secteur</strong> : chaque carte à gauche affiche son nom et son <strong>nombre de rapports</strong>.</li><li>Les rapports du secteur actif s'affichent à droite (<strong>type</strong> de fichier, <strong>nom</strong>, badge d'<strong>échéancier</strong>). Un filtre permet de réduire la liste.</li><li><strong>Cliquez sur le rapport</strong> : la fenêtre de dépôt s'ouvre.</li></ol>Astuce : la <strong>recherche rapide</strong> (touche <kbd>/</kbd>) trouve un rapport par nom ou code sans changer de secteur.",
+   "c": [
+    "Chercher un rapport",
+    "Lancer la démo",
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ]
+  },
+  {
+   "id": "upload_search",
+   "t": "Recherche rapide de rapport",
+   "kw": [
+    "recherche rapide",
+    "chercher rapport",
+    "trouver rapport",
+    "rechercher rapport",
+    "raccourci",
+    "slash",
+    "barre recherche rapport",
+    "code rapport",
+    "nom rapport"
+   ],
+   "a": "reply",
+   "r": "La <strong>recherche rapide</strong> (en haut de la page Téléverser) retrouve un rapport par son <strong>nom</strong>, son <strong>code</strong>, son <strong>secteur</strong> ou son <strong>échéancier</strong>.<br>Appuyez sur <kbd>/</kbd> pour y placer le curseur, tapez quelques lettres, puis cliquez le résultat : vous êtes ramené au bon secteur.<br>Je peux la lancer pour vous : « <em>cherche le rapport ALC</em> ».",
+   "c": [
+    {
+     "t": "Chercher un rapport",
+     "do": "act:uploadSearch"
+    },
+    "Lancer la démo"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ]
+  },
+  {
+   "id": "upload_dialog",
+   "t": "La fenêtre de dépôt",
+   "kw": [
+    "fenetre depot",
+    "fenetre televersement",
+    "dialogue",
+    "popup",
+    "rapport selectionne",
+    "codification",
+    "nom fichier genere",
+    "fenetre ouverte"
+   ],
+   "a": "reply",
+   "r": "La fenêtre <strong>« Téléversement d'un rapport »</strong> contient :<ul class=\"cp-list\"><li>le <strong>rapport sélectionné</strong> et la <strong>codification</strong> du fichier qui sera enregistré ;</li><li>pour certains rapports, le choix <strong>Définitif / Provisoire</strong> ;</li><li>la zone <strong>glisser-déposer</strong> avec les boutons <em>Choisir</em>, <em>Envoyer</em> et <em>Annuler</em> ;</li><li>pour l'ALC, une <strong>barre de progression</strong> et le statut du traitement.</li></ul>",
+   "c": [
+    "Lancer la démo",
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ]
+  },
+  {
+   "id": "upload_picker_auto",
+   "t": "Le sélecteur de fichiers s'ouvre tout seul",
+   "kw": [
+    "selecteur fichiers ouvre seul",
+    "explorateur ouvre",
+    "fenetre windows ouvre",
+    "parcourir ouvre automatiquement",
+    "pourquoi fenetre ouvre",
+    "boite selection fichier"
+   ],
+   "a": "reply",
+   "kx": [
+    "(s.?ouvre|ouvre).{0,15}(tout seul|automatiquement)"
+   ],
+   "r": "C'est <strong>normal</strong> : quand vous cliquez sur un rapport, la fenêtre de dépôt s'ouvre et le <strong>sélecteur de fichiers</strong> de votre poste s'ouvre aussitôt pour gagner un clic. Choisissez votre fichier, ou fermez-le pour utiliser le <strong>glisser-déposer</strong>.",
+   "c": [
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ]
+  },
+  {
+   "id": "upload_def_prov",
+   "t": "Définitif ou provisoire",
+   "kw": [
+    "definitif",
+    "provisoire",
+    "transitoire",
+    "date arrete",
+    "statut rapport",
+    "marque definitif"
+   ],
+   "a": "reply",
+   "r": "Pour certains rapports, la fenêtre propose de marquer le dépôt <strong>Définitif</strong> ou <strong>Provisoire</strong>. Le statut <strong>provisoire</strong> est admis de façon transitoire et n'est toléré qu'<strong>une seule fois</strong> pour chaque <strong>date d'arrêté</strong>. Cliquez sur le bouton Oui/Non pour changer : le texte « ce rapport sera marqué comme… » se met à jour.",
+   "c": [
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "upload_async",
+   "t": "Traitement asynchrone & progression",
+   "kw": [
+    "asynchrone",
+    "progression",
+    "traitement en cours",
+    "en attente",
+    "combien de temps",
+    "barre progression",
+    "statut traitement",
+    "patienter",
+    "poll",
+    "long"
+   ],
+   "a": "reply",
+   "r": "Après <strong>Envoyer</strong>, le fichier est traité <strong>en arrière-plan</strong> : vous pouvez suivre la progression (barre + statut pour l'ALC) sans bloquer la page. Patientez jusqu'à la fin ; le résultat s'affiche automatiquement, avec le <strong>PDF</strong> si le rapport en génère un, et une <strong>notification e-mail</strong> est envoyée.",
+   "c": [
+    "Récupérer un PDF",
+    "Voir mes dépôts"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "upload_connection_lost",
+   "t": "Connexion interrompue",
+   "kw": [
+    "connexion interrompue",
+    "vpn",
+    "reseau",
+    "coupure",
+    "perdu connexion",
+    "timeout reseau",
+    "rien ne s affiche"
+   ],
+   "a": "reply",
+   "r": "Si le message <strong>« Connexion interrompue »</strong> apparaît : le <strong>traitement continue en arrière-plan</strong>. Patientez, le résultat s'affiche seul. Si rien n'apparaît après <strong>5 minutes</strong>, ouvrez l'<strong>Agenda</strong> : votre rapport y figure s'il a bien été reçu (pastille bleue).",
+   "c": [
+    "Aller à l'agenda",
+    "Contacter l'admin"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "upload_alc_matching",
+   "t": "ALC : confirmer les correspondances",
+   "kw": [
+    "correspondance",
+    "confirmer correspondance",
+    "beneficiaire",
+    "rapprochement",
+    "incoherence",
+    "incoherences detectees",
+    "continuer",
+    "mismatch"
+   ],
+   "a": "reply",
+   "r": "Pour certains rapports <strong>ALC</strong>, le portail rapproche chaque <strong>bénéficiaire</strong> du fichier avec la base :<ul class=\"cp-list\"><li>La fenêtre <strong>« Confirmer les correspondances »</strong> liste les bénéficiaires : vérifiez-les puis cliquez <strong>Confirmer</strong>.</li><li>La fenêtre <strong>« Incohérences détectées »</strong> signale les écarts : lisez-les, puis <strong>Continuer</strong> si vous les acceptez, ou corrigez le fichier et redéposez-le.</li></ul>",
+   "c": [
+    "Visite guidée Upload",
+    "Lancer la démo"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "upload_pdf",
+   "t": "PDF généré (ALC / ALU)",
+   "kw": [
+    "pdf alc",
+    "pdf irregularites",
+    "generer pdf",
+    "pdf genere",
+    "pdf alu",
+    "pdf declaration",
+    "rapport remboursement",
+    "telecharger pdf alc"
+   ],
+   "a": "reply",
+   "r": "Après traitement, les boutons PDF apparaissent :<ul class=\"cp-list\"><li><strong>Générer / Télécharger PDF ALC</strong> : la déclaration ;</li><li><strong>PDF IRRÉGULARITÉS</strong> : seulement s'il y a des irrégularités ;</li><li>ALU : le PDF ALU est proposé de la même façon ;</li><li>Remboursement ALC : « Traitement terminé avec succès » puis <strong>Télécharger le Rapport PDF</strong> (un e-mail est aussi envoyé).</li></ul>Raté ? Retrouvez-le plus tard dans l'<strong>Agenda</strong>.",
+   "c": [
+    "Récupérer un PDF",
+    "Aller à l'agenda"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "pages": [
+    "fileuploadtabview"
+   ]
+  },
+  {
+   "id": "upload_not_allowed",
+   "t": "Pourquoi je ne peux pas téléverser",
+   "kw": [
+    "pourquoi pas deposer",
+    "impossible deposer",
+    "pas droit deposer",
+    "bouton envoyer absent",
+    "pas de zone depot",
+    "pas acces upload",
+    "menu televerser absent"
+   ],
+   "a": "reply",
+   "r": "Le <strong>téléversement</strong> est réservé aux profils <strong>Déposant</strong> (rôle UPLOAD). Votre profil actuel : <strong>{{role}}</strong>.<br>Les profils internes à la BA (valideur, métier, consultation…) <strong>consultent</strong> ce que les banques ont déposé depuis l'<strong>Agenda</strong>. Il manque un droit ? <a href=\"mailto:{{email}}\">{{email}}</a>.",
+   "c": [
+    "Aller à l'agenda",
+    "Mes droits"
+   ]
+  },
+  {
+   "id": "demo_upload",
+   "t": "Démo animée du dépôt",
+   "kw": [
+    "demo",
+    "demonstration",
+    "video",
+    "tutoriel",
+    "animation",
+    "montre moi",
+    "exemple anime"
+   ],
+   "a": "demo",
+   "kx": [
+    "démo.{0,10}(upload|téléverser|déposer|dépôt)",
+    "demo.{0,10}(upload|depot)",
+    "montre( |-)?moi.{0,25}(téléverser|téléversement|upload|déposer|deposer)",
+    "rejouer.{0,10}démo",
+    "voir.{0,10}démo",
+    "à l'écran.{0,15}déposer",
+    "animation.{0,15}(dépôt|téléversement)",
+    "joue.{0,10}démo"
+   ],
+   "r": "▶ Je lance la <strong>démo animée</strong> : secteur → rapport → fenêtre de dépôt → envoi → PDF.",
+   "c": [],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "d": "upload"
+  },
+  {
+   "id": "report_choice",
+   "t": "Quel rapport choisir ?",
+   "kw": [
+    "quel rapport",
+    "bon rapport",
+    "choisir rapport",
+    "difference rapports",
+    "echeancier",
+    "periodicite",
+    "mensuel",
+    "trimestriel",
+    "annuel",
+    "type declaration"
+   ],
+   "a": "reply",
+   "kx": [
+    "quel rapport",
+    "rapport.{0,15}(choisir|utiliser|déposer)",
+    "forme.{0,15}rapport",
+    "rapport.(alc|alu|balance|mensuel)",
+    "différence.{0,15}(alc|alu)",
+    "mauvaise catégorie",
+    "mauvais.{0,10}(rapport|fichier|onglet)"
+   ],
+   "r": "Le bon rapport est celui de la <strong>déclaration demandée</strong> par la Banque d'Algérie pour la période concernée :<ul class=\"cp-list\"><li>Chaque <strong>secteur</strong> regroupe ses rapports.</li><li>Le badge d'<strong>échéancier</strong> sur la ligne indique la périodicité attendue.</li><li>Le <strong>nom</strong> et le <strong>code</strong> doivent correspondre à votre canevas : tapez-les dans la recherche rapide.</li></ul>Un doute ? Comparez avec le <strong>canevas officiel</strong> téléchargé.",
+   "c": [
+    "Chercher un rapport",
+    "Télécharger un canevas vide",
+    "Lancer la démo"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "canevas_guide",
+   "t": "Canevas (modèles officiels)",
+   "kw": [
+    "canevas",
+    "modele",
+    "gabarit",
+    "template",
+    "structure fichier",
+    "colonnes",
+    "modele vide",
+    "fichier vierge"
+   ],
+   "a": "reply",
+   "kx": [
+    "comment.{0,15}(remplir|canevas|le modèle)",
+    "remplir.{0,10}(canevas|modèle|gabarit)",
+    "canevas.{0,15}(remplir|utilisation|compléter)",
+    "où.{0,15}signer.{0,10}(canevas|modèle)",
+    "colonnes.{0,10}(du canevas|du modèle|csv|xlsx)",
+    "ne sais pas.{0,15}remplir"
+   ],
+   "r": "Le <strong>canevas</strong> est le modèle officiel fourni par la Banque d'Algérie.<ol class=\"cp-steps\"><li>Téléchargez-le : <strong>Opérations sur les fichiers → Télécharger</strong>.</li><li>Remplissez-le au niveau de votre banque, <strong>sans modifier sa structure</strong> (noms de colonnes, ordre, lignes d'en-tête).</li><li>Revenez le <strong>téléverser</strong>.</li></ol>Un fichier dont la structure diffère est refusé au contrôle.",
+   "c": [
+    "Télécharger un canevas vide",
+    "Aller à la page Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD",
+    "EDITCOMPLEMENT",
+    "CONSULT"
+   ]
+  },
+  {
+   "id": "file_download",
+   "t": "Télécharger les canevas vides",
+   "kw": [
+    "telecharger canevas",
+    "telechargement modele",
+    "recuperer modele",
+    "galerie modeles",
+    "formulaire vierge",
+    "maquette"
+   ],
+   "a": "reply",
+   "kx": [
+    "télécharger",
+    "canevas",
+    "modèle",
+    "gabarit",
+    "vide",
+    "formulaire",
+    "download",
+    "téléchargement",
+    "maquette.{0,10}rapport",
+    "fichier.{0,10}modèle",
+    "récupérer.{0,10}modèle",
+    "\\bcanevas\\b",
+    "\\bmodèle\\b",
+    "\\bgabarit\\b",
+    "\\bvide\\b",
+    "\\bdownload\\b"
+   ],
+   "r": "Avant de déposer, récupérez les <strong>modèles officiels</strong> :<ol class=\"cp-steps\"><li>Menu <strong>Opérations sur les fichiers</strong>.</li><li>Sous-menu <strong>Télécharger</strong>.</li><li>Choisissez le canevas de votre déclaration et téléchargez-le.</li></ol>Pour télécharger un <strong>rapport déjà déposé</strong>, passez par l'<strong>Agenda</strong>.",
+   "c": [
+    "Télécharger un canevas vide",
+    "Visite guidée Téléchargement"
+   ],
+   "rolesRequired": [
+    "UPLOAD",
+    "EDITCOMPLEMENT",
+    "CONSULT"
+   ]
+  },
+  {
+   "id": "file_format",
+   "t": "Formats & taille",
+   "kw": [
+    "format fichier",
+    "extension",
+    "xlsx",
+    "csv",
+    "excel",
+    "taille maximale",
+    "taille fichier",
+    "type autorise",
+    "refuse type",
+    "fichier trop gros",
+    "pdf accepte"
+   ],
+   "a": "reply",
+   "kx": [
+    "format.{0,10}fichier",
+    "format.{0,10}accepté",
+    "extension",
+    "xlsx",
+    "csv",
+    "excel",
+    "type.{0,10}fichier",
+    "taille.{0,10}maximale",
+    "50.{0,3}mo",
+    "\\bextension\\b",
+    "\\bxlsx\\b",
+    "\\bcsv\\b",
+    "\\bexcel\\b",
+    "\\b50 ?mo\\b"
+   ],
+   "r": "Formats généralement acceptés : <code>{{formats}}</code> — taille maximale <strong>{{maxMo}} Mo</strong>, <strong>un seul fichier</strong> à la fois. Les types autorisés dépendent du rapport : la fenêtre de dépôt refuse un fichier d'un autre type ou trop volumineux. Le fichier doit respecter <strong>exactement le canevas officiel</strong>.",
+   "c": [
+    "Télécharger un canevas vide",
+    "Aller à la page Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "alc_detail",
+   "t": "Rapports ALC",
+   "kw": [
+    "alc",
+    "allocation",
+    "allocations devises",
+    "touristique",
+    "allocation touristique",
+    "nin",
+    "passeport",
+    "poste frontalier"
+   ],
+   "a": "reply",
+   "kx": [
+    "qu'est-ce qu'?un( all)?(e)? (alc)",
+    "à quoi.{0,10}(sert|correspond).{0,10}alc",
+    "rapport alc.{0,20}",
+    "fichier alc",
+    "alc.{0,15}(téléverser|déposer|champ|valider)",
+    "bénéficiaires.{0,10}alc",
+    "alc.{0,10}(erreur|règle|contrôle)"
+   ],
+   "r": "Les rapports <strong>ALC</strong> sont des déclarations d'allocations en devises, saisies <strong>par bénéficiaire</strong>. Particularités :<ul class=\"cp-list\"><li>une <strong>barre de progression</strong> suit le traitement ;</li><li>le portail <strong>rapproche chaque bénéficiaire</strong> avec la base : vous pouvez devoir <strong>confirmer les correspondances</strong> ;</li><li>deux PDF possibles : <strong>déclaration</strong> et <strong>irrégularités</strong>.</li></ul>",
+   "c": [
+    "Lancer la démo",
+    "Aller à la page Upload",
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "alu_info",
+   "t": "Rapports ALU",
+   "kw": [
+    "alu"
+   ],
+   "a": "reply",
+   "kx": [
+    "rapport alu",
+    "alu.{0,15}(téléverser|déposer|déclaration)",
+    "à quoi.{0,10}(sert|correspond).{0,10}alu",
+    "fichier alu"
+   ],
+   "r": "Le rapport <strong>ALU</strong> se dépose comme les autres : secteur <strong>ALU</strong> → clic sur le rapport → fichier → <strong>Envoyer</strong>. Le <strong>PDF ALU</strong> est proposé après traitement et reste téléchargeable depuis l'Agenda.",
+   "c": [
+    "Lancer la démo",
+    "Aller à la page Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ],
+   "w": 1.3
+  },
+  {
+   "id": "balance_paiement",
+   "t": "Balance de paiement",
+   "kw": [
+    "balance paiement",
+    "balance",
+    "paiement",
+    "bp"
+   ],
+   "a": "reply",
+   "kx": [
+    "balance.{0,10}paiement.{0,10}(déposer|téléverser|rapport)",
+    "menus balance"
+   ],
+   "r": "Les rapports de <strong>Balance Paiement</strong> se déposent depuis le secteur du même nom de la page Téléverser : cliquez la carte du secteur, le rapport, puis envoyez votre fichier. Si votre profil gère les <strong>transactions de balance de paiement</strong>, le menu dédié est dans la barre latérale.",
+   "c": [
+    "Lancer la démo",
+    "Visite guidée Upload"
+   ],
+   "rolesRequired": [
+    "UPLOAD",
+    "EDITCOMPLEMENT",
+    "ADD_BP"
+   ]
+  },
+  {
+   "id": "agenda_tracking",
+   "t": "Couleurs des pastilles & suivi",
+   "kw": [
+    "agenda",
+    "calendrier",
+    "suivi",
+    "pastille",
+    "couleur pastille",
+    "legende",
+    "bleu",
+    "vert",
+    "rouge",
+    "statut",
+    "etat rapport",
+    "mes depots",
+    "historique depot",
+    "ou en est",
+    "rapport rejete",
+    "rapport traite"
+   ],
+   "a": "reply",
+   "kx": [
+    "agenda",
+    "calendrier",
+    "suivi",
+    "pastille",
+    "couleur",
+    "état",
+    "statut",
+    "validé",
+    "rejeté",
+    "en attente",
+    "vert",
+    "bleu",
+    "rouge",
+    "jaune",
+    "historique.{0,10}dépôt",
+    "mes dépôts",
+    "voir.{0,10}dépôts",
+    "consulter.{0,10}dépôts",
+    "où en est",
+    "traitement",
+    "pending",
+    "erreur.{0,10}dépôt",
+    "fichier.{0,10}refusé",
+    "non accepté",
+    "invalid",
+    "redéposer",
+    "corriger.{0,10}dépôt",
+    "remplacer.{0,10}fichier",
+    "état.{0,10}dépôt",
+    "\\bagenda\\b",
+    "\\bcalendrier\\b",
+    "\\bsuivi\\b",
+    "\\bpastille\\b",
+    "\\bcouleur\\b",
+    "\\bétat\\b",
+    "\\bstatut\\b",
+    "\\bvalidé\\b",
+    "\\brejeté\\b",
+    "\\bvert\\b",
+    "\\bbleu\\b",
+    "\\brouge\\b",
+    "\\bjaune\\b",
+    "\\bpending\\b",
+    "\\binvalid"
+   ],
+   "r": "Dans l'<strong>Agenda</strong>, chaque rapport est une <strong>pastille</strong> dans le calendrier :<ul class=\"cp-list\"><li><span class=\"cp-dot-b\">Bleu</span> — <strong>téléversé</strong> avec succès ;</li><li><span class=\"cp-dot-g\">Vert</span> — <strong>traité</strong> / validé ;</li><li><span class=\"cp-dot-r\">Rouge</span> — <strong>rejeté</strong>.</li></ul>Cliquez une pastille pour ouvrir la <strong>fiche détail</strong>. Les boutons colorés de la légende (avec leur compteur) <strong>filtrent</strong> le mois affiché.<br><span class=\"cp-note\">Un rapport <strong>rouge</strong> ne peut pas être téléchargé ; bleu et vert, oui.</span>",
+   "c": [
+    "Aller à l'agenda",
+    "Visite guidée Agenda",
+    "Lancer la démo"
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 1.15
+  },
+  {
+   "id": "agenda_internal_flow",
+   "t": "Agenda pour les rôles internes (choisir une banque)",
+   "kw": [
+    "choisir banque",
+    "carte banque",
+    "carte",
+    "selectionner banque",
+    "banque d abord",
+    "rapports banque",
+    "consulter banque",
+    "role interne",
+    "derniers depots"
+   ],
+   "a": "reply",
+   "kx": [
+    "filtrer",
+    "organisme",
+    "banque spécifique",
+    "chercher.{0,10}banque",
+    "liste.{0,10}organismes",
+    "choisir.{0,10}banque",
+    "sélectionner.{0,10}banque",
+    "filtrer.{0,10}banque",
+    "\\bfiltrer\\b",
+    "\\borganisme\\b"
+   ],
+   "r": "Les rôles <strong>internes à la BA</strong> (valideur, métier, consultation DGE/DGIG/BP/fichiers) ne déposent pas : ils <strong>consultent</strong> ce que les banques ont téléversé.<ol class=\"cp-steps\"><li><strong>Cliquez d'abord sur la carte de la banque</strong> que vous gérez (barre « Rechercher une banque… » et flèches pour parcourir).</li><li>Les <strong>derniers dépôts</strong> de cette banque s'affichent.</li><li>La <strong>recherche</strong> (code, nom, libellé), l'<strong>année</strong> et le <strong>mois</strong> se débloquent après ce clic.</li></ol>Dites-moi « <em>ouvre la banque BEA</em> » et je clique pour vous.",
+   "c": [
+    {
+     "t": "Choisir une banque",
+     "do": "act:agendaBank"
+    },
+    "Lancer la démo",
+    "Visite guidée Agenda"
+   ],
+   "rolesRequired": [
+    "VALIDER_FILES",
+    "CONSULTBP",
+    "CONSULTDGE",
+    "CONSULTDGIG",
+    "CONSULTFILES",
+    "METIER"
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 1.2
+  },
+  {
+   "id": "agenda_upload_flow",
+   "t": "Agenda du déposant (mes rapports)",
+   "kw": [
+    "mes rapports",
+    "mes fichiers",
+    "fichiers deposes",
+    "retrouver depot",
+    "chercher mon fichier",
+    "deja depose",
+    "agenda deposant"
+   ],
+   "a": "reply",
+   "r": "Votre Agenda affiche <strong>vos propres dépôts</strong> :<ol class=\"cp-steps\"><li>Cherchez un fichier par son <strong>code</strong> ou son <strong>nom</strong>, ou choisissez l'<strong>année</strong> et le <strong>mois</strong>.</li><li>Les rapports apparaissent en pastilles dans le calendrier.</li><li>Cliquez une pastille : fiche détail et <strong>Télécharger</strong> (rapports bleus ou verts).</li></ol>",
+   "c": [
+    {
+     "t": "Chercher un fichier",
+     "do": "act:search"
+    },
+    "Signification des couleurs",
+    "Lancer la démo"
+   ],
+   "rolesRequired": [
+    "UPLOAD",
+    "EDITCOMPLEMENT",
+    "MANAGER_BANK"
+   ],
+   "pages": [
+    "agenda4all"
+   ]
+  },
+  {
+   "id": "agenda_search",
+   "t": "Chercher par code ou nom",
+   "kw": [
+    "recherche fichier",
+    "chercher code",
+    "chercher nom",
+    "chercher libelle",
+    "recherche code",
+    "resultat precedent",
+    "resultat suivant",
+    "trouver fichier agenda",
+    "barre recherche"
+   ],
+   "a": "reply",
+   "r": "La barre <strong>« Code ou nom du fichier… »</strong> (au-dessus du calendrier) retrouve un rapport par son <strong>code</strong>, son <strong>nom</strong> ou son <strong>libellé</strong>. Les flèches <strong>‹ ›</strong> passent d'un résultat à l'autre et la croix efface la recherche.<br>Rôles internes : choisissez d'abord une <strong>banque</strong>.<br>Essayez : « <em>cherche BME</em> ».",
+   "c": [
+    {
+     "t": "Chercher un fichier",
+     "do": "act:search"
+    },
+    "Visite guidée Agenda"
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 1.1
+  },
+  {
+   "id": "agenda_year_month",
+   "t": "Année et mois",
+   "kw": [
+    "annee",
+    "mois",
+    "choisir annee",
+    "choisir mois",
+    "aller annee",
+    "changer mois",
+    "mois precedent",
+    "mois suivant",
+    "aujourd hui",
+    "date",
+    "periode"
+   ],
+   "a": "reply",
+   "r": "Choisissez la période avec les boutons <strong>année</strong> puis <strong>mois</strong> de la barre de commande, ou les flèches du calendrier ; le sélecteur <strong>« Aller à l'année »</strong> saute directement à une année.<br>Dites-moi par exemple « <em>affiche mars 2025</em> » ou « <em>mois suivant</em> ».",
+   "c": [
+    {
+     "t": "Mois suivant",
+     "do": "act:agendaNav:suivant"
+    },
+    {
+     "t": "Mois en cours",
+     "do": "act:agendaNav:aujourd hui"
+    }
+   ],
+   "pages": [
+    "agenda4all"
+   ]
+  },
+  {
+   "id": "agenda_legend_filters",
+   "t": "Filtrer par état",
+   "kw": [
+    "filtrer couleur",
+    "filtre etat",
+    "compteur",
+    "tout afficher",
+    "seulement rouge",
+    "seulement bleu",
+    "seulement vert",
+    "masquer",
+    "afficher uniquement",
+    "combien rapports"
+   ],
+   "a": "reply",
+   "r": "La <strong>légende</strong> indique le <strong>nombre de rapports du mois</strong> par état. Cliquez sur <span class=\"cp-dot-b\">bleu</span>, <span class=\"cp-dot-g\">vert</span> ou <span class=\"cp-dot-r\">rouge</span> pour <strong>afficher/masquer</strong> cet état ; <em>Tout afficher</em> réinitialise.<br>Essayez : « <em>montre seulement les rapports rouges</em> ».",
+   "c": [
+    {
+     "t": "Rapports rouges",
+     "do": "act:agendaFilter:rouge"
+    },
+    {
+     "t": "Rapports bleus",
+     "do": "act:agendaFilter:bleu"
+    },
+    {
+     "t": "Tout afficher",
+     "do": "act:agendaFilter:tout"
+    }
+   ],
+   "pages": [
+    "agenda4all"
+   ]
+  },
+  {
+   "id": "agenda_event_detail",
+   "t": "La fiche détail d'un rapport",
+   "kw": [
+    "fiche detail",
+    "detail rapport",
+    "file details",
+    "montant",
+    "devise",
+    "cours",
+    "contre valeur",
+    "sens flux",
+    "bordereau",
+    "nombre formules",
+    "date reception",
+    "date upload",
+    "type declaration",
+    "description",
+    "codification"
+   ],
+   "a": "reply",
+   "kx": [
+    "file details"
+   ],
+   "r": "En cliquant une pastille, la <strong>fiche « File Details »</strong> affiche :<ul class=\"cp-list\"><li>l'<strong>état</strong> (pastille colorée), le <strong>nom</strong> du fichier et sa <strong>codification</strong> ;</li><li>la <strong>date d'upload</strong> ;</li><li>selon le rapport : type de déclaration, date de réception, nombre de formules, <strong>montant global</strong>, monnaie, cours, contre-valeur, sens du flux ;</li><li>une <strong>description</strong> ;</li><li>le bouton <strong>Télécharger</strong> et, s'il y en a, les <strong>fichiers associés</strong>.</li></ul>Un rapport à plusieurs <strong>bordereaux</strong> les liste l'un après l'autre.",
+   "c": [
+    "Télécharger un rapport",
+    "Visite guidée Agenda"
+   ],
+   "pages": [
+    "agenda4all"
+   ]
+  },
+  {
+   "id": "agenda_download_rules",
+   "t": "Télécharger un rapport (règles)",
+   "kw": [
+    "telecharger rapport",
+    "telecharger fichier depose",
+    "bouton telecharger",
+    "telechargement indisponible",
+    "pas de bouton telecharger",
+    "rouge telecharger",
+    "pourquoi telecharger impossible",
+    "telecharger depuis agenda",
+    "recuperer rapport depose"
+   ],
+   "a": "reply",
+   "kx": [
+    "(ne peux pas|impossible|pas possible|n arrive pas|n y arrive pas).{0,15}t[eé]l[eé]charg",
+    "t[eé]l[eé]charg.{0,15}(impossible|gris[eé]|d[eé]sactiv|absent|indisponible)"
+   ],
+   "r": "Depuis l'Agenda :<ol class=\"cp-steps\"><li>Cliquez la <strong>pastille</strong> du rapport.</li><li>Dans la fiche, cliquez <strong>Télécharger</strong>.</li></ol><span class=\"cp-note\"><strong>Règle :</strong> les rapports <span class=\"cp-dot-b\">bleus</span> et <span class=\"cp-dot-g\">verts</span> sont téléchargeables ; un rapport <span class=\"cp-dot-r\">rouge</span> (rejeté) <strong>ne peut pas être téléchargé</strong>.</span><br>Pour un modèle <em>vierge</em>, utilisez plutôt <strong>Opérations sur les fichiers → Télécharger</strong>.",
+   "c": [
+    "Visite guidée Agenda",
+    "Signification des couleurs"
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 1.15
+  },
+  {
+   "id": "agenda_related",
+   "t": "Fichiers associés",
+   "kw": [
+    "fichiers associes",
+    "fichier associe",
+    "rapport associe",
+    "annexe",
+    "piece jointe",
+    "associe"
+   ],
+   "a": "reply",
+   "r": "Quand un dépôt a des <strong>fichiers associés</strong>, la fiche détail les liste sous « Fichiers associés » : cliquez un nom pour le télécharger.",
+   "c": [
+    "Télécharger un rapport"
+   ],
+   "pages": [
+    "agenda4all"
+   ]
+  },
+  {
+   "id": "agenda_empty",
+   "t": "Rien dans le calendrier",
+   "kw": [
+    "calendrier vide",
+    "aucun rapport",
+    "pas de pastille",
+    "rien affiche",
+    "ne voit pas rapport",
+    "rapport absent",
+    "depot introuvable",
+    "fichier introuvable",
+    "disparu",
+    "pas visible"
+   ],
+   "a": "reply",
+   "kx": [
+    "(calendrier|agenda).{0,12}vide",
+    "(ne vois pas|introuvable|disparu|absent|manque).{0,25}(rapport|fichier|depot|pastille)",
+    "(rapport|fichier|depot).{0,20}(introuvable|disparu|absent|invisible)"
+   ],
+   "r": "Si le calendrier est vide, vérifiez dans l'ordre :<ol class=\"cp-steps\"><li>Rôles internes : avez-vous cliqué sur une <strong>carte banque</strong> ?</li><li>La bonne <strong>année</strong> et le bon <strong>mois</strong> ?</li><li>Les <strong>filtres de couleur</strong> de la légende : cliquez <em>Tout afficher</em>.</li><li>La <strong>recherche</strong> : effacez-la (croix).</li></ol>Toujours rien ? Pour un dépôt récent, patientez la fin du traitement (<em>asynchrone</em>), puis actualisez.",
+   "c": [
+    {
+     "t": "Tout afficher",
+     "do": "act:agendaFilter:tout"
+    },
+    "Contacter l'admin"
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 1.25
+  },
+  {
+   "id": "agenda_goto_year",
+   "t": "Aller à l'année",
+   "kw": [
+    "aller annee",
+    "selecteur annee",
+    "saut annee"
+   ],
+   "a": "reply",
+   "r": "Le sélecteur <strong>« Aller à l'année »</strong> (au-dessus du calendrier) amène directement à l'année choisie. Les boutons d'année de la barre de commande font la même chose.",
+   "c": [
+    {
+     "t": "Choisir une année",
+     "do": "act:agendaYear"
+    }
+   ],
+   "pages": [
+    "agenda4all"
+   ],
+   "w": 0.8
+  },
+  {
+   "id": "file_validation",
+   "t": "Valider / rejeter un rapport",
+   "kw": [
+    "valider",
+    "validation",
+    "approuver",
+    "rejeter",
+    "traiter depot",
+    "changer etat",
+    "pastille etat",
+    "save",
+    "enregistrer etat",
+    "decision",
+    "rejet"
+   ],
+   "a": "reply",
+   "kx": [
+    "valider",
+    "validation",
+    "approuver",
+    "rejeter.{0,10}dépôt",
+    "motif.{0,10}rejet",
+    "traiter.{0,10}dépôt",
+    "décision.{0,10}dépôt",
+    "\\bvalider\\b",
+    "\\bvalidation\\b",
+    "\\bapprouver\\b",
+    "\\bdécision\\b.{0,10}dépôt"
+   ],
+   "r": "Avec le rôle <strong>Valideur</strong> :<ol class=\"cp-steps\"><li>Dans l'Agenda, <strong>cliquez la carte</strong> de la banque.</li><li>Repérez les pastilles <span class=\"cp-dot-b\">bleues</span> (téléversées, en attente de traitement) — filtrez-les via la légende.</li><li>Ouvrez la pastille, puis cliquez la <strong>pastille d'état</strong> de la fiche : elle passe <span class=\"cp-dot-b\">bleu</span> → <span class=\"cp-dot-g\">vert (traité)</span> → <span class=\"cp-dot-r\">rouge (rejeté)</span> → bleu.</li><li>Complétez la description si besoin et cliquez <strong>Save</strong> : le calendrier se met à jour.</li></ol>",
+   "c": [
+    "Visite guidée Validation",
+    "Aller à l'agenda"
+   ],
+   "rolesRequired": [
+    "VALIDER_FILES"
+   ],
+   "w": 1.2
+  },
+  {
+   "id": "validation_status",
+   "t": "Mon dépôt est rejeté / en attente",
+   "kw": [
+    "rejete",
+    "refuse",
+    "redeposer",
+    "corriger depot",
+    "remplacer fichier",
+    "depot refuse",
+    "en attente validation",
+    "etat depot",
+    "pourquoi rouge"
+   ],
+   "a": "reply",
+   "kx": [
+    "pastille.{0,10}(bleue|orange|jaune)",
+    "en.{0,10}(attente|traitement)",
+    "statut.{0,10}(fichier|dépôt|rapport)",
+    "état.{0,10}(dépôt|fichier)",
+    "pourquoi.{0,10}(rejeté|refusé)",
+    "fichier.{0,10}rejeté",
+    "motif.{0,10}rejet",
+    "erreur.{0,10}(validation|traitement)",
+    "contrôle.{0,10}échoué"
+   ],
+   "r": "L'état de votre dépôt se lit à la couleur de la pastille : <span class=\"cp-dot-b\">bleu</span> téléversé, <span class=\"cp-dot-g\">vert</span> traité, <span class=\"cp-dot-r\">rouge</span> rejeté.<br>Dépôt <strong>rejeté</strong> ? Ouvrez la pastille et lisez la <strong>description</strong>, corrigez le fichier d'après le canevas officiel, puis <strong>redéposez</strong> le même rapport.",
+   "c": [
+    "Aller à l'agenda",
+    "Visite guidée Agenda"
+   ],
+   "rolesRequired": [
+    "UPLOAD"
+   ]
+  },
+  {
+   "id": "pdf_retrieve",
+   "t": "Récupérer un PDF",
+   "kw": [
+    "pdf",
+    "recuperer pdf",
+    "telecharger pdf",
+    "pdf manquant",
+    "pdf perdu",
+    "pdf non recu",
+    "pdf allocation",
+    "pas pu telecharger"
+   ],
+   "a": "reply",
+   "kx": [
+    "pdf",
+    "récupérer.{0,10}pdf",
+    "télécharger.{0,10}pdf",
+    "pdf.{0,10}(manquant|perdu|non reçu)",
+    "pdf.{0,10}allocation",
+    "pas reçu.{0,10}pdf",
+    "pas.{0,10}pu.{0,10}télécharger",
+    "\\bpdf\\b"
+   ],
+   "r": "PDF non téléchargé lors du dépôt ? Rouvrez-le :<ol class=\"cp-steps\"><li>Ouvrez l'<strong>Agenda</strong> et allez au mois du dépôt.</li><li>Cliquez la <strong>pastille</strong> du rapport.</li><li>Cliquez <strong>Télécharger</strong> dans la fiche (rapport bleu ou vert).</li></ol>Pour l'ALC, les boutons <em>PDF ALC</em> / <em>PDF IRRÉGULARITÉS</em> apparaissent aussi dans la page de dépôt après traitement.",
+   "c": [
+    "Aller à l'agenda",
+    "Visite guidée Agenda"
+   ]
+  },
+  {
+   "id": "download_status",
+   "t": "Où télécharger quoi",
+   "kw": [
+    "ou telecharger",
+    "telecharger quoi",
+    "ou trouver fichier",
+    "recuperer fichier"
+   ],
+   "a": "reply",
+   "kx": [
+    "télécharger.{0,10}mon fichier",
+    "récupérer.{0,10}(fichier|rapport)",
+    "où.{0,10}télécharger.{0,10}(fichier|rapport|pdf)",
+    "fichiers disponibles",
+    "badge.{0,10}téléchargement",
+    "nbr?fichiers en attente"
+   ],
+   "r": "Selon ce que vous cherchez :<ul class=\"cp-list\"><li><strong>Un rapport déjà déposé / son PDF</strong> → Agenda, clic sur la pastille, <em>Télécharger</em>.</li><li><strong>Un canevas vide</strong> → Opérations sur les fichiers → Télécharger.</li><li><strong>Un fichier associé</strong> → fiche détail, « Fichiers associés ».</li></ul>",
+   "c": [
+    "Aller à l'agenda",
+    "Voir les modèles à télécharger"
+   ],
+   "w": 0.9
+  },
+  {
+   "id": "email_notif",
+   "t": "Notifications e-mail",
+   "kw": [
+    "email",
+    "mail recu",
+    "notification",
+    "pas recu email",
+    "spam",
+    "courriel reception",
+    "alerte"
+   ],
+   "a": "reply",
+   "kx": [
+    "notification.{0,10}email",
+    "email de confirmation",
+    "suis-je.{0,10}prévenu",
+    "prévenu.{0,10}par email",
+    "mail de synthèse",
+    "accusé de réception"
+   ],
+   "r": "Le portail envoie des <strong>e-mails</strong> aux étapes clés (réception du fichier, fin de traitement, génération du PDF…). Rien reçu ? Regardez le dossier <strong>spam</strong> et recoupez avec la couleur de la pastille dans l'Agenda.",
+   "c": [
+    "Aller à l'agenda",
+    "OK, merci !"
+   ],
+   "w": 0.9
+  },
+  {
+   "id": "topbar_mail",
+   "t": "Messagerie BA",
+   "kw": [
+    "messagerie",
+    "mail",
+    "message",
+    "ecrire message",
+    "enveloppe",
+    "courrier",
+    "envoyer message",
+    "badge message"
+   ],
+   "a": "reply",
+   "r": "L'<strong>enveloppe</strong> en haut à droite ouvre la <strong>messagerie BA</strong> : écrivez un message à un utilisateur ou un organisme. Un badge compte les nouveautés et l'enveloppe s'entrouvre quand il y en a.",
+   "c": [
+    {
+     "t": "Écrire un message",
+     "do": "act:mail"
+    },
+    "Visite : Messagerie BA"
+   ]
+  },
+  {
+   "id": "topbar_chat",
+   "t": "Chat",
+   "kw": [
+    "chat",
+    "tchat",
+    "discussion",
+    "conversation",
+    "connect",
+    "forum"
+   ],
+   "a": "reply",
+   "r": "Le <strong>chat</strong> (bulle de discussion en haut à droite) permet d'échanger en direct avec les utilisateurs connectés. S'il n'apparaît pas, il n'est pas activé pour votre compte.",
+   "c": [
+    {
+     "t": "Ouvrir le chat",
+     "do": "act:chat"
+    }
+   ]
+  },
+  {
+   "id": "sidebar_menu",
+   "t": "Menu latéral",
+   "kw": [
+    "menu",
+    "navigation",
+    "sidebar",
+    "barre laterale",
+    "ou trouver",
+    "rubrique",
+    "replier menu",
+    "icone menu"
+   ],
+   "a": "reply",
+   "kx": [
+    "menu",
+    "barre lat[eé]rale",
+    "o[uù] trouver"
+   ],
+   "r": "Le <strong>menu latéral</strong> s'adapte à votre profil <strong>{{role}}</strong>. Cliquez sur une rubrique pour la déplier. Dites-moi simplement où vous voulez aller (« <em>ouvre l'agenda</em> ») et je vous y emmène.",
+   "c": [
+    "Visite : Bienvenue",
+    "Aide"
+   ],
+   "w": 0.8
+  },
+  {
+   "id": "theme_customization",
+   "t": "Thèmes",
+   "kw": [
+    "theme",
+    "skin",
+    "apparence",
+    "palette",
+    "personnaliser",
+    "mode nuit",
+    "sombre",
+    "dark",
+    "taupe",
+    "neon",
+    "glass",
+    "sauge",
+    "navy",
+    "gold",
+    "marine",
+    "changer look",
+    "interface"
+   ],
+   "a": "reply",
+   "kx": [
+    "thème",
+    "skin",
+    "palette",
+    "personnaliser",
+    "apparence",
+    "taupe",
+    "doré",
+    "néon",
+    "glass",
+    "sombre",
+    "dark",
+    "sauge",
+    "look",
+    "interface",
+    "mode nuit",
+    "changer.{0,10}couleur",
+    "\\bthème\\b",
+    "\\bskin\\b",
+    "\\bpalette\\b",
+    "\\bapparence\\b",
+    "\\btaupe\\b",
+    "\\bdoré\\b",
+    "\\bnéon\\b",
+    "\\bglass\\b",
+    "\\bsombre\\b",
+    "\\bdark\\b",
+    "\\bsauge\\b",
+    "\\blook\\b",
+    "\\binterface\\b"
+   ],
+   "r": "Le portail propose plusieurs <strong>thèmes</strong> (Taupe, Gold &amp; Navy, <strong>Navy &amp; Gold</strong>, Sombre, Néon Glass…) via le sélecteur de la barre du haut. Le choix est mémorisé.<br>Dites « <em>mets le thème sombre</em> » et je l'applique.",
+   "c": [
+    {
+     "t": "Ouvrir le sélecteur de thème",
+     "do": "act:theme"
+    },
+    "Visite guidée Thème"
+   ]
+  },
+  {
+   "id": "roles_permissions",
+   "t": "Mes droits",
+   "kw": [
+    "role",
+    "droit",
+    "permission",
+    "acces",
+    "autorisation",
+    "que puis je faire",
+    "mes droits",
+    "privilege",
+    "habilitation",
+    "mon profil droits"
+   ],
+   "a": "dynamic",
+   "kx": [
+    "rôle",
+    "permission",
+    "droit",
+    "accès",
+    "que puis-?je faire",
+    "mes droits",
+    "autorisé",
+    "autorisation",
+    "ai-je.{0,10}le droit",
+    "droits d'accès",
+    "\\brôle\\b",
+    "\\bpermission\\b",
+    "\\bdroit\\b",
+    "\\baccès\\b",
+    "\\bautorisé\\b"
+   ],
+   "c": [
+    "OK, merci !"
+   ]
+  },
+  {
+   "id": "admin_tech",
+   "t": "Administration & supervision",
+   "kw": [
+    "admin",
+    "administration",
+    "referentiel",
+    "pool",
+    "metrics",
+    "utilisateurs actifs",
+    "diagnostic",
+    "bigboss",
+    "gestion utilisateurs",
+    "gestion organismes",
+    "performance",
+    "saturation",
+    "surcharge",
+    "param tools",
+    "historique"
+   ],
+   "a": "reply",
+   "kx": [
+    "admin",
+    "administration",
+    "référentiel",
+    "pool",
+    "metrics",
+    "threads",
+    "lenteur",
+    "file d.?attente",
+    "utilisateurs actifs",
+    "session",
+    "diagnostic",
+    "bigboss",
+    "gestion utilisateurs",
+    "gestion organismes",
+    "performance",
+    "lent",
+    "saturation",
+    "surchargé",
+    "\\badmin\\b",
+    "\\bpool\\b",
+    "\\bmetrics\\b",
+    "\\bthreads\\b",
+    "\\blenteur\\b",
+    "\\bsession\\b",
+    "\\bdiagnostic\\b",
+    "\\bbigboss\\b",
+    "\\blent\\b",
+    "superviser",
+    "surveiller.{0,10}(upload|mail)",
+    "file d'attente",
+    "sessions.{0,10}actives",
+    "historique.{0,10}téléchargement",
+    "référentiel.{0,10}fichiers",
+    "param.{0,10}tools"
+   ],
+   "r": "Profil <strong>Administrateur</strong> (BIGBOSS) :<ul class=\"cp-list\"><li><strong>Référentiel</strong> : organismes, utilisateurs, fichiers, secteurs, directions, statistiques, envois, téléchargements, <strong>Pool Metrics</strong>, <strong>Param Tools</strong> ;</li><li><strong>Historique</strong>, <strong>Table Paramètre</strong>, <strong>Fichier Télécharger</strong> ;</li><li><strong>Mail</strong> : général, par utilisateur, par organisme, par fichier ;</li><li><strong>Pool Metrics</strong> : à regarder en priorité en cas de lenteur.</li></ul>",
+   "c": [
+    {
+     "t": "Pool Metrics",
+     "do": "go:poolMetrics"
+    },
+    "Visite guidée Admin"
+   ],
+   "rolesRequired": [
+    "BIGBOSS"
+   ]
+  },
+  {
+   "id": "help_general",
+   "t": "Aide générale",
+   "kw": [
+    "aide",
+    "bonjour",
+    "salut",
+    "bonsoir",
+    "coucou",
+    "hello",
+    "salam",
+    "assistance",
+    "que faire",
+    "pas compris"
+   ],
+   "a": "reply",
+   "kx": [
+    "^aide$",
+    "help",
+    "assistance",
+    "support",
+    "que faire",
+    "^comment$",
+    "besoin d.?aide",
+    "pas compris",
+    "^bonjour",
+    "^salut",
+    "^bonsoir",
+    "menu",
+    "navigation",
+    "sidebar",
+    "barre latérale",
+    "où trouver",
+    "\\bhelp\\b",
+    "\\bassistance\\b",
+    "\\bsupport\\b"
+   ],
+   "r": "Bonjour ! Je suis l'assistant du <strong>Portail Banque d'Algérie</strong>.<br>Je peux <strong>vous expliquer</strong> (dépôt, agenda, couleurs, téléchargement, mot de passe…), <strong>lancer une visite guidée ou une démo</strong>, et <strong>agir pour vous</strong> : ouvrir une page, chercher un rapport, choisir une banque, afficher un mois, changer de thème…<br>Que souhaitez-vous faire ?",
+   "c": null,
+   "w": 0.7
+  },
+  {
+   "id": "about_assistant",
+   "t": "Qui suis-je",
+   "kw": [
+    "qui es tu",
+    "qui etes vous",
+    "ton nom",
+    "assistant",
+    "tu es qui",
+    "que sais tu faire",
+    "tes capacites",
+    "bot",
+    "robot",
+    "intelligence"
+   ],
+   "a": "reply",
+   "kx": [
+    "qui es.?tu",
+    "qui [eê]tes.?vous",
+    "que (sais|peux).?tu faire"
+   ],
+   "r": "Je suis l'<strong>assistant du Portail BA</strong>. J'<strong>explique</strong> chaque écran, je lance des <strong>visites guidées</strong> et des <strong>démos animées</strong>, et j'<strong>agis pour vous</strong> : ouvrir une page, chercher un rapport, choisir une banque, filtrer une couleur, changer le thème, ouvrir la messagerie…<br>Mes réponses s'adaptent à votre profil <strong>{{role}}</strong>.",
+   "c": null
+  },
+  {
+   "id": "keyboard",
+   "t": "Raccourcis clavier",
+   "kw": [
+    "raccourci clavier",
+    "clavier",
+    "touche",
+    "echap",
+    "fleche"
+   ],
+   "a": "reply",
+   "r": "<kbd>/</kbd> : place le curseur dans la recherche rapide (page Téléverser) · <kbd>Échap</kbd> : ferme l'assistant, la démo ou la visite · <kbd>←</kbd> <kbd>→</kbd> : étape précédente / suivante pendant une visite · <kbd>Entrée</kbd> : envoie votre question.",
+   "c": [
+    "Aide"
+   ],
+   "w": 0.8
+  }
+ ]
+}

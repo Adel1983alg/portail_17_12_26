@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+       <f:facet name="last">
+          <h:outputStylesheet name="css/breadCrump.Button.css"/>
+          <h:outputStylesheet name="css/input.material.css"/>
+          <h:outputScript name="js/password.css.js"/>
+          
+       </f:facet>
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+        </style>
+    </ui:define>
+
+    <ui:define name="description">
+        #{adm['transaction.title']}
+    </ui:define>
+
+    <ui:define name="body">
+    <adm:breadcrumb title="#{adm['transaction.bread.title']}" link="Transaction.ba"/>
+    
+    <p:spacer height="25"/>
+       <f:facet name="last">
+          
+       </f:facet>
+    
+       <p:growl id="msgs" showDetail="true" keepAlive="5600" />
+        
+        <sec:authorize  access="hasAnyRole('ADD_BP','EDIT_BP')" >
+        
+        <h:form id="fTR">
+        
+        
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <p:toolbar >
+                      <p:toolbarGroup >
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                                     
+                    <p:commandLink value="#{adm['transaction.view.button']}" update="@(.ui-dialog)" styleClass="btnsuccess"
+                                         disabled="#{empty transactionForm.selectedTransaction }"
+                                         oncomplete="PF('selectedUsers').show()"  >
+                                         <i class="fa fa-search pull-left"/>
+                                         <f:setPropertyActionListener target="#{transactionForm.selectedTransaction}" value="#{transactionForm.selectedTransaction}"/>
+                                         </p:commandLink>
+                       <p:spacer width="10"/>                  
+                                         <p:commandLink value="#{transactionForm.buttonName}" update="manage-product-content, btnN" styleClass="#{transactionForm.className}"
+                                         actionListener="#{transactionForm.openNew}" id="btnN"
+                                          >
+                                         <i class="#{transactionForm.iClass}"/>
+                                         <f:setPropertyActionListener target="#{transactionForm.selectedTransaction}" value="#{transactionForm.selectedTransaction}"/>
+                                         </p:commandLink>
+                                         
+                                     
+                        <p:spacer width="10"/>
+                        <p:commandLink value="#{adm['transaction.delete.button']}" styleClass=" btnDelete"
+                                         action="#{transactionForm.delete}"
+                                         disabled="#{transactionForm.canEdit=='n' or transactionForm.selectedTransaction==null}"
+                                         process="@this" update="@form"
+                        >
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        <i class="fa fa-trash pull-left"/>
+                        </p:commandLink>
+                        
+                        
+                    
+                    </div>
+</p:toolbarGroup>
+</p:toolbar>
+                    <p:splitButton value="New" action="user-form?faces-redirect=true"
+                                   icon="fa fa-plus"
+                                   styleClass="hidden-md hidden-lg btn-primary">
+                        <p:menuitem value="Delete Selected" action="#{usersList.delete}"
+                                    process="@this" update="@form"
+                                    disabled="#{empty usersList.selectedUser }"
+                                    icon="fa fa-trash">
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        </p:menuitem>
+                        <p:menuitem value="View selected" update="@(.ui-dialog)"
+                                    oncomplete="PF('selectedUsers').show()"
+                                    disabled="#{empty usersList.selectedUser }"
+                                    icon="fa fa-search"
+                        />
+                    </p:splitButton>
+
+                    <p:separator/>
+                    <p:dataTable widgetVar="carsTable" var="c" value="#{transactionForm.transaBanques}" rows="10" id="table"
+                                 rowKey="#{c.idTransactionBanque}" lazy="true" paginator="true" 
+                                 filteredValue="#{transactionForm.filteredValue}" emptyMessage="Aucun Enregistrements Trouvés"
+                                 paginatorPosition="bottom" selection="#{transactionForm.selectedTransaction}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[ {startRecord} to {endRecord} of {totalRecords} ]"
+                                 rowsPerPageTemplate="10,15,20,30" tableStyle="table-layout:auto;"
+                            >
+
+                        <p:ajax event="rowSelectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowSelect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        
+                        <p:ajax event="rowSelectRadio" update="@(.ui-button, .ui-confirm-dialog, .ui-dialog, .ui-commandlink)" 
+                        listener="#{transactionForm.select}"/>
+                        
+                        <p:column selectionMode="single" width="5%" styleClass="align-center"/>
+
+                        
+                        <p:column headerText="ID" filterBy="#{c.idTransactionBanque}" sortBy="#{c.idTransactionBanque}"
+                                  filterMatchMode="contains" rendered="false" >
+                            
+                             <p:link value="#{c.idTransactionBanque}" outcome="/admin/user-form.xhtml" >
+                                <f:param name="id" value="#{c.idTransactionBanque}"/>
+                            </p:link>
+
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Date Valeur" filterBy="#{c.dateValeur}" sortBy="#{c.dateValeur}"
+                                  filterMatchMode="contains" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                <p:autoComplete value="#{usersList.filter.entity.username}" forceSelection="true"
+                                                minQueryLength="2" queryDelay="500"
+                                                completeMethod="#{usersList.completeModel}" maxResults="10">
+                                    <p:ajax event="itemSelect" process="@this" update="@none"
+                                            oncomplete="PF('carsTable').filter()"/>
+                                </p:autoComplete>
+                            </f:facet>
+                            <h:outputText value="#{c.dateValeur}"/>
+                             
+
+                        </p:column>
+                        
+                                              
+                        <p:column headerText="Banque" sortBy="#{c.organisme}" filterBy="#{c.organisme}" >
+                            
+                            <p:graphicImage value="/resources/images/banq/#{c.organisme.image_small}.png"
+                             style="display: block; margin: 0px auto;"/>
+                              <h:outputText value="#{c.organisme.idorganisme}"/>
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Montant" sortBy="#{c.montant}" filterBy="#{c.montant}" styleClass="centeredColumnContent" 
+                                  field="montant">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.montant}" >
+                            <f:convertNumber type="currency" currencySymbol="#{c.monnaie.code}" />
+                            </h:outputText>
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Monnaie" sortBy="#{c.monnaie.code}" filterBy="#{c.monnaie.code}" filterMatchMode="contains">
+                            
+                            <h:outputText value="#{c.monnaie.code} -- #{c.monnaie.designation}"/>
+                             
+                        </p:column>
+                        
+                        <p:column headerText="Created By" sortBy="#{c.createdBy}" filterBy="#{c.createdBy}" styleClass="centeredColumnContent" 
+                                  field="createdBy">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.createdBy}"/>
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Date Insertion" sortBy="#{c.dateSys}" filterBy="#{c.dateSys}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                               
+                            </f:facet>
+                            <h:outputText value="#{c.dateSys}"/>
+                           
+                        </p:column>
+                        
+                        <p:column headerText="Achat/Vente" sortBy="#{c.typeTransaction}" filterBy="#{c.typeTransaction}" styleClass="centeredColumnContent">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <h:outputText value="#{c.typeTransaction}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Modifiable" sortBy="#{c.status}" filterBy="#{c.status}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <p:graphicImage id="status" value="/resources/images/fileUpload/#{c.status}.png"
+                            style="display: block; margin: 0px auto;"/>
+                        </p:column>
+                        
+                        
+                    </p:dataTable>
+                </div>
+            </div>
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+
+
+</sec:authorize>
+        
+
+
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="750px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" 
+                   >
+            
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty transactionForm.selectedTransaction}">
+            <h:form prependId="false" id="fdlgLogin">
+            
+            
+                
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{transactionForm.buttonName}</h2>
+             </div>
+             
+             
+             <div class="card-body">    
+                <div class="form-group">
+                 <p:inputText value="#{transactionForm.selectedTransaction.idTransactionBanque}" id="ID"   
+                              readonly="true" disabled="true">
+                 
+                 
+                 </p:inputText>
+              <h:panelGroup>        <p:message for="datID" showDetail="true" />   </h:panelGroup>  
+                </div>
+                    
+                 <div class="form-group">
+                 <p:datePicker value="#{transactionForm.selectedTransaction.dateValeur}" id="datID"  showIcon="true" required="true" 
+                              requiredMessage="la date est requise" >
+                 
+                 
+                 </p:datePicker>
+              <h:panelGroup>        <p:message for="datID" showDetail="true" />   </h:panelGroup>  
+                </div>
+                          
+                 
+                  <div class="form-group">
+                              <p:selectOneMenu id="inptOrganisme" value="#{transactionForm.selectedTransaction.organisme}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"    effect="fade" var="t" style="width:100%" filter="true" 
+					                   styleClass="form-control" filterMatchMode="startsWith" required="true" requiredMessage="la banque est requise">
+					            <f:selectItem   itemLabel="Selectionner la Banque" itemValue="" />
+					            
+					            <f:selectItems  value="#{transactionForm.organismeList}" var="org" itemLabel="#{org.organismename}" itemValue="#{org}" />
+					                        
+							            <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="Logo"/>
+							                </f:facet>
+							                <h:graphicImage name="/images/banq/#{t.image_small}.png" alt="vide" styleClass="ui-theme" />
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="Name"/>
+							                </f:facet>
+							                <h:outputText value="#{t.organismename}" />
+							            </p:column>
+							             
+							            <f:facet name="footer">
+							               <p:separator />
+							               <h:outputText value="#{transactionForm.organismeList.size()} Organismes" style="font-weight:bold;"/>
+							            </f:facet>
+					        </p:selectOneMenu>
+					         <h:panelGroup>        <p:message for="inptOrganisme" showDetail="true" />   </h:panelGroup>  
+					        
+                  </div>
+                  
+                  
+                  <div class="form-group">
+                  <p:inputNumber decimalSeparatorAlternative="." title="Montant Transaction" required="true" requiredMessage="le Montant est obligatoire"
+                                  id="mnt" decimalPlaces="2" thousandSeparator=" " decimalSeparator="." label="Montant" placeholder="Montant" 
+                                  value="#{transactionForm.selectedTransaction.montant}">
+                  
+                  </p:inputNumber>
+                  <h:panelGroup>        <p:message for="mnt" showDetail="true" />   </h:panelGroup>
+                  
+                  </div>
+                  
+                  
+                   <div class="form-group">
+                              <p:selectOneMenu id="inptMonnaie" value="#{transactionForm.selectedTransaction.monnaie}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"    effect="fade" var="t" style="width:100%" filter="true" 
+					                   styleClass="form-control" filterMatchMode="contains"  required="true" requiredMessage="la Monnaie est requise"
+					                   >
+					            
+					            <f:selectItem   itemLabel="Select Monnaie" itemValue="#{transactionForm.selectedTransaction.monnaie}" />
+					            <f:selectItems  value="#{transactionForm.monnaieList}" var="mon" itemLabel="#{mon.designation}" itemValue="#{mon}" />
+					                        
+							            <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="code iso"/>
+							                </f:facet>
+							                <h:outputText value="#{t.code}" />
+							                
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="designation"/>
+							                </f:facet>
+							                <h:outputText value="#{t.designation}" />
+							            </p:column>
+							             
+							            <f:facet name="footer">
+							               <p:separator />
+							               <h:outputText value="#{transactionForm.monnaieList.size()} Monnaies" style="font-weight:bold;"/>
+							            </f:facet>
+					        </p:selectOneMenu>
+					        
+					         <h:panelGroup>        <p:message for="inptMonnaie" showDetail="true" />   </h:panelGroup>
+					        
+                  </div>
+                  
+                  
+                  <div class="form-group mb-3">
+                                        
+                    <p:selectOneMenu id="stat" value="#{transactionForm.selectedTransaction.typeTransaction}"  panelStyle="width:32%" 
+					                         effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+					                         placeholder="" required="true" requiredMessage="le Type Transaction est requis">
+					            <f:selectItem   itemLabel="Achat ou Vente" itemValue="" />
+					            
+					            <f:selectItems value="#{transactionForm.typeTransactionList}" var="typa" itemLabel="#{typa}" itemValue="#{typa}" />
+					              
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="value"/>
+					                </f:facet>
+					                
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{transactionForm.typeTransactionList.size()} etats" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+					        <h:panelGroup>        <p:message for="stat" showDetail="true" />   </h:panelGroup>
+					 
+                 </div>     
+                   
+                   <p:spacer height="10"/> 
+                  
+               
+			                
+                
+                <div class="form-group mb-3">
+                                        
+                    <p:selectOneMenu id="transaction" value="#{transactionForm.selectedTransaction.status}"  panelStyle="width:32%" 
+					                         effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+					                         placeholder="" rendered="#{transactionForm.canEdit eq 'o'}">
+					            <f:selectItem   itemLabel="Activer ou Desactiver" itemValue="" />
+					            
+					            <f:selectItems value="#{transactionForm.statusList}" var="stat" itemLabel="#{stat}" itemValue="#{stat}" />
+					              
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/fileUpload/#{t}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{transactionForm.statusList.size()} etats" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+					 
+                 </div>     
+                   
+                   <p:spacer height="10"/> 
+               
+              </div>
+              
+              <div class="card-footer">
+              
+              
+                <p:separator/>
+                
+                
+                
+                <p:commandLink id="addButton" value="Save" styleClass="btnAddSave" process="@form" update="manage-product-content"
+                                               action="#{transactionForm.save}"
+                                             
+                                 oncomplete="handleLoginRequest(xhr, status, args)"/>
+               
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+            
+        </p:dialog>
+
+
+
+
+        
+        
+       
+
+ <script type="text/javascript">
+            function handleLoginRequest(xhr, status, args) {
+                if (args.validationFailed || !args.loggedIn) {
+                    PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                } 
+            }
+                 </script>
+
+        
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,44 @@
+<ui:composition 
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="/WEB-INF/templates/template_errors.xhtml"
+                
+                
+                >
+                
+                <ui:define name="head-end">
+    <!-- ✅ Désactive le breadcrumb AdminFaces sur la page expirée -->
+    <ui:param name="renderBreadCrumb" value="false"/>
+</ui:define>
+
+   <ui:define name="body">
+        <div class="error-content">
+            <div class="box box-solid box-danger">
+                <div class="box-header with-border" style="padding-top: 1px">
+                    <h3>#{adm['label.expired.title']}</h3>
+                </div>
+                <div class="box-body">
+                    <p>#{adm['label.expired.message']}.
+                       <!--  <h:outputLink value="#{header['referer']}">back</h:outputLink> -->
+	                    <h:form prependId="false">    
+		                    <p:link href="#{request.contextPath}/logout">
+									
+									<span  style="font-weight:bold">#{adm['label.expired.click-here']}</span>
+									
+						   </p:link>
+					   </h:form>
+                    </p>
+                    
+
+                </div>
+            </div>
+        </div>
+        <!-- <h:form>
+            <p:remoteCommand autoRun="true" process="@none" global="false" partialSubmit="true" update="@none" oncomplete="$('body').layout('fix');window.setTimeout(collapseSidebar, 100);"/>
+        </h:form> -->
+    </ui:define>
+
+</ui:composition>

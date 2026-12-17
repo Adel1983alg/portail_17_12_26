@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+       xmlns:f="http://java.sun.com/jsf/core"
+       xmlns:adm="http://github.com/adminfaces"
+       xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core" >
+     
+  <!--  <f:view locale="#{param['local']}" >   removed 08/03/26 
+  <f:event type="preRenderView" listener="#{locali18n.preRenderView}" />       -->
+<h:head>
+    <title>ws</title>
+        <title>#{adm['login.title']}</title>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-144x144.png']}" sizes="144x144"/>
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+      <h:outputScript library="js" name="admintemplate.js"></h:outputScript>
+       
+
+<f:facet name="last">
+        
+       
+          
+        
+          
+          
+       </f:facet>
+        
+        
+        
+        
+   </h:head>     
+ <h:body >   
+ 
+ 
+ <h2>WebSocket Test</h2>
+   <div id = "output"></div>
+ 
+ 
+ 
+ 
+ <p:inputText id="us99" value="#{sessionMB.currentUser}"/>
+        
+            <div id="usernamepage" >
+        <div class="username-page-container">
+            <h1 class="title">Type your username</h1>
+            <form id="usernameForm" name="usernameForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Username" autocomplete="off" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="accent username-submit" onclick="connect()">Start Chatting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="chatpage" class="hidden">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Banque d'Algérie forum</h2>
+            </div>
+            <div class="connecting">
+                Connecting...
+            </div>
+            <ul id="messageArea">
+
+            </ul>
+            <form id="messageForm" name="messageForm" >
+                <div class="form-group">
+                    <div class="input-group clearfix">
+                        <input type="text" id="message" placeholder="Type a message..." autocomplete="off" class="form-control"/>
+                        <button type="submit" class="primary" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            
+
+
+ 
+ </h:body>
+ 
+ </f:view>
+ </html>
+   

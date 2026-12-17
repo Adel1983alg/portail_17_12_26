@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+          <xs:element name="fichier_xml">
+              <xs:complexType>
+                     <xs:sequence>
+                            <xs:element name="transfert" minOccurs="1" maxOccurs="unbounded">
+                                   <xs:complexType>
+                                          <xs:sequence>
+                                                 <xs:element name="bordereau">
+                                                        <xs:complexType>
+                                                               <xs:sequence>
+                                                                      <xs:element name="TYPE_DECLARATION" type="xs:string"></xs:element>
+                                                                      <xs:element name="SENS_FLUX" type="xs:int"></xs:element>
+                                                                      <xs:element name="BANQUE" type="xs:int"></xs:element>
+                                                                      <xs:element name="MONNAIE" type="xs:string"></xs:element>
+                                                                      <xs:element name="MONTANT_GLOBAL" type="xs:int"></xs:element>
+                                                                      <xs:element name="NBR_ENREGISTREMENT" type="xs:int"></xs:element>
+                                                                      <xs:element name="DATE_VALEUR" type="xs:string"></xs:element>
+                                                                      <xs:element name="COURS" type="xs:double"></xs:element>
+                                                                      <xs:element name="CONTRE_VALEUR" type="xs:double"></xs:element>
+                                                                  </xs:sequence>
+                                                           </xs:complexType>
+                                                    </xs:element>
+                                                 <xs:element name="formules" minOccurs="1" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                               <xs:sequence>
+                                                                      <xs:element name="OPERATEUR" type="xs:int"></xs:element>
+                                                                      <xs:element name="CODE_PAYS" type="xs:int"></xs:element>
+                                                                      <xs:element name="RUBRIQUE" type="xs:int"></xs:element>
+                                                                      <xs:element name="DESIGNATION_PAYS" type="xs:string"></xs:element>
+                                                                      <xs:element name="TARIF_DOUANIER" type="xs:int"></xs:element>
+                                                                      <xs:element name="DESIGNATION_OPERATION" type="xs:string"></xs:element>
+                                                                      <xs:element name="NUM_DOMICILIATION" type="xs:string"></xs:element>
+                                                                      <xs:element name="DESIGNATION_OPERATEUR" type="xs:string"></xs:element>
+                                                                      <xs:element name="CODE_OPERATEUR" type="xs:int"></xs:element>
+                                                                      <xs:element name="DESIGNATION_DOB" type="xs:string"></xs:element>
+                                                                      <xs:element name="REFERENCE_BANQUE" type="xs:int"></xs:element>
+                                                                      <xs:element name="MONTANT" type="xs:int"></xs:element>
+                                                                      <xs:element name="COURS_F" type="xs:double"></xs:element>
+                                                                      <xs:element name="CONTRE_VALEUR_F" type="xs:int"></xs:element>
+                                                                      <xs:element name="FORMULE" type="xs:int"></xs:element>
+                                                                  </xs:sequence>
+                                                           </xs:complexType>
+                                                    </xs:element>
+                                             </xs:sequence>
+                                      </xs:complexType>
+                               </xs:element>
+                        </xs:sequence>
+                 </xs:complexType>
+          </xs:element>
+   </xs:schema>

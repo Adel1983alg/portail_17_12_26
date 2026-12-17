@@ -1,0 +1,1979 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html>
+
+<html lang="#{locali18n.lang}" dir="#{locali18n.dir}"
+      xmlns="http://www.w3.org/1999/xhtml"
+
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+
+      xmlns:f="http://java.sun.com/jsf/core"
+
+      xmlns:p="http://primefaces.org/ui"
+
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+
+      xmlns:adm="http://github.com/adminfaces">
+
+<f:view locale="#{param['local'] != null ? param['local'] : 'fr_FR'}">
+
+    <f:event type="preRenderView" listener="#{locali18n.preRenderView}" />
+
+    <h:head>
+
+        <title>#{adm['login.title']} — Portail BA</title>
+
+        <meta charset="UTF-8" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<script type="text/javascript">
+		//<![CDATA[
+		/* (1) AVANT login.js : coupe l'inertie de molette ; si l'utilisateur a FORCÉ les animations (switcher), neutralise
+		   prefers-reduced-motion (ex. économiseur de batterie Windows) pour tout le code de la page.
+		   (2) GARDE-FOU CONNEXION : autonome, sans dépendance à portal-fx.js/css. Le formulaire de connexion DOIT s'afficher
+		   dès que la section est visible, quoi qu'il arrive (animation en échec, portail non ouvert, JS partiel…). */
+		(function(){window.BA_SMOOTH=false;try{if(localStorage.getItem('ba-fx')==='1'){var mm=window.matchMedia;window.matchMedia=function(q){var r=mm.apply(window,arguments);if(/prefers-reduced-motion/.test(String(q))){return{matches:false,media:String(q),onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false;}};}return r;};}}catch(e){}})();
+		(function(){
+		  var D=document,R=D.documentElement,tries=0;
+		  function css(){if(D.getElementById('ba-safe-css'))return;var s=D.createElement('style');s.id='ba-safe-css';
+		    s.textContent='html.ba-login-safe #login-card-wrapper,html.ba-login-safe #login-card-wrapper .login-split,html.ba-login-safe #login-card-wrapper .login-split>div,html.ba-login-safe #login-card-wrapper .login-card{opacity:1!important;visibility:visible!important;transform:none!important;translate:none!important;filter:none!important;clip-path:none!important;pointer-events:auto!important}html.ba-login-safe #login-card-wrapper{position:relative!important;inset:auto!important;height:auto!important}html.ba-login-safe #portal-trigger-area{display:none!important}';
+		    (D.head||R).appendChild(s);}
+		  function ok(){try{var w=D.getElementById('login-card-wrapper');if(!w)return true;var c=getComputedStyle(w),r=w.getBoundingClientRect(),k=w.querySelector('.login-card'),kc=k?getComputedStyle(k):null;
+		    return c.visibility!=='hidden'&&parseFloat(c.opacity)>.9&&r.height>150&&(!kc||(parseFloat(kc.opacity)>.9&&kc.visibility!=='hidden'));}catch(e){return true;}}
+		  function rescue(){css();R.classList.add('ba-login-safe');try{if(typeof window.openPortal==='function')window.openPortal();}catch(e){}R.classList.add('bm-portal-open');var w=D.getElementById('login-card-wrapper');if(w)w.classList.add('portal-open');}
+		  function check(){if(!ok()&&++tries<10)rescue();}
+		  function arm(){var s=D.getElementById('login-section');if(!s)return;
+		    function inView(){var r=s.getBoundingClientRect(),vh=window.innerHeight||800;return r.top<vh*.75&&r.bottom>vh*.25;}
+		    var t=0;function sched(){if(t)return;t=setTimeout(function(){t=0;if(inView()){try{if(typeof window.openPortal==='function')window.openPortal();}catch(e){}setTimeout(check,1100);setTimeout(check,2800);}},450);}
+		    window.addEventListener('scroll',sched,{passive:true});window.addEventListener('hashchange',sched);
+		    setInterval(function(){if(inView())check();},2000);
+		    if(/#login/.test(location.hash))sched();}
+		  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',arm);else arm();
+		})();
+		//]]>
+		</script>
+
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+
+        <h:outputScript library="js" name="admintemplate.js"/>
+
+        <!--
+
+            ════════════════════════════════════════════════════════
+
+            RESSOURCES LOCALES — aucune dépendance internet
+
+            ════════════════════════════════════════════════════════
+
+            Arborescence attendue dans webapp/resources/ :
+
+              fonts/rajdhani-600.woff2
+
+              fonts/rajdhani-700.woff2
+
+              fonts/plusjakartasans-700.woff2
+
+              fonts/plusjakartasans-800.woff2
+
+              fonts/playfairdisplay-700.woff2
+
+              css/font-awesome.min.css
+
+              css/font-awesome/  (dossier webfonts FA)
+
+            ════════════════════════════════════════════════════════
+
+        -->
+
+        <link rel="stylesheet" href="#{resource['css/font-awesome-lite.css']}"/>
+
+        <style type="text/css">/*<![CDATA[*/
+@font-face {
+
+  font-family: 'Rajdhani';
+
+  font-weight: 600;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/rajdhani-600.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Rajdhani';
+
+  font-weight: 700;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/rajdhani-700.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Plus Jakarta Sans';
+
+  font-weight: 700;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/plusjakartasans-700.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Plus Jakarta Sans';
+
+  font-weight: 800;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/plusjakartasans-800.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Playfair Display';
+
+  font-weight: 700;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/playfairdisplay-700.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Cairo';
+
+  font-weight: 400;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/cairo-400.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Cairo';
+
+  font-weight: 600;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/cairo-600.woff2"]}') format('woff2');
+
+}
+@font-face {
+
+  font-family: 'Cairo';
+
+  font-weight: 700;
+
+  font-display: swap;
+
+  src: url('#{resource["fonts/cairo-700.woff2"]}') format('woff2');
+
+}
+/*]]>*/</style>
+
+        <script type="text/javascript">
+        //<![CDATA[
+			
+		/* Doit s'exécuter AVANT login.js : (1) coupe l'inertie de molette, (2) si l'utilisateur a FORCÉ les animations
+		   via le switcher, on neutralise prefers-reduced-motion (ex. économiseur de batterie Windows) pour tout le code de la page. */
+		(function(){window.BA_SMOOTH=false;try{if(localStorage.getItem('ba-fx')==='1'){var mm=window.matchMedia;window.matchMedia=function(q){var r=mm.apply(window,arguments);if(/prefers-reduced-motion/.test(String(q))){return{matches:false,media:String(q),onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false;}};}return r;};}}catch(e){}})();
+
+			
+        window.ADM_LANG = '#{locali18n.lang}';
+        window.ADM_I18N = {
+            toastSuccess: '#{adm["landing.toast.success"]}',
+            toastWarning: '#{adm["landing.toast.warning"]}',
+            toastError: '#{adm["landing.toast.error"]}',
+            toastDanger: '#{adm["landing.toast.danger"]}',
+            close: '#{adm["landing.toast.close"]}',
+            sparkDays: '#{adm["landing.spark.days"]}',
+            captchaModeJigsaw: "#{adm["login.captcha.mode.jigsaw"]}",
+            captchaModeText: "#{adm["login.captcha.mode.text"]}",
+            captchaOk: "#{adm["login.captcha.msg.ok"]}",
+            captchaFail: "#{adm["login.captcha.msg.fail"]}",
+            captchaLocked: "#{adm["login.captcha.msg.locked"]}",
+            captchaHelp: "#{adm["login.captcha.msg.help"]}",
+            captchaError: "#{adm["login.captcha.msg.error"]}",
+            captchaPieceAria: "#{adm["login.captcha.pieceAria"]}"
+        };
+        //]]>
+        </script>
+
+        		<h:outputScript name="js/login-head-fix.js" target="head" />
+		<!--<h:outputScript name="js/login-head.js" target="head" />-->
+
+				<h:outputStylesheet name="css/loginNew.css" />
+        <!--<h:outputStylesheet name="css/login.css" />-->
+				<h:outputStylesheet name="css/landing.css" />
+				<!--<h:outputStylesheet name="css/ibis.min.css" />-->
+				<!--<h:outputStylesheet name="css/osprey.css" />-->
+				<!--<h:outputStylesheet name="css/kestrel.css" />-->
+				<!--<h:outputStylesheet name="css/helix.css" />-->
+				<!--<h:outputStylesheet name="css/aurora.css" />-->
+				<!--<h:outputStylesheet name="css/portal-fx.css" />-->
+    </h:head>
+
+    <h:body>
+        <div id="bm-wm" aria-hidden="true"/>
+        <div id="bm-trace" aria-hidden="true"/>
+
+        <!-- ════════════════════════════════════════════════════
+
+             SERVER MESSAGE → TOAST BRIDGE
+
+             Ce div est invisible ; il transporte les messages EL
+
+             (erreur de connexion, logout, session expirée, session
+
+             multiple) vers le JavaScript qui affiche un toast
+
+             futuriste ET ouvre automatiquement le portail de connexion.
+
+             ════════════════════════════════════════════════════ -->
+
+        <div id="server-alert-data" style="display:none"
+
+             data-show="#{(param.expired eq 'true') or (param.logout eq 'success') or (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION']) or (param.nbrSession eq 'true') ? 'true' : 'false'}"
+
+             data-type="#{param.logout eq 'success' ? 'success' : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? 'error' : (param.nbrSession eq 'true' ? 'danger' : (param.expired eq 'true' ? 'warning' : '')))}"
+
+             data-title="#{param.logout eq 'success' ? adm['landing.alert.logout'] : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? adm['landing.alert.loginFailed'] : (param.nbrSession eq 'true' ? adm['landing.alert.sessionMultiple'] : (param.expired eq 'true' ? adm['landing.alert.sessionExpired'] : '')))}"
+
+             data-message="#{param.logout eq 'success' ? adm['logout.success'] : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? adm[sessionScope['SPRING_SECURITY_LAST_EXCEPTION'].message] : (param.nbrSession eq 'true' ? adm['landing.alert.session'] : (param.expired eq 'true' ? adm['landing.alert.expired'] : '')))}"/>
+
+        <!-- Toast notifications render here (JS-driven) -->
+
+        <div id="toastContainer" class="toast-container"/>
+
+        <!-- ════════════════════════════════════════════════════
+
+             SUPPORT POPOVER — déclenché en cliquant sur le node
+
+             "Système Opérationnel / Connexion Dégradée"
+
+             ════════════════════════════════════════════════════
+
+             ⚠ Remplacez l'e-mail et le numéro ci-dessous par les
+
+             vraies coordonnées de votre support / administrateur.
+
+             Vous pouvez aussi les rendre dynamiques en les liant à
+
+             une méthode du bean, ex: loginStatsMB supportEmail
+
+             ════════════════════════════════════════════════════ -->
+
+        <div id="supportBackdrop" class="support-backdrop" onclick="closeSupportPopover()"/>
+
+        <div id="supportPopover" class="support-popover card-gold-edge" role="dialog" aria-label="#{adm['landing.support.label']}">
+
+            <div class="support-popover-header">
+
+                <div class="support-popover-icon"><i class="fas fa-headset"/></div>
+
+                <div style="flex:1;">
+
+                    <div class="support-popover-title">#{adm['landing.support.title']}</div>
+
+                    <div class="support-popover-status">
+
+                        <div class="system-status-dot #{loginStatsMB.systemHealthy ? 'dot-online' : 'dot-offline'}"/>
+
+                        #{loginStatsMB.systemHealthy ? adm['landing.support.statusOk'] : adm['landing.support.statusDown']}
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="support-popover-close" onclick="closeSupportPopover()" aria-label="#{adm['landing.support.close']}">✕</button>
+
+            </div>
+
+            <a href="mailto:support@portailba.dz" class="support-contact-row">
+
+                <i class="fas fa-envelope"/>
+
+                <div class="support-contact-text">
+
+                    <span class="support-contact-label">#{adm['landing.support.email']}</span>
+
+                    <span class="support-contact-value">support@portailba.dz</span>
+
+                </div>
+
+            </a>
+
+            <a href="tel:+21300000000" class="support-contact-row">
+
+                <i class="fas fa-phone"/>
+
+                <div class="support-contact-text">
+
+                    <span class="support-contact-label">#{adm['landing.support.phone']}</span>
+
+                    <span class="support-contact-value">+213 00 00 00 00</span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+
+             FIXED BACKGROUND LAYERS
+
+             ════════════════════════════════════════════════════ -->
+
+        <!-- Beam CSS pur (remplace le WebGL : aucun GPU, aucun réseau requis) -->
+
+        <div class="beam-glow" aria-hidden="true"/>
+
+        <div class="beam-smoke" aria-hidden="true"/>
+
+        <div class="beam-smoke s2" aria-hidden="true"/>
+
+        <!-- Animated noodle beams -->
+
+        <svg id="noodle-beams" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.70" viewBox="0 0 100 100" preserveAspectRatio="none">
+
+            <path d="M 15,-10 C 15,30 85,70 85,110" fill="none"  stroke-width="0.1" style="stroke:rgba(var(--r-225-205-94),0.05)"/>
+
+            <path class="nb-flow" d="M 15,-10 C 15,30 85,70 85,110" fill="none"  stroke-width="0.2" stroke-dasharray="10 150" style="stroke:var(--c-003a7d)"/>
+
+            <path d="M 85,-10 C 85,40 20,60 20,110" fill="none"  stroke-width="0.1" style="stroke:rgba(var(--r-225-205-94),0.05)"/>
+
+            <path class="nb-flow nb-2" d="M 85,-10 C 85,40 20,60 20,110" fill="none"  stroke-width="0.2" stroke-dasharray="15 150" style="stroke:var(--c-e1cd5e)"/>
+
+            <path d="M 50,-10 C 65,30 35,60 50,110" fill="none"  stroke-width="0.1" style="stroke:rgba(var(--r-225-205-94),0.05)"/>
+
+            <path class="nb-flow nb-3" d="M 50,-10 C 65,30 35,60 50,110" fill="none"  stroke-width="0.15" stroke-dasharray="5 100" style="stroke:var(--c-003f66)"/>
+
+        </svg>
+
+        <!-- Noise overlay -->
+
+        <div id="noise-overlay" style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.13;mix-blend-mode:overlay;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"/>
+
+        <!-- Scanlines -->
+
+        <div id="scanlines" style="position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:0.25;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(var(--r-225-205-94),0.08) 2px,rgba(var(--r-225-205-94),0.08) 4px);background-size:100% 4px;"/>
+
+        <!-- Radial vignette -->
+
+        <div class="bm-vignette" style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at center,transparent 0%,#000000 90%);"/>
+
+        <!-- Corner triangles -->
+
+        <div id="bg-orange-bottom" style="position:fixed;bottom:0;left:0;width:75%;height:75vh;background:var(--c-d4af5a);z-index:1;opacity:0.08;pointer-events:none;clip-path:polygon(0 100%, 0 20%, 80% 100%);"/>
+
+        <div id="bg-darkorange-bottom" style="position:fixed;bottom:0;left:0;width:66%;height:66vh;background:var(--c-b08d3f);z-index:1;opacity:0.10;pointer-events:none;clip-path:polygon(0 100%, 0 40%, 60% 100%);"/>
+
+        <div id="bg-orange-topleft" style="position:fixed;top:0;left:0;width:256px;height:100%;background:var(--c-003a7d);z-index:1;opacity:0.04;pointer-events:none;clip-path:polygon(0 0, 100% 0, 40% 100%, 0 100%);"/>
+
+        <!-- ════════════════════════════════════════════════════
+
+             LANG BAR
+
+             ════════════════════════════════════════════════════ -->
+
+        <!-- ════════════════════════════════════════════════════
+
+             NAVIGATION
+
+             ════════════════════════════════════════════════════ -->
+
+        <div id="ap-light" aria-hidden="true"></div>
+        <nav id="top-nav">
+
+            <div class="top-nav-inner"><div class="bm-frame-shadow" aria-hidden="true"></div><div class="bm-frame" aria-hidden="true"></div><svg class="bm-frame-svg" aria-hidden="true"><path class="bm-frame-line"/><path class="bm-frame-hi"/></svg><span class="bm-orb" aria-hidden="true"></span>
+
+                <!-- Logo -->
+
+                <a href="#landing-page" class="brand-link">
+
+					<span class="brand-mark">
+					  <h:graphicImage library="images" name="IMG/logo-s-gold.png" styleClass="ba-logo logo-gold" alt="" width="40" height="40"/>
+					  <h:graphicImage library="images" name="IMG/logo-s-navy.png" styleClass="ba-logo logo-navy" alt="" width="40" height="40"/>
+					  <h:graphicImage library="images" name="IMG/logo-s-miel.png" styleClass="ba-logo logo-miel" alt="" width="40" height="40"/>
+					  <span class="brand-dot"/>
+					</span>
+                    <!--<span class="brand-mark"><span class="brand-dot"/></span>-->
+
+                    <span class="brand-text">#{adm['landing.brand']} <b>BA</b></span>
+
+                </a>
+
+                <!-- Nav links (desktop) -->
+
+                <div class="nav-links-modern">
+
+                    <a href="#landing-page" class="nav-link-item" data-nav="landing-page">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>#{adm['landing.nav.portal']}</span>
+
+                    </a>
+
+                    <a href="#stats-section" class="nav-link-item" data-nav="stats-section">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>#{adm['landing.nav.stats']}</span>
+
+                    </a>
+
+                    <!-- System_Specs — section eyebrow "System_Specs" (après stats, avant Parcours) -->
+
+                    <a href="#features-section" class="nav-link-item" data-nav="features-section">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg><span>System_Specs</span>
+
+                    </a>
+
+                    <a href="#process-section" class="nav-link-item" data-nav="process-section">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.6"/></svg><span>#{adm['landing.nav.process']}</span>
+
+                    </a>
+
+                    <a href="#banks-section" class="nav-link-item" data-nav="banks-section">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg><span>#{adm['landing.nav.banks']}</span>
+
+                    </a>
+
+                    <a href="#login-section" class="nav-link-item" data-nav="login-section">
+
+                        <svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M4 12h11M11 8l4 4-4 4"/></svg><span>#{adm['landing.nav.login']}</span>
+
+                    </a>
+
+                </div>
+
+                <!-- CTA -->
+
+                <div class="nav-access-btn-area"><div class="ap-wrap" id="ap-wrap">
+                    <button type="button" id="ap-btn" class="ap-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ap-panel">
+                        <span class="ap-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></span>
+                        <span class="ap-txt"><small>#{locali18n.lo eq 'en' ? 'Appearance' : (locali18n.lo eq 'ar' ? 'المظهر' : 'Apparence')}</small><b id="ap-cur">&#160;</b></span>
+                        <span class="ap-cv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span>
+                    </button>
+                    <div class="ap-panel" id="ap-panel" role="dialog" aria-label="#{locali18n.lo eq 'en' ? 'Appearance' : (locali18n.lo eq 'ar' ? 'المظهر' : 'Apparence')}">
+                        <span class="ap-sheen" aria-hidden="true"></span>
+                        <div class="ap-head"><b>#{locali18n.lo eq 'en' ? 'Appearance' : (locali18n.lo eq 'ar' ? 'المظهر' : 'Apparence')}</b><em>#{locali18n.lo eq 'en' ? 'Choose your mood' : (locali18n.lo eq 'ar' ? 'اختر أجواءك' : 'Choisissez votre ambiance')}</em></div>
+                        <div class="ap-tiles" role="group" aria-label="#{locali18n.lo eq 'en' ? 'Theme' : (locali18n.lo eq 'ar' ? 'السمة' : 'Thème')}">
+                            <button type="button" class="ap-tile" data-skin="dark" aria-pressed="false">
+                                <span class="ap-mini m-dark" aria-hidden="true"><i class="m-nav"></i><i class="m-h" style="width:70%"></i><i class="m-h" style="width:48%"></i><span class="m-row"><i></i><i></i><i></i></span></span>
+                                <span class="ap-name">#{locali18n.lo eq 'en' ? 'Dark' : (locali18n.lo eq 'ar' ? 'داكن' : 'Sombre')}</span>
+                            </button>
+                            <button type="button" class="ap-tile" data-skin="light" aria-pressed="false">
+                                <span class="ap-mini m-light" aria-hidden="true"><i class="m-nav"></i><i class="m-h" style="width:70%"></i><i class="m-h" style="width:48%"></i><span class="m-row"><i></i><i></i><i></i></span></span>
+                                <span class="ap-name">#{locali18n.lo eq 'en' ? 'Light' : (locali18n.lo eq 'ar' ? 'فاتح' : 'Clair')}</span>
+                            </button>
+                            <button type="button" class="ap-tile" data-skin="lux" aria-pressed="false">
+                                <span class="ap-mini m-lux" aria-hidden="true"><i class="m-nav"></i><i class="m-h" style="width:70%"></i><i class="m-h" style="width:48%"></i><span class="m-row"><i></i><i></i><i></i></span></span>
+                                <span class="ap-name">Luxury</span>
+                            </button>
+                        </div>
+                        <div class="ap-sec">#{locali18n.lo eq 'en' ? 'Language' : (locali18n.lo eq 'ar' ? 'اللغة' : 'Langue')}</div>
+                        <div class="ap-langs" role="group" aria-label="#{locali18n.lo eq 'en' ? 'Language' : (locali18n.lo eq 'ar' ? 'اللغة' : 'Langue')}">
+                            <h:link styleClass="ap-lang#{locali18n.lo eq 'fr' ? ' active' : ''}"><f:param name="local" value="fr"/><span class="ap-code">FR</span><span class="ap-ln">Fran&#231;ais</span></h:link>
+                            <h:link styleClass="ap-lang#{locali18n.lo eq 'en' ? ' active' : ''}"><f:param name="local" value="en"/><span class="ap-code">EN</span><span class="ap-ln">English</span></h:link>
+                            <h:link styleClass="ap-lang#{locali18n.lo eq 'ar' ? ' active' : ''}"><f:param name="local" value="ar"/><span class="ap-code">ع</span><span class="ap-ln">العربية</span></h:link>
+                        </div>
+                    </div>
+                </div>
+
+                    <a href="#login-section" class="nav-cta-pill">
+
+                        <i class="fas fa-lock" style="font-size:11px;"/>
+
+                        <span>#{adm['landing.nav.signin']}</span>
+
+                    </a>
+
+        </div>
+
+            </div>
+
+        </nav>
+
+        <!-- ════════════════════════════════════════════════════
+
+             LANDING PAGE SECTION
+
+             ════════════════════════════════════════════════════ -->
+
+        <div id="landing-page">
+
+            <main style="padding-top:128px;position:relative;z-index:10;">
+
+                <!-- ── HERO ── -->
+
+                <section class="v4-hero" style="min-height:88vh;display:flex;flex-direction:column;justify-content:center;max-width:1280px;margin:0 auto;padding:0 40px;position:relative;">
+
+                    <!-- AURA.BUILD 01 — UN éclat spéculaire, minimum viable (.hero-specular / .bm-fx-lite).
+                         Les 6 dalles de verre 3D (supprimées) et la boucle rAF "fx-t" sont
+                         retirés : le décor ne valait pas six couches composées, six transitions de
+                         0.95s et une animation JS. Ici : un noeud, un clip-path, une animation CSS.
+                         z-index 1 sous .hero-row (z-index 2) ⇒ jamais devant le texte. -->
+
+                    <i class="hero-specular bm-fx-lite" aria-hidden="true"></i>
+
+                    <div class="hero-row" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;position:relative;z-index:2;">
+
+                        <!-- LEFT — copy -->
+
+                        <div style="padding-top:48px;padding-bottom:48px;">
+
+                            <!-- Badge pill — statut dynamique -->
+
+                            <div id="hero-pill" class="hero-pill">
+
+                                <span class="v4-pill-dot" style="width:8px;height:8px;border-radius:50%;background:#{loginStatsMB.systemHealthy ? '#4ade80' : '#ef4444'};box-shadow:0 0 10px #{loginStatsMB.systemHealthy ? '#4ade80' : '#ef4444'};animation:v4Pulse 2s ease-in-out infinite;"/>
+
+                                Portail BA — #{loginStatsMB.systemHealthy ? adm['landing.hero.status.ok'] : adm['landing.hero.status.down']}
+
+                            </div>
+
+                            <div id="pre-title" style="color:rgba(var(--r-225-205-94),0.80);font-family:'Rajdhani',monospace;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:16px;">
+
+                                #{adm['landing.hero.pretitle']}
+
+                            </div>
+
+                            <h1 id="title-text" class="text-metallic font-jakarta" style="font-size:clamp(2.3rem,5vw,4.3rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1.08;margin-bottom:24px;font-weight:700;">
+
+                                <span class="hero-l1">#{adm['landing.hero.title1']}</span><br/><span class="hero-l2">#{adm['landing.hero.title2']}</span>
+
+                            </h1>
+
+                            <p style="font-family:'Playfair Display', Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', serif;font-size:15px;letter-spacing:0.02em;line-height:1.75;max-width:480px;margin-bottom:36px;color:rgba(var(--r-255-240-230),0.72);text-transform:none;">
+
+                                #{adm['landing.hero.sub']}
+
+                            </p>
+                            <div class="hero-actions">
+
+                                <a href="#login-section" class="btn-gold-pill" onclick="openPortalDirect(event)">
+
+                                    <span>#{adm['landing.hero.cta.primary']}</span>
+
+                                    <i class="fas fa-arrow-right" style="font-size:12px;"/>
+
+                                </a>
+
+                                <a href="#features-section" class="btn-ghost-pill">
+
+                                    <i class="fas fa-compass" style="font-size:12px;"/>
+
+                                    <span>#{adm['landing.hero.cta.secondary']}</span>
+
+                                </a>
+
+                            </div>
+                        <div class="hero-cue" aria-hidden="true"><span class="hero-cue-m"><i></i></span><span class="hero-cue-l"></span></div>
+                        </div>
+
+                        <!-- RIGHT — réseau tactique moderne : flux Banques → Secure → Noeud BA -->
+
+						<div class="hero-visual">
+						  <div class="nx-stage nx-pre" id="nx-stage">
+						    <i class="nx-bloom" aria-hidden="true"></i>
+						    <ul class="nx-sr">
+						      <li>#{adm['landing.node.bank01']}</li><li>#{adm['landing.node.bank02']}</li><li>#{adm['landing.node.bank03']}</li>
+						      <li>#{adm['landing.node.sec']}</li><li>#{adm['landing.node.ba']}</li>
+						    </ul>
+						    <div class="nx-canvas" aria-hidden="true">
+						      <div class="nx-open">
+						        <i class="dg-base2"/><i class="dg-base2 dg-b3"/>
+						        <div class="nx-slab"><i class="nx-sl" style="--z:-4px"/><i class="nx-sl" style="--z:-8px"/><i class="nx-top"/></div>
+						        <i class="dg-frame"/><i class="dg-frame dg-fr2"/>
+						        <div class="dg-radar"><i/></div>
+						        <svg class="nx-grooves" viewBox="0 0 860 460" width="860" height="460">
+						          <defs>
+						            <path id="nxP1" d="M95 60H235L285 110V180L335 230H700"/>
+						            <path id="nxP2" d="M95 230H700"/>
+						            <path id="nxP3" d="M95 400H235L285 350V280L335 230H700"/>
+						          </defs>
+						          <path class="g-grid" d="M50 0V460M100 0V460M150 0V460M200 0V460M250 0V460M300 0V460M350 0V460M400 0V460M450 0V460M500 0V460M550 0V460M600 0V460M650 0V460M700 0V460M750 0V460M800 0V460M850 0V460M0 50H860M0 100H860M0 150H860M0 200H860M0 250H860M0 300H860M0 350H860M0 400H860M0 450H860"/>
+						          <circle cx="430" cy="230" r="225" class="g-ring" stroke-dasharray="3 9"/><circle cx="430" cy="230" r="158" class="g-ring"/>
+						          <g class="g-lane" style="--k:.0s"><use href="#nxP1" class="t-o"/><use href="#nxP1" class="t-m"/><use href="#nxP1" class="t-c"/></g>
+						          <g class="g-lane" style="--k:.25s"><use href="#nxP2" class="t-o"/><use href="#nxP2" class="t-m"/><use href="#nxP2" class="t-c"/></g>
+						          <g class="g-lane" style="--k:.5s"><use href="#nxP3" class="t-o"/><use href="#nxP3" class="t-m"/><use href="#nxP3" class="t-c"/></g>
+						          <path class="g-gold t-o2" d="M430 230H700"/><path class="g-gold t-c2" d="M430 230H700"/>
+						        </svg>
+						        <div class="nx-shw"><i/></div>
+						        <div class="dg-n dg-bank" style="--x:95px;--y:60px;--k:0.7s" tabindex="0">
+						          <i class="dg-floor"/><i class="dg-floor dg-f2"/>
+						          <div class="dg-bb"><div class="dg-lift"><s class="dg-beam"/><div class="dg-hol"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg></div><div class="dg-stack"><div class="dg-cyl dc1"/><div class="dg-cyl dc2"/><div class="dg-cyl dc3"/></div></div></div>
+						          <em class="dg-lb">#{adm['landing.node.bank01']}</em>
+						        </div>
+						        <div class="dg-n dg-bank" style="--x:95px;--y:230px;--k:0.85s" tabindex="0">
+						          <i class="dg-floor"/><i class="dg-floor dg-f2"/>
+						          <div class="dg-bb"><div class="dg-lift"><s class="dg-beam"/><div class="dg-hol"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg></div><div class="dg-stack"><div class="dg-cyl dc1"/><div class="dg-cyl dc2"/><div class="dg-cyl dc3"/></div></div></div>
+						          <em class="dg-lb">#{adm['landing.node.bank02']}</em>
+						        </div>
+						        <div class="dg-n dg-bank" style="--x:95px;--y:400px;--k:1.0s" tabindex="0">
+						          <i class="dg-floor"/><i class="dg-floor dg-f2"/>
+						          <div class="dg-bb"><div class="dg-lift"><s class="dg-beam"/><div class="dg-hol"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg></div><div class="dg-stack"><div class="dg-cyl dc1"/><div class="dg-cyl dc2"/><div class="dg-cyl dc3"/></div></div></div>
+						          <em class="dg-lb">#{adm['landing.node.bank03']}</em>
+						        </div>
+						        <div class="dg-n dg-gate" style="--x:430px;--y:230px;--k:1.5s" tabindex="0">
+						          <i class="dg-floor dg-fg"><s/><s/><s/></i>
+						          <i class="dg-gy"/><div class="dg-ring"><i class="r0"/><i class="r1"/><i class="r2"/><i class="r3"/><i class="disc"/><span class="gi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V6z"/><path d="m8.6 12.2 2.5 2.5 4.5-5"/></svg></span></div>
+						          <em class="dg-lb dg-lb-up">#{adm['landing.node.sec']}</em>
+						        </div>
+						        <div class="dg-n dg-ba" style="--x:740px;--y:230px;--k:1.9s" tabindex="0">
+						          <i class="dg-floor dg-fb"/><div class="dg-plinth"><i style="--dz:4px"/><i style="--dz:9px"/><i style="--dz:14px"/><i style="--dz:19px"/><i class="top" style="--dz:24px"/></div><i class="dg-sweep"/><i class="dg-halo"><u class="sat"/></i><i class="dg-arm dg-a1"><u class="sat"/></i><i class="dg-arm dg-a2"><u class="sat s2"/></i>
+						          <div class="dg-bb"><div class="dg-lift"><div class="dg-orb"><span class="oi">BA</span></div><div class="dg-ped"/></div></div>
+						          <em class="dg-lb">#{adm['landing.node.ba']}</em>
+						        </div>
+						        <div class="nx-flow">
+						          <i class="nx-lt" style="--kf:nxP1;--dur:4.2s;--dl:-.4s"/><i class="nx-lt" style="--kf:nxP2;--dur:3.6s;--dl:-1.6s"/><i class="nx-lt" style="--kf:nxP3;--dur:4.2s;--dl:-2.6s"/>
+						          <i class="nx-chip" style="--kf:nxP1;--kg:nxG1;--dur:8s;--dl:0s"><b class="t-xml"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="m10.4 12.6-2 2 2 2M13.6 12.6l2 2-2 2"/></svg></b></i>
+						          <i class="nx-chip" style="--kf:nxP1;--kg:nxG1;--dur:8s;--dl:-4s"><b class="t-pdf"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.4 18c2.6-1.3 4-4.2 3.9-6.7-.1 2.7 1.7 5.4 4 6-2.6-.4-5.3.2-7.9.7z"/></svg></b></i>
+						          <i class="nx-chip" style="--kf:nxP2;--kg:nxG2;--dur:7s;--dl:-1s"><b class="t-xlsx"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.6 12.2h6.8M8.6 15h6.8M8.6 17.8h6.8M12 10.8v8"/></svg></b></i>
+						          <i class="nx-chip" style="--kf:nxP2;--kg:nxG2;--dur:7s;--dl:-4.5s"><b class="t-xml"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="m10.4 12.6-2 2 2 2M13.6 12.6l2 2-2 2"/></svg></b></i>
+						          <i class="nx-chip" style="--kf:nxP3;--kg:nxG1;--dur:8s;--dl:-2s"><b class="t-pdf"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.4 18c2.6-1.3 4-4.2 3.9-6.7-.1 2.7 1.7 5.4 4 6-2.6-.4-5.3.2-7.9.7z"/></svg></b></i>
+						          <i class="nx-chip" style="--kf:nxP3;--kg:nxG1;--dur:8s;--dl:-6s"><b class="t-xlsx"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.6 12.2h6.8M8.6 15h6.8M8.6 17.8h6.8M12 10.8v8"/></svg></b></i>
+						        </div>
+						        <div class="nx-static-set">
+						          <i class="nx-sc" style="--x:235px;--y:60px"><b class="t-xml"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="m10.4 12.6-2 2 2 2M13.6 12.6l2 2-2 2"/></svg></b></i><i class="nx-sc" style="--x:280px;--y:230px"><b class="t-xlsx"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.6 12.2h6.8M8.6 15h6.8M8.6 17.8h6.8M12 10.8v8"/></svg></b></i>
+						          <i class="nx-sc" style="--x:235px;--y:400px"><b class="t-pdf"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.4 18c2.6-1.3 4-4.2 3.9-6.7-.1 2.7 1.7 5.4 4 6-2.6-.4-5.3.2-7.9.7z"/></svg></b></i><i class="nx-sc g" style="--x:600px;--y:230px"><b class="t-pdf"><svg viewBox="0 0 24 24"><path d="M6.5 2.8h7.2l4.3 4.3V20.6a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V3.6a.8.8 0 0 1 .8-.8z"/><path d="M13.6 2.9v4.4H18"/><path d="M8.4 18c2.6-1.3 4-4.2 3.9-6.7-.1 2.7 1.7 5.4 4 6-2.6-.4-5.3.2-7.9.7z"/></svg></b></i>
+						        </div>
+						      </div>
+						    </div>
+						    <p class="nx-note" role="status" hidden="hidden"></p>
+						  </div>
+						  <div class="nx-foot">
+						    <div class="nx-status" onclick="toggleSupportPopover(event)" role="button" tabindex="0" title="#{adm['landing.support.label']}">
+						      <span class="system-status-dot #{loginStatsMB.systemHealthy ? 'dot-online' : 'dot-offline'}" style="width:7px;height:7px;"/>
+						      <span class="nx-st-t"><b>#{loginStatsMB.systemHealthy ? adm['landing.console.status.ok'] : adm['landing.console.status.down']}</b><small>#{adm['landing.support.label']}</small></span>
+						    </div>
+						  </div>
+						</div>
+						
+						<!--   END HERO -->
+
+                    </div>
+
+                    <!-- Bandeau de valeurs défilant -->
+
+                    <div class="value-marquee">
+
+                        <div class="value-marquee-track">
+
+                            <span>#{adm['landing.marquee.bank']}</span><span>·</span><span>#{adm['landing.marquee.collect']}</span><span>·</span>
+
+                            <span>#{adm['landing.marquee.canvas']}</span><span>·</span><span>#{adm['landing.marquee.trace']}</span><span>·</span>
+
+                            <span>#{adm['landing.marquee.intranet']}</span><span>·</span><span>#{adm['landing.marquee.zero']}</span><span>·</span>
+
+                            <span>#{adm['landing.marquee.bank']}</span><span>·</span><span>#{adm['landing.marquee.collect']}</span><span>·</span>
+
+                            <span>#{adm['landing.marquee.canvas']}</span><span>·</span><span>#{adm['landing.marquee.trace']}</span><span>·</span>
+
+                            <span>#{adm['landing.marquee.intranet']}</span><span>·</span><span>#{adm['landing.marquee.zero']}</span><span>·</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ── STATS SECTION ── -->
+
+                <section id="stats-section" data-cq="stats" style="margin-top:40px;position:relative;">
+
+                    <!-- AURA.BUILD 05 — LE TROU, sans pinning. Flux normal : les 3 îles en haut
+                         (island-1 gauche / island-2 anneau au centre / island-3 droite), puis la
+                         console + ses 4 console-chip (gauche, droite, bas), puis — dans la
+                         console — les 3 stat-card et les ft-card du top file types. Chaque carte
+                         porte son décalage de séquence "sd" (1 pas = 0.045 de la fenêtre de
+                         scroll) ; "bm-sp" est écrit sur la section par composer(), et
+                         "p" = f(bm-sp) est strictement monotone : la remontée rejoue le
+                         descend à l'identique. Le bloc .stats-stage s'ouvre en même temps —
+                         léger tilt rotateX/rotateZ + échelle 0.93 → 1, sans WebGL.
+                         Aucun déplacement JS, aucun sticky, aucun centrage JS. -->
+
+                    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--r-225-205-94),0.50),transparent);pointer-events:none;"/>
+
+                    <div class="stats-stage" style="max-width:1280px;margin:0 auto;padding:60px 24px;">
+
+                        <div class="reveal" style="display:flex;justify-content:center;margin-bottom:24px;">
+
+                            <div style="padding:6px 12px;border:1px solid rgba(var(--r-225-205-94),0.20);background:rgba(var(--r-0-47-92),0.30);font-size:10px;font-family:'Rajdhani',monospace;color:var(--c-e1cd5e);letter-spacing:0.2em;text-transform:uppercase;">
+
+                                Sys_Stats · Live
+
+                            </div>
+
+                        </div>
+
+                        <h2 class="reveal font-jakarta bm-cq" style="font-size:clamp(20px,3vw,32px);letter-spacing:0.2em;text-align:center;color:#fff;max-width:700px;margin:0 auto 48px;line-height:1.3;text-transform:uppercase;font-weight:700;">
+
+                            #{adm['landing.stats.title']}
+
+                        </h2>
+
+                        <div class="hero-micro-row">
+
+    <div class="island island-1">
+
+        <div class="hero-micro-n count-up" data-target="#{loginStatsMB.filesToday}">0</div>
+
+        <div class="hero-micro-l">#{adm['landing.micro.deposits']}</div>
+
+        <div class="hero-micro-s"><span class="ok">&#10003; <span class="count-up" data-target="#{loginStatsMB.validatedToday}">0</span> #{adm['landing.micro.val']}</span>&#160;&#160;<span class="ko">&#10007; <span class="count-up" data-target="#{loginStatsMB.rejectedToday}">0</span> #{adm['landing.micro.rej']}</span></div>
+
+    </div>
+
+    <div class="hero-micro-sep"/>
+
+    <div class="island island-2" style="display:flex;align-items:center;gap:14px;min-width:170px;">
+
+        <svg class="ring-svg" width="54" height="54" viewBox="0 0 44 44">
+
+            <defs>
+
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+                    <stop offset="0%" style="stop-color:var(--c-e1cd5e)" />
+
+                    <stop offset="100%" style="stop-color:var(--c-003a7d)" />
+
+                </linearGradient>
+
+            </defs>
+
+            <circle class="ring-track" cx="22" cy="22" r="18"/>
+
+            <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="18" data-pct="#{loginStatsMB.validationRatePct}"/>
+
+        </svg>
+
+        <div>
+
+            <div class="ring-pct" id="ringPct">0%</div>
+
+            <div class="hero-micro-l">#{adm['landing.micro.rate']}</div>
+
+            <div class="hero-micro-s" style="color:rgba(255,255,255,0.42);">#{adm['landing.micro.autoval']}</div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-micro-sep"/>
+
+    <div class="island island-3">
+
+        <div class="hero-micro-n count-up" data-target="#{loginStatsMB.totalAllTime}">0</div>
+
+        <div class="hero-micro-l">#{adm['landing.micro.total']}</div>
+
+        <div class="hero-micro-s"><span class="ok">&#10003; <span class="count-up" data-target="#{loginStatsMB.totalValidated}">0</span></span>&#160;&#160;<span class="ko">&#10007; <span class="count-up" data-target="#{loginStatsMB.totalRejected}">0</span></span></div>
+
+    </div>
+
+</div>
+
+                        <div class="stats-console-wrap">
+
+                            <div class="console-panel console-float">
+
+                                <div class="console-head">
+
+                                    <span class="console-dots"><i/><i/><i/></span>
+
+                                    <span class="console-title">#{adm['landing.console.title']}</span>
+
+                                    <span id="statusNodeTrigger" class="console-live #{loginStatsMB.systemHealthy ? 'ok' : 'down'}"
+
+                                          onclick="toggleSupportPopover(event)" role="button" tabindex="0" title="#{adm['landing.support.label']}">
+
+                                        <span class="system-status-dot #{loginStatsMB.systemHealthy ? 'dot-online' : 'dot-offline'}" style="width:6px;height:6px;"/>
+
+                                        #{loginStatsMB.systemHealthy ? adm['landing.console.status.ok'] : adm['landing.console.status.down']}
+
+                                    </span>
+
+                                </div>
+
+                                <div class="console-body">
+
+    <div class="section-label">#{adm['landing.console.activity']}</div>
+
+    <div class="sparkline-canvas-wrap" style="margin-bottom:16px;">
+
+        <canvas id="sparkCanvas" data-values="#{loginStatsMB.last7DaysJson}"/>
+
+    </div>
+
+    <div class="section-label">#{adm['landing.console.monthly']}</div>
+
+	<div class="stat-row">
+	    <div class="stat-card" data-k="#{adm['landing.console.week']}" data-ico="trend">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.weekTotal}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.deposits']}</div>
+	        <h:panelGroup layout="block" styleClass="stat-d #{loginStatsMB.weekDeltaTrend}" rendered="#{loginStatsMB.weekDeltaAvailable}">#{loginStatsMB.weekDeltaText} <small>#{adm['landing.console.stat.vsprevweek']}</small></h:panelGroup>
+	        <div class="bar-fill" style="background:var(--gold)" data-pct="100"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="file">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.filesThisMonth}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.deposits']}</div>
+	        <h:panelGroup layout="block" styleClass="stat-d #{loginStatsMB.monthDeltaTrend}" rendered="#{loginStatsMB.monthDeltaAvailable}">#{loginStatsMB.monthDeltaText} <small>#{adm['landing.console.stat.vsprev']}</small></h:panelGroup>
+	        <div class="bar-fill" style="background:var(--gold)" data-pct="100"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="ok">
+	        <div class="stat-v green count-up" data-target="#{loginStatsMB.filesValidated}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.processed']}</div>
+	        <div class="bar-fill" id="barValidated" style="background:#22c55e" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesValidated * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="ko">
+	        <div class="stat-v red count-up" data-target="#{loginStatsMB.filesRejected}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.rejected']}</div>
+	        <div class="bar-fill" id="barRejected" style="background:#ef4444" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesRejected * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="clock">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.filesPending}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.pending']}</div>
+	        <div class="bar-fill" style="background:#f59e0b" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesPending * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="up">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.filesUploaded}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.uploaded']}</div>
+	        <div class="bar-fill" style="background:#3b82f6" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesUploaded * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.monthly']}" data-ico="cal">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.avgPerWorkingDay}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.avg']}</div>
+	        <div class="bar-fill" style="background:var(--gold)" data-pct="100"/>
+	    </div>
+	    <div class="stat-card" data-k="#{adm['landing.console.network']}" data-ico="bank">
+	        <div class="stat-v count-up" data-target="#{loginStatsMB.banksConnected}">0</div>
+	        <div class="stat-l">#{adm['landing.console.stat.banks']}</div>
+	        <div class="bar-fill" style="background:var(--gold)" data-pct="100"/>
+	    </div>
+	</div>
+
+	<!-- Puce "mis a jour" : a ajouter avec les autres .console-chip -->
+	<div class="console-chip console-chip-5">#{adm['landing.chips.updated']} #{loginStatsMB.updatedAt}</div>
+
+    <div class="ft-block" style="margin-top:16px;">
+
+        <div class="ft-header">
+
+            <div class="ft-ttl">#{adm['landing.console.top']}</div>
+
+            <div class="ft-total">#{adm['landing.console.history']}</div>
+
+        </div>
+
+        <h:panelGroup rendered="#{loginStatsMB.topFileTypesAvailable}">
+
+            <div class="ft-grid">
+
+                <ui:repeat value="#{loginStatsMB.topFileTypes}" var="ft" varStatus="status">
+
+                    <div class="ft-card" style="--ft-color:#{ft['cssColor']};--ft-bg:#{ft['cssBg']};">
+
+                        <div class="ft-icon">
+
+                            #{ft['ext']}
+
+                            <span class="ft-rank">#{status.index + 1}</span>
+
+                        </div>
+
+                        <div class="ft-info">
+
+                            <div class="ft-name">#{ft['label']}</div>
+
+                            <div class="ft-bar-row">
+
+                                <div class="ft-bar-wrap">
+
+                                    <div class="ft-bar count-bar" data-pct="#{ft['pct']}"/>
+
+                                </div>
+
+                                <span class="ft-pct" id="ftpct_#{status.index}">0%</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ft-cnt-wrap">
+
+                            <span class="ft-count count-up" data-target="#{ft['count']}">0</span>
+
+                            <span class="ft-count-lbl">#{adm['landing.console.files']}</span>
+
+                        </div>
+
+                    </div>
+
+                </ui:repeat>
+
+            </div>
+
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not loginStatsMB.topFileTypesAvailable}">
+
+            <div style="font-size:10px;color:rgba(255,255,255,0.22);text-align:center;padding:12px 0;">#{adm['landing.console.loading']}</div>
+
+        </h:panelGroup>
+
+    </div>
+
+</div>
+
+                            </div>
+
+                            <div class="console-chip console-chip-3"><i class="fas fa-check-double"/> <span>#{adm['landing.chips.approved']}</span> <strong class="count-up" data-target="#{loginStatsMB.validatedToday}">0</strong></div>
+
+                            <div class="console-chip console-chip-4"><i class="fas fa-times-circle"/> <span>#{adm['landing.chips.rejected']}</span> <strong class="count-up" data-target="#{loginStatsMB.rejectedToday}">0</strong></div>
+<div class="console-chip console-chip-1"><i class="fas fa-shield-halved"></i> #{adm['landing.chips.session']}</div>
+
+                            <div class="console-chip console-chip-2"><i class="fas fa-fingerprint"/> #{adm['landing.chips.captcha']}</div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ── FEATURES BENTO ── -->
+
+                <section id="features-section" style="max-width:1280px;margin:0 auto;padding:80px 24px;">
+
+                    <div class="reveal" style="margin-bottom:48px;border-left:6px solid var(--c-e1cd5e);padding-left:24px;box-shadow:inset 2px 0 10px rgba(var(--r-225-205-94),0.10);">
+
+                        <div style="font-size:10px;font-family:'Rajdhani',monospace;color:var(--c-e1cd5e);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;">System_Specs</div>
+
+                        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
+
+                            <h2 class="font-jakarta" style="font-size:clamp(22px,3vw,36px);letter-spacing:0.15em;text-transform:uppercase;font-weight:700;line-height:1.2;">
+
+                                #{adm['landing.features.title']}
+
+                            </h2>
+
+                            <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.1em;text-transform:uppercase;max-width:320px;color:rgba(var(--r-255-240-230),0.70);line-height:1.6;">
+
+                                #{adm['landing.features.sub']}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;">
+
+                        <!-- Feature 1 — DÉMO : glass-card-active (effet verre toujours visible) -->
+
+                        <div class="glass-card-active card-gold-edge reveal" style="grid-column:span 5;padding:32px;display:flex;flex-direction:column;">
+
+                            <div style="width:56px;height:56px;border:2px solid rgba(var(--r-225-205-94),0.6);display:flex;align-items:center;justify-content:center;background:#000;box-shadow:0 0 15px rgba(var(--r-225-205-94),0.20);margin-bottom:20px;">
+
+                                <i class="fas fa-cloud-upload-alt" style="font-size:24px;color:var(--c-e1cd5e);"/>
+
+                            </div>
+
+                            <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:8px;text-transform:uppercase;font-weight:700;">#{adm['landing.features.upload']}</h3>
+
+                            <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(var(--r-255-240-230),0.65);line-height:1.7;">#{adm['landing.features.upload.desc']}</p>
+
+                            <div class="feat-dropzone">
+
+                                <div class="feat-file-row">
+
+                                    <i class="fas fa-file-pdf feat-file-ico"/>
+
+                                    <span>
+
+                                        <span class="feat-file">DECLARATION_2026.pdf</span>
+
+                                        <span class="feat-file-sub">PDF &#183; 482 Ko</span>
+
+                                    </span>
+
+                                </div>
+
+                                <div class="feat-progress"><i/></div>
+
+                                <span class="feat-done"><i class="fas fa-circle-check"/> #{adm['landing.features.upload.mail']}</span>
+
+                            </div>
+
+                            <span class="feat-tag"><i class="fas fa-file-pdf"/> #{adm['landing.features.upload.pdf']}</span>
+
+                        </div>
+
+                        <!-- Feature 2 -->
+
+                        <div class="glow-card card-gold-edge reveal" style="grid-column:span 7;padding:32px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(var(--r-15-26-36),0.95),rgba(var(--r-10-16-24),0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(var(--r-225-205-94),0.05);border:1px solid rgba(var(--r-225-205-94),0.20);">
+
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+
+                            <div style="position:relative;z-index:10;height:100%;display:flex;flex-direction:column;">
+
+                                <div class="feat-head">
+
+                                    <div class="feat-ico-sm"><i class="fas fa-tower-broadcast"/></div>
+
+                                    <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">#{adm['landing.features.realtime']}</h3>
+
+                                    <span class="feat-live"><i class="feat-live-dot"/> LIVE</span>
+
+                                </div>
+
+                                <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(var(--r-255-240-230),0.65);margin-bottom:20px;">#{adm['landing.features.realtime.desc']}</p>
+
+                                <!-- Fil de traçabilité en direct -->
+
+                                <div class="feat-trace">
+
+                                    <div class="feat-trace-row new" style="animation-delay:.05s">
+
+                                        <span class="feat-trace-time">09:42</span>
+
+                                        <span class="feat-trace-ico ok"><i class="fas fa-right-to-bracket"/></span>
+
+                                        <span class="feat-trace-label">#{adm['landing.features.trace.session']}</span>
+
+                                        <span class="feat-trace-chip ok"><i class="fas fa-check"/></span>
+
+                                    </div>
+
+                                    <div class="feat-trace-row" style="animation-delay:.20s">
+
+                                        <span class="feat-trace-time">09:41</span>
+
+                                        <span class="feat-trace-ico ok"><i class="fas fa-cloud-upload-alt"/></span>
+
+                                        <span class="feat-trace-label">#{adm['landing.features.trace.upload']} &#8212; DECLARATION_2026.pdf</span>
+
+                                        <span class="feat-trace-chip ok"><i class="fas fa-check"/></span>
+
+                                    </div>
+
+                                    <div class="feat-trace-row" style="animation-delay:.35s">
+
+                                        <span class="feat-trace-time">09:40</span>
+
+                                        <span class="feat-trace-ico pend"><i class="fas fa-server"/></span>
+
+                                        <span class="feat-trace-label">#{adm['landing.features.trace.auto']}</span>
+
+                                        <span class="feat-trace-chip pend"><i class="feat-trace-spin"/></span>
+
+                                    </div>
+
+                                    <div class="feat-trace-row" style="animation-delay:.50s">
+
+                                        <span class="feat-trace-time">09:37</span>
+
+                                        <span class="feat-trace-ico ko"><i class="fas fa-times"/></span>
+
+                                        <span class="feat-trace-label">#{adm['landing.features.trace.reject']}</span>
+
+                                        <span class="feat-trace-chip ko"><i class="fas fa-times"/></span>
+
+                                    </div>
+
+                                    <div class="feat-trace-row" style="animation-delay:.65s">
+
+                                        <span class="feat-trace-time">09:35</span>
+
+                                        <span class="feat-trace-ico ok"><i class="fas fa-envelope"/></span>
+
+                                        <span class="feat-trace-label">#{adm['landing.features.trace.mail']}</span>
+
+                                        <span class="feat-trace-chip ok"><i class="fas fa-check"/></span>
+
+                                    </div>
+
+                                    <div class="feat-trace-ft"><i class="fas fa-lock"/> #{adm['landing.features.trace.secure']}</div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Feature 3 — DÉMO : glass-card-hover (effet verre révélé au survol) -->
+
+                        <div class="glass-card-hover card-gold-edge reveal" style="grid-column:span 5;padding:32px;display:flex;flex-direction:column;">
+
+                            <div style="display:flex;align-items:center;gap:14px;">
+
+                                <div class="feat-ico-md"><i class="fas fa-shield-alt"/></div>
+
+                                <div>
+
+                                    <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:6px;text-transform:uppercase;font-weight:700;">#{adm['landing.features.validation']}</h3>
+
+                                    <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(var(--r-255-240-230),0.65);">#{adm['landing.features.validation.desc']}</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="feat-flow">
+
+                                <span class="feat-flow-stack">
+
+                                    <span class="feat-flow-node"><i class="fas fa-user-tie"/> #{adm['landing.features.validation.reviewer']}</span>
+
+                                    <i class="feat-flow-line-v"/>
+
+                                    <span class="feat-flow-node auto"><i class="fas fa-server"/> #{adm['landing.features.validation.service']}</span>
+
+                                </span>
+
+                                <span class="feat-flow-link"/>
+
+                                <span class="feat-branches">
+
+                                    <span class="feat-branch ok"><i class="fas fa-check"/> #{adm['landing.features.validation.ok']}</span>
+
+                                    <span class="feat-branch ko"><i class="fas fa-times"/> #{adm['landing.features.validation.ko']}</span>
+
+                                </span>
+
+                            </div>
+
+                            <span class="feat-pdf-label">#{adm['landing.features.validation.pdf']}</span>
+
+                            <div class="feat-pdf">
+
+                                <i class="fas fa-file-pdf feat-pdf-ico"/>
+
+                                <span class="feat-pdf-lines">
+
+                                    <i class="s1"/>
+
+                                    <i class="s2 mark"/>
+
+                                    <i class="s3"/>
+
+                                </span>
+
+                            </div>
+
+                            <span class="feat-mail"><i class="fas fa-envelope"/> #{adm['landing.features.validation.mail']}</span>
+
+                        </div>
+
+                        <!-- Feature 4 -->
+
+                        <div class="glow-card card-gold-edge reveal" style="grid-column:span 7;padding:32px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(var(--r-15-26-36),0.95),rgba(var(--r-10-16-24),0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(var(--r-225-205-94),0.05);border:1px solid rgba(var(--r-225-205-94),0.20);">
+
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+
+                            <div style="position:relative;z-index:10;">
+
+                                <div class="feat-head">
+
+                                    <div class="feat-ico-sm"><i class="fas fa-calendar-check"/></div>
+
+                                    <div>
+
+                                        <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">#{adm['landing.features.history']}</h3>
+
+                                        <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(var(--r-255-240-230),0.65);">#{adm['landing.features.history.desc']}</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="feat-agenda">
+
+                                    <div class="feat-agenda-head"><span>#{adm['landing.features.agenda.week']}</span><span class="today">#{adm['landing.features.agenda.today']}</span></div>
+
+                                    <div class="feat-agenda-grid">
+
+                                        <div class="feat-day"><span class="feat-day-n">21</span><span class="ev ok" style="animation-delay:.05s"/></div>
+
+                                        <div class="feat-day"><span class="feat-day-n">22</span><span class="ev draft" style="animation-delay:.10s"/></div>
+
+                                        <div class="feat-day"><span class="feat-day-n">23</span><span class="ev pend" style="animation-delay:.15s"/><span class="ev ok" style="animation-delay:.30s;width:70%"/></div>
+
+                                        <div class="feat-day now"><span class="feat-day-n">24</span><span class="ev pend" style="animation-delay:.20s"/><span class="ev ok" style="animation-delay:.35s"/></div>
+
+                                        <div class="feat-day"><span class="feat-day-n">25</span><span class="ev ko" style="animation-delay:.25s"/></div>
+
+                                        <div class="feat-day"><span class="feat-day-n">26</span><span class="ev draft" style="animation-delay:.30s;width:55%"/></div>
+
+                                        <div class="feat-day"><span class="feat-day-n">27</span></div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="feat-legend">
+
+                                    <span><b class="ok"/> #{adm['landing.features.status.validated']}</span>
+
+                                    <span><b class="pend"/> #{adm['landing.features.status.pending']}</span>
+
+                                    <span><b class="ko"/> #{adm['landing.features.status.rejected']}</span>
+
+                                    <span><b class="draft"/> #{adm['landing.features.status.draft']}</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+
+             PARCOURS OPÉRATIONNEL — 4 étapes
+
+             ════════════════════════════════════════════════════ -->
+
+        <section id="process-section" data-cq="process">
+
+            <div class="process-header reveal bm-cq">
+
+                <div class="process-eyebrow">
+
+                    <i class="fas fa-route" style="font-size:11px;"/>
+
+                    #{adm['landing.process.eyebrow']}
+
+                </div>
+
+                <h2 class="process-title">#{adm['landing.process.title']} <span class="gold">#{adm['landing.process.title.gold']}</span></h2>
+
+                <p class="process-sub">
+
+                    #{adm['landing.process.sub']}
+
+                </p>
+
+            </div>
+
+            <div class="process-steps bm-cq-a">
+
+                <!-- AURA.BUILD 06b — le manège (hub + rails + cabines) est assemblé par JS -->
+
+                <div class="process-step" style="--i:0">
+
+                    <span class="process-link" aria-hidden="true"><i class="process-link-fill"/><i class="process-link-spark"/></span>
+
+                    <div class="process-step-num">01</div>
+
+                    <div class="process-step-t">#{adm['landing.process.step1.t']}</div>
+
+                    <div class="process-step-d">#{adm['landing.process.step1.d']}</div>
+
+                </div>
+
+                <div class="process-step" style="--i:1">
+
+                    <span class="process-link" aria-hidden="true"><i class="process-link-fill"/><i class="process-link-spark"/></span>
+
+                    <div class="process-step-num">02</div>
+
+                    <div class="process-step-t">#{adm['landing.process.step2.t']}</div>
+
+                    <div class="process-step-d">#{adm['landing.process.step2.d']}</div>
+
+                </div>
+
+                <div class="process-step" style="--i:2">
+
+                    <span class="process-link" aria-hidden="true"><i class="process-link-fill"/><i class="process-link-spark"/></span>
+
+                    <div class="process-step-num">03</div>
+
+                    <div class="process-step-t">#{adm['landing.process.step3.t']}</div>
+
+                    <div class="process-step-d">#{adm['landing.process.step3.d']}</div>
+
+                </div>
+
+                <div class="process-step" style="--i:3">
+
+                    <div class="process-step-num">04</div>
+
+                    <div class="process-step-t">#{adm['landing.process.step4.t']}</div>
+
+                    <div class="process-step-d">#{adm['landing.process.step4.d']}</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════
+
+             BANK PARTNERS SECTION
+
+             ════════════════════════════════════════════════════ -->
+
+        <section id="banks-section" data-cq="banks" class="bm-banks-fuse">
+
+            <div class="banks-glow banks-glow-a"/>
+
+            <div class="banks-glow banks-glow-b"/>
+
+            <div class="banks-header reveal bm-cq">
+
+                <div class="banks-eyebrow">
+
+                    <i class="fas fa-university" style="font-size:11px;"/>
+
+                    #{adm['landing.banks.eyebrow']} #{loginStatsMB.banksConnected} #{adm['landing.banks.establishments']}
+
+                </div>
+
+                <h2 class="banks-title">
+
+                    #{adm['landing.banks.title']}
+
+                </h2>
+
+                <p class="banks-sub">
+
+                    #{adm['landing.banks.sub']}
+
+                </p>
+
+            </div>
+
+            <!-- Logo grid — rendered from your existing bankAbbreviations list -->
+
+            <div class="banks-grid reveal bm-cq-a">
+
+                <ui:repeat value="#{loginStatsMB.bankAbbreviations}" var="abbr">
+
+                    <div class="bank-logo-wrapper">
+
+                        <div class="bank-logo-card card-gold-edge" aria-label="#{abbr}">
+
+                            <h:graphicImage rendered="#{loginStatsMB.bankLogoExists(abbr)}"
+
+                                            library="images" name="banq/#{abbr}_S.png"
+
+                                            alt="#{abbr}"
+
+                                            onerror="this.style.display='none';this.nextSibling.style.display='flex'"/>
+
+                            <!-- Fallback text shown if image fails or missing -->
+
+                            <span class="bank-abbr-fallback"
+
+                                  style="#{loginStatsMB.bankLogoExists(abbr) ? 'display:none' : 'display:flex'}">
+
+                                #{abbr}
+
+                            </span>
+
+                        </div>
+
+                        <span class="bank-tooltip">#{abbr}</span>
+
+                    </div>
+
+                </ui:repeat>
+
+            </div>
+
+            <!-- Mini stats strip -->
+
+            <div class="banks-stats-strip reveal bm-cq-b">
+
+                <div class="bss-item">
+
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.banksConnected}">0</div>
+
+                    <div class="bss-lbl">#{adm['landing.banks.active']}</div>
+
+                </div>
+
+                <div class="bss-item">
+
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.totalAllTime}">0</div>
+
+                    <div class="bss-lbl">#{adm['landing.banks.declarations']}</div>
+
+                </div>
+
+                <div class="bss-item">
+
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.filesThisMonth}">0</div>
+
+                    <div class="bss-lbl">#{adm['landing.banks.month']}</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════
+
+             SÉCURITÉ — bande de confiance
+
+             ════════════════════════════════════════════════════ -->
+
+        <section id="security-section">
+
+            <div class="security-grid reveal">
+
+                <div class="security-card card-gold-edge">
+
+                    <div class="security-ico"><i class="fas fa-lock"/></div>
+
+                    <div class="security-t">#{adm['landing.security.channel.t']}</div>
+
+                    <div class="security-d">#{adm['landing.security.channel.d']}</div>
+
+                </div>
+
+                <div class="security-card card-gold-edge">
+
+                    <div class="security-ico"><i class="fas fa-fingerprint"/></div>
+
+                    <div class="security-t">#{adm['landing.security.session.t']}</div>
+
+                    <div class="security-d">#{adm['landing.security.session.d']}</div>
+
+                </div>
+
+                <div class="security-card card-gold-edge">
+
+                    <div class="security-ico"><i class="fas fa-clipboard-check"/></div>
+
+                    <div class="security-t">#{adm['landing.security.trace.t']}</div>
+
+                    <div class="security-d">#{adm['landing.security.trace.d']}</div>
+
+                </div>
+
+                <div class="security-card card-gold-edge">
+
+                    <div class="security-ico"><i class="fas fa-server"/></div>
+
+                    <div class="security-t">#{adm['landing.security.local.t']}</div>
+
+                    <div class="security-d">#{adm['landing.security.local.d']}</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ════════════════════════════════════════════════════
+
+             PORTAL DIVIDER — transition between landing and login
+
+             ════════════════════════════════════════════════════ -->
+
+        <div class="portal-section-label">
+
+            <div style="font-size:10px;font-family:'Rajdhani',monospace;letter-spacing:0.3em;text-transform:uppercase;color:rgba(var(--r-225-205-94),0.5);margin-bottom:12px;">#{adm['landing.portal.divider']}</div>
+
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+
+             LOGIN SECTION (scroll target)
+
+             ════════════════════════════════════════════════════ -->
+
+        <section id="login-section" data-cq="login">
+
+            <!-- Orbs -->
+
+            <div class="login-orb login-orb-1" id="orb1"/>
+
+            <div class="login-orb login-orb-2" id="orb2"/>
+
+            <div class="login-orb login-orb-3" id="orb3"/>
+
+            <div id="portal-gateway" style="width:100%;max-width:1200px;position:relative;">
+
+                <!-- Hole / iris — built by irisMode() and injected as the FIRST child of
+                     #portal-gateway, centred on the trigger button. The old
+                     .portal-ring-container (3 × 520px rings + glow, centred on the whole
+                     gateway) was both redundant with the iris and mis-centred: it opened
+                     between the two columns instead of on the button. Removed. -->
+
+                <!-- Portal trigger area (shown by default, hides when portal opens) -->
+
+                <div id="portal-trigger-area" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;">
+
+                    <div style="font-family:'Rajdhani',monospace;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(var(--r-225-205-94),0.60);">#{adm['landing.portal.required']}</div>
+
+                    <button type="button" onclick="openPortal()" class="portal-btn" style="cursor:pointer;">
+
+                        <div class="portal-ring-spin"/>
+
+                        <div class="portal-ripple"/>
+
+                        <div class="inner">
+
+                            <i class="fas fa-circle-notch" style="font-size:20px;color:var(--c-e1cd5e);"/>
+
+                            <span style="font-size:15px;">#{adm['landing.portal.open']}</span>
+
+                            <i class="fas fa-magic" style="font-size:15px;color:rgba(var(--r-225-205-94),0.7);"/>
+
+                        </div>
+
+                    </button>
+
+                    <div style="font-size:10px;font-family:'Rajdhani',monospace;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.25);">#{adm['landing.portal.reveal']}</div>
+
+                </div>
+
+                <!-- Content revealed through portal (hidden initially).
+                     Pas de "position:relative" en inline : le wrapper est piloté en
+                     CSS (absolute/inset:0 tant que le portail est fermé, relative dès
+                     .portal-open) pour que le centre du gateway = centre du bouton. -->
+
+                <div id="login-card-wrapper" style="width:100%;">
+
+                    <div class="login-split">
+
+                        <!-- LEFT — Stats panel -->
+
+<div class="stats-panel">
+
+    <!-- Hero text -->
+
+    <div>
+
+        <div class="hero-eyebrow">#{adm['landing.login.eyebrow']}</div>
+
+        <h2 class="hero-title-login" style="margin-top:8px;">
+
+            #{adm['landing.login.title1']}<br/><span class="accent">#{adm['landing.login.title2']}</span>
+
+        </h2>
+
+        <p class="hero-sub" style="margin-top:12px;">#{adm['landing.login.sub']}</p>
+
+        <div class="divider-gold" style="margin-top:16px;"/>
+
+    </div>
+
+    <div class="hero-secure-note" role="status">
+        <div class="hsec-head">
+            <span class="hsec-shield" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+            </span>
+            <div>
+                <div class="hsec-title">#{adm['landing.secure.title']}</div>
+                <div class="hsec-desc">#{adm['landing.secure.desc']}</div>
+            </div>
+        </div>
+        <ol class="hsec-steps">
+            <li><span class="hsec-dot">1</span><span>#{adm['landing.secure.step1']}</span></li>
+            <li><span class="hsec-dot">2</span><span>#{adm['landing.secure.step2']}</span></li>
+            <li><span class="hsec-dot">3</span><span>#{adm['landing.secure.step3']}</span></li>
+        </ol>
+    </div>
+
+</div>
+
+                        <!-- RIGHT — Login card -->
+
+                        <div style="display:flex;align-items:center;justify-content:center;padding:40px 0;">
+
+                            <div class="av-ring-frame">
+
+                                <svg class="av-ring-svg" viewBox="0 0 500 600" preserveAspectRatio="none">
+
+                                    <defs>
+
+                                        <linearGradient id="avRingG" x1="0" y1="0" x2="1" y2="1">
+
+                                            <stop offset="0%"  stop-opacity="0.8" style="stop-color:var(--c-e1cd5e)"/>
+
+                                            <stop offset="50%"  stop-opacity="0.1" style="stop-color:var(--c-e1cd5e)"/>
+
+                                            <stop offset="100%"  stop-opacity="0.8" style="stop-color:var(--c-e1cd5e)"/>
+
+                                        </linearGradient>
+
+                                    </defs>
+
+                                    <rect x="2" y="2" width="496" height="596" rx="32" fill="none" stroke="url(#avRingG)" stroke-width="1.5"/>
+
+                                </svg>
+
+                                <div class="login-card" id="loginCard">
+
+                                    <!-- Avatar -->
+
+                                    <div class="avatar-wrap">
+
+                                        <div class="avatar-inner">
+
+                                            <h:graphicImage library="images" name="IMG/t0.png"/>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Title -->
+
+                                    <div class="card-title">
+
+                                       <!-- <div class="title-main">Banque d'Algérie</div>-->
+
+                                    </div>
+
+                                    <!-- Alerts -->
+
+                                    <h:panelGroup rendered="#{param.expired eq 'true'}">
+
+                                        <div class="alert alert-orange">⌛ #{adm['landing.alert.expired']}</div>
+
+                                    </h:panelGroup>
+
+                                    <h:panelGroup rendered="#{param.logout eq 'success'}">
+
+                                        <div class="alert alert-success">✓ #{adm['logout.success']}</div>
+
+                                    </h:panelGroup>
+
+                                    <c:if test="${not empty SPRING_SECURITY_LAST_EXCEPTION}">
+
+                                        <div class="alert alert-warning">⚠ #{adm[sessionScope['SPRING_SECURITY_LAST_EXCEPTION'].message]}</div>
+
+                                    </c:if>
+
+                                    <h:panelGroup rendered="#{param.nbrSession eq 'true'}">
+
+                                        <div class="alert alert-danger">⛔ #{adm['landing.alert.session']}</div>
+
+                                    </h:panelGroup>
+
+                                    <!-- FORM — Spring Security compatible -->
+
+                                    <h:form id="loginForm" prependId="false">
+
+                                        <!-- Username -->
+
+                                        <div class="input-group">
+
+                                            <i class="fa fa-user"/>
+
+                                            <p:inputText id="username" required="true"
+
+                                                         styleClass="my-input"
+
+                                                         placeholder="#{adm['login.placeholde.usernamer']}"
+
+                                                         autocomplete="off"/>
+
+                                            <span id="textu" class="caps-warning">#{adm['login.caps']}</span>
+
+                                        </div>
+
+                                        <!-- Password -->
+
+                                        <div class="input-group pass-group">
+
+                                            <i class="fa fa-lock"/>
+
+                                            <p:password id="password" required="true"
+
+                                                        weakLabel="#{adm['login.password.weak']}"
+
+                                                        goodLabel="#{adm['login.password.good']}"
+
+                                                        strongLabel="#{adm['login.password.strong']}"
+
+                                                        promptLabel=""
+
+                                                        styleClass="my-input"
+
+                                                        placeholder="#{adm['login.placehold.passworder']}"
+
+                                                        feedback="false">
+
+                                                <p:keyFilter preventPaste="true"/>
+
+                                            </p:password>
+
+                                            <i class="fa fa-eye" id="passEye" onclick="togglePwd()" style="cursor:pointer;color:rgba(255,255,255,0.35);font-size:14px;flex-shrink:0;transition:color 0.2s;" onmouseover="this.style.color='var(--c-e1cd5e)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'"/>
+
+                                            <span id="text" class="caps-warning" style="display:none">#{adm['login.caps']}</span>
+
+                                        </div>
+
+                                        <!-- CAPTCHA — switch JigSaw/Texte + jigsaw deux zones -->
+                                        <!-- jpBoard = image trouée (t00, /jigsaw-bg) VIERGE (aucun badge dessus) ;
+                                             la pièce (t44) repose dans #jpTray, plat-dock SOUS le board, avec le tag
+                                             « Votre pièce » en badge coin haut-droit. La cue (« Glissez le sceau vers
+                                             la découpe ») remplace la flèche entre board et plat ; statut (dont
+                                             « Trop de tentatives » + « Besoin d'aide ? » -> popup) et reset sont en
+                                             footer sous le plat. Id partagé j_captcha géré par BA_Captcha. -->
+
+                                        <div class="captcha-section captcha-section-modern">
+
+<!--                                            <label class="captcha-label">#{adm['login.placehold.captchaLabel']}</label>-->
+
+                                            <div class="cap-switch" id="capSwitch" data-mode="jigsaw" role="tablist" aria-label="Mode de v&#233;rification">
+
+                                                <div class="cap-knob" id="capKnob"></div>
+
+                                                <button type="button" class="cap-opt cap-on" id="capOptJigsaw" role="tab" aria-selected="true" onclick="BA_Captcha.set('jigsaw')">
+                                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M3 8h12v6l2 2M7 14v6M3 20h4v-3"/><path d="M15 2v4h4v4h-4"/></svg>
+                                                    #{adm['login.switch.jigsaw']}
+                                                </button>
+
+                                                <button type="button" class="cap-opt" id="capOptText" role="tab" aria-selected="false" onclick="BA_Captcha.set('text')">
+                                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M9 18h6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                                                    #{adm['login.switch.text']}
+                                                </button>
+
+                                            </div>
+
+                                            <div class="cap-status-row">
+
+                                                <span class="cap-dot" id="capDot"></span>
+
+                                                <span class="cap-mode-note" id="capModeNote">#{adm['login.captcha.mode.jigsaw']}</span>
+
+                                            </div>
+
+                                            <div class="cap-zone" id="capZoneJigsaw">
+
+                                                <div id="jpArena" class="jp__arena">
+
+                                                    <div id="jpBoard" class="jp__board">
+
+                                                        <img id="jpBg" class="jp__bg" src="#{request.contextPath}/jigsaw-bg" alt=""/>
+
+                                                        <div id="jpOverlay" class="jp__overlay">
+
+                                                            <span class="jp__pulse-ring" aria-hidden="true"></span>
+
+                                                            <svg id="jpIconOk" class="jp__icon jp__icon--ok" viewBox="0 0 52 52" aria-hidden="true">
+                                                                <circle class="jp__icon-circle" cx="26" cy="26" r="24"/>
+                                                                <path class="jp__icon-check" fill="none" d="M14 27l7 7 16-16"/>
+                                                            </svg>
+
+                                                            <svg id="jpIconFail" class="jp__icon jp__icon--fail" viewBox="0 0 52 52" aria-hidden="true">
+                                                                <circle class="jp__icon-circle" cx="26" cy="26" r="24"/>
+                                                                <path class="jp__icon-cross" fill="none" d="M17 17l18 18M35 17L17 35"/>
+                                                            </svg>
+
+                                                        </div>
+
+                                                        <button type="button" id="jpReset" class="jp__reset-btn" onclick="BA_Jigsaw.resetBg()" aria-label="#{adm['login.captcha.reset']}">
+                                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                                        </button>
+
+                                                    </div>
+
+                                                    <div id="jpCue" class="jp__cue" aria-hidden="true">
+                                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V5"/><path d="M6 10l6-6 6 6"/></svg>
+                                                        <span>#{adm['login.captcha.cue']}</span>
+                                                    </div>
+
+                                                    <div class="jp__msg-wrap">
+                                                        <span id="jpMsg" class="jp__status"></span>
+                                                    </div>
+
+                                                    <div id="jpTray" class="jp__tray"></div>
+
+                                                    <div id="jpPiece" class="jp__piece jp__piece--hint">
+                                                        <span class="jp-piece-badge">#{adm['login.captcha.pieceLabel']}</span>
+                                                        <h:graphicImage library="images" name="IMG/t44.png" alt=""/>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="cap-zone cap-zone-hidden" id="capZoneText">
+
+                                                <div class="captcha-row1">
+
+                                                    <div class="captcha-img-box">
+
+                                                        <img id="im" alt="captcha"/>
+
+                                                    </div>
+
+                                                    <h:commandLink id="ref" styleClass="refresh-btn" onclick="return BA_Captcha.refreshText();">
+
+                                                        <h:graphicImage library="images" name="ref_cyam.png"/>
+
+                                                    </h:commandLink>
+
+                                                </div>
+
+                                                <div class="input-group">
+
+                                                    <i class="fa fa-shield-halved"/>
+
+                                                    <p:inputText id="j_captcha" styleClass="my-input captcha-input"
+                                                                 placeholder="#{adm['login.captcha']}"
+                                                                 autocomplete="off" disabled="true"/>
+
+                                                    <span id="textc" class="caps-warning">#{adm['login.caps']}</span>
+
+                                                </div>
+
+                                            </div>
+
+                                            <input type="hidden" id="j_captcha_hidden" name="j_captcha" value=""/>
+
+                                        </div>
+
+                                        <!-- Submit -->
+
+                                        <p:commandButton id="submit"
+
+                                                         value="#{adm['login.sign']}"
+
+                                                         styleClass="login-btn-modern"
+
+                                                         ajax="false"
+
+                                                         onclick="return (window.BA_Captcha &amp;&amp; BA_Captcha.beforeSubmit) ? BA_Captcha.beforeSubmit() : (showBar(), true);"/>
+
+                                        <!-- Hidden locale -->
+
+                                        <input name="loc" id="idloc" value="#{locali18n.lo}" type="hidden"/>
+
+                                    </h:form>
+
+                                    <!-- Language bottom -->
+
+                                  <!--  <div class="lang-bottom">
+
+                                        <h:link value="Français"
+									            styleClass="lang-link#{locali18n.lo eq 'fr' ? ' active' : ''}">
+									        <f:param name="local" value="fr"/>
+									    </h:link>
+
+									    <h:link value="English"
+									            styleClass="lang-link#{locali18n.lo eq 'en' ? ' active' : ''}">
+									        <f:param name="local" value="en"/>
+									    </h:link>
+
+									    <h:link value="عربية"
+									            styleClass="lang-link#{locali18n.lo eq 'ar' ? ' active' : ''}">
+									        <f:param name="local" value="ar"/>
+									    </h:link>
+
+                                    </div>-->
+
+                                </div><!-- /login-card -->
+
+                            </div>
+
+                        </div><!-- /right -->
+
+                    </div><!-- /login-split -->
+
+                </div><!-- /login-card-wrapper -->
+
+            </div><!-- /portal-gateway -->
+
+        </section>
+
+        <!-- Loader dialog -->
+
+        <div id="loader" class="load-bar" style="display:none">
+
+            <div class="bar"/>
+
+            <div class="bar"/>
+
+            <div class="bar"/>
+
+        </div>
+
+        <!-- AdminFaces dialog -->
+
+        <p:dialog id="adminStatusDialog" modal="true" widgetVar="statusDialog"
+
+                  draggable="false" closable="false" resizable="false"
+
+                  responsive="true" showHeader="false" appendTo="@(body)"
+
+                  styleClass="transparent-dialog">
+
+            <p:graphicImage library="images" name="#{adminConfig.loadingImage}" style="width:130px; height:130px; object-fit:contain;"/>
+
+        </p:dialog>
+
+        <!-- TICKER — retiré (banques déjà affichées dans #banks-section)
+
+             CSS (.av-ticker, .bank-chip, etc.) et JS (fixTickerPadding, fixTickerScroll)
+
+             conservés intentionnellement : ils sont no-op si aucun élément .av-ticker
+
+             n'existe dans le DOM (guard clauses déjà en place), donc aucun risque
+
+             de casser quoi que ce soit si vous décidez de le réactiver plus tard. -->
+
+        <!-- ════════════════════════════════════════════════════
+
+             SCRIPTS
+
+             ════════════════════════════════════════════════════ -->
+
+    
+		
+		<h:outputScript target="body">
+		//<![CDATA[
+		window.BA_CFG={ctx:'#{request.contextPath}',hub:'#{adm['landing.process.hub']}',n:'#{adm['landing.notice.safe']}',
+		w:{stats:'#{adm['landing.ghost.stats']}',features:'#{adm['landing.ghost.features']}',process:'#{adm['landing.ghost.process']}',
+		banks:'#{adm['landing.ghost.banks']}',login:'#{adm['landing.ghost.login']}'}};
+		//]]>
+		</h:outputScript>
+		
+
+				<h:outputScript name="js/login-main.js" target="body"/>
+								<h:outputScript name="js/login-fix.js" target="body" />
+        <!--<h:outputScript name="js/login.js" target="body" />-->
+				<h:outputScript name="js/landing.js" target="body" />
+				<!--<h:outputScript name="js/ibis.js" target="body" />-->
+				<!--<h:outputScript name="js/osprey.js" target="body" />-->
+				<!--<h:outputScript name="js/kestrel.js" target="body" />-->
+				<!--<h:outputScript name="js/helix.js" target="body" />-->
+				<!--<h:outputScript name="js/aurora.js" target="body" />-->
+				<!--<h:outputScript name="js/portal-fx.js" target="body" />-->
+    </h:body>
+
+</f:view>
+
+</html>

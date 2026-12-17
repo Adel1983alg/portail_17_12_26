@@ -1,0 +1,1776 @@
+@charset "UTF-8";
+  @charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════
+   fileUploadTabView_clay.css — cartes secteur « clay + skeuomorphe »
+   + suggestions de recherche (navy dégradé, pastilles lumineuses)
+   À charger APRÈS fileUploadTabView_carousel.css. Supprimer ce fichier = retour à la v6.
+   ═══════════════════════════════════════════════════════════════════ */
+/* ── 1. Carte secteur : argile gonflée ─────────────────────────── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  border-radius: 32px !important;
+  background:
+    radial-gradient(rgba(var(--k-W2c,80,50,15),.045) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(120% 85% at 12% 0%, rgba(var(--k-whc,255,255,255),.98), rgba(var(--k-whc,255,255,255),0) 56%),
+    radial-gradient(95% 95% at 100% 100%, rgba(var(--acc), .22), rgba(var(--acc), 0) 66%),
+    linear-gradient(145deg, rgb(var(--k-whb,255,253,249)), rgb(var(--k-W10b,241,235,224))) !important;
+  box-shadow:
+    inset 8px 9px 16px rgba(var(--k-wha,255,255,255),.96),
+    inset -9px -13px 22px rgba(var(--acc), .22),
+    15px 22px 36px -12px rgba(var(--acc), .42),
+    -8px -8px 18px rgba(var(--k-wha,255,255,255),.80),
+    0 3px 6px rgba(var(--k-W1a,70,45,10),.08) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: .94;
+  filter: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  padding: 22px 20px !important;
+  gap: 18px;
+}
+/* arête lumineuse (haut-gauche) / ombrée (bas-droite) */
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after, #tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  padding: 2px;
+  background: linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.98), rgba(var(--k-whc,255,255,255),0) 42%, rgba(var(--acc), .30) 100%) !important;
+}
+/* survol / appui */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  background-size: 7px 7px, auto, auto, auto !important;
+  opacity: 1;
+  box-shadow:
+    inset 8px 9px 16px rgba(var(--k-wha,255,255,255),.98),
+    inset -9px -13px 22px rgba(var(--acc), .26),
+    20px 34px 48px -14px rgba(var(--acc), .55),
+    -8px -8px 20px rgba(var(--k-wha,255,255,255),.9),
+    0 4px 8px rgba(var(--k-W1a,70,45,10),.08) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):active {
+  --s: .975;
+  --ty: 3px;
+  --tz: 0px;
+  box-shadow:
+    inset 11px 13px 24px rgba(var(--acc), .30),
+    inset -8px -8px 16px rgba(var(--k-wha,255,255,255),.92),
+    0 5px 10px rgba(var(--k-W1a,70,45,10),.10) !important;
+}
+/* ── 2. Orbe d'icône : dôme de verre + lunette ─────────────────── */
+#tabViewId .sec-ico {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(var(--k-whc,255,255,255),.75) 0 12%, rgba(var(--k-whc,255,255,255),0) 36%),
+    radial-gradient(circle at 70% 84%, rgba(var(--k-bka,0,0,0),.24), rgba(var(--k-bka,0,0,0),0) 56%),
+    linear-gradient(145deg, rgba(var(--acc), 1), rgba(var(--acc), .70));
+  box-shadow:
+    inset 0 2px 3px rgba(var(--k-wha,255,255,255),.7),
+    inset 0 -7px 11px rgba(var(--k-bka,0,0,0),.22),
+    0 0 0 5px rgba(var(--k-wha,255,255,255),.80),
+    0 0 0 6px rgba(var(--acc), .18),
+    0 18px 24px -6px rgba(var(--acc), .62),
+    6px 11px 16px -4px rgba(var(--k-bka,0,0,0),.16);
+}
+#tabViewId .sec-ico::after {
+  inset: auto;
+  top: 6%;
+  left: 15%;
+  right: auto;
+  bottom: auto;
+  width: 58%;
+  height: 38%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.80), rgba(var(--k-whc,255,255,255),0));
+}
+#tabViewId .sec-ico::before {
+  top: 17px;
+  right: 17px;
+  bottom: 17px;
+  left: 17px;
+  filter: drop-shadow(0 2px 2px rgba(var(--k-bka,0,0,0),.38)) drop-shadow(0 -1px 0 rgba(var(--k-wha,255,255,255),.35));
+}
+#tabViewId .ui-tabs-nav > li:hover .sec-ico {
+  transform: rotate(-5deg) scale(1.08);
+}
+/* ── 3. Textes gravés ──────────────────────────────────────────── */
+#tabViewId .sec-t {
+  font-size: 16px;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(var(--k-wha,255,255,255),.9), 0 -1px 0 rgba(var(--k-bka,0,0,0),.06);
+}
+#tabViewId .sec-s {
+  padding: 4px 12px 4px 10px;
+  color: rgb(var(--acc));
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.95), rgba(var(--acc), .14));
+  box-shadow: inset 0 1px 0 rgb(var(--k-whh,255,255,255)), inset 0 -2px 4px rgba(var(--acc), .20), 0 4px 8px -3px rgba(var(--acc), .40);
+}
+/* compteur : fenêtre gravée */
+#tabViewId .sec-count {
+  min-width: 78px;
+  padding: 12px 12px 10px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(var(--acc), .10), rgba(var(--acc), .03)), rgb(var(--k-W11b,246,241,232));
+  box-shadow: inset 4px 5px 10px rgba(var(--acc), .28), inset -4px -5px 9px rgba(var(--k-wha,255,255,255),.96), 0 1px 0 rgba(var(--k-wha,255,255,255),.9);
+}
+#tabViewId .sec-n {
+  font-size: 28px;
+  filter: drop-shadow(0 1px 0 rgba(var(--k-wha,255,255,255),.95));
+}
+#tabViewId .sec-l {
+  color: rgb(var(--k-N6t,123,138,160));
+  text-shadow: 0 1px 0 rgba(var(--k-wha,255,255,255),.9);
+}
+/* ── 4. Carte active : argile navy brillante + orbe en or brossé ─ */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+  --s: 1.04;
+  --ty: -12px;
+  --tz: 70px;
+  opacity: 1;
+  background:
+    radial-gradient(rgba(var(--k-whc,255,255,255),.05) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(120% 80% at 14% 0%, rgba(var(--k-whc,255,255,255),.36), rgba(var(--k-whc,255,255,255),0) 52%),
+    radial-gradient(90% 120% at 100% 0%, rgba(var(--k-G7a,225,205,94),.32), rgba(var(--k-G7a,225,205,94),0) 55%),
+    radial-gradient(100% 90% at 0% 100%, rgba(var(--k-N0a,0,6,20),.72), rgba(var(--k-N0a,0,6,20),0) 62%),
+    linear-gradient(150deg, rgb(var(--k-N4h,42,100,168)) 0%, var(--fx-p) 46%, rgb(var(--k-N1h,5,26,56)) 100%) !important;
+  box-shadow:
+    inset 8px 9px 18px rgba(var(--k-wha,255,255,255),.28),
+    inset -11px -15px 28px rgba(var(--k-N0a,0,8,26),.68),
+    0 56px 64px -32px rgba(var(--k-N0a,3,14,36),.88),
+    0 28px 44px -16px rgba(var(--acc), .50),
+    0 0 64px -10px rgba(var(--acc), .45) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  background: linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.60), rgba(var(--k-whc,255,255,255),0) 42%, rgba(var(--k-bka,0,0,0),.40) 100%) !important;
+}
+#tabViewId li.ui-state-active .sec-t {
+  color: rgb(var(--k-wht,255,255,255));
+  text-shadow: 0 -1px 0 rgba(var(--k-bka,0,0,0),.50), 0 0 20px rgba(var(--k-wha,255,255,255),.14);
+}
+#tabViewId li.ui-state-active .sec-ico {
+  background:
+    radial-gradient(circle at 32% 22%, rgba(var(--k-whc,255,255,255),.90) 0 10%, rgba(var(--k-whc,255,255,255),0) 32%),
+    conic-gradient(from 200deg, rgb(var(--k-G10h,255,243,176)), rgb(var(--k-G7h,225,205,94)) 18%, rgb(var(--k-G5h,184,153,58)) 36%, rgb(var(--k-G9h,246,233,160)) 52%, rgb(var(--k-G4h,143,116,36)) 70%, rgb(var(--k-G7h,225,205,94)) 86%, rgb(var(--k-G10h,255,243,176)));
+  box-shadow:
+    inset 0 2px 3px rgba(var(--k-wha,255,255,255),.95),
+    inset 0 -7px 11px rgba(var(--k-G2a,110,80,10),.38),
+    0 0 0 5px rgba(var(--k-wha,255,255,255),.12),
+    0 0 0 6px rgba(var(--k-G7a,225,205,94),.50),
+    0 0 34px rgba(var(--k-G7a,225,205,94),.55),
+    0 20px 28px -8px rgba(var(--k-bka,0,0,0),.65);
+}
+#tabViewId li.ui-state-active .sec-ico::before {
+  background: var(--fx-p);
+  filter: drop-shadow(0 1px 0 rgba(var(--k-wha,255,255,255),.6));
+}
+#tabViewId li.ui-state-active .sec-s {
+  color: var(--fx-g);
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.20), rgba(var(--k-whc,255,255,255),.06));
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.38), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.38), 0 6px 12px -4px rgba(var(--k-bka,0,0,0),.55);
+}
+#tabViewId li.ui-state-active .sec-count {
+  background: linear-gradient(160deg, rgba(var(--k-N0a,0,8,26),.58), rgba(var(--k-N0a,0,8,26),.30));
+  box-shadow: inset 4px 5px 11px rgba(var(--k-bka,0,0,0),.65), inset -2px -3px 6px rgba(var(--k-wha,255,255,255),.10), 0 1px 0 rgba(var(--k-wha,255,255,255),.16);
+}
+#tabViewId li.ui-state-active .sec-n {
+  filter: drop-shadow(0 0 9px rgba(var(--k-G7a,225,205,94),.65));
+}
+#tabViewId li.ui-state-active .sec-l {
+  color: rgba(var(--k-wht,255,255,255),.72);
+  text-shadow: none;
+}
+/* ── 5. Suggestions de recherche : navy dégradé + pastilles lumineuses ── */
+.fu-sug .fu-sug-sec {
+  color: rgb(var(--acc));
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.95), rgba(var(--acc), .14));
+  box-shadow: inset 0 1px 0 rgb(var(--k-whh,255,255,255)), 0 4px 9px -3px rgba(var(--acc), .45);
+}
+.fu-sug.is-active {
+  color: rgb(var(--k-wht,255,255,255));
+  transform: translateX(4px);
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(var(--k-whc,255,255,255),.28), rgba(var(--k-whc,255,255,255),0) 52%),
+    radial-gradient(90% 140% at 100% 0%, rgba(var(--k-G7a,225,205,94),.32), rgba(var(--k-G7a,225,205,94),0) 55%),
+    radial-gradient(80% 120% at 0% 100%, rgba(var(--k-N0a,0,6,20),.62), rgba(var(--k-N0a,0,6,20),0) 60%),
+    linear-gradient(135deg, rgb(var(--k-N3h,29,79,138)) 0%, var(--fx-p) 48%, rgb(var(--k-N1h,5,26,56)) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--k-wha,255,255,255),.30),
+    inset 0 -12px 20px rgba(var(--k-N0a,0,8,26),.45),
+    0 26px 38px -16px rgba(var(--k-N0a,3,14,36),.88),
+    0 0 0 1px rgba(var(--k-G7a,225,205,94),.28) !important;
+}
+.fu-sug.is-active .fu-sug-name {
+  text-shadow: 0 -1px 0 rgba(var(--k-bka,0,0,0),.45);
+}
+.fu-sug.is-active mark {
+  color: rgb(var(--k-G10t,255,246,191));
+  background: linear-gradient(transparent 58%, rgba(var(--k-G7a,225,205,94),.55) 58%);
+  text-shadow: 0 0 14px rgba(var(--k-G7a,225,205,94),.60);
+}
+/* pastille secteur : verre clair + tuile néon à la couleur du secteur */
+.fu-sug.is-active .fu-sug-sec {
+  color: rgb(var(--k-wht,255,255,255));
+  padding-right: 13px;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.22), rgba(var(--k-whc,255,255,255),.08));
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.40), inset 0 0 0 1px rgba(var(--k-wha,255,255,255),.18), 0 0 20px -2px rgba(var(--acc), .85);
+  text-shadow: 0 0 12px rgba(var(--acc), 1), 0 1px 2px rgba(var(--k-bka,0,0,0),.5);
+}
+.fu-sug.is-active .fu-sug-sec i {
+  background: linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.60), rgba(var(--k-whc,255,255,255),0) 55%), rgb(var(--acc));
+  box-shadow: 0 0 14px rgba(var(--acc), 1), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.7);
+}
+.fu-sug.is-active .badge-echeancier {
+  box-shadow: inset 0 0 0 1px rgba(var(--k-wha,255,255,255),.40), 0 0 16px -2px currentColor;
+  filter: brightness(1.12) saturate(1.2);
+}
+.fu-sug.is-active .fu-sug-code {
+  color: var(--fx-g);
+  background: rgba(var(--k-G7a,225,205,94),.16);
+  box-shadow: inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.42), 0 0 14px -3px rgba(var(--k-G7a,225,205,94),.6);
+}
+.fu-sug.is-active .ftype-icon {
+  box-shadow: 0 0 0 2px rgba(var(--k-wha,255,255,255),.25), 0 14px 22px -8px rgba(var(--k-bka,0,0,0),.6);
+}
+.fu-sug.is-active .fu-sug-go {
+  background: var(--fx-g);
+  filter: drop-shadow(0 0 8px rgba(var(--k-G7a,225,205,94),.8));
+}
+/* ── 6. Petits écrans ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li {
+    border-radius: 26px !important;
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+    padding: 16px 14px !important;
+    gap: 13px;
+  }
+  #tabViewId .sec-ico {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+  }
+  #tabViewId .sec-ico::before {
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+  }
+  #tabViewId .sec-count {
+    min-width: 62px;
+    padding: 9px 9px 8px;
+  }
+  #tabViewId .sec-n {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tabViewId li, #tabViewId .sec-ico {
+    transition: none !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   7. Correctifs : titres longs, pastille de fréquence, gravure réelle
+   ═══════════════════════════════════════════════════════════════════ */
+#tabViewId.ui-tabs > .ui-tabs-nav {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 370px));
+}
+/* la carte devient une grille : [orbe] [texte qui rétrécit] [compteur] -> plus aucun chevauchement */
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 15px;
+}
+#tabViewId .sec-txt {
+  min-width: 0;
+}
+#tabViewId .sec-count {
+  min-width: 70px;
+  padding: 11px 10px 9px;
+}
+#tabViewId .sec-n {
+  font-size: 26px;
+}
+/* titre : coupe à l'espace, casse un mot trop long, 3 lignes max */
+#tabViewId .sec-t {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.22;
+  letter-spacing: .012em;
+  padding: 1px 3px 4px 1px;
+  margin: -1px -3px -4px -1px;
+}
+/* pastille de fréquence : jamais tronquée, passe à la ligne si besoin */
+#tabViewId .sec-s {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  border-radius: 14px;
+  padding: 5px 12px 5px 10px;
+  font-size: 10px;
+  letter-spacing: .035em;
+  line-height: 1.3;
+}
+#tabViewId .sec-s::before {
+  margin-top: .3em;
+}
+#tabViewId .sec-s:empty {
+  display: none;
+}
+/* gravure réelle (filtre SVG : ombre intérieure haut-gauche + arête lumineuse bas-droite) */
+#tabViewId .sec-t {
+  color: rgb(var(--k-N3t,43,58,85));
+  text-shadow: none;
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='e' x='-6%25' y='-25%25' width='112%25' height='160%25' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceAlpha' dx='.7' dy='1.5' result='ho'/%3E%3CfeGaussianBlur in='ho' stdDeviation='.45' result='hb'/%3E%3CfeFlood flood-color='%23ffffff' flood-opacity='1'/%3E%3CfeComposite in2='hb' operator='in' result='hl'/%3E%3CfeOffset in='SourceAlpha' dx='1.2' dy='1.7' result='io'/%3E%3CfeGaussianBlur in='io' stdDeviation='.85' result='ib'/%3E%3CfeComposite in='SourceAlpha' in2='ib' operator='out' result='im'/%3E%3CfeFlood flood-color='%230b1a33' flood-opacity='.62'/%3E%3CfeComposite in2='im' operator='in' result='is'/%3E%3CfeMerge%3E%3CfeMergeNode in='hl'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='is'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#e");
+}
+#tabViewId li.ui-state-active .sec-t {
+  color: rgb(var(--k-wht,255,255,255));
+  text-shadow: none;
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='d' x='-6%25' y='-25%25' width='112%25' height='160%25' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceAlpha' dx='.7' dy='1.5' result='ho'/%3E%3CfeGaussianBlur in='ho' stdDeviation='.45' result='hb'/%3E%3CfeFlood flood-color='%23ffffff' flood-opacity='.40'/%3E%3CfeComposite in2='hb' operator='in' result='hl'/%3E%3CfeOffset in='SourceAlpha' dx='1.2' dy='1.7' result='io'/%3E%3CfeGaussianBlur in='io' stdDeviation='.85' result='ib'/%3E%3CfeComposite in='SourceAlpha' in2='ib' operator='out' result='im'/%3E%3CfeFlood flood-color='%2300081a' flood-opacity='.55'/%3E%3CfeComposite in2='im' operator='in' result='is'/%3E%3CfeMerge%3E%3CfeMergeNode in='hl'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='is'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#d");
+}
+#tabViewId .sec-l {
+  text-shadow: 0 1px 0 rgba(var(--k-wha,255,255,255),.95), 0 -1px 0 rgba(var(--k-bka,0,0,0),.10);
+}
+@media (max-width: 380px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  #tabViewId .sec-count {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  #tabViewId .sec-l {
+    margin-top: 0;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   8. Titre « cire / sceau » (CSS seul) + dégradé actif = --sh-active-bg
+   Même principe que le sceau BA : arête claire haut-gauche, arête sombre
+   bas-droite, ombre portée teintée, encre épaissie. (remplace le filtre SVG)
+   ═══════════════════════════════════════════════════════════════════ */
+#tabViewId .sec-t {
+  filter: none !important;
+  color: rgb(var(--k-N2t,29,47,79));
+  -webkit-text-stroke: .3px rgb(var(--k-N2h,29,47,79));
+  text-shadow:
+    -1px -1px 0 rgba(var(--k-wha,255,255,255),1),
+    1.1px 1.3px 0 rgba(var(--k-N1a,20,32,52),.50),
+    2px 3px 3px rgba(var(--acc), .30);
+  padding: 2px 6px 7px 2px;
+  margin: -2px -6px -7px -2px;
+/* laisse la place aux ombres */
+}
+#tabViewId li.ui-state-active .sec-t {
+  filter: none !important;
+  color: rgb(var(--k-wht,246,248,255));
+  -webkit-text-stroke: .3px rgb(var(--k-whh,246,248,255));
+  text-shadow:
+    -1px -1px 0 rgba(var(--k-wha,255,255,255),.55),
+    1.1px 1.3px 0 rgba(var(--k-N0a,0,8,20),.78),
+    2px 3px 4px rgba(var(--k-N0a,0,8,20),.48);
+}
+/* variante « gravé en creux » : remplacer les 3 lignes de text-shadow ci-dessus par
+   -1px -1px 0 rgba(0,0,0,.50), 1px 1.1px 0 #fff, 2px 3px 3px rgba(var(--acc),.18)  */
+/* carte active : dégradé du menu actif, effets argile conservés */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+  background:
+    radial-gradient(rgba(var(--k-whc,255,255,255),.05) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%)) !important;
+}
+/* suggestion active de la recherche : même dégradé */
+.fu-sug.is-active {
+  background: var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%)) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   9. v7 — univers « Download Center » : îlot crème taupe, bandeau navy/or,
+   recherche en creux, cartes clay, titres en cire, icônes de fichiers skeuomorphes.
+   Georgia (italique pour titres et descriptions). Navy = --sh-active-bg (repli intégré).
+   ═══════════════════════════════════════════════════════════════════ */
+@property --fu-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+/* ── 9.1 Îlot crème (même fond que .ba-dl) ─────────────────────── */
+.box.box-success.fu-sectors {
+  --navy: rgb(var(--k-N2h,18,54,99));
+  --navy-2: rgb(var(--k-N3h,28,77,133));
+  --navy-d: rgb(var(--k-N1h,10,36,69));
+  --gold: var(--sp-accent, rgb(var(--k-G7h,225,205,94)));
+  --warm: rgb(var(--k-W7h,188,158,110));
+  --clay-1: rgb(var(--k-W11b,255,250,240));
+  --clay-2: rgb(var(--k-W10b,239,226,201));
+  position: relative;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--navy);
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  border-radius: 30px !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-wha,255,255,255),.45)) !important;
+  background: var(--sp-island, linear-gradient(160deg, rgba(var(--k-W7c,188,158,110),.90), rgba(var(--k-W11c,255,246,232),.84), rgba(var(--k-W7c,188,158,110),.88))) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--glass-shadow, 0 18px 50px rgba(var(--k-bka,0,0,0),.20)), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6) !important;
+}
+.box.box-success.fu-sectors *, .box.box-success.fu-sectors *::before, .box.box-success.fu-sectors *::after {
+  box-sizing: border-box;
+}
+.box.box-success.fu-sectors button, .box.box-success.fu-sectors input {
+  font: inherit;
+}
+.box.box-success.fu-sectors > .box-body {
+  padding: 4px 0 0 !important;
+  overflow: visible;
+}
+.box.box-success.fu-sectors > .box-header.with-border {
+  position: relative;
+  display: block !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  overflow: visible;
+}
+.box.box-success.fu-sectors .box-header .box-tools {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 40;
+  margin: 0;
+}
+.box.box-success.fu-sectors .box-header .btn-box-tool {
+  color: rgba(var(--k-wht,255,255,255),.85) !important;
+  background: rgba(var(--k-whc,255,255,255),.10) !important;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+/* ── 9.2 Bandeau navy / or ─────────────────────────────────────── */
+.box.box-success.fu-sectors .fu-hero {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: 10px;
+  padding: 34px 38px;
+  border-radius: 24px;
+  text-align: left;
+  color: rgb(var(--k-wht,255,255,255));
+  background:
+    radial-gradient(110% 130% at 88% -10%, rgba(var(--k-G7a,225,205,94),.34), transparent 55%),
+    radial-gradient(90% 120% at 0% 105%, rgba(var(--k-N7a,86,150,226),.48), transparent 60%),
+    linear-gradient(135deg, rgb(var(--k-N1h,8,29,61)) 0%, rgb(var(--k-N2h,18,54,99)) 46%, rgb(var(--k-N4h,31,84,147)) 100%);
+  box-shadow: inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),.34), inset 0 -22px 44px rgba(var(--k-bka,0,0,0),.28), 0 22px 48px rgba(var(--k-N1a,8,29,61),.40);
+  animation: none;
+}
+.box.box-success.fu-sectors .fu-hero::before {
+/* aurore lente */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--fu-a) at 60% 40%, transparent 0 55%, rgba(var(--k-G7a,225,205,94),.18) 65%, transparent 75% 100%);
+  animation: fuSpin 26s linear infinite;
+}
+.box.box-success.fu-sectors .fu-hero::after {
+/* reflet verre */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46%;
+  z-index: -1;
+  border-radius: 24px 24px 0 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.12), transparent);
+}
+@keyframes fuSpin {
+  to {
+    --fu-a: 360deg;
+  }
+}
+.fu-hero-txt {
+  position: relative;
+  min-width: 0;
+}
+.box.box-success.fu-sectors .fu-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(var(--k-G9t,243,229,143));
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.14), rgba(var(--k-whc,255,255,255),.04));
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.25), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.35), 0 8px 18px -8px rgba(var(--k-bka,0,0,0),.5);
+}
+.box.box-success.fu-sectors .fu-hero-title {
+  margin: 14px 0 0;
+  max-width: 24ch;
+  text-align: left;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(27px, 3.1vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -.012em;
+  background: linear-gradient(180deg, rgb(var(--k-W11h,255,251,224)) 0%, rgb(var(--k-G9h,243,229,143)) 45%, rgb(var(--k-G6h,211,184,76)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(var(--k-bka,0,0,0),.35));
+}
+.box.box-success.fu-sectors .fu-hero-title em {
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(180deg, rgb(var(--k-whh,255,255,255)) 0%, rgb(var(--k-N11h,214,232,255)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.fu-hero-sub {
+  margin: 10px 0 0;
+  max-width: 52ch;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(var(--k-wht,255,255,255),.80);
+}
+.box.box-success.fu-sectors .fu-steps {
+  justify-content: flex-start;
+  margin: 20px 0 0;
+  gap: 10px 30px;
+}
+.box.box-success.fu-sectors .fu-steps li {
+  color: rgb(var(--k-wht,255,255,255));
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 400;
+  background: linear-gradient(160deg, rgba(var(--k-whc,255,255,255),.16), rgba(var(--k-whc,255,255,255),.05));
+  border: 1px solid rgba(var(--k-wha,255,255,255),.22);
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.28), 0 10px 18px -10px rgba(var(--k-bka,0,0,0),.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.box.box-success.fu-sectors .fu-steps li > span {
+  font-style: normal;
+}
+.box.box-success.fu-sectors .fu-steps li:not(:last-child)::after {
+  background: linear-gradient(90deg, rgba(var(--k-G7a,225,205,94),.8), transparent);
+}
+.box.box-success.fu-sectors .fu-hero-hint {
+  margin: 16px 0 0 -14px;
+  color: rgba(var(--k-wht,255,255,255),.82);
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.box.box-success.fu-sectors .fu-hero-hint b {
+  color: rgb(var(--k-G9t,243,229,143));
+  font-weight: 700;
+}
+.box.box-success.fu-sectors .fu-hero-hint .fu-chev {
+  color: rgb(var(--k-G9t,243,229,143));
+}
+.box.box-success.fu-sectors .fu-hero-hint:hover {
+  color: rgb(var(--k-wht,255,255,255));
+  background: rgba(var(--k-whc,255,255,255),.08);
+}
+.fu-hero-art {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  justify-self: end;
+  overflow: visible;
+  display: block;
+}
+.fu-art-coin {
+  transform-origin: 226px 150px;
+  animation: fuCoin 5.5s ease-in-out infinite;
+}
+@keyframes fuCoin {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+/* ── 9.3 Recherche : vrai creux ────────────────────────────────── */
+.box.box-success.fu-sectors .fu-search {
+  --sw: 100%;
+  margin: 22px 0 0;
+  width: min(100%, var(--sw));
+  max-width: 540px;
+  z-index: 40;
+}
+.box.box-success.fu-sectors .fu-search:focus-within {
+  --sw: 100%;
+}
+.box.box-success.fu-sectors .fu-search-bar {
+  height: 58px;
+  gap: 12px;
+  padding: 0 10px 0 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(var(--k-N0a,0,8,24),.55);
+  background: linear-gradient(180deg, rgba(var(--k-N0a,1,9,24),.88) 0%, rgba(var(--k-N1a,5,24,52),.70) 55%, rgba(var(--k-N3a,22,62,112),.55) 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: none !important;
+  box-shadow:
+    inset 0 7px 14px rgba(var(--k-bka,0,0,0),.70), inset 0 2px 3px rgba(var(--k-bka,0,0,0),.65),
+    inset 5px 0 9px rgba(var(--k-bka,0,0,0),.35), inset -5px 0 9px rgba(var(--k-bka,0,0,0),.30),
+    inset 0 -2px 3px rgba(var(--k-N8a,130,180,240),.28), 0 1.5px 0 rgba(var(--k-wha,255,255,255),.38), 0 10px 20px rgba(var(--k-bka,0,0,0),.18);
+}
+.box.box-success.fu-sectors .fu-search:focus-within .fu-search-bar {
+  box-shadow:
+    inset 0 7px 14px rgba(var(--k-bka,0,0,0),.70), inset 0 2px 3px rgba(var(--k-bka,0,0,0),.65),
+    inset 5px 0 9px rgba(var(--k-bka,0,0,0),.35), inset -5px 0 9px rgba(var(--k-bka,0,0,0),.30),
+    inset 0 -2px 3px rgba(var(--k-N8a,130,180,240),.28), 0 0 0 2px rgba(var(--k-G7a,225,205,94),.8), 0 0 24px rgba(var(--k-G7a,225,205,94),.32);
+}
+.box.box-success.fu-sectors .fu-search-bar::before {
+  display: none;
+}
+.box.box-success.fu-sectors .fu-search-ico {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none !important;
+  filter: drop-shadow(0 1px 2px rgba(var(--k-bka,0,0,0),.6));
+}
+.box.box-success.fu-sectors .fu-search-ico::before {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--gold);
+}
+.box.box-success.fu-sectors .fu-search-input {
+  color: rgb(var(--k-wht,255,255,255)) !important;
+  font-size: 14px;
+  font-style: normal;
+}
+.box.box-success.fu-sectors .fu-search-input::placeholder {
+  color: rgba(var(--k-wht,255,255,255),.58);
+  font-style: italic;
+  font-weight: 400;
+}
+.box.box-success.fu-sectors .fu-search-clear {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(180deg, rgb(var(--k-G9h,255,243,168)), rgb(var(--k-G7h,225,205,94)) 60%, rgb(var(--k-G5h,184,150,47)));
+  box-shadow: 0 2px 6px rgba(var(--k-bka,0,0,0),.45), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.7);
+}
+.box.box-success.fu-sectors .fu-search-clear::before {
+  top: 9px;
+  right: 9px;
+  bottom: 9px;
+  left: 9px;
+  background: var(--navy-d);
+}
+.box.box-success.fu-sectors .fu-search-clear:hover {
+  background: linear-gradient(180deg, rgb(var(--k-G10h,255,246,189)), rgb(var(--k-G8h,240,220,110)) 60%, rgb(var(--k-G6h,201,166,58)));
+}
+.box.box-success.fu-sectors .fu-search-kbd {
+  color: rgba(var(--k-wht,255,255,255),.7);
+  background: rgba(var(--k-whc,255,255,255),.10);
+  box-shadow: inset 0 0 0 1px rgba(var(--k-wha,255,255,255),.22), 0 2px 0 rgba(var(--k-bka,0,0,0),.35);
+}
+/* panneau de suggestions : argile crème */
+.box.box-success.fu-sectors .fu-search-panel {
+  width: max(100%, min(640px, calc(100vw - 56px)));
+  right: auto;
+  border-radius: 26px;
+  color: var(--navy);
+  background: linear-gradient(145deg, rgb(var(--k-W11b,255,250,240)) 0%, rgb(var(--k-W10b,247,236,216)) 55%, rgb(var(--k-W10b,239,226,201)) 100%);
+  border: 1px solid rgba(var(--k-wha,255,255,255),.7);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 12px 14px 28px rgba(var(--k-W3a,110,84,44),.30), -8px -8px 20px rgba(var(--k-wha,255,255,255),.80), inset 3px 3px 6px rgba(var(--k-wha,255,255,255),.95), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26);
+}
+.fu-search-head {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: rgba(var(--k-N2t,18,54,99),.65);
+}
+.fu-sug-name {
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+.fu-sug-sec, .fu-sug-code {
+  font-style: italic;
+}
+.fu-sug:not(.is-active):hover {
+  background: rgba(var(--k-whc,255,255,255),.55);
+}
+/* ── 9.4 Navy dégradé partout où il y a du navy ────────────────── */
+.fu-cue {
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.16), rgba(var(--k-whc,255,255,255),0) 50%),
+    var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%)) !important;
+  box-shadow: 0 22px 34px -14px rgba(var(--k-N1a,4,30,63),.80), 0 0 26px rgba(var(--k-N7a,70,140,230),.35), inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),.35), inset 0 -6px 10px rgba(var(--k-bka,0,0,0),.25) !important;
+}
+.fu-cue-t strong {
+  font-style: italic;
+  font-weight: 700;
+}
+.fu-cue-t small {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: .04em;
+  font-size: 11px;
+}
+#tabViewId .fu-reports-eyebrow {
+  font-family: Georgia, serif;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: .04em;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgb(var(--k-G9t,243,229,143));
+  background: var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%)) !important;
+  box-shadow: 0 10px 20px -10px rgba(var(--k-N1a,4,30,63),.75), inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),.35), inset 0 -4px 8px rgba(var(--k-bka,0,0,0),.25);
+}
+#tabViewId .fu-reports-name {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(180deg, rgb(var(--k-N5h,42,108,184)) 0%, rgb(var(--k-N2h,18,54,99)) 55%, rgb(var(--k-N1h,10,36,69)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(var(--k-wha,255,255,255),.7));
+}
+#tabViewId .fu-reports-count {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: rgb(var(--acc));
+  background: rgba(var(--acc), .08);
+  box-shadow: inset 1.5px 1.5px 3px rgba(var(--k-N2a,18,54,99),.18), inset -1px -1px 2px rgba(var(--k-wha,255,255,255),.85);
+}
+/* ── 9.5 Cartes secteur : argile crème (même recette que .ba-chip/.ba-card) ── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  background:
+    radial-gradient(rgba(var(--k-W3c,110,84,44),.045) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(120% 85% at 12% 0%, rgba(var(--k-whc,255,255,255),.98), rgba(var(--k-whc,255,255,255),0) 56%),
+    radial-gradient(95% 95% at 100% 100%, rgba(var(--acc), .13), rgba(var(--acc), 0) 66%),
+    linear-gradient(145deg, rgb(var(--k-W11b,255,250,240)) 0%, rgb(var(--k-W10b,247,236,216)) 55%, rgb(var(--k-W10b,239,226,201)) 100%) !important;
+  box-shadow:
+    12px 14px 28px rgba(var(--k-W3a,110,84,44),.30), -8px -8px 20px rgba(var(--k-wha,255,255,255),.80),
+    inset 3px 3px 6px rgba(var(--k-wha,255,255,255),.95), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26),
+    0 26px 34px -24px rgba(var(--acc), .45) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  box-shadow:
+    16px 20px 36px rgba(var(--k-W3a,110,84,44),.34), -8px -8px 22px rgba(var(--k-wha,255,255,255),.90),
+    inset 3px 3px 6px rgba(var(--k-wha,255,255,255),1), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26),
+    0 30px 40px -24px rgba(var(--acc), .55) !important;
+}
+#tabViewId .sec-count {
+  background: linear-gradient(160deg, rgba(var(--acc), .10), rgba(var(--acc), .03)), rgb(var(--k-W10b,243,232,210));
+}
+/* titre : empreinte tamponnée dans la cire */
+#tabViewId .sec-t {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 13px 10px;
+  border-radius: 16px 20px 15px 19px / 18px 15px 20px 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: .01em;
+  color: rgb(var(--k-W2t,90,59,12));
+  -webkit-text-stroke: 0;
+  -webkit-text-fill-color: rgb(var(--k-W2t,90,59,12));
+  filter: none !important;
+  background:
+    linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.22), rgba(var(--k-whc,255,255,255),0) 45%),
+    radial-gradient(120% 170% at 18% 0%, rgb(var(--k-G9h,243,220,166)) 0%, rgb(var(--k-G7h,220,185,111)) 46%, rgb(var(--k-G6h,196,153,76)) 100%);
+  box-shadow:
+    inset 0 3px 7px rgba(var(--k-W2a,92,58,8),.50), inset 2px 0 5px rgba(var(--k-W2a,92,58,8),.22), inset 0 -2px 3px rgba(var(--k-G10a,255,241,200),.70),
+    0 1.5px 0 rgba(var(--k-wha,255,255,255),.85), 0 5px 10px rgba(var(--k-W3a,110,84,44),.25);
+  text-shadow: 0 1.2px 0 rgba(var(--k-W10a,255,244,212),.90), 0 -1px 1px rgba(var(--k-W1a,66,38,0),.60);
+}
+#tabViewId li.ui-state-active .sec-t {
+  color: rgb(var(--k-W2t,90,59,12));
+  -webkit-text-fill-color: rgb(var(--k-W2t,90,59,12));
+  filter: none !important;
+  text-shadow: 0 1.2px 0 rgba(var(--k-W10a,255,244,212),.90), 0 -1px 1px rgba(var(--k-W1a,66,38,0),.60);
+  box-shadow:
+    inset 0 3px 7px rgba(var(--k-W2a,92,58,8),.50), inset 2px 0 5px rgba(var(--k-W2a,92,58,8),.22), inset 0 -2px 3px rgba(var(--k-G10a,255,241,200),.70),
+    0 1.5px 0 rgba(var(--k-wha,255,255,255),.30), 0 8px 14px rgba(var(--k-bka,0,0,0),.42);
+}
+#tabViewId li.ui-state-active .sec-t::after {
+  display: none;
+}
+/* sous-titre : pastille en creux, italique, jamais tronquée */
+#tabViewId .sec-s {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.35;
+  padding: 6px 13px 6px 10px;
+  border-radius: 14px;
+  color: rgba(var(--k-N2t,18,54,99),.85);
+  background: rgba(var(--k-N2a,18,54,99),.06);
+  box-shadow: inset 1.5px 1.5px 3px rgba(var(--k-N2a,18,54,99),.16), inset -1px -1px 2px rgba(var(--k-wha,255,255,255),.85);
+}
+#tabViewId .sec-s::before {
+  background: var(--warm, rgb(var(--k-W7b,188,158,110)));
+  margin-top: .38em;
+}
+#tabViewId li.ui-state-active .sec-s {
+  color: rgb(var(--k-G9t,243,229,143));
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.18), rgba(var(--k-whc,255,255,255),.05));
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.32), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.36);
+}
+#tabViewId .sec-l {
+  font-family: Georgia, serif;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-size: 11px;
+  font-weight: 400;
+}
+/* ── 9.6 Rapports : cartes clay + halo souris + petite barre ───── */
+#tabViewId div.ui-selectonelistbox table.ui-selectlistbox-list > tbody {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 22px;
+  perspective: 1300px;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item {
+  gap: 18px;
+  padding: 18px 20px 18px 18px !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(var(--k-whc,255,255,255),.95), rgba(var(--k-G7a,225,205,94),.16) 45%, transparent 70%),
+    linear-gradient(145deg, rgb(var(--k-W11b,255,250,240)) 0%, rgb(var(--k-W10b,247,236,216)) 55%, rgb(var(--k-W10b,239,226,201)) 100%) !important;
+  border: 1px solid rgba(var(--k-wha,255,255,255),.70) !important;
+  box-shadow: 12px 14px 28px rgba(var(--k-W3a,110,84,44),.30), -8px -8px 20px rgba(var(--k-wha,255,255,255),.80), inset 3px 3px 6px rgba(var(--k-wha,255,255,255),.95), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+  box-shadow: 16px 20px 36px rgba(var(--k-W3a,110,84,44),.34), -8px -8px 22px rgba(var(--k-wha,255,255,255),.90), inset 3px 3px 6px rgba(var(--k-wha,255,255,255),1), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26), 0 0 0 3px rgba(var(--acc), .14) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item::before {
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 5px;
+  background: linear-gradient(180deg, rgb(var(--k-G9h,243,229,143)), var(--warm, rgb(var(--k-W7b,188,158,110))));
+}
+/* sélectionnée : navy dégradé */
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight {
+  background: var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%)) !important;
+  box-shadow: 12px 14px 28px rgba(var(--k-N1a,4,30,63),.45), inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),.35), inset 0 -8px 14px rgba(var(--k-bka,0,0,0),.25) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight .fileBackN {
+  color: rgb(var(--k-W2t,90,59,12)) !important;
+  -webkit-text-fill-color: rgb(var(--k-W2t,90,59,12));
+}
+/* nom du rapport : plaque de cire */
+#tabViewId .fileBackN {
+  display: block !important;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 10px 14px 11px !important;
+  border-radius: 16px 20px 15px 19px / 18px 15px 20px 14px !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: rgb(var(--k-W2t,90,59,12)) !important;
+  -webkit-text-fill-color: rgb(var(--k-W2t,90,59,12));
+  background:
+    linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.22), rgba(var(--k-whc,255,255,255),0) 45%),
+    radial-gradient(120% 170% at 18% 0%, rgb(var(--k-G9h,243,220,166)) 0%, rgb(var(--k-G7h,220,185,111)) 46%, rgb(var(--k-G6h,196,153,76)) 100%) !important;
+  box-shadow: inset 0 3px 7px rgba(var(--k-W2a,92,58,8),.50), inset 2px 0 5px rgba(var(--k-W2a,92,58,8),.22), inset 0 -2px 3px rgba(var(--k-G10a,255,241,200),.70), 0 1.5px 0 rgba(var(--k-wha,255,255,255),.85), 0 5px 10px rgba(var(--k-W3a,110,84,44),.25) !important;
+  text-shadow: 0 1.2px 0 rgba(var(--k-W10a,255,244,212),.90), 0 -1px 1px rgba(var(--k-W1a,66,38,0),.60);
+}
+#tabViewId .badge-echeancier, .fu-sug .badge-echeancier {
+  font-family: Georgia, serif !important;
+  font-style: italic;
+  text-transform: none !important;
+  letter-spacing: .01em !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+/* bouton « Téléverser » : plat (pas de 3D) */
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item::after {
+  padding: 9px 18px;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: rgb(var(--k-G9t,243,229,143));
+  background: var(--sh-active-bg, radial-gradient(120% 150% at 0% 0%, rgba(var(--k-whc,255,255,255),.34) 0%, transparent 46%), linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%));
+  box-shadow: none;
+  border: 0;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight::after {
+  color: var(--navy-d, rgb(var(--k-N1t,10,36,69)));
+  background: linear-gradient(180deg, rgb(var(--k-G9h,247,233,143)), rgb(var(--k-G7h,225,205,94)));
+}
+/* ── 9.7 Icônes de fichiers : document skeuomorphe (prend le dessus sur .file-svg) ── */
+#tabViewId .ui-selectlistbox-item > td:first-child > span, .fu-sug-ico {
+  filter: drop-shadow(5px 8px 8px rgba(var(--k-N2a,18,54,99),.30)) drop-shadow(0 1px 0 rgba(var(--k-wha,255,255,255),.6));
+}
+.fu-sug-ico {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+#tabViewId .ftype-icon, .fu-sug-ico .ftype-icon {
+  --d1: rgb(var(--k-N6h,74,134,208));
+  --d2: rgb(var(--k-N2h,18,54,99));
+  --d3: rgb(var(--k-N1h,9,31,60));
+  position: relative;
+  display: grid !important;
+  place-items: end center;
+  flex: none;
+  width: 58px !important;
+  height: 72px !important;
+  min-width: 58px !important;
+  padding: 0 0 9px !important;
+  margin: 0;
+  border-radius: 12px !important;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  background: linear-gradient(115deg, rgba(var(--k-whc,255,255,255),.36) 0%, rgba(var(--k-whc,255,255,255),0) 38%), linear-gradient(160deg, var(--d1), var(--d2) 62%, var(--d3)) !important;
+  box-shadow: inset 2px 2px 3px rgba(var(--k-wha,255,255,255),.55), inset -3px -4px 7px rgba(var(--k-bka,0,0,0),.28) !important;
+  transform: none;
+  outline: 0 !important;
+}
+.fu-sug-ico .ftype-icon {
+  transform: scale(.64);
+  transform-origin: center;
+}
+#tabViewId .ftype-icon::before, .fu-sug-ico .ftype-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(225deg, transparent 50%, rgba(var(--k-whc,255,255,255),.65) 50%, rgba(var(--k-whc,255,255,255),.25));
+}
+#tabViewId .ftype-icon::after, .fu-sug-ico .ftype-icon::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 12px;
+  top: 26px;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.48) 0 3px, transparent 3px 8px);
+}
+#tabViewId .ftype-icon .file-svg, .fu-sug-ico .ftype-icon .file-svg {
+  display: none !important;
+}
+#tabViewId .ftype-icon .file-badge, .fu-sug-ico .ftype-icon .file-badge {
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 1;
+  padding: 2px 7px !important;
+  border-radius: 7px !important;
+  font-family: Georgia, serif;
+  font-size: 10px !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: rgb(var(--k-wht,255,255,255)) !important;
+  background: rgba(var(--k-bka,0,0,0),.26) !important;
+  box-shadow: inset 0 1px 2px rgba(var(--k-bka,0,0,0),.3);
+}
+.ftype-icon[class~="ftype-xlsx" i], .ftype-icon[class~="ftype-xls" i], .ftype-icon[class~="ftype-csv" i] {
+  --d1: rgb(var(--k-gn6h,79,208,142));
+  --d2: rgb(var(--k-gn3h,29,111,66));
+  --d3: rgb(var(--k-gn1h,14,63,38));
+}
+.ftype-icon[class~="ftype-pdf" i] {
+  --d1: rgb(var(--k-rd8h,255,122,122));
+  --d2: rgb(var(--k-rd4h,204,0,0));
+  --d3: rgb(var(--k-rd2h,110,0,0));
+}
+.ftype-icon[class~="ftype-xml" i] {
+  --d1: rgb(var(--k-G8h,255,192,106));
+  --d2: rgb(var(--k-W5h,230,126,0));
+  --d3: rgb(var(--k-W3h,143,71,0));
+}
+.ftype-icon[class~="ftype-doc" i], .ftype-icon[class~="ftype-docx" i] {
+  --d1: rgb(var(--k-N8h,106,174,255));
+  --d2: rgb(var(--k-N5h,31,95,191));
+  --d3: rgb(var(--k-N3h,17,57,122));
+}
+.ftype-icon[class~="ftype-zip" i], .ftype-icon[class~="ftype-rar" i], .ftype-icon[class~="ftype-7z" i] {
+  --d1: rgb(var(--k-N9h,193,156,255));
+  --d2: rgb(var(--k-N6h,111,66,193));
+  --d3: rgb(var(--k-N3h,60,34,120));
+}
+.ftype-icon[class~="ftype-txt" i] {
+  --d1: rgb(var(--k-N8h,170,184,200));
+  --d2: rgb(var(--k-N5h,92,107,124));
+  --d3: rgb(var(--k-N3h,50,63,78));
+}
+.ftype-icon[class~="ftype-json" i] {
+  --d1: rgb(var(--k-G9h,255,240,168));
+  --d2: rgb(var(--k-G6h,217,184,64));
+  --d3: rgb(var(--k-G3h,138,109,20));
+}
+.ftype-icon[class~="ftype-unknown" i] {
+  --d1: rgb(var(--k-N9h,183,192,204));
+  --d2: rgb(var(--k-N5h,107,118,131));
+  --d3: rgb(var(--k-N3h,58,66,77));
+}
+/* ── 9.8 Responsive ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .box.box-success.fu-sectors .fu-hero {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+  .fu-hero-art {
+    display: none;
+  }
+  .box.box-success.fu-sectors .box-header .box-tools {
+    top: 10px;
+    right: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .box.box-success.fu-sectors {
+    padding: 10px !important;
+    border-radius: 22px !important;
+  }
+  .box.box-success.fu-sectors .fu-hero-title {
+    max-width: none;
+  }
+  .box.box-success.fu-sectors .fu-hero-hint {
+    margin-left: 0;
+    text-align: left;
+  }
+  .box.box-success.fu-sectors .fu-search {
+    max-width: none;
+  }
+  #tabViewId div.ui-selectonelistbox table.ui-selectlistbox-list > tbody {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #tabViewId div.ui-selectonelistbox .ui-selectlistbox-item {
+    padding: 14px 14px 14px 12px !important;
+    gap: 12px;
+  }
+  #tabViewId .ftype-icon {
+    width: 50px !important;
+    height: 62px !important;
+    min-width: 50px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box.box-success.fu-sectors *, .box.box-success.fu-sectors *::before, .box.box-success.fu-sectors *::after, .fu-cue * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #tabViewId div.ui-selectonelistbox .ui-selectlistbox-item {
+    transform: none !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   10. v8 — LUXE : médaillons navy/or, carte active « paquet de cartes », titres 3D sur plaque de cire,
+   compteur en coin, icônes de fichiers par type, recherche lisible. Aucun halo coloré, texte net (pas de translateZ/flou).
+   ═══════════════════════════════════════════════════════════════════ */
+:root, body {
+  --lx-navy: linear-gradient(135deg, rgb(var(--k-N1h,4,30,63)) 0%, rgb(var(--k-N3h,12,66,131)) 46%, rgb(var(--k-N5h,45,123,203)) 100%);
+/* = --sh-active-bg sans le voile blanc */
+  --lx-gold: linear-gradient(135deg, rgb(var(--k-G10h,255,243,176)) 0%, rgb(var(--k-G7h,225,205,94)) 45%, rgb(var(--k-G5h,184,153,58)) 100%);
+  --lx-rim:  conic-gradient(from 210deg, rgb(var(--k-G9h,255,241,168)), rgb(var(--k-G7h,225,205,94)) 18%, rgb(var(--k-G4h,156,125,36)) 38%, rgb(var(--k-G9h,243,229,143)) 56%, rgb(var(--k-G4h,143,116,36)) 76%, rgb(var(--k-G7h,225,205,94)) 90%, rgb(var(--k-G9h,255,241,168)));
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M3.4 12h17.2'/%3E%3Cpath d='M12 3.4c-3.4 3.2-3.4 13.8 0 17.2 3.4-3.4 3.4-14 0-17.2z'/%3E%3Cpath d='M5 7.6c4.4 2 9.6 2 14 0M5 16.4c4.4-2 9.6-2 14 0' opacity='.5'/%3E%3Cellipse cx='12' cy='12' rx='11.2' ry='4' transform='rotate(-26 12 12)' stroke-dasharray='2.2 2.6' opacity='.55'/%3E%3Ccircle cx='21.1' cy='7' r='1.5' fill='black' stroke='none'/%3E%3C/svg%3E");
+  --i-bank: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 2.8 8.4h18.4L12 2.8z' fill='black'/%3E%3Cpath d='M6 11v6.4M10 11v6.4M14 11v6.4M18 11v6.4'/%3E%3Cpath d='M3.6 20.4h16.8'/%3E%3Cpath d='M5 18.2h14' opacity='.55'/%3E%3Cpath d='M8 11v6.4M12 11v6.4M16 11v6.4' opacity='.0'/%3E%3Ccircle cx='12' cy='6.2' r='1.1' fill='black' opacity='.0'/%3E%3C/svg%3E");
+  --i-stats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='12' width='3.6' height='8' rx='1.1' fill='black' stroke='none'/%3E%3Crect x='10.2' y='7.4' width='3.6' height='12.6' rx='1.1' fill='black' stroke='none'/%3E%3Crect x='16.4' y='3.6' width='3.6' height='16.4' rx='1.1' fill='black' stroke='none'/%3E%3Cpath d='M3 21.4h18' opacity='.7'/%3E%3Cpath d='M4.2 9.4l4.6-3.2 3.6 2.3 6-4.8' opacity='.5'/%3E%3C/svg%3E");
+  --i-coins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='11' cy='6.6' rx='6.6' ry='2.9'/%3E%3Cpath d='M4.4 6.6v5.4c0 1.6 3 2.9 6.6 2.9s6.6-1.3 6.6-2.9V6.6M4.4 12v5.2c0 1.6 3 2.9 6.6 2.9s6.6-1.3 6.6-2.9V12'/%3E%3Ccircle cx='18.2' cy='17.4' r='3.2' opacity='.6'/%3E%3Cpath d='M8.4 6.6h5.2' opacity='.5'/%3E%3Cpath d='M20.6 4.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z' fill='black' stroke='none'/%3E%3C/svg%3E");
+  --i-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.4' y='5' width='17.2' height='15.8' rx='3.2'/%3E%3Cpath d='M3.4 8.6a3.2 3.6 0 0 1 3.2-3.6h10.8a3.2 3.6 0 0 1 3.2 3.6V10.4H3.4z' fill='black'/%3E%3Cpath d='M8 2.8v4M16 2.8v4'/%3E%3Cpath d='M8.4 15.2l2.5 2.5 4.9-5'/%3E%3Ccircle cx='7.6' cy='13' r='.01' opacity='0'/%3E%3C/svg%3E");
+  --i-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.8' y='5.2' width='18.4' height='13.6' rx='3.2'/%3E%3Crect x='2.8' y='8.6' width='18.4' height='3' fill='black' stroke='none'/%3E%3Crect x='6' y='14' width='4.8' height='3.2' rx='.9' opacity='.75'/%3E%3Cpath d='M13.6 15.6h4.2' opacity='.55'/%3E%3C/svg%3E");
+  --i-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.6' height='6.6' rx='1.8' fill='black' stroke='none'/%3E%3Crect x='13.4' y='13.4' width='6.6' height='6.6' rx='1.8' fill='black' stroke='none'/%3E%3Crect x='13.4' y='4' width='6.6' height='6.6' rx='1.8' opacity='.55'/%3E%3Crect x='4' y='13.4' width='6.6' height='6.6' rx='1.8' opacity='.55'/%3E%3C/svg%3E");
+  --i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16.6V8.2M8.4 11.6 12 8l3.6 3.6'/%3E%3Cpath d='M7.2 18.6h9.6a4.4 4.4 0 0 0 .7-8.7A6 6 0 0 0 6.2 9.4a4.6 4.6 0 0 0 1 9.2z' opacity='.55'/%3E%3C/svg%3E");
+  --i-refund: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 12a7.8 7.8 0 0 1 13.2-5.6L19.8 8.8M19.8 3.8v5h-5'/%3E%3Cpath d='M19.8 12a7.8 7.8 0 0 1-13.2 5.6L4.2 15.2M4.2 20.2v-5h5'/%3E%3Ccircle cx='12' cy='12' r='2.9' opacity='.6'/%3E%3C/svg%3E");
+  --i-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.4 2.8 2.8 10.2l6.6 3 3 6.8 9-17.2z' fill='black'/%3E%3Cpath d='M3.2 20.6c3-1 5.2-3 6.4-6' stroke-dasharray='1.6 2.4' opacity='.55'/%3E%3C/svg%3E");
+}
+/* ── 10.1 Recherche : fond transparent, texte et placeholder lisibles ── */
+.box.box-success.fu-sectors #fuSearchInput {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: rgb(var(--k-wht,255,255,255)) !important;
+  -webkit-text-fill-color: rgb(var(--k-wht,255,255,255)) !important;
+  caret-color: rgb(var(--k-G7t,225,205,94));
+  font: normal 400 15px/1.2 Georgia, 'Times New Roman', serif !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+}
+.box.box-success.fu-sectors #fuSearchInput::placeholder {
+  color: rgba(var(--k-wht,255,255,255),.64) !important;
+  -webkit-text-fill-color: rgba(var(--k-wht,255,255,255),.64) !important;
+  font-style: italic;
+  opacity: 1;
+}
+.box.box-success.fu-sectors #fuSearchInput:-webkit-autofill {
+  -webkit-text-fill-color: rgb(var(--k-wht,255,255,255)) !important;
+  box-shadow: 0 0 0 40px rgb(var(--k-N1h,10,36,69)) inset !important;
+}
+.box.box-success.fu-sectors #fuSearchInput::selection {
+  background: rgba(var(--k-G7a,225,205,94),.45);
+  color: rgb(var(--k-wht,255,255,255));
+}
+/* ── 10.2 Rail de cartes : flex centré (la dernière ligne est centrée) ── */
+#tabViewId.ui-tabs > .ui-tabs-nav {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 34px 28px;
+  padding: 38px 10px 46px !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  flex: 0 1 372px;
+  min-width: min(100%, 300px) !important;
+}
+/* texte net : plus de translateZ ni d'échelle > 1 */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  --s: .965;
+  --ty: 0px;
+  --tz: 0px;
+  transform: perspective(1100px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s)) !important;
+  will-change: auto;
+  opacity: .97;
+  filter: none;
+  border-radius: 28px !important;
+  background:
+    radial-gradient(120% 85% at 12% 0%, rgba(var(--k-whc,255,255,255),.95), rgba(var(--k-whc,255,255,255),0) 56%),
+    linear-gradient(145deg, rgb(var(--k-W11b,255,250,240)) 0%, rgb(var(--k-W10b,247,236,216)) 55%, rgb(var(--k-W10b,239,226,201)) 100%) !important;
+  box-shadow:
+    12px 14px 28px rgba(var(--k-W3a,110,84,44),.30), -8px -8px 20px rgba(var(--k-wha,255,255,255),.80),
+    inset 3px 3px 6px rgba(var(--k-wha,255,255,255),.95), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  --s: 1;
+  --ty: -5px;
+  opacity: 1;
+  background-size: auto !important;
+  box-shadow:
+    16px 20px 36px rgba(var(--k-W3a,110,84,44),.34), -8px -8px 22px rgba(var(--k-wha,255,255,255),.90),
+    inset 3px 3px 6px rgba(var(--k-wha,255,255,255),1), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):active {
+  --s: .975;
+  --ty: 2px;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after {
+  padding: 1.5px;
+  background: linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.98), rgba(var(--k-whc,255,255,255),0) 42%, rgba(var(--k-W7c,188,158,110),.34) 100%) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+  padding: 46px 22px 24px 20px !important;
+  white-space: normal !important;
+}
+/* ── 10.3 Carte active : navy luxe + paquet de cartes + rim or ── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+  --s: 1;
+  --ty: -12px;
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.07), rgba(var(--k-whc,255,255,255),0) 38%), var(--lx-navy) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--k-wha,255,255,255),.42), inset 0 0 0 1px rgba(var(--k-N1a,4,30,63),.55),
+    0 11px 0 -5px rgb(var(--k-N2h,11,58,116)), 0 22px 0 -11px rgb(var(--k-N2h,8,44,88)),
+    0 46px 54px -28px rgba(var(--k-N0a,3,14,36),.80) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  padding: 1.6px;
+  background: linear-gradient(135deg, rgb(var(--k-G9h,255,241,168)) 0%, rgb(var(--k-G7h,225,205,94)) 18%, rgba(var(--k-G7a,225,205,94),.10) 46%, rgb(var(--k-G5h,184,153,58)) 76%, rgb(var(--k-G9h,255,241,168)) 100%) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::before {
+/* liseré intérieur : double cadre luxe */
+  top: 6px !important;
+  right: 6px !important;
+  bottom: 6px !important;
+  left: 6px !important;
+  border-radius: 22px !important;
+  width: auto !important;
+  height: auto !important;
+  border: 1px solid rgba(var(--k-G7a,225,205,94),.24);
+  background: none !important;
+  opacity: 1;
+  animation: none !important;
+}
+#tabViewId li.ui-state-active .sec-txt::before {
+  content: "SECTEUR ACTIF";
+  display: block;
+  margin-bottom: 9px;
+  font: 700 9px/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: .34em;
+  color: rgb(var(--k-G7t,225,205,94));
+}
+/* ── 10.4 Médaillon (icône de secteur) : navy + lunette or + glyphe or ── */
+#tabViewId .sec-ico, #tabViewId .fu-reports-ico {
+  position: relative;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    radial-gradient(circle at 82% 82%, rgb(var(--k-whb,255,255,255)) 0 .9px, rgb(var(--acc)) 1.8px 4px, rgba(var(--k-bka,0,0,0),.45) 4.6px, rgba(var(--k-bka,0,0,0),0) 5.3px) padding-box,
+    radial-gradient(circle at 34% 24%, rgb(var(--k-N4h,42,100,168)) 0%, rgb(var(--k-N2h,18,54,99)) 55%, rgb(var(--k-N1h,6,26,56)) 100%) padding-box,
+    var(--lx-rim) border-box;
+  box-shadow: inset 0 2px 3px rgba(var(--k-wha,255,255,255),.35), inset 0 -8px 12px rgba(var(--k-bka,0,0,0),.45), 0 10px 14px -6px rgba(var(--k-W1a,40,25,5),.45);
+}
+#tabViewId .fu-reports-ico {
+  flex-basis: 48px;
+  width: 48px;
+  height: 48px;
+  border-width: 2.5px;
+}
+#tabViewId .sec-ico::before, #tabViewId .fu-reports-ico::before {
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  background: var(--lx-gold);
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+  filter: drop-shadow(0 1.5px 1px rgba(var(--k-bka,0,0,0),.55));
+}
+#tabViewId .fu-reports-ico::before {
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+}
+#tabViewId .sec-ico::after {
+  inset: auto;
+  top: 5%;
+  left: 14%;
+  right: auto;
+  bottom: auto;
+  width: 60%;
+  height: 36%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.26), rgba(var(--k-whc,255,255,255),0));
+}
+#tabViewId li.ui-state-active .sec-ico {
+  background:
+    radial-gradient(circle at 82% 82%, rgb(var(--k-whb,255,255,255)) 0 .9px, rgb(var(--acc)) 1.8px 4px, rgba(var(--k-bka,0,0,0),.45) 4.6px, rgba(var(--k-bka,0,0,0),0) 5.3px) padding-box,
+    radial-gradient(circle at 34% 22%, rgb(var(--k-G10h,255,246,196)) 0%, rgb(var(--k-G7h,225,205,94)) 52%, rgb(var(--k-G5h,184,153,58)) 100%) padding-box,
+    var(--lx-rim) border-box;
+  box-shadow: inset 0 2px 3px rgba(var(--k-wha,255,255,255),.9), inset 0 -8px 12px rgba(var(--k-G2a,110,80,10),.38), 0 12px 18px -6px rgba(var(--k-bka,0,0,0),.60);
+}
+#tabViewId li.ui-state-active .sec-ico::before {
+  background: linear-gradient(160deg, rgb(var(--k-N3h,12,58,116)), rgb(var(--k-N1h,4,30,63)));
+  filter: drop-shadow(0 1px 0 rgba(var(--k-wha,255,255,255),.55));
+}
+/* ── 10.5 Titre : plaque de cire au bord irrégulier + lettres 3D collées ── */
+#tabViewId .sec-t, #tabViewId .fileBackN {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  white-space: normal !important;
+  margin: 0;
+  padding: 9px 15px 10px !important;
+  border-radius: 24px 12px 22px 15px / 15px 22px 12px 24px !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.32;
+  letter-spacing: .015em;
+  color: rgb(var(--k-W11t,255,250,240)) !important;
+  -webkit-text-fill-color: rgb(var(--k-W11t,255,250,240)) !important;
+  -webkit-text-stroke: .45px rgb(var(--k-W4h,138,97,32));
+  paint-order: stroke fill;
+  filter: none !important;
+  background:
+    linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.36), rgba(var(--k-whc,255,255,255),0) 46%),
+    radial-gradient(130% 180% at 18% 0%, rgb(var(--k-G9h,246,226,174)) 0%, rgb(var(--k-G8h,226,191,120)) 48%, rgb(var(--k-G6h,199,153,63)) 100%) !important;
+  box-shadow: inset 0 2px 4px rgba(var(--k-wha,255,255,255),.55), inset 0 -3px 5px rgba(var(--k-W3a,120,80,15),.35), 0 0 0 1.5px rgba(var(--k-G4a,150,105,35),.45), 0 6px 10px -3px rgba(var(--k-W1a,70,45,10),.40) !important;
+  text-shadow: 1px 1px 0 rgb(var(--k-G5h,176,128,44)), 2px 2px 0 rgb(var(--k-W4h,138,97,32)), 3px 4px 4px rgba(var(--k-W1a,60,35,5),.40) !important;
+}
+#tabViewId .fileBackN {
+  font-size: 13px !important;
+  padding: 8px 14px 9px !important;
+  text-shadow: 1px 1px 0 rgb(var(--k-G5h,176,128,44)), 2px 2px 0 rgb(var(--k-W4h,138,97,32)), 2px 3px 3px rgba(var(--k-W1a,60,35,5),.35) !important;
+}
+#tabViewId li.ui-state-active .sec-t {
+  color: rgb(var(--k-W11t,255,250,240)) !important;
+  -webkit-text-fill-color: rgb(var(--k-W11t,255,250,240)) !important;
+  filter: none !important;
+  box-shadow: inset 0 2px 4px rgba(var(--k-wha,255,255,255),.55), inset 0 -3px 5px rgba(var(--k-W3a,120,80,15),.35), 0 0 0 1.5px rgba(var(--k-G4a,150,105,35),.55), 0 10px 16px -4px rgba(var(--k-bka,0,0,0),.55) !important;
+  text-shadow: 1px 1px 0 rgb(var(--k-G5h,176,128,44)), 2px 2px 0 rgb(var(--k-W4h,138,97,32)), 3px 4px 4px rgba(var(--k-W1a,60,35,5),.40) !important;
+}
+/* bords différents d'une plaque à l'autre : fait main */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(4n+2) .sec-t, #tabViewId .ui-selectlistbox-item:nth-child(4n+2) .fileBackN {
+  border-radius: 14px 24px 13px 22px / 22px 13px 24px 14px !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(4n+3) .sec-t, #tabViewId .ui-selectlistbox-item:nth-child(4n+3) .fileBackN {
+  border-radius: 20px 16px 26px 12px / 12px 26px 15px 20px !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(4n) .sec-t, #tabViewId .ui-selectlistbox-item:nth-child(4n) .fileBackN {
+  border-radius: 26px 13px 16px 22px / 14px 20px 24px 12px !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight .fileBackN {
+  color: rgb(var(--k-W11t,255,250,240)) !important;
+  -webkit-text-fill-color: rgb(var(--k-W11t,255,250,240)) !important;
+}
+/* ── 10.6 Compteur : pastille dans le coin haut-droit ── */
+#tabViewId .sec-count {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 13px 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.75), rgba(var(--k-W10c,239,226,201),.92));
+  box-shadow: inset 1px 1px 2px rgba(var(--k-wha,255,255,255),.9), inset -1px -2px 3px rgba(var(--k-W7a,188,158,110),.35), 0 3px 6px -2px rgba(var(--k-W3a,110,84,44),.35);
+}
+#tabViewId .sec-n {
+  font: italic 700 15px/1 Georgia, serif;
+  filter: none;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: rgb(var(--k-N2t,18,54,99));
+  -webkit-text-fill-color: rgb(var(--k-N2t,18,54,99));
+}
+#tabViewId .sec-l {
+  margin: 0;
+  font: italic 400 11px/1 Georgia, serif;
+  text-transform: none;
+  letter-spacing: .02em;
+  color: rgba(var(--k-N2t,18,54,99),.72);
+  text-shadow: none;
+}
+#tabViewId li.ui-state-active .sec-count {
+  background: var(--lx-gold);
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.8), 0 6px 10px -4px rgba(var(--k-bka,0,0,0),.5);
+}
+#tabViewId li.ui-state-active .sec-n {
+  filter: none;
+  color: rgb(var(--k-N2t,11,42,82));
+  -webkit-text-fill-color: rgb(var(--k-N2t,11,42,82));
+  background: none;
+}
+#tabViewId li.ui-state-active .sec-l {
+  color: rgba(var(--k-N2t,11,42,82),.78);
+}
+/* ── 10.7 Navy partout : dégradé net (sans voile blanc) ── */
+.fu-cue {
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.10), rgba(var(--k-whc,255,255,255),0) 50%), var(--lx-navy) !important;
+  box-shadow: 0 22px 34px -14px rgba(var(--k-N1a,4,30,63),.80), inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),.35), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.30) !important;
+}
+#tabViewId .fu-reports-eyebrow {
+  background: var(--lx-navy) !important;
+  box-shadow: 0 10px 20px -10px rgba(var(--k-N1a,4,30,63),.75), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.35), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.28);
+}
+.fu-sug.is-active {
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.07), rgba(var(--k-whc,255,255,255),0) 40%), var(--lx-navy) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.38), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.30), 0 24px 36px -16px rgba(var(--k-N0a,3,14,36),.85) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight {
+  background: var(--lx-navy) !important;
+  box-shadow: 12px 14px 28px rgba(var(--k-N1a,4,30,63),.45), inset 0 1px 0 rgba(var(--k-wha,255,255,255),.38), inset 0 0 0 1px rgba(var(--k-G7a,225,205,94),.30) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item::after {
+  background: var(--lx-navy) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight::after {
+  background: linear-gradient(180deg, rgb(var(--k-G9h,247,233,143)), rgb(var(--k-G7h,225,205,94))) !important;
+  color: rgb(var(--k-N1t,10,36,69)) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item:hover {
+  box-shadow: 16px 20px 36px rgba(var(--k-W3a,110,84,44),.34), -8px -8px 22px rgba(var(--k-wha,255,255,255),.90), inset 3px 3px 6px rgba(var(--k-wha,255,255,255),1), inset -4px -5px 10px rgba(var(--k-W7a,188,158,110),.26), 0 0 0 3px rgba(var(--k-G7a,225,205,94),.22) !important;
+}
+/* ── 10.8 Icônes de fichiers : couleur par type (spécificité > défaut) ── */
+#tabViewId .ftype-icon, .fu-sug-ico .ftype-icon {
+  --d1: rgb(var(--k-N9h,183,192,204));
+  --d2: rgb(var(--k-N5h,107,118,131));
+  --d3: rgb(var(--k-N3h,58,66,77));
+}
+#tabViewId .ftype-icon[class~="ftype-xlsx" i], .fu-sug-ico .ftype-icon[class~="ftype-xlsx" i], #tabViewId .ftype-icon[class~="ftype-xls" i], .fu-sug-ico .ftype-icon[class~="ftype-xls" i], #tabViewId .ftype-icon[class~="ftype-xlsm" i], .fu-sug-ico .ftype-icon[class~="ftype-xlsm" i], #tabViewId .ftype-icon[class~="ftype-csv" i], .fu-sug-ico .ftype-icon[class~="ftype-csv" i], #tabViewId .ftype-icon[class~="ftype-ods" i], .fu-sug-ico .ftype-icon[class~="ftype-ods" i] {
+  --d1: rgb(var(--k-gn6h,79,208,142));
+  --d2: rgb(var(--k-gn3h,29,111,66));
+  --d3: rgb(var(--k-gn1h,14,63,38));
+}
+#tabViewId .ftype-icon[class~="ftype-pdf" i], .fu-sug-ico .ftype-icon[class~="ftype-pdf" i] {
+  --d1: rgb(var(--k-rd8h,255,122,122));
+  --d2: rgb(var(--k-rd4h,204,0,0));
+  --d3: rgb(var(--k-rd2h,110,0,0));
+}
+#tabViewId .ftype-icon[class~="ftype-xml" i], .fu-sug-ico .ftype-icon[class~="ftype-xml" i] {
+  --d1: rgb(var(--k-G8h,255,192,106));
+  --d2: rgb(var(--k-W5h,230,126,0));
+  --d3: rgb(var(--k-W3h,143,71,0));
+}
+#tabViewId .ftype-icon[class~="ftype-doc" i], .fu-sug-ico .ftype-icon[class~="ftype-doc" i], #tabViewId .ftype-icon[class~="ftype-docx" i], .fu-sug-ico .ftype-icon[class~="ftype-docx" i], #tabViewId .ftype-icon[class~="ftype-odt" i], .fu-sug-ico .ftype-icon[class~="ftype-odt" i], #tabViewId .ftype-icon[class~="ftype-rtf" i], .fu-sug-ico .ftype-icon[class~="ftype-rtf" i] {
+  --d1: rgb(var(--k-N8h,106,174,255));
+  --d2: rgb(var(--k-N5h,31,95,191));
+  --d3: rgb(var(--k-N3h,17,57,122));
+}
+#tabViewId .ftype-icon[class~="ftype-zip" i], .fu-sug-ico .ftype-icon[class~="ftype-zip" i], #tabViewId .ftype-icon[class~="ftype-rar" i], .fu-sug-ico .ftype-icon[class~="ftype-rar" i], #tabViewId .ftype-icon[class~="ftype-7z" i], .fu-sug-ico .ftype-icon[class~="ftype-7z" i], #tabViewId .ftype-icon[class~="ftype-gz" i], .fu-sug-ico .ftype-icon[class~="ftype-gz" i], #tabViewId .ftype-icon[class~="ftype-tar" i], .fu-sug-ico .ftype-icon[class~="ftype-tar" i] {
+  --d1: rgb(var(--k-N9h,193,156,255));
+  --d2: rgb(var(--k-N6h,111,66,193));
+  --d3: rgb(var(--k-N3h,60,34,120));
+}
+#tabViewId .ftype-icon[class~="ftype-txt" i], .fu-sug-ico .ftype-icon[class~="ftype-txt" i], #tabViewId .ftype-icon[class~="ftype-log" i], .fu-sug-ico .ftype-icon[class~="ftype-log" i] {
+  --d1: rgb(var(--k-N8h,170,184,200));
+  --d2: rgb(var(--k-N5h,92,107,124));
+  --d3: rgb(var(--k-N3h,50,63,78));
+}
+#tabViewId .ftype-icon[class~="ftype-json" i], .fu-sug-ico .ftype-icon[class~="ftype-json" i] {
+  --d1: rgb(var(--k-G9h,255,240,168));
+  --d2: rgb(var(--k-G6h,217,184,64));
+  --d3: rgb(var(--k-G3h,138,109,20));
+}
+#tabViewId .ftype-icon[class~="ftype-dmp" i], .fu-sug-ico .ftype-icon[class~="ftype-dmp" i], #tabViewId .ftype-icon[class~="ftype-sql" i], .fu-sug-ico .ftype-icon[class~="ftype-sql" i], #tabViewId .ftype-icon[class~="ftype-db" i], .fu-sug-ico .ftype-icon[class~="ftype-db" i], #tabViewId .ftype-icon[class~="ftype-bak" i], .fu-sug-ico .ftype-icon[class~="ftype-bak" i] {
+  --d1: rgb(var(--k-gn7h,95,224,210));
+  --d2: rgb(var(--k-N4h,14,154,167));
+  --d3: rgb(var(--k-N2h,9,86,99));
+}
+#tabViewId .ftype-icon[class~="ftype-ppt" i], .fu-sug-ico .ftype-icon[class~="ftype-ppt" i], #tabViewId .ftype-icon[class~="ftype-pptx" i], .fu-sug-ico .ftype-icon[class~="ftype-pptx" i] {
+  --d1: rgb(var(--k-W8h,255,154,122));
+  --d2: rgb(var(--k-rd5h,210,71,38));
+  --d3: rgb(var(--k-rd3h,122,36,16));
+}
+@media (max-width: 640px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li {
+    flex-basis: 100%;
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+    padding: 44px 16px 20px 14px !important;
+    column-gap: 14px;
+  }
+  #tabViewId .sec-ico {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+  }
+  #tabViewId .sec-ico::before {
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   11. v9 — NEUMORPHISME LUXE : cartes bombées, plaques de sceau marine/or (inversées sur la carte active),
+   compteur creusé, Georgia partout, texte net (aucun scale au repos), plus de paquet de cartes.
+   Règle de contraste : fond navy -> texte or/crème ; fond miel -> texte navy.
+   ═══════════════════════════════════════════════════════════════════ */
+:root, body {
+  --neu-surface: linear-gradient(145deg, rgb(var(--k-whb,255,253,247)) 0%, rgb(var(--k-W10b,246,234,210)) 55%, rgb(var(--k-W9b,236,220,188)) 100%);
+  --neu-out:   16px 18px 34px rgba(var(--k-W4a,140,104,52),.34), -12px -12px 26px rgba(var(--k-wha,255,255,255),.95);
+  --neu-out-h: 20px 24px 42px rgba(var(--k-W4a,140,104,52),.38), -14px -14px 30px rgba(var(--k-wha,255,255,255),1);
+  --neu-in:    inset 3px 3px 7px rgba(var(--k-wha,255,255,255),.98), inset -5px -6px 12px rgba(var(--k-W7a,188,158,110),.30);
+  --lx-seal:   radial-gradient(130% 160% at 24% 0%, rgb(var(--k-N7h,74,146,224)) 0%, rgb(var(--k-N4h,29,90,158)) 30%, rgb(var(--k-N2h,13,43,85)) 68%, rgb(var(--k-N1h,6,26,56)) 100%);
+  --lx-honey:  radial-gradient(130% 180% at 20% 0%, rgb(var(--k-G10h,255,244,196)) 0%, rgb(var(--k-G7h,225,205,94)) 46%, rgb(var(--k-G5h,184,153,58)) 100%);
+}
+/* ── 11.1 Georgia partout (hors icônes) ────────────────────────── */
+.box.box-success.fu-sectors *:not(.fa):not([class*="ui-icon"]), .fu-cue, .fu-cue *:not(.fa) {
+  font-family: Georgia, 'Times New Roman', serif !important;
+}
+/* ── 11.2 Cartes secteur : argile bombée, texte net ────────────── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  --s: 1;
+  --ty: 0px;
+  transform: translateY(var(--ty)) !important;
+/* au repos : aucune échelle ni perspective -> pas de flou */
+  opacity: 1;
+  filter: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 34px !important;
+  background: radial-gradient(120% 80% at 10% 0%, rgba(var(--k-whc,255,255,255),.90), rgba(var(--k-whc,255,255,255),0) 55%), var(--neu-surface) !important;
+  box-shadow: var(--neu-out), var(--neu-in) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  --ty: -6px;
+  transform: perspective(1100px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry)) !important;
+  box-shadow: var(--neu-out-h), var(--neu-in) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):active {
+  --ty: 2px;
+  box-shadow: inset 8px 10px 20px rgba(var(--k-W4a,140,104,52),.30), inset -8px -8px 18px rgba(var(--k-wha,255,255,255),.95) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after {
+  padding: 1.5px;
+  background: linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.98), rgba(var(--k-whc,255,255,255),0) 42%, rgba(var(--k-W7c,188,158,110),.30) 100%) !important;
+}
+/* carte active : argile navy bombée, rim or fin, pas de paquet de cartes */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active, #tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active:hover {
+  --ty: -10px;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.08), rgba(var(--k-whc,255,255,255),0) 40%), var(--lx-navy) !important;
+  box-shadow:
+    18px 24px 44px rgba(var(--k-N1a,3,20,48),.50), -12px -12px 26px rgba(var(--k-wha,255,255,255),.80),
+    inset 3px 4px 7px rgba(var(--k-wha,255,255,255),.34), inset -6px -9px 16px rgba(var(--k-N0a,0,8,26),.55) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::before {
+  display: none !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  padding: 1.3px;
+  background: linear-gradient(135deg, rgba(var(--k-G9a,255,241,168),.95), rgba(var(--k-G7a,225,205,94),.12) 46%, rgba(var(--k-G5a,184,153,58),.80)) !important;
+}
+/* ── 11.3 Tuile d'icône : carré arrondi bombé ──────────────────── */
+#tabViewId .sec-ico, #tabViewId .fu-reports-ico {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  border: 0 !important;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 81% 19%, rgb(var(--k-whb,255,255,255)) 0 .8px, rgb(var(--acc)) 1.6px 3.6px, rgba(var(--k-bka,0,0,0),.35) 4.2px, rgba(var(--k-bka,0,0,0),0) 4.9px),
+    linear-gradient(145deg, rgb(var(--k-whb,255,253,247)) 0%, rgb(var(--k-W10b,241,228,200)) 100%) !important;
+  box-shadow:
+    9px 10px 18px rgba(var(--k-W4a,140,104,52),.38), -7px -7px 14px rgba(var(--k-wha,255,255,255),.98),
+    inset 2px 2px 4px rgba(var(--k-wha,255,255,255),1), inset -3px -4px 7px rgba(var(--k-W7a,188,158,110),.35) !important;
+}
+#tabViewId .fu-reports-ico {
+  flex-basis: 50px;
+  width: 50px;
+  height: 50px;
+  border-radius: 17px;
+}
+#tabViewId .sec-ico::before, #tabViewId .fu-reports-ico::before {
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  filter: none;
+  background: linear-gradient(160deg, rgb(var(--k-N7h,74,146,224)), rgb(var(--k-N2h,18,54,99)) 55%, rgb(var(--k-N1h,10,36,69)));
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+#tabViewId .fu-reports-ico::before {
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+}
+#tabViewId .sec-ico::after {
+  inset: auto;
+  top: 7px;
+  left: 9px;
+  right: auto;
+  bottom: auto;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.80), rgba(var(--k-whc,255,255,255),0));
+}
+#tabViewId li.ui-state-active .sec-ico {
+  background:
+    radial-gradient(circle at 81% 19%, rgb(var(--k-whb,255,255,255)) 0 .8px, rgb(var(--acc)) 1.6px 3.6px, rgba(var(--k-bka,0,0,0),.35) 4.2px, rgba(var(--k-bka,0,0,0),0) 4.9px),
+    linear-gradient(145deg, rgb(var(--k-N5h,43,111,192)) 0%, rgb(var(--k-N3h,12,58,116)) 60%, rgb(var(--k-N1h,6,31,69)) 100%) !important;
+  box-shadow:
+    9px 10px 18px rgba(var(--k-N0a,0,8,26),.55), -6px -6px 14px rgba(var(--k-N6a,70,140,220),.28),
+    inset 2px 2px 4px rgba(var(--k-wha,255,255,255),.38), inset -3px -5px 9px rgba(var(--k-N0a,0,8,26),.60) !important;
+}
+#tabViewId li.ui-state-active .sec-ico::before {
+  background: var(--lx-gold);
+  filter: none;
+}
+#tabViewId li.ui-state-active .sec-ico::after {
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.34), rgba(var(--k-whc,255,255,255),0));
+}
+/* ── 11.4 Plaque de sceau : marine + lettres or 3D (inversée sur la carte active) ── */
+#tabViewId .sec-t, #tabViewId .fileBackN {
+  position: relative;
+  isolation: isolate;
+  align-self: flex-start;
+  max-width: 100%;
+  white-space: normal !important;
+  margin: 0;
+  padding: 10px 17px 11px !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 18px !important;
+  background: var(--lx-seal) padding-box, var(--lx-rim) border-box !important;
+  box-shadow: inset 0 2.5px 3px rgba(var(--k-wha,255,255,255),.45), inset 0 -10px 16px rgba(var(--k-bka,0,0,0),.45), 0 8px 12px -4px rgba(var(--k-bka,0,0,0),.40) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.32;
+  letter-spacing: .02em;
+  color: rgb(var(--k-G9t,248,235,176)) !important;
+  -webkit-text-fill-color: rgb(var(--k-G9t,248,235,176)) !important;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal;
+  filter: none !important;
+  text-shadow: -.5px -.5px 0 rgba(var(--k-W11a,255,251,224),.85), 1px 1px 0 rgb(var(--k-G5h,184,153,58)), 2px 2px 0 rgb(var(--k-G4h,143,116,36)), 2px 4px 4px rgba(var(--k-bka,0,0,0),.50) !important;
+}
+#tabViewId .fileBackN {
+  font-size: 13px !important;
+  padding: 9px 16px 10px !important;
+}
+#tabViewId .sec-t::before, #tabViewId .fileBackN::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 52%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 16px 16px 18px 18px / 16px 16px 10px 10px;
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.34), rgba(var(--k-whc,255,255,255),0));
+}
+#tabViewId li.ui-state-active .sec-t, #tabViewId div.ui-selectonelistbox .ui-selectlistbox-item.ui-state-highlight .fileBackN {
+  background: var(--lx-honey) padding-box, var(--lx-rim) border-box !important;
+  color: rgb(var(--k-N2t,11,45,94)) !important;
+  -webkit-text-fill-color: rgb(var(--k-N2t,11,45,94)) !important;
+  box-shadow: inset 0 2.5px 3px rgba(var(--k-wha,255,255,255),.75), inset 0 -8px 12px rgba(var(--k-G3a,120,90,20),.38), 0 8px 12px -4px rgba(var(--k-bka,0,0,0),.50) !important;
+  text-shadow: -.5px -.5px 0 rgba(var(--k-wha,255,255,255),.75), 1px 1px 0 rgb(var(--k-N1h,6,33,74)), 2px 3px 3px rgba(var(--k-bka,0,0,0),.35) !important;
+}
+#tabViewId li.ui-state-active .sec-t::before, #tabViewId .ui-selectlistbox-item.ui-state-highlight .fileBackN::before {
+  background: linear-gradient(180deg, rgba(var(--k-whc,255,255,255),.45), rgba(var(--k-whc,255,255,255),0));
+}
+/* ── 11.5 Sous-titre : pastille creusée ────────────────────────── */
+#tabViewId .sec-s {
+  color: rgb(var(--k-N2t,18,54,99));
+  -webkit-text-fill-color: rgb(var(--k-N2t,18,54,99));
+  background: rgb(var(--k-W10b,239,226,201));
+  box-shadow: inset 2px 2px 5px rgba(var(--k-W4a,140,104,52),.30), inset -2px -2px 4px rgba(var(--k-wha,255,255,255),.95);
+}
+#tabViewId .sec-s::before {
+  background: rgb(var(--k-W7b,188,158,110));
+}
+#tabViewId li.ui-state-active .sec-s {
+  color: rgb(var(--k-G9t,243,229,143));
+  -webkit-text-fill-color: rgb(var(--k-G9t,243,229,143));
+  background: rgba(var(--k-N0a,0,10,30),.45);
+  box-shadow: inset 2px 2px 5px rgba(var(--k-bka,0,0,0),.60), inset -1px -1px 3px rgba(var(--k-N8a,120,170,235),.22);
+}
+/* ── 11.6 Compteur : pastille creusée, texte gravé ─────────────── */
+#tabViewId .sec-count {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 15px 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(var(--k-W9b,233,219,191)), rgb(var(--k-W10b,243,232,208))) !important;
+  box-shadow: inset 4px 5px 10px rgba(var(--k-W4a,140,104,52),.38), inset -3px -4px 8px rgba(var(--k-wha,255,255,255),.95), 0 1px 0 rgba(var(--k-wha,255,255,255),.9) !important;
+}
+#tabViewId .sec-n, #tabViewId .sec-l {
+  font-style: italic;
+  color: rgb(var(--k-N5t,77,100,144));
+  -webkit-text-fill-color: rgb(var(--k-N5t,77,100,144));
+  background: none;
+  text-shadow: 0 1px 0 rgb(var(--k-whh,255,255,255)), 0 -1px 0 rgba(var(--k-W1a,43,26,5),.45);
+}
+#tabViewId .sec-n {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+#tabViewId .sec-l {
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1;
+}
+#tabViewId li.ui-state-active .sec-count {
+  background: linear-gradient(180deg, rgb(var(--k-N1h,2,16,42)), rgb(var(--k-N1h,6,32,74))) !important;
+  box-shadow: inset 4px 5px 11px rgba(var(--k-bka,0,0,0),.75), inset -2px -3px 6px rgba(var(--k-N8a,120,170,235),.22), 0 1px 0 rgba(var(--k-wha,255,255,255),.18) !important;
+}
+#tabViewId li.ui-state-active .sec-n, #tabViewId li.ui-state-active .sec-l {
+  color: rgb(var(--k-G7t,225,205,94));
+  -webkit-text-fill-color: rgb(var(--k-G7t,225,205,94));
+  text-shadow: 0 1px 0 rgba(var(--k-wha,255,255,255),.28), 0 -1px 1px rgba(var(--k-bka,0,0,0),.85);
+}
+#tabViewId li.ui-state-active .sec-l {
+  color: rgb(var(--k-G7t,203,185,95));
+  -webkit-text-fill-color: rgb(var(--k-G7t,203,185,95));
+}
+#tabViewId .fu-reports-count {
+  color: rgb(var(--k-N2t,18,54,99));
+  -webkit-text-fill-color: rgb(var(--k-N2t,18,54,99));
+}
+/* ── 11.7 Cartes rapport : même bombé ──────────────────────────── */
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item {
+  border-radius: 30px !important;
+  transform: none !important;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(var(--k-whc,255,255,255),.95), rgba(var(--k-G7a,225,205,94),.16) 45%, transparent 70%), var(--neu-surface) !important;
+  box-shadow: var(--neu-out), var(--neu-in) !important;
+}
+#tabViewId div.ui-selectonelistbox .ui-selectlistbox-item:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+  box-shadow: var(--neu-out-h), var(--neu-in), 0 0 0 3px rgba(var(--k-G7a,225,205,94),.22) !important;
+}
+@media (max-width: 640px) {
+  #tabViewId .sec-ico {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+  }
+  #tabViewId .sec-ico::before {
+    top: 13px;
+    right: 13px;
+    bottom: 13px;
+    left: 13px;
+  }
+}

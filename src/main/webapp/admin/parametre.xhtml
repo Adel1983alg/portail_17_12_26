@@ -1,0 +1,239 @@
+<!-- <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	    xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+
+
+    <h:head>
+     
+    
+    
+    
+    
+    
+        <div style="text-align: center; width:100%; height: 90px !important; margin-top:0px;">
+            <h1 class="p1" style="padding-top: 50px; font-size: 50px;">Table Des Paramètres</h1>
+        </div><center><div style="margin-top:20px;height:8px;width:20%;box-shadow: 5px 5px 10px grey;background-color:#3C8DBC; border-radius: 25px;"></div></center> 
+        
+    <style>
+     
+    .p1 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 900;
+}
+ 
+    .p2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size:20px;
+}
+#formUpdate {
+    
+  margin-left: auto;
+  margin-right: auto;
+  width: 35%;
+  border: 1px solid #cccccc;
+  height: 350px !important; 
+  
+  /*background-color:#def0ff;*/
+  background-color:#ffffff;
+  border-radius: 25px;
+  margin-top: 90px;
+}
+
+table.d,  td {
+ border: 1px solid #cccccc;
+   background-color: #ffffff; 
+  padding-top: 15px;
+  padding-bottom: 10px;
+  padding-left: 15px;
+  padding-right: 20px;
+
+    
+}
+
+
+
+
+th {
+
+ padding-top: 15px;
+   background-color: #b0d7eb; 
+}
+
+
+
+
+tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.button {
+ transition-duration: 0.2s;
+ background: linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);
+ color:black;
+margin-left:200px;
+margin-top:50px;
+}
+
+.button:hover {
+    background: linear-gradient(0deg, rgba(2,145,16,1) 0%, rgba(0,111,150,1) 0%, rgba(133,208,233,1) 18%, rgba(168,234,255,1) 24%, rgba(203,243,245,1) 36%, rgba(196,243,244,1) 49%, rgba(192,243,244,1) 56%, rgba(172,242,242,1) 60%, rgba(122,234,255,1) 73%, rgba(130,218,238,1) 79%, rgba(0,119,167,1) 100%);
+  color: black;
+}
+
+
+
+
+.zoom {
+  
+  animation: zoom 2s ease-out infinite;
+}
+
+
+@keyframes zoom {
+  0% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.5, 1.5);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.footer{
+    
+   height: 150px;
+}
+
+
+
+</style>    
+    </h:head>
+    
+
+<h:body style="background: radial-gradient(circle, rgba(2,145,16,1) 0%, rgba(16,178,230,1) 0%, rgba(169,226,238,1) 7%, rgba(197,235,239,1) 12%, rgba(225,244,240,1) 47%, rgba(255,255,255,1) 96%);">
+   
+
+
+
+   
+   
+   
+   
+    <div class="card" style="margin-top:20px;margin-bottom:-80px">
+    <p:tooltip/>
+
+    <h:form>
+        <p:messages id="messages" showDetail="true" closable="true">
+            <p:autoUpdate/>
+        </p:messages>
+
+       
+    </h:form>
+</div>  
+<h:form>
+  
+     <div id="formUpdate" style="box-shadow: 20px 20px 10px grey;">
+         <div  style="background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);box-shadow: 5px 5px 10px grey;border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;color: #ffffff;padding-left: 20px;padding-bottom: 1px;padding-top: 1px;border-bottom: #000000 solid 1px"><h3><center class="p1">Modification Des Paramètres</center></h3>
+         
+         
+         
+          </div>
+       
+        <div  style="padding-left:5%;padding-top: 5%;">
+        
+            <h3 class="p2"><strong>Label : </strong><h:outputText value="#{controllerBean.selectedligne.IDPARAMETRE}" style="size: 20px;"></h:outputText></h3>
+            <h3 class="p2"><strong>Parametre :</strong> <h:inputText value="#{controllerBean.selectedligne.VALPARAMETRE}" style="margin-left:10px;box-shadow: 5px 5px 10px grey;padding-left:10px;height: 45px;border-radius:25px;width:70%;border:2px solid #aac7e6"></h:inputText></h3><br/>
+    
+	
+            
+        </div>
+        <h:commandButton value="Modifier"  class="button p1" action="#{controllerBean.update()}" style="height: 40px; font-size:20px;box-shadow: 5px 5px 10px grey;   font-weight:bold; border-radius:15px;width: 30%;">
+            </h:commandButton>
+            
+            
+            
+            
+            
+            
+            
+	</div>
+    <div>
+        <div  style="box-shadow: 20px 20px 10px grey;background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);width: 1050px;border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;margin-left: 470px;color: #ffffff;padding-left: 20px;margin-bottom: 0px;margin-bottom: -250px;padding-top: 1px;margin-top: 50px;border-bottom: #000000 solid 1px"><h3><center class="p1">Paramètres Details</center></h3> </div>
+
+ <table id="Thtml" style="float:left;margin-left:470px;margin-top:58px; width:250px;">
+  <tr><th><center>ID</center></th></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Autoriser Chat</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Controle Fichier</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Email</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Email Service</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Autoriser Email</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Autoriser Email BP</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Chemain</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Chemain Archives</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Chemain IN DEST</center></td></tr>
+  
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Chemain OUT</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Voir Chat</center></td></tr>
+  <tr><td style="padding-top:20px;padding-bottom:20px;font-weight: bold"><center>Taile Limite Fichier</center></td></tr>
+   <tr><td style="padding-top:10px;font-weight: bold"><center>Tarif Douanier<br>Sur 4 Position</br></center></td></tr>
+  
+  
+  
+</table> 
+
+
+
+
+
+
+
+
+
+
+
+
+    <h:dataTable  id="d" value="#{controllerBean.lignelist}" var="emp" cellspacing="0" bgcolor="#f7f7f7"   style="margin-top:250px; margin-left: auto;margin-right: 400px; width:800px; background-color:#fcfbfb;box-shadow: 20px 20px 10px grey;">
+	
+		<h:column>
+                     <f:facet name="header" ><center>LABEL</center></f:facet> 
+                    <center> <h:outputText value="#{emp.IDPARAMETRE}" style="font-size: 15px;width:50px;"></h:outputText></center>
+		</h:column>
+	
+		<h:column>
+			<f:facet name="header" id="parametre"><center>PARAMETRES</center></f:facet>
+                       <center> <h:outputText value="#{emp.VALPARAMETRE}" style="width:100px;"></h:outputText></center>
+		</h:column>
+		
+		
+<h:column>
+    <f:facet name="header"><center>SELECTIONNER</center></f:facet>
+    <center><h:commandButton value="Select" action="#{controllerBean.setSelectedligne(emp)}" class="zoom" image="../resources/images/pen1.svg" style=" width: 30px"></h:commandButton></center>
+		
+</h:column>
+
+		
+	</h:dataTable>
+	</div>
+   
+    <div class="footer" style="height:50px"> <hr style="width: 50%; margin-left: auto;margin-right: auto; margin-top: 50px;border-color: cornflowerblue"></hr> 
+     <h3 style="padding-top: 10px; font-size: 20px; margin-left: 42%;margin-right: auto;width: 100%">Banque D'Algerie 2022</h3>
+    
+    </div>
+       
+
+
+
+	
+	
+</h:form>
+</h:body>
+</html>
+
+ -->

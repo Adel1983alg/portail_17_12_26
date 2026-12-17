@@ -1,0 +1,99 @@
+@charset "UTF-8";
+
+
+:root {
+  
+  
+  /* Set neon color */
+  --neon-text-color:#0070ff;
+  --neon-border-color:#fff;      
+}
+
+
+label#lab {
+  font-size: medium !important;
+  font-weight: bold !important;
+  font-style: italic !important;
+  color: #fff;
+  
+  border: 0.2rem solid #fff !important;
+  border-radius: 10rem !important;
+  width:100%;
+  animation: flicker 5s infinite alternate!important;     
+}
+
+
+
+/* Animate neon flicker */
+@keyframes flicker {
+    
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      
+        text-shadow:
+            -0.2rem -0.2rem 1rem #fff,
+            0.2rem 0.2rem 1rem #fff,
+            0 0 2rem var(--neon-text-color),
+            0 0 4rem var(--neon-text-color),
+            0 0 6rem var(--neon-text-color),
+            0 0 8rem var(--neon-text-color),
+            0 0 10rem var(--neon-text-color);
+        
+        box-shadow:
+            0 0 .5rem #fff,
+            inset 0 0 .5rem #fff,
+            0 0 2rem var(--neon-border-color),
+            inset 0 0 2rem var(--neon-border-color),
+            0 0 4rem var(--neon-border-color),
+            inset 0 0 4rem var(--neon-border-color);        
+    }
+    
+    20%, 24%, 55% {        
+        text-shadow: none;
+        box-shadow: none;
+    }
+}
+
+ /*  
+.navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
+	left: 0 !important;
+}        
+
+.dropdown-menu::show {
+	
+	width: 600px !important;
+}
+*/
+
+/* .content-wrapper {  // moved to skinNew.css
+background : linear-gradient(to right,#fff,#144978) !important;linear-gradient(to bottom,#f6f6f9,#033a35) !important;
+} */
+
+/* .content-wrapper {  removed 02/04/26
+background : linear-gradient(to bottom,#f6f6f9,#033a35) !important;
+} */
+
+#adminStatusDialog{
+left: 556.7px;
+top: 45px;
+}
+
+/* Supprime totalement l'apparence du dialog  added 12/02/26 */
+#adminStatusDialog.ui-dialog {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Supprime le fond interne */
+#adminStatusDialog .ui-dialog-content {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Supprime le background hérité du theme */
+#adminStatusDialog .ui-widget-content {
+    background: transparent !important;
+}
+
+

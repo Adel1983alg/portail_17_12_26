@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+        <title>#{adm['resetPassword.title']}</title>
+        <style type="text/css">
+            .ui-state-highlight{
+			background-image: linear-gradient(to bottom, #fff, #058d94);
+			}
+            
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+               
+            td.centeredColumnContent{
+              text-align: center;
+           }
+             body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+        </style>
+        
+    </ui:define>
+
+
+    <ui:define name="description">
+         #{adm['resetPassword.title']}
+    </ui:define>
+
+    <ui:define name="body">
+      <adm:breadcrumb title="#{adm['resetPassword.bread']}" link="ResetPassword.ba"/>
+     
+       <p:growl id="msgs" showDetail="true" keepAlive="5600" />
+        <h:form id="fU">
+        
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <p:toolbar >
+                      <p:toolbarGroup >
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                                                            
+                          <p:commandLink value="#{usersBank.buttonName}" update="manage-product-content, btnN" styleClass="#{usersBank.className}"
+                                         actionListener="#{usersBank.openNew}" id="btnN"
+                                         oncomplete="PF('dlgLogin').show()" disabled="#{empty usersBank.selectedUser }">
+                                         <i class="#{usersBank.iClass}"/>
+                                         <f:setPropertyActionListener target="#{usersBank.selectedUser}" value="#{usersBank.selectedUser}"/>
+                                         </p:commandLink>
+                                         
+                                      
+                    
+                        <p:spacer width="5"/>                 
+                           
+                    
+                    </div>
+</p:toolbarGroup>
+</p:toolbar>
+                   
+
+                    <p:separator/>
+                    <p:dataTable widgetVar="carsTable" var="c" value="#{usersBank.allUser}" rows="20" id="table"
+                                 rowKey="#{c.idUser}" lazy="false" paginator="true"
+                                 filteredValue="#{usersBank.filteredValue1}"
+                                 paginatorPosition="bottom" selection="#{usersBank.selectedUser}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[ {startRecord} to {endRecord} of {totalRecords} ]"
+                                 rowsPerPageTemplate="20,30,50,60" tableStyle="table-layout:auto;"
+                            >
+
+                      
+                        
+                        <p:ajax event="rowSelectRadio" update="@(.ui-button, .ui-confirm-dialog, .ui-dialog, .ui-commandlink)" 
+                        listener="#{usersBank.select}"/>
+
+
+                        <f:facet name="header">
+                            Find User by Name: <p:inputText id="inptId"  value="#{usersBank.name}"/>
+                            <p:spacer height="5"/>
+                            <p:commandButton id="brFind"
+                                             value="Find"
+                                             action="#{usersBank.findUserByName(usersBank.name)}"
+                                             process="@form"
+                                             update="fU:table"
+                                             
+                                             styleClass="btn-flat bg-black btn-states"
+                                             partialSubmit="true"/>
+                        </f:facet>
+                        <p:column selectionMode="single" width="5%" styleClass="align-center"/>
+           
+                        <p:column headerText="Username" filterBy="#{c.username}" sortBy="#{c.username}"
+                                  filterMatchMode="contains" styleClass="centeredColumnContent">
+                            <h:outputText value="#{c.username}" />
+                             
+                        </p:column>
+                        
+                        <p:column headerText="Organisme">
+                        <p:graphicImage value="/resources/images/banq/#{c.idDirection.idOrganisme.image_small}.png"
+                        style="display: block; margin: 0px auto; border-radius:50%;"/>
+                        
+                        </p:column>
+                       
+                        <p:column headerText="Appartennance" sortBy="#{c.idDirection.iddirection}" filterBy="#{c.idDirection.iddirection}">
+                            <f:facet name="filter">
+                                <p:inputText value="#{usersBank.filter.entity.idDirection}">
+                                    <p:ajax process="@this" update="@none" oncomplete="PF('carsTable').filter()"/>
+                                </p:inputText>
+                            </f:facet>
+                            #{c.idDirection.directionname}
+                        </p:column>
+                        
+                        <p:column headerText="Created By" sortBy="#{c.createdBy}" filterBy="#{c.createdBy}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            #{c.createdBy}
+                        </p:column>
+                        
+                        <p:column headerText="Date Creation" sortBy="#{c.dateCreation}" filterBy="#{c.dateCreation}">
+                            <f:facet name="filter">
+                               
+                            </f:facet>
+                            #{c.dateCreation}
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{c.status}" filterBy="#{c.status}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <p:graphicImage id="status" value="/resources/images/fileUpload/#{c.status}.png"
+                            style="display: block; margin: 0px auto;"/>
+                        </p:column>
+                        
+                        
+                    </p:dataTable>
+                </div>
+            </div>
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+
+
+
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="750px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" 
+                  maximizable="true" minimizable="true" >
+            
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty usersBank.selectedUser}">
+            <h:form prependId="false" id="fdlgLogin" >
+               
+                
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{usersBank.buttonName}</h2>
+             </div>
+             
+             
+             <div class="card-body">    
+                
+                    
+                 <div class="form-outline">
+                  <div class="form-group">
+                   <p:inputText id="inptUsername" value="#{usersBank.selectedUser.username}"  class="form-control" required="true"
+                                 requiredMessage="username required" placeholder="" disabled="#{not usersBank.edit}">
+                            
+                           
+                            </p:inputText>
+                   <label for="inptUsername" id="u" > #{adm['login.placeholde.usernamer']} </label>
+                  </div>  
+                 </div>
+               
+                 <div class="form-group"  > 
+                   
+                            
+                            <div class="form-group">                    
+                            <p id="text">#{adm['login.caps']}</p>  
+                            <p:password  id="inptPassword"  required="true"  widgetVar="passN" feedback="true" match="inptPassword1" 
+                            
+			                          requiredMessage="#{adm['login.password.required']}"    weakLabel="#{adm['login.password.weak']}"   
+			                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+			                           promptLabel="#{adm['login.password.prompt']}"  
+			                          value="#{usersBank.password}" placeholder="" autocomplete="off" >
+			                            <i class="fa far fa-eye" id="passEye1" onclick="myFunction()"/>
+                               
+                                
+                            </p:password>
+                            <label for="inptPassword" id="pass" >#{adm['login.placehold.passworder.new']}</label>
+  
+                          
+                            <h:panelGroup>        <p:message for="inptPassword" showDetail="true" />   </h:panelGroup>                    
+
+                        </div>
+                            
+                        
+                        <p id="text1">#{adm['login.caps']}</p>
+                        <div class="form-group">
+                        
+                               <p:password  id="inptPassword1" required="true"   requiredMessage="#{adm['login.password.required']}" 
+                                           widgetVar="passC"
+				                            feedback="true" weakLabel="#{adm['login.password.weak']}"   
+				                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+				                            promptLabel="#{adm['login.password.prompt.repeat']}" placeholder="" value="#{usersBank.password}" autocomplete="off"
+				                            ignoreLastPass="true" redisplay="false">
+				                            <i class=" fa far fa-eye" id="passEye" onclick="myFunction1()"
+				                            />                        
+				                    
+	                                
+	                            </p:password>
+	                            <label for="inptPassword1" id="pass1" > #{adm['login.placehold.passworder.new.confirm']} </label>
+                            
+                            
+                            <h:panelGroup>        <p:message for="inptPassword1" showDetail="true" />   </h:panelGroup>                    
+                            
+                        </div>
+
+                   
+                  </div>
+                 
+               
+                
+               
+			                
+                <p:outputLabel value="Update Status" rendered="#{not usersBank.edit}"/>
+                <div class="form-group mb-3">
+                                        
+                    <p:selectOneMenu id="stat" value="#{usersBank.selectedUser.status}"  panelStyle="width:32%" 
+					                         effect="fade" var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+					                         placeholder="" >
+					            <f:selectItem   itemLabel="select status" itemValue="" />
+					            
+					            <f:selectItems value="#{usersBank.statusList}" var="stat" itemLabel="#{stat}" itemValue="#{stat}" />
+					              
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/fileUpload/#{t}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{usersBank.statusList.size()} etats" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+					 
+                 </div>     
+                   
+                   <p:spacer height="10"/> 
+                    
+                 
+             
+              </div>
+              
+              <div class="card-footer">
+              
+              <div class="form-group">
+                <p:separator/>
+                
+                <p:commandLink styleClass="btnAddSave" value="Save" 
+                update="manage-product-content, msgs, fU"
+                                 action="#{usersBank.save}" process="@form"
+                                  
+                                 /> 
+              </div>
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+        </p:dialog>
+
+
+
+
+        
+   <f:facet name="last">
+      <h:outputStylesheet name="css/input.material.css"/>
+      <h:outputStylesheet name="css/breadCrump.Button.css"/>
+      <h:outputScript name="js/password.css.js"/>
+       </f:facet>     
+       
+
+ <script type="text/javascript">
+            function handleLoginRequest(xhr, status, args) {
+                if (args.validationFailed || !args.loggedIn) {
+                    
+                	PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                } else{
+                	PF('dlgLogin').hide();
+                }
+            }
+          
+
+			
+				
+            var text = document.getElementById("text");
+            var textu = document.getElementById("text1");
+            var textold = document.getElementById("textold");
+            var input = document.getElementById("inptPassword");
+            var input1 = document.getElementById("inptPassword1");
+            var inputold = document.getElementById("inptPasswordOld");
+
+//alert('text u: '+textu);
+
+
+           
+
+            input.addEventListener("keyup", function(event) {
+
+            	   if (event.getModifierState("CapsLock")) {
+            	       //alert('caps');
+            		   text.style.display = "block";
+            	     } else {
+            	       //alert('no caps')
+            	    	 text.style.display = "none"
+            	     }
+            	   });
+            	   
+            input1.addEventListener("keyup", function(event) {
+//alert('ev');
+            	   if (event.getModifierState("CapsLock")) {
+            	       //alert('caps');
+            		   textu.style.display = "block";
+            	     } else {
+            	       //alert('no caps')
+            	    	 textu.style.display = "none"
+            	     }
+            	   });
+            	   
+          
+                   
+
+            	   function myFunction() {
+            		   //alert('show');
+            		   //var x1 = document.getElementById("inptPassword1");
+            		   var x = document.getElementById("inptPassword");
+            		   if (x.type === "password") {
+            		     //alert('pass');
+            			   x.type = "text";
+            		   } else {
+            		     x.type = "password";
+            		   }
+            		   
+            		   
+            		 } 
+            	   
+            	   function myFunction1() {
+            		   //alert('show');
+            		   var x1 = document.getElementById("inptPassword1");
+            		   //var x = document.getElementById("inptPassword");
+            		   if (x1.type === "password") {
+            		     //alert('pass');
+            			   x1.type = "text";
+            		   } else {
+            			   //alert('text');
+            			   x1.type = "password";
+            		   }
+            		   
+            		   
+            		 } 
+            		 
+            		 function myFunction2() {
+            			   //alert('show');
+            			   var x1 = document.getElementById("inptPasswordOld");
+            			   //var x = document.getElementById("inptPassword");
+            			   if (x1.type === "password") {
+            			     //alert('pass');
+            				   x1.type = "text";
+            			   } else {
+            			     x1.type = "password";
+            			   }
+            			   
+            			   
+            			 }
+
+        </script>
+
+      
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+
+                xmlns:f="http://java.sun.com/jsf/core"
+                
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions">
+    <h:head>
+        <title>Complement bordereau</title>
+        
+        <style type="text/css">
+          .red{
+background-color: red;
+color:white;
+font-size: 1.5em;
+border-radius: 20%;
+}
+
+.green{
+background-color: green;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+
+.purple{
+background-color: purple;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-check{
+/* background-image: url("#{resource['images/table/chek.png']}"); */
+display: table-row-group;
+}
+
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-close{
+/* background-image: url("#{resource['images/table/cancel.png']}"); */
+display: table-row-group;
+}
+        
+        </style>
+    </h:head>
+    <h:body>
+        <div class="box box-danger">
+
+            <div class="box-header with-border">
+                          <!-- <p:poll id="poll"
+                        interval="2"
+                        update="availableCarsField"/> -->
+
+                                                <p:fieldset id="fUp" legend="Bordereau Complement" >
+
+<h:form id="f" prependId="false">
+
+
+      <p:dataTable id="upTable" var="upB" value="#{editComplementBordereau.bc}" styleClass="box-fatal box-solid" 
+               >
+            	
+				<f:facet name="header">
+					<h:outputText value="Bordereau"></h:outputText>
+				</f:facet>
+				
+				<p:column exportable="false" width="5%">
+					<p:rowToggler />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Bordereau ID"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.bordereauId}" />
+					
+				</p:column>
+				<p:column width="5%" >
+				  <f:facet name="header">
+				    Status		    
+				  </f:facet>
+				  <p:graphicImage id="status" value="/resources/images/fileUpload/#{upB.image}.png" />
+				    
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Type Declaration"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.typedeclaration}" />
+					
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Sens Flux"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.sensflux}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Banque"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.banque}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Monnaie"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.monnaie}" />
+					
+				</p:column>
+				
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Montant Global"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.montantglobal}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Nbr Enregistrement"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.nbrenregistrement}" />
+					
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Date Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.datevaleur}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Cours"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.cours}" />
+				</p:column>
+				<p:column>
+					<f:facet name="header">
+						<h:outputText value="Contre Valeur"></h:outputText>
+					</f:facet>
+					<h:outputText value="#{upB.contrevaleur}" />
+				</p:column>
+				
+				           <!--                        Formules    -->
+				           
+				                <p:rowExpansion id="rListF" >
+				           
+				                <p:panel styleClass="box-info" header="Formule du Bordereau #{upB.bordereauId}" toggleable="true"  style="text-align:center;">	
+										<p:dataTable  id="displayF" var="upF" value="#{upB.formulesc}" styleClass="box-warning box-solid"
+										editable="true"    tableStyle="table-layout:auto;" draggableColumns="true" 
+										 resizableColumns="true"  rowKey="#{upF.formulesId}" stickyHeader="false"  style="position: inherit">
+							                       
+							            	<f:facet name="header">
+												<h:outputText value="Formules"></h:outputText>
+												<p:commandButton id="toggler1" type="button" value="Champs Formule" 
+												styleClass="btn bg-navy"  style="float:right;color:white" icon="ui-icon-calculator" />
+                                                <p:columnToggler datasource="displayF" trigger="toggler1" />
+											</f:facet>
+											
+											
+											
+									        
+									        
+									        
+									        <!-- <p:column id="col" >
+									            <f:facet name="header">
+													<h:outputText value="Effectué"></h:outputText>
+												</f:facet>
+									           
+												<h:outputText id="#{upF.formulesId}"  styleClass="progress vertical active" value="#{editComplement.progress}"> </h:outputText>	
+													
+									        </p:column> -->
+									        
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Formule ID"></h:outputText>
+												</f:facet>
+												<h:outputText value="#{upF.formulesId}" id="fid"/>
+												
+											</p:column>
+											<p:column width="5%" >
+											  <f:facet name="header" >
+											    Status		    
+											  </f:facet>
+											  <p:graphicImage id="status" value="/resources/images/fileUpload/#{upF.image}.png" binding="#{editComplement.imageF}"/>
+											    
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Code Pays"></h:outputText>
+												</f:facet>
+																						
+										          <h:outputText id="codepay" value="#{upF.codepays}" styleClass="#{upF.codepaysColor}" /> 
+										        									
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Designation Pays"></h:outputText>
+												</f:facet>
+																					
+												<h:outputText id="despays" value="#{upF.designationpays}" styleClass="#{upF.designationpaysColor}" />
+										        
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Designation Pays BP"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText value="#{upF.designationpays}" style="background-color:##{upF.designationpaysC}"/> -->
+												
+												<h:outputText id="desPayBP" value="#{upF.designationPayBP}"  styleClass="#{upF.designationPayBPColor}" />
+										        									            
+											</p:column>
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opérateur"></h:outputText>
+												</f:facet>
+									
+												<h:outputText id="desoperateur"  value="#{upF.designationoperateur}" styleClass="#{upF.designationoperateurColor}" />
+										        
+											</p:column>
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Opérateur BP"></h:outputText>
+												</f:facet>
+												
+										       <h:outputText id="opBP"  value="#{upF.designationOperateurBP}" styleClass="#{upF.designationOperateurBPColor}" />
+										        
+											</p:column>
+											
+														
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Code Opérateur"></h:outputText>
+												</f:facet>
+												<h:outputText  value="#{upF.codeoperateur}" />
+										          
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header" >
+												<h:outputText value="Opérateur" ></h:outputText>
+												</f:facet>
+												<!-- <h:outputText  value="#{upF.operateur}"  styleClass="#{upF.operateurColor}" /> -->
+										       <h:outputText id="opId" value="#{upF.operateur}" styleClass="#{upF.operateurColor}" />
+										       
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Designation Opération"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText  value="#{upF.designationoperation}" styleClass="#{upF.designationoperationColor}"/> -->
+										        <h:outputText id="desOperationID" value="#{upF.designationoperation}" styleClass="#{upF.designationoperationColor}" />
+										        
+											</p:column>
+															
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Rubrique"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText  value="#{upF.rubrique}" styleClass="#{upF.rubriqColor}"/> -->
+										        
+										       <h:outputText id="rubId" value="#{upF.rubrique}" styleClass="#{upF.rubriqColor}" />
+										                
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Designation Dob"></h:outputText>
+												</f:facet>
+												<!-- <h:outputText  value="#{upF.designationdob}" styleClass="#{upF.designationdobColor}"/> -->
+										       <h:outputText id="dobId" value="#{upF.designationdob}" styleClass="#{upF.designationdobColor}" />
+										               
+											</p:column>
+											
+											
+											
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Tarif Douanier"></h:outputText>
+												</f:facet>
+												
+												<h:outputText  value="#{upF.tarifdouanier}"  />
+										          
+											</p:column>
+											
+											
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="N° Domiciliation"></h:outputText>
+												</f:facet>
+												
+												<h:outputText  value="#{upF.numdomiciliation}" />
+										         
+											</p:column>
+											
+											
+											
+											
+											
+											<p:column >
+												<f:facet name="header">
+													<h:outputText value="Référence Banque"></h:outputText>
+												</f:facet>
+												  
+										        <h:outputText  value="#{upF.referencebanque}"/>
+										         
+										      
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Montant"></h:outputText>
+												</f:facet>
+												
+										         <h:outputText  value="#{upF.montant}"  />
+										          
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Cours Formule"></h:outputText>
+												</f:facet>
+												
+										         <h:outputText  value="#{upF.coursf}" />
+										         
+											</p:column>
+											
+											<p:column>
+												<f:facet name="header">
+													<h:outputText value="Contre Valeur Formule"></h:outputText>
+												</f:facet>
+												
+										        <h:outputText  value="#{upF.contrevaleurf}" />
+										          
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header" >
+													<h:outputText value="Formule"></h:outputText>
+												</f:facet>
+												
+												<h:outputText  value="#{upF.formule}"  />
+										          
+											</p:column>
+											
+											<p:column >
+												<f:facet name="header" >
+													<h:outputText value="Mode Réglement"></h:outputText>
+												</f:facet>
+												
+												<h:outputText  value="#{upF.modeReglement}"  />
+										          
+											</p:column>
+											
+											
+											
+										</p:dataTable>
+							</p:panel>
+									</p:rowExpansion>
+				           
+				           <!--                        Fin Formules -->
+				      
+	</p:dataTable>
+</h:form>
+</p:fieldset>
+</div>
+</div>
+	
+	<p:spacer height="30" />
+<h:form>
+<p:commandButton value="PDF" styleClass="p-mr-2 p-mb-2">
+<p:dataExporter type="pdf" target="upTable,upTable:0:displayF" fileName="products"
+                            />
+                            </p:commandButton>
+    <p:panel header="Export PDF and Excel">
+		
+		
+		<p:commandLink id="pdf1" ajax="false">
+			<p:graphicImage value="/resources/images/pdf.png" />
+			
+			<pe:exporter type="pdf" target="upTable,upTable:0:displayF" fileName="Bordereau Complement"  facetBackground="#AAFFBB" datasetPadding="4" orientation="Landscape"           />
+		</p:commandLink>
+
+		<p:spacer width="20" />
+
+		<p:commandLink id="xls1" ajax="false">
+			<p:graphicImage value="/resources/images/excel.png" />
+			
+			<pe:exporter type="xlsx" target="upTable,upTable:0:displayF" fileName="Bordereau Complement_#{upB.bordereauId}" facetBackground="#AAFFBB" datasetPadding="4" />
+		</p:commandLink>
+	</p:panel>
+
+</h:form>
+    </h:body>
+</html>

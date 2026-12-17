@@ -1,0 +1,1291 @@
+@charset "UTF-8";
+
+/* ══════════════════════════════════════════════════════════════════════
+   skinNew_patch_v6.css — CORRECTIFS & AMÉLIORATIONS CIBLÉS — 17/04/26
+   Charger EN BAS de skinNew.css (ou concaténer après lui).
+   Ne rien supprimer de skinNew.css — ce fichier corrige par surcharge.
+   
+
+   INDEX DES CORRECTIONS :
+   §A  FIX CRITIQUE   — .wrapper skin-purple / skin-red (espace manquant)
+   §B  SHADOW ÎLES    — ombres colorées per-skin (surtout skin-blue)
+   §C  UI-TABS LEFT   — background teinté per-skin
+   §D  SELECTONELISTBOX — fond adaptatif per-skin
+   §E  DISP-BAR       — texte + SVG visibles sur tous les skins
+   §F  FIELDSET       — ui-fieldset legend + ui-widget-content per-skin
+   §G  GROWL          — notifications glassmorphism per-skin
+   §H  BREADCRUMB     — couleurs de texte per-skin
+   §I  FILEBBACK + #ym — couleurs officielles fixes
+   §J  DATEPICKER #dateP #dateJ — th jours + td per-skin
+   §K  MY-LEGEND      — légende adaptée per-skin
+   §L  DATEPICKER hors index — skin-aware (agenda4all etc.)
+   §M  JS SKIN SWITCHER — snippet corrigé (défaut skin-taupe)
+   ══════════════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §A — FIX CRITIQUE : .wrapper pour skin-purple et skin-red
+   Dans skinNew.css §4 : ".skin-purple.wrapper" manquait l'espace.
+   Ce correctif rétablit le comportement attendu.
+   ══════════════════════════════════════════════════════════════════════ */
+.skin-purple .wrapper,
+.skin-red    .wrapper {
+  position:   relative   !important;
+  background: transparent !important;
+  border:     none       !important;
+  box-shadow: none       !important;
+  margin:     0          !important;
+  padding:    var(--gap) !important;
+  min-height: 100vh;
+  height:     auto       !important;
+}
+
+/* main-header transparent aussi pour purple/red */
+.skin-purple .main-header,
+.skin-red    .main-header {
+  background:       transparent !important;
+  background-color: transparent !important;
+  box-shadow:       none        !important;
+  border:           none        !important;
+  position:         relative;
+  z-index:          820;
+  margin-bottom:    var(--gap);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §B — SHADOW ÎLES — ombres visibles et cohérentes par skin
+   Sur fond sombre (skin-blue, dark, purple, red), les ombres noires
+   sont invisibles. On les remplace par des lueurs colorées.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* skin-blue : lueur bleue portée sur fond nuit */
+body.skin-blue {
+  --glass-shadow:
+    0 4px  14px rgba(18, 54, 99, 0.55),
+    0 20px 50px rgba(18, 54, 99, 0.45),
+    0 0    60px rgba(40, 100, 220, 0.12);
+  --glass-inset: inset 0 1px 1px rgba(200, 220, 255, 0.25);
+}
+
+/* skin-dark : lueur gris-blanche subtile */
+body.skin-dark {
+  --glass-shadow:
+    0 4px  14px rgba(0, 0, 0, 0.55),
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    0 0    40px rgba(255, 255, 255, 0.04);
+  --glass-inset: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* skin-purple : lueur violette */
+body.skin-purple {
+  --glass-shadow:
+    0 4px  14px rgba(90, 38, 160, 0.55),
+    0 20px 50px rgba(90, 38, 160, 0.40),
+    0 0    50px rgba(150, 80, 255, 0.10);
+  --glass-inset: inset 0 1px 1px rgba(210, 180, 255, 0.20);
+}
+
+/* skin-red : lueur bordeaux */
+body.skin-red {
+  --glass-shadow:
+    0 4px  14px rgba(160, 24, 24, 0.55),
+    0 20px 50px rgba(160, 24, 24, 0.40),
+    0 0    50px rgba(255, 80, 80, 0.08);
+  --glass-inset: inset 0 1px 1px rgba(255, 180, 170, 0.18);
+}
+
+/* skin-teal : lueur verte */
+body.skin-teal {
+  --glass-shadow:
+    0 4px  14px rgba(0, 90, 73, 0.40),
+    0 20px 50px rgba(0, 90, 73, 0.30),
+    0 0    50px rgba(64, 201, 162, 0.08);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §C — UI-TABS LEFT — liste de secteurs (fileuploadtabview.xhtml)
+   La nav gauche des tabs est transparente mais hérite d'un fond blanc.
+   On lui donne une teinte glassmorphism adaptée au skin.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Conteneur global tabs-left ── */
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-taupe .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(188, 158, 110, 0.10) !important;
+  border-right: 2px solid rgba(188, 158, 110, 0.22) !important;
+  border-bottom: none !important;
+  border-top:    none !important;
+  border-left:   none !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 8px 6px !important;
+}
+
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-blue .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(200, 220, 245, 0.08) !important;
+  border-right: 2px solid rgba(200, 220, 245, 0.18) !important;
+  border-bottom: none !important;
+  border-top:    none !important;
+  border-left:   none !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 8px 6px !important;
+}
+
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-dark .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-right: 2px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+}
+
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-teal .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(0, 90, 73, 0.10) !important;
+  border-right: 2px solid rgba(0, 90, 73, 0.20) !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+}
+
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-purple .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(90, 38, 160, 0.12) !important;
+  border-right: 2px solid rgba(210, 180, 255, 0.20) !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+}
+
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header,
+body.skin-red .ui-tabs.ui-tabs-left > .ui-tabs-nav {
+  background: rgba(160, 24, 24, 0.10) !important;
+  border-right: 2px solid rgba(255, 180, 170, 0.18) !important;
+  border-bottom: none !important;
+  padding: 8px 6px !important;
+}
+
+/* ── Items (li) de la liste gauche ── */
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(188, 158, 110, 0.06) !important;
+  border:        1px solid rgba(188, 158, 110, 0.12) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(188, 158, 110, 0.22) !important;
+  border-color: rgba(188, 158, 110, 0.35) !important;
+}
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: #002f5c !important; }
+
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(200, 220, 245, 0.06) !important;
+  border:        1px solid rgba(200, 220, 245, 0.12) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(200, 220, 245, 0.18) !important;
+  border-color: rgba(200, 220, 245, 0.28) !important;
+}
+body.skin-blue .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: rgba(255, 255, 255, 0.82) !important; }
+
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(255, 255, 255, 0.04) !important;
+  border:        1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(225, 205, 94, 0.25) !important;
+}
+body.skin-dark .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: rgba(240, 240, 248, 0.80) !important; }
+
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(0, 90, 73, 0.06) !important;
+  border:        1px solid rgba(0, 90, 73, 0.12) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(0, 90, 73, 0.18) !important;
+  border-color: rgba(64, 201, 162, 0.30) !important;
+}
+body.skin-teal .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: #003d36 !important; }
+
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(90, 38, 160, 0.08) !important;
+  border:        1px solid rgba(210, 180, 255, 0.14) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(90, 38, 160, 0.20) !important;
+  border-color: rgba(210, 180, 255, 0.28) !important;
+}
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: rgba(240, 230, 255, 0.80) !important; }
+
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav li,
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-header {
+  background:    rgba(160, 24, 24, 0.07) !important;
+  border:        1px solid rgba(255, 180, 170, 0.12) !important;
+  border-radius: 8px !important;
+  margin-bottom: 3px !important;
+  transition:    all 0.18s !important;
+}
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav li:hover,
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected {
+  background:   rgba(160, 24, 24, 0.18) !important;
+  border-color: rgba(255, 180, 170, 0.25) !important;
+}
+body.skin-red .ui-tabs.ui-tabs-left .ui-tabs-nav li a { color: rgba(255, 238, 235, 0.80) !important; }
+
+/* ── Item sélectionné : accent doré commun ── */
+body.skin-taupe .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a,
+body.skin-blue  .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a,
+body.skin-dark  .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a,
+body.skin-teal  .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a,
+body.skin-purple .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a,
+body.skin-red   .ui-tabs.ui-tabs-left .ui-tabs-nav li.ui-tabs-selected a {
+  font-weight: 600 !important;
+  color:       var(--sp-accent, #E1CD5E) !important;
+}
+
+/* ── Panel de droite (contenu) — fond semi-transparent par skin ── */
+body.skin-taupe .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(255, 246, 232, 0.45) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(188, 158, 110, 0.20) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+body.skin-blue .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(200, 220, 245, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(200, 220, 245, 0.14) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+body.skin-dark .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+body.skin-teal .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(175, 230, 215, 0.12) !important;
+  border: 1px solid rgba(0, 90, 73, 0.14) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+body.skin-purple .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(90, 38, 160, 0.08) !important;
+  border: 1px solid rgba(210, 180, 255, 0.12) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+body.skin-red .ui-tabs.ui-tabs-left > .ui-tabs-panel {
+  background: rgba(160, 24, 24, 0.07) !important;
+  border: 1px solid rgba(255, 180, 170, 0.12) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §D — UI-SELECTONELISTBOX — fond adaptatif per-skin
+   ══════════════════════════════════════════════════════════════════════ */
+body.skin-taupe .ui-selectonelistbox,
+body.skin-taupe .ui-selectmanymenu {
+  border:        1px solid rgba(188, 158, 110, 0.25) !important;
+  border-radius: 10px !important;
+  background:    rgba(255, 246, 232, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+body.skin-taupe .ui-selectonelistbox .ui-selectonelistbox-items-wrapper,
+body.skin-taupe .ui-selectmanymenu .ui-selectmanymenu-items-wrapper {
+  background: transparent !important;
+}
+body.skin-taupe .ui-selectonelistbox .ui-selectonelistbox-item,
+body.skin-taupe .ui-selectmanymenu .ui-selectmanymenu-item {
+  color: #002f5c !important;
+}
+body.skin-taupe .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight,
+body.skin-taupe .ui-selectmanymenu .ui-selectmanymenu-item.ui-state-highlight {
+  background: rgba(188, 158, 110, 0.30) !important;
+  color:      #002f5c !important;
+  border-left: 3px solid rgba(188, 158, 110, 0.70) !important;
+}
+
+body.skin-blue .ui-selectonelistbox,
+body.skin-blue .ui-selectmanymenu {
+  border:        1px solid rgba(200, 220, 245, 0.20) !important;
+  border-radius: 10px !important;
+  background:    rgba(200, 220, 245, 0.08) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+body.skin-blue .ui-selectonelistbox .ui-selectonelistbox-item,
+body.skin-blue .ui-selectmanymenu .ui-selectmanymenu-item {
+  color: rgba(255, 255, 255, 0.82) !important;
+  background: transparent !important;
+}
+body.skin-blue .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight,
+body.skin-blue .ui-selectmanymenu .ui-selectmanymenu-item.ui-state-highlight {
+  background: rgba(225, 205, 94, 0.20) !important;
+  color:      #E1CD5E !important;
+  border-left: 3px solid rgba(225, 205, 94, 0.60) !important;
+}
+
+body.skin-dark .ui-selectonelistbox,
+body.skin-dark .ui-selectmanymenu {
+  border:        1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 10px !important;
+  background:    rgba(255, 255, 255, 0.05) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.15) !important;
+}
+body.skin-dark .ui-selectonelistbox .ui-selectonelistbox-item {
+  color: rgba(240, 240, 248, 0.78) !important; background: transparent !important;
+}
+body.skin-dark .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight {
+  background: rgba(225, 205, 94, 0.18) !important; color: #E1CD5E !important;
+}
+
+body.skin-teal .ui-selectonelistbox,
+body.skin-teal .ui-selectmanymenu {
+  border:        1px solid rgba(0, 90, 73, 0.18) !important;
+  border-radius: 10px !important;
+  background:    rgba(175, 230, 215, 0.18) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+body.skin-teal .ui-selectonelistbox .ui-selectonelistbox-item { color: #003d36 !important; background: transparent !important; }
+body.skin-teal .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight {
+  background: rgba(64, 201, 162, 0.28) !important; color: #003d36 !important;
+}
+
+body.skin-purple .ui-selectonelistbox,
+body.skin-purple .ui-selectmanymenu {
+  border:        1px solid rgba(210, 180, 255, 0.16) !important;
+  border-radius: 10px !important;
+  background:    rgba(90, 38, 160, 0.10) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.12) !important;
+}
+body.skin-purple .ui-selectonelistbox .ui-selectonelistbox-item { color: rgba(240, 230, 255, 0.80) !important; background: transparent !important; }
+body.skin-purple .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight {
+  background: rgba(225, 205, 94, 0.18) !important; color: #E1CD5E !important;
+}
+
+body.skin-red .ui-selectonelistbox,
+body.skin-red .ui-selectmanymenu {
+  border:        1px solid rgba(255, 180, 170, 0.15) !important;
+  border-radius: 10px !important;
+  background:    rgba(160, 24, 24, 0.09) !important;
+  box-shadow:    inset 0 1px 4px rgba(0,0,0,0.12) !important;
+}
+body.skin-red .ui-selectonelistbox .ui-selectonelistbox-item { color: rgba(255, 238, 235, 0.78) !important; background: transparent !important; }
+body.skin-red .ui-selectonelistbox .ui-selectonelistbox-item.ui-state-highlight {
+  background: rgba(225, 205, 94, 0.18) !important; color: #E1CD5E !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §E — DISP-BAR "Menu gauche / Menu Haut" + SVG — visibilité per-skin
+   Sur skin-blue et skins sombres : texte noir → invisible sur fond sombre
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Conteneurs disp-bar et lang-bar : héritent la couleur du skin ── */
+body.skin-blue  .disp-btn,
+body.skin-dark  .disp-btn,
+body.skin-purple .disp-btn,
+body.skin-red   .disp-btn {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.skin-teal .disp-btn { color: #003d36 !important; }
+body.skin-taupe .disp-btn { color: #002f5c !important; }
+
+/* SVG dans les disp-btn (icônes Menu gauche / Menu Haut) */
+body.skin-blue  .disp-btn svg,
+body.skin-dark  .disp-btn svg,
+body.skin-purple .disp-btn svg,
+body.skin-red   .disp-btn svg {
+  stroke: rgba(255, 255, 255, 0.88) !important;
+  fill:   rgba(255, 255, 255, 0.88) !important;
+}
+
+body.skin-teal .disp-btn svg  { stroke: #003d36 !important; fill: #003d36 !important; }
+body.skin-taupe .disp-btn svg { stroke: #002f5c !important; fill: #002f5c !important; }
+
+/* Bouton actif : toujours sur fond du skin avec accent or */
+body.skin-blue  .disp-btn.active,
+body.skin-dark  .disp-btn.active,
+body.skin-purple .disp-btn.active,
+body.skin-red   .disp-btn.active {
+  background: rgba(225, 205, 94, 0.18) !important;
+  color:      #E1CD5E !important;
+  border:     1px solid rgba(225, 205, 94, 0.30) !important;
+}
+body.skin-blue  .disp-btn.active svg,
+body.skin-dark  .disp-btn.active svg,
+body.skin-purple .disp-btn.active svg,
+body.skin-red   .disp-btn.active svg {
+  stroke: #E1CD5E !important; fill: #E1CD5E !important;
+}
+
+body.skin-taupe .disp-btn.active {
+  background: rgba(0, 47, 92, 0.12) !important;
+  color:      #002f5c !important;
+  border:     1px solid rgba(0, 47, 92, 0.22) !important;
+}
+body.skin-teal .disp-btn.active {
+  background: rgba(0, 61, 54, 0.14) !important;
+  color:      #003d36 !important;
+}
+
+/* Navbar a.dropdown-toggle — couleur texte per-skin */
+body.skin-blue  .main-header .navbar a,
+body.skin-dark  .main-header .navbar a,
+body.skin-purple .main-header .navbar a,
+body.skin-red   .main-header .navbar a {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+body.skin-teal .main-header .navbar a  { color: #003d36 !important; }
+body.skin-taupe .main-header .navbar a { color: #002f5c !important; }
+
+/* lang-bar selon skin */
+body.skin-taupe .lang-bar { background: rgba(0, 47, 92, 0.35) !important; }
+body.skin-blue  .lang-bar { background: rgba(18, 54, 99, 0.55) !important; }
+body.skin-teal  .lang-bar { background: rgba(0, 61, 54, 0.50) !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §F — FIELDSET + UI-WIDGET-CONTENT — fond selon le skin
+   Le fond blanc par défaut de PrimeFaces est trop dur sur les skins sombres
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── ui-widget-content (tableaux, panneaux, boîtes PrimeFaces) ── */
+body.skin-taupe .ui-widget-content {
+  background: #fdf8f0 !important ; /*  rgba(255, 246, 232, 0.72) !important;  removed 19/04/26 */
+  border:     1px solid rgba(188, 158, 110, 0.18) !important;
+  color:      #002f5c !important;
+}
+body.skin-blue .ui-widget-content {
+  background: rgba(200, 220, 245, 0.10) !important;
+  border:     1px solid rgba(200, 220, 245, 0.16) !important;
+  color:      rgba(255, 255, 255, 0.85) !important;
+}
+body.skin-dark .ui-widget-content {
+  background: rgba(28, 28, 40, 0.70) !important;
+  border:     1px solid rgba(255, 255, 255, 0.08) !important;
+  color:      rgba(240, 240, 248, 0.82) !important;
+}
+body.skin-teal .ui-widget-content {
+  background: rgba(175, 230, 215, 0.20) !important;
+  border:     1px solid rgba(0, 90, 73, 0.16) !important;
+  color:      #003d36 !important;
+}
+body.skin-purple .ui-widget-content {
+  background: rgba(90, 38, 160, 0.10) !important;
+  border:     1px solid rgba(210, 180, 255, 0.14) !important;
+  color:      rgba(240, 230, 255, 0.80) !important;
+}
+body.skin-red .ui-widget-content {
+  background: rgba(160, 24, 24, 0.09) !important;
+  border:     1px solid rgba(255, 180, 170, 0.12) !important;
+  color:      rgba(255, 238, 235, 0.78) !important;
+}
+
+/* ── ui-fieldset : fond et légende per-skin ── */
+body.skin-taupe fieldset.ui-fieldset {
+  border:        1px solid rgba(188, 158, 110, 0.30) !important;
+  border-radius: 12px !important;
+  background:    rgba(255, 246, 232, 0.55) !important;
+}
+body.skin-taupe fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(188, 158, 110, 0.82), rgba(255, 246, 232, 0.72)) !important;
+  border:        1px solid rgba(188, 158, 110, 0.30) !important;
+  border-radius: 8px !important;
+  color:         #002f5c !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+  box-shadow:    0 2px 8px rgba(188, 158, 110, 0.18) !important;
+}
+
+body.skin-blue fieldset.ui-fieldset {
+  border:        1px solid rgba(200, 220, 245, 0.18) !important;
+  border-radius: 12px !important;
+  background:    rgba(200, 220, 245, 0.06) !important;
+}
+body.skin-blue fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(18, 54, 99, 0.85), rgba(200, 220, 245, 0.30)) !important;
+  border:        1px solid rgba(200, 220, 245, 0.22) !important;
+  border-radius: 8px !important;
+  color:         rgba(255, 255, 255, 0.90) !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+  box-shadow:    0 2px 8px rgba(18, 54, 99, 0.28) !important;
+}
+
+body.skin-dark fieldset.ui-fieldset {
+  border:        1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  background:    rgba(28, 28, 40, 0.55) !important;
+}
+body.skin-dark fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(28, 28, 40, 0.95), rgba(52, 52, 72, 0.80)) !important;
+  border:        1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 8px !important;
+  color:         rgba(225, 205, 94, 0.90) !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+}
+
+body.skin-teal fieldset.ui-fieldset {
+  border:        1px solid rgba(0, 90, 73, 0.20) !important;
+  border-radius: 12px !important;
+  background:    rgba(175, 230, 215, 0.15) !important;
+}
+body.skin-teal fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(0, 90, 73, 0.80), rgba(175, 230, 215, 0.60)) !important;
+  border:        1px solid rgba(0, 90, 73, 0.22) !important;
+  border-radius: 8px !important;
+  color:         #003d36 !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+}
+
+body.skin-purple fieldset.ui-fieldset {
+  border:        1px solid rgba(210, 180, 255, 0.16) !important;
+  border-radius: 12px !important;
+  background:    rgba(90, 38, 160, 0.08) !important;
+}
+body.skin-purple fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(90, 38, 160, 0.85), rgba(210, 180, 255, 0.35)) !important;
+  border:        1px solid rgba(210, 180, 255, 0.22) !important;
+  border-radius: 8px !important;
+  color:         rgba(240, 230, 255, 0.92) !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+}
+
+body.skin-red fieldset.ui-fieldset {
+  border:        1px solid rgba(255, 180, 170, 0.14) !important;
+  border-radius: 12px !important;
+  background:    rgba(160, 24, 24, 0.08) !important;
+}
+body.skin-red fieldset.ui-fieldset legend.ui-fieldset-legend {
+  background:    linear-gradient(135deg, rgba(160, 24, 24, 0.85), rgba(255, 180, 170, 0.35)) !important;
+  border:        1px solid rgba(255, 180, 170, 0.20) !important;
+  border-radius: 8px !important;
+  color:         rgba(255, 238, 235, 0.92) !important;
+  font-weight:   600 !important;
+  padding:       6px 14px !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §G — GROWL — notifications glassmorphism per-skin
+   ══════════════════════════════════════════════════════════════════════ */
+
+
+/* §G — GROWL CONSOLIDÉ — remplace tout le bloc existant */
+div.ui-growl {
+  width: fit-content !important;
+  /* max-width: 400px !important;  removed 21/04/26 */
+  min-width: 220px !important; 
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  top: 20px !important;
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+div.ui-growl-item-container {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  margin-bottom: 8px !important;
+  backdrop-filter: blur(22px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.24),
+              inset 0 1px 0 rgba(255,255,255,0.30) !important;
+  animation: growlSlideIn 0.30s cubic-bezier(0.16,1,0.3,1) !important;
+  width: max-content !important;
+  /* max-width: 400px !important; removed 22/04/26 */
+}
+div.ui-growl-item {
+  background: transparent !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+div.ui-growl-title  { font-weight: 700 !important; font-size: 13px !important; }
+div.ui-growl-message{ font-size: 12px !important; opacity: 0.90 !important; white-space: normal !important; word-break: break-word !important; }
+
+/* Couleurs par sévérité — indépendantes du skin */
+div.ui-growl-info  > div.ui-growl-item { background: linear-gradient(135deg, #123663, #1c4d85) !important; color: #E1CD5E !important; }
+/* div.ui-growl-warn  > div.ui-growl-item { background: linear-gradient(135deg, rgba(166,125,55,.92), rgba(188,140,60,.90)) !important; color: #fff8e8 !important; } */
+div.ui-growl-error > div.ui-growl-item { background: linear-gradient(135deg, rgba(160,24,24,.92), rgba(200,30,30,.90)) !important; color: rgba(255,230,228,.95) !important; }
+div.ui-growl-fatal > div.ui-growl-item { background: linear-gradient(135deg, rgb(255, rgb(255, 0, 128), #2c2c40)) !important; color: #E1CD5E !important; }
+
+.ui-growl-item-container .ui-growl-icon-close { color: rgba(255,255,255,0.60) !important; }
+.ui-growl-item-container .ui-growl-icon-close:hover { color: #fff !important; }
+
+/* Supprimer border rouge moche (.ui-state-error) */
+.ui-growl-item-container.ui-state-error { border: 1px solid rgba(255,80,80,0.35) !important; }
+.ui-growl-item-container.ui-state-highlight { border: none !important; }
+
+div.ui-growl-item-container.ui-state-highlight {
+  background: transparent !important;
+}
+
+/* REMPLACER le bloc warn existant par : */
+div.ui-growl-warn > div.ui-growl-item,
+.ui-growl-message-warn > div.ui-growl-item,
+.ui-growl-item-container.ui-growl-message-warn > div.ui-growl-item {
+  background: linear-gradient(135deg,
+    #a06810 0%, #c88820 40%, #e8a830 75%, #f0bc50 100%) !important;
+  color:  #123663 !important; /* #fff8e8 !important;*/
+  border: none   !important;
+  border-radius: 14px !important;
+  padding: 12px 16px  !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §H — BREADCRUMB — couleurs de texte per-skin
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Conteneur glassmorphism per-skin */
+body.skin-blue .content-header > .breadcrumb,
+body.skin-dark .content-header > .breadcrumb,
+body.skin-purple .content-header > .breadcrumb,
+body.skin-red .content-header > .breadcrumb {
+  background:      rgba(255, 255, 255, 0.08) !important;
+  border:          1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+body.skin-teal .content-header > .breadcrumb {
+  background:      rgba(175, 230, 215, 0.25) !important;
+  border:          1px solid rgba(0, 90, 73, 0.18) !important;
+}
+
+/* Liens breadcrumb per-skin */
+body.skin-taupe .content-header > .breadcrumb > li > a {
+  color: #002f5c !important; font-weight: 500;
+}
+body.skin-blue .content-header > .breadcrumb > li > a {
+  color: rgba(200, 220, 245, 0.90) !important; font-weight: 500;
+}
+body.skin-dark .content-header > .breadcrumb > li > a {
+  color: rgba(225, 205, 94, 0.85) !important; font-weight: 500;
+}
+body.skin-teal .content-header > .breadcrumb > li > a {
+  color: #003d36 !important; font-weight: 500;
+}
+body.skin-purple .content-header > .breadcrumb > li > a {
+  color: rgba(210, 180, 255, 0.88) !important; font-weight: 500;
+}
+body.skin-red .content-header > .breadcrumb > li > a {
+  color: rgba(255, 220, 215, 0.88) !important; font-weight: 500;
+}
+
+/* Élément actif (dernière page) */
+body.skin-taupe .content-header > .breadcrumb > .active { color: rgba(0, 47, 92, 0.55) !important; }
+body.skin-blue  .content-header > .breadcrumb > .active { color: rgba(255, 255, 255, 0.45) !important; }
+body.skin-dark  .content-header > .breadcrumb > .active { color: rgba(225, 205, 94, 0.50) !important; }
+body.skin-teal  .content-header > .breadcrumb > .active { color: rgba(0, 61, 54, 0.55) !important; }
+body.skin-purple .content-header > .breadcrumb > .active { color: rgba(210, 180, 255, 0.45) !important; }
+body.skin-red   .content-header > .breadcrumb > .active { color: rgba(255, 220, 215, 0.45) !important; }
+
+/* Séparateur > */
+body.skin-blue  .content-header > .breadcrumb > li + li::before,
+body.skin-dark  .content-header > .breadcrumb > li + li::before,
+body.skin-purple .content-header > .breadcrumb > li + li::before,
+body.skin-red   .content-header > .breadcrumb > li + li::before { color: rgba(255,255,255,0.35) !important; }
+
+body.skin-teal  .content-header > .breadcrumb > li + li::before { color: rgba(0, 61, 54, 0.40) !important; }
+body.skin-taupe .content-header > .breadcrumb > li + li::before { color: rgba(0, 47, 92, 0.35) !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §I — FILEBBACK + #ym + ui-tagcloud — couleur officielle fixe
+   fileBack est un badge UI (pas thématique) → toujours bleu officiel
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* fileBack : bleu officiel #123663 fixe (pas le --sp-primary du skin) */
+.fileBack {
+  background:    linear-gradient(135deg, #123663 0%, #1c4d85 100%) !important;
+  color:         #E1CD5E !important;
+  border:        none !important;
+  border-radius: 10px;
+  box-shadow:    0 2px 10px rgba(18, 54, 99, 0.28);
+  display:       inline-block;
+  padding:       3px 7px;
+  font-size:     16px;
+  line-height:   1;
+  text-align:    center;
+  white-space:   nowrap;
+  vertical-align:middle;
+  width:         100%;
+}
+
+
+
+
+
+/* bg-down : gradient or per-skin */
+body.skin-taupe .bg-down { background: linear-gradient(135deg, #E1CD5E, #BC9E6E) !important; color: #002f5c !important; }
+body.skin-blue  .bg-down { background: linear-gradient(135deg, #E1CD5E, #c8a830) !important; color: #123663 !important; }
+body.skin-dark  .bg-down { background: linear-gradient(135deg, #E1CD5E, #c8a830) !important; color: #1c1c28 !important; }
+body.skin-teal  .bg-down { background: linear-gradient(135deg, #40C9A2, #1d9e75) !important; color: #003d36 !important; }
+body.skin-purple .bg-down { background: linear-gradient(135deg, #E1CD5E, #c8a830) !important; color: #3a1280 !important; }
+body.skin-red   .bg-down  { background: linear-gradient(135deg, #E1CD5E, #c8a830) !important; color: #7a1010 !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §J — DATEPICKER #dateP et #dateJ — th jours + td per-skin
+   Le fond des jours de la semaine (th) et les cellules de jours (td)
+   doivent prendre la couleur du thème actif.
+   RAPPEL : NE PAS mettre color!important sur td a pour les classes JS.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Structure de base commune aux deux datepickers ── */
+span#dateP table td,
+span#dateJ table td { padding: 2px !important; }
+
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin:           4px 6px 8px !important;
+  border-collapse:  separate    !important;
+  border-spacing:   2px         !important;
+}
+
+/* Cellules jours : forme 28×28 ronde, pas de couleur imposée (laissée au JS) */
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius:   50%   !important;
+  width:           28px  !important;
+  height:          28px  !important;
+  display:         flex  !important;
+  align-items:     center !important;
+  justify-content: center !important;
+  font-size:       11px  !important;
+  font-weight:     500;
+  transition:      all 0.16s ease !important;
+  margin:          auto  !important;
+  border:          none  !important;
+  /* PAS de color ici — le JS décide via .blue, .orange, .red50, etc. */
+}
+
+/* ── SKIN-TAUPE — jours : fond crème chaud ── */
+body.skin-taupe span#dateP .ui-datepicker,
+body.skin-taupe span#dateJ .ui-datepicker {
+  background:    #fdf8f0 !important;
+  border:        1px solid rgba(166, 125, 55, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(122, 90, 32, 0.16), 0 1px 4px rgba(0,0,0,0.06) !important;
+  overflow:      hidden;
+}
+body.skin-taupe span#dateP .ui-datepicker-header,
+body.skin-taupe span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #7a5a20 0%, #a67d37 100%) !important;
+  color:         #f5e8cc !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-taupe span#dateP .ui-datepicker-title,
+body.skin-taupe span#dateJ .ui-datepicker-title { color: #f5e8cc !important; font-weight: 700 !important; }
+body.skin-taupe span#dateP .ui-datepicker-month,
+body.skin-taupe span#dateP .ui-datepicker-year,
+body.skin-taupe span#dateJ .ui-datepicker-month,
+body.skin-taupe span#dateJ .ui-datepicker-year { color: #f5e8cc !important; background: transparent !important; border: none !important; font-size: 13px !important; font-weight: 700 !important; }
+body.skin-taupe span#dateP table th,
+body.skin-taupe span#dateJ table th {
+  color:          rgba(122, 90, 32, 0.75) !important;
+  font-size:      9px !important;
+  font-weight:    700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding:        7px 2px 5px !important;
+  background:     rgba(166, 125, 55, 0.10) !important;
+  border-bottom:  1px solid rgba(122, 90, 32, 0.14) !important;
+}
+body.skin-taupe span#dateP table td a:hover,
+body.skin-taupe span#dateJ table td a:hover { background: rgba(122, 90, 32, 0.12) !important; }
+/* mois actif dateP */
+body.skin-taupe span#dateP .ui-monthpicker { padding: 8px 6px !important; }
+body.skin-taupe span#dateP .ui-monthpicker-month {
+  /* color: rgba(92, 61, 14, 0.85) !important;  removed 19/04/26 */
+  font-size: 11px !important; font-weight: 600 !important;
+  border-radius: 8px !important; padding: 7px 4px !important; transition: all 0.16s ease !important;
+  border: 1px solid transparent !important;
+}
+body.skin-taupe span#dateP .ui-monthpicker-month:hover { background: rgba(122, 90, 32, 0.12) !important; border-color: rgba(122, 90, 32, 0.22) !important; }
+body.skin-taupe span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, #7a5a20, #a67d37) !important;  removed 19/04/26 */
+  color: #f5e8cc !important;
+  font-weight: 800 !important; border-color: #7a5a20 !important; box-shadow: 0 0 12px rgba(122, 90, 32, 0.28) !important;
+}
+
+/* ── SKIN-BLUE — jours : fond bleu nuit ── */
+body.skin-blue span#dateP .ui-datepicker,
+body.skin-blue span#dateJ .ui-datepicker {
+  background:    rgba(8, 18, 38, 0.96) !important;
+  border:        1px solid rgba(200, 220, 245, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(18, 54, 99, 0.40), 0 1px 4px rgba(0,0,0,0.20) !important;
+  overflow:      hidden;
+}
+body.skin-blue span#dateP .ui-datepicker-header,
+body.skin-blue span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #123663, #1c4d85) !important;
+  color:         #E1CD5E !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-blue span#dateP .ui-datepicker-title,
+body.skin-blue span#dateJ .ui-datepicker-title { color: #E1CD5E !important; font-weight: 700 !important; }
+body.skin-blue span#dateP .ui-datepicker-month,
+body.skin-blue span#dateP .ui-datepicker-year,
+body.skin-blue span#dateJ .ui-datepicker-month,
+body.skin-blue span#dateJ .ui-datepicker-year { color: #E1CD5E !important; background: transparent !important; border: none !important; font-size: 13px !important; font-weight: 700 !important; }
+body.skin-blue span#dateP table th,
+body.skin-blue span#dateJ table th {
+  color:          rgba(200, 220, 245, 0.70) !important;
+  font-size:      9px !important;
+  font-weight:    700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding:        7px 2px 5px !important;
+  background:     rgba(18, 54, 99, 0.40) !important;
+  border-bottom:  1px solid rgba(200, 220, 245, 0.12) !important;
+}
+body.skin-blue span#dateP table td a:hover,
+body.skin-blue span#dateJ table td a:hover { background: rgba(200, 220, 245, 0.14) !important; }
+body.skin-blue span#dateP .ui-monthpicker { padding: 8px 6px !important; }
+body.skin-blue span#dateP .ui-monthpicker-month {
+  color: rgba(200, 220, 245, 0.82) !important; 
+  font-size: 11px !important; font-weight: 600 !important;
+  border-radius: 8px !important; padding: 7px 4px !important; border: 1px solid transparent !important; transition: all 0.16s ease !important;
+}
+body.skin-blue span#dateP .ui-monthpicker-month:hover { background: rgba(200, 220, 245, 0.12) !important; border-color: rgba(200, 220, 245, 0.22) !important; }
+body.skin-blue span#dateP .ui-monthpicker-month.ui-state-active {
+ /*  background: linear-gradient(135deg, #123663, #1c4d85) !important;  removed 19/04/26 */ 
+  
+  color: #E1CD5E !important;
+  font-weight: 800 !important; box-shadow: 0 0 12px rgba(18, 54, 99, 0.40) !important;
+}
+
+/* ── SKIN-DARK — jours : fond anthracite ── */
+body.skin-dark span#dateP .ui-datepicker,
+body.skin-dark span#dateJ .ui-datepicker {
+  background:    rgba(20, 20, 28, 0.97) !important;
+  border:        1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(0,0,0,0.50) !important;
+  overflow:      hidden;
+}
+body.skin-dark span#dateP .ui-datepicker-header,
+body.skin-dark span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #1c1c28, #2c2c40) !important;
+  color:         #E1CD5E !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+  border-bottom: 1px solid rgba(225, 205, 94, 0.14) !important;
+}
+body.skin-dark span#dateP .ui-datepicker-title,
+body.skin-dark span#dateJ .ui-datepicker-title { color: #E1CD5E !important; font-weight: 700 !important; }
+body.skin-dark span#dateP .ui-datepicker-month,
+body.skin-dark span#dateP .ui-datepicker-year,
+body.skin-dark span#dateJ .ui-datepicker-month,
+body.skin-dark span#dateJ .ui-datepicker-year { color: #E1CD5E !important; background: transparent !important; border: none !important; }
+body.skin-dark span#dateP table th,
+body.skin-dark span#dateJ table th {
+  color:          rgba(240, 240, 248, 0.55) !important;
+  font-size:      9px !important;
+  font-weight:    700 !important;
+  text-transform: uppercase !important;
+  padding:        7px 2px 5px !important;
+  background:     rgba(255, 255, 255, 0.06) !important;
+  border-bottom:  1px solid rgba(255, 255, 255, 0.06) !important;
+}
+body.skin-dark span#dateP table td a:hover,
+body.skin-dark span#dateJ table td a:hover { background: rgba(225, 205, 94, 0.12) !important; }
+body.skin-dark span#dateP .ui-monthpicker-month {
+  color: rgba(240, 240, 248, 0.70) !important; border-radius: 8px !important; padding: 7px 4px !important;
+  border: 1px solid transparent !important; font-size: 11px !important; font-weight: 600 !important;
+}
+body.skin-dark span#dateP .ui-monthpicker-month:hover { background: rgba(255,255,255,0.08) !important; }
+body.skin-dark span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, #2c2c40, #404060) !important;  removed 19/04/26 */
+  
+  color: #E1CD5E !important; font-weight: 800 !important;
+}
+
+/* ── SKIN-TEAL — jours : fond vert émeraude ── */
+body.skin-teal span#dateP .ui-datepicker,
+body.skin-teal span#dateJ .ui-datepicker {
+  background:    rgba(232, 248, 242, 0.97) !important;
+  border:        1px solid rgba(0, 90, 73, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(0, 90, 73, 0.18) !important;
+  overflow:      hidden;
+}
+body.skin-teal span#dateP .ui-datepicker-header,
+body.skin-teal span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #005a49, #1d9e75) !important;
+  color:         #e0fff6 !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-teal span#dateP .ui-datepicker-title,
+body.skin-teal span#dateJ .ui-datepicker-title { color: #e0fff6 !important; font-weight: 700 !important; }
+body.skin-teal span#dateP .ui-datepicker-month, body.skin-teal span#dateP .ui-datepicker-year,
+body.skin-teal span#dateJ .ui-datepicker-month, body.skin-teal span#dateJ .ui-datepicker-year { color: #e0fff6 !important; background: transparent !important; border: none !important; }
+body.skin-teal span#dateP table th,
+body.skin-teal span#dateJ table th {
+  color: rgba(0, 61, 54, 0.70) !important; font-size: 9px !important; font-weight: 700 !important;
+  text-transform: uppercase !important; padding: 7px 2px 5px !important;
+  background: rgba(0, 90, 73, 0.08) !important; border-bottom: 1px solid rgba(0, 90, 73, 0.10) !important;
+}
+body.skin-teal span#dateP table td a:hover, body.skin-teal span#dateJ table td a:hover { background: rgba(64, 201, 162, 0.18) !important; }
+body.skin-teal span#dateP .ui-monthpicker-month {
+  color: rgba(0, 61, 54, 0.82) !important; border-radius: 8px !important; padding: 7px 4px !important;
+  border: 1px solid transparent !important; font-size: 11px !important; font-weight: 600 !important;
+}
+body.skin-teal span#dateP .ui-monthpicker-month:hover { background: rgba(64, 201, 162, 0.15) !important; }
+body.skin-teal span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, #005a49, #1d9e75) !important; */ 
+  
+  color: #e0fff6 !important; font-weight: 800 !important;
+}
+
+/* ── SKIN-PURPLE — jours : fond aubergine ── */
+body.skin-purple span#dateP .ui-datepicker,
+body.skin-purple span#dateJ .ui-datepicker {
+  background:    rgba(12, 6, 22, 0.97) !important;
+  border:        1px solid rgba(210, 180, 255, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(90, 38, 160, 0.40) !important;
+  overflow:      hidden;
+}
+body.skin-purple span#dateP .ui-datepicker-header,
+body.skin-purple span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #5a26a0, #7a3fcf) !important;
+  color:         #E1CD5E !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-purple span#dateP .ui-datepicker-title, body.skin-purple span#dateJ .ui-datepicker-title { color: #E1CD5E !important; font-weight: 700 !important; }
+body.skin-purple span#dateP .ui-datepicker-month, body.skin-purple span#dateP .ui-datepicker-year,
+body.skin-purple span#dateJ .ui-datepicker-month, body.skin-purple span#dateJ .ui-datepicker-year { color: #E1CD5E !important; background: transparent !important; border: none !important; }
+body.skin-purple span#dateP table th, body.skin-purple span#dateJ table th {
+  color: rgba(210, 180, 255, 0.65) !important; font-size: 9px !important; font-weight: 700 !important;
+  text-transform: uppercase !important; padding: 7px 2px 5px !important;
+  background: rgba(90, 38, 160, 0.30) !important; border-bottom: 1px solid rgba(210, 180, 255, 0.10) !important;
+}
+body.skin-purple span#dateP table td a:hover, body.skin-purple span#dateJ table td a:hover { background: rgba(210, 180, 255, 0.14) !important; }
+body.skin-purple span#dateP .ui-monthpicker-month {
+  color: rgba(210, 180, 255, 0.80) !important; border-radius: 8px !important; padding: 7px 4px !important;
+  border: 1px solid transparent !important; font-size: 11px !important; font-weight: 600 !important;
+}
+body.skin-purple span#dateP .ui-monthpicker-month:hover { background: rgba(210, 180, 255, 0.12) !important; }
+body.skin-purple span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, #5a26a0, #7a3fcf) !important; */
+  
+   color: #E1CD5E !important; font-weight: 800 !important;
+}
+
+/* ── SKIN-RED — jours : fond bordeaux ── */
+body.skin-red span#dateP .ui-datepicker,
+body.skin-red span#dateJ .ui-datepicker {
+  background:    rgba(18, 4, 4, 0.97) !important;
+  border:        1px solid rgba(255, 180, 170, 0.16) !important;
+  border-radius: 14px !important;
+  box-shadow:    0 6px 22px rgba(160, 24, 24, 0.40) !important;
+  overflow:      hidden;
+}
+body.skin-red span#dateP .ui-datepicker-header,
+body.skin-red span#dateJ .ui-datepicker-header {
+  background:    linear-gradient(135deg, #a01818, #c83030) !important;
+  color:         #E1CD5E !important;
+  border:        none !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-red span#dateP .ui-datepicker-title, body.skin-red span#dateJ .ui-datepicker-title { color: #E1CD5E !important; font-weight: 700 !important; }
+body.skin-red span#dateP .ui-datepicker-month, body.skin-red span#dateP .ui-datepicker-year,
+body.skin-red span#dateJ .ui-datepicker-month, body.skin-red span#dateJ .ui-datepicker-year { color: #E1CD5E !important; background: transparent !important; border: none !important; }
+body.skin-red span#dateP table th, body.skin-red span#dateJ table th {
+  color: rgba(255, 200, 195, 0.65) !important; font-size: 9px !important; font-weight: 700 !important;
+  text-transform: uppercase !important; padding: 7px 2px 5px !important;
+  background: rgba(160, 24, 24, 0.38) !important; border-bottom: 1px solid rgba(255, 180, 170, 0.10) !important;
+}
+body.skin-red span#dateP table td a:hover, body.skin-red span#dateJ table td a:hover { background: rgba(255, 180, 170, 0.14) !important; }
+body.skin-red span#dateP .ui-monthpicker-month {
+  color: rgba(255, 200, 195, 0.80) !important; border-radius: 8px !important; padding: 7px 4px !important;
+  border: 1px solid transparent !important; font-size: 11px !important; font-weight: 600 !important;
+}
+body.skin-red span#dateP .ui-monthpicker-month:hover { background: rgba(255, 180, 170, 0.12) !important; }
+body.skin-red span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, #a01818, #c83030) !important;  */
+  
+  color: #E1CD5E !important; font-weight: 800 !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §K — MY-LEGEND — légende couleurs index.xhtml per-skin
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Structure commune */
+.my-legend { border-radius: 12px !important; overflow: hidden; }
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0; padding: 0; float: left; list-style: none;
+  font-size: 0.85em !important; width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%; list-style: none; margin-left: 0;
+  line-height: 20px; margin-bottom: 2px;
+}
+.my-legend ul.legend-labels li span {
+  display: block; float: left; height: 16px; width: 30px;
+  margin-right: 6px; margin-left: 4px; border-radius: 3px;
+}
+.my-legend .legend-source { font-size: 68%; clear: both; padding: 4px 8px; }
+
+/* ── SKIN-TAUPE — chaud doré ── */
+body.skin-taupe .my-legend { box-shadow: 0 4px 14px rgba(122, 90, 32, 0.18) !important; border: 1px solid rgba(166, 125, 55, 0.22) !important; }
+body.skin-taupe .my-legend .legend-title { background: linear-gradient(135deg, #7a5a20, #a67d37); color: #f5e8cc; padding: 10px; font-size: 88%; font-weight: 700; text-shadow: none; text-align: center; margin-bottom: 0; letter-spacing: 0.8px; }
+body.skin-taupe .my-legend .legend-scale ul { background-color: #fdf8f0 !important; }
+body.skin-taupe .my-legend .legend-scale ul li { color: #5c3d0e; }
+body.skin-taupe .my-legend .legend-source { background: #fdf8f0; color: #888; }
+body.skin-taupe .my-legend a { color: #5c3d0e; }
+
+/* ── SKIN-BLUE — marine ── */
+body.skin-blue .my-legend { box-shadow: 0 4px 14px rgba(18, 54, 99, 0.35) !important; border: 1px solid rgba(200, 220, 245, 0.18) !important; }
+body.skin-blue .my-legend .legend-title { background: linear-gradient(135deg, #123663, #1c4d85); color: #E1CD5E; padding: 10px; font-size: 10px; font-weight: 700; text-shadow: none; text-align: center; margin-bottom: 0; letter-spacing: 1.2px; text-transform: uppercase; }
+body.skin-blue .my-legend .legend-scale ul { background-color: rgba(8, 18, 38, 0.95) !important; }
+body.skin-blue .my-legend .legend-scale ul li { color: rgba(200, 220, 245, 0.80); }
+body.skin-blue .my-legend .legend-source { background: rgba(8, 18, 38, 0.95); color: rgba(255,255,255,0.28); border-top: 1px solid rgba(200,220,245,0.08); }
+body.skin-blue .my-legend a { color: #E1CD5E; }
+
+/* ── SKIN-DARK — anthracite ── */
+body.skin-dark .my-legend { box-shadow: 0 6px 24px rgba(0,0,0,0.50) !important; border: 1px solid rgba(225, 205, 94, 0.16) !important; }
+body.skin-dark .my-legend .legend-title { background: linear-gradient(135deg, #0a1420, #162035); color: #E1CD5E; padding: 10px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: none; text-align: center; margin-bottom: 0; border-bottom: 1px solid rgba(225, 205, 94, 0.10); }
+body.skin-dark .my-legend .legend-scale ul { background-color: #0f1923 !important; }
+body.skin-dark .my-legend .legend-scale ul li { color: rgba(255, 255, 255, 0.72); padding: 0 10px; line-height: 22px; }
+body.skin-dark .my-legend .legend-source { background: #0f1923; color: rgba(255,255,255,0.28); border-top: 1px solid rgba(225,205,94,0.06); padding: 5px 10px; }
+body.skin-dark .my-legend a { color: #E1CD5E; }
+
+/* ── SKIN-TEAL — émeraude ── */
+body.skin-teal .my-legend { box-shadow: 0 4px 14px rgba(0, 90, 73, 0.20) !important; border: 1px solid rgba(64, 201, 162, 0.25) !important; }
+body.skin-teal .my-legend .legend-title { background: linear-gradient(135deg, #005a49, #1d9e75); color: #e0fff6; padding: 10px; font-size: 88%; font-weight: 700; text-shadow: none; text-align: center; margin-bottom: 0; }
+body.skin-teal .my-legend .legend-scale ul { background-color: rgba(232, 248, 242, 0.97) !important; }
+body.skin-teal .my-legend .legend-scale ul li { color: #003d36; }
+body.skin-teal .my-legend .legend-source { background: rgba(232, 248, 242, 0.97); color: #888; }
+body.skin-teal .my-legend a { color: #003d36; }
+
+/* ── SKIN-PURPLE ── */
+body.skin-purple .my-legend { box-shadow: 0 4px 14px rgba(90, 38, 160, 0.32) !important; border: 1px solid rgba(210, 180, 255, 0.18) !important; }
+body.skin-purple .my-legend .legend-title { background: linear-gradient(135deg, #5a26a0, #7a3fcf); color: #E1CD5E; padding: 10px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-align: center; margin-bottom: 0; }
+body.skin-purple .my-legend .legend-scale ul { background-color: rgba(12, 6, 22, 0.95) !important; }
+body.skin-purple .my-legend .legend-scale ul li { color: rgba(210, 180, 255, 0.82); }
+body.skin-purple .my-legend .legend-source { background: rgba(12, 6, 22, 0.95); color: rgba(210, 180, 255, 0.40); }
+body.skin-purple .my-legend a { color: #E1CD5E; }
+
+/* ── SKIN-RED ── */
+body.skin-red .my-legend { box-shadow: 0 4px 14px rgba(160, 24, 24, 0.32) !important; border: 1px solid rgba(255, 180, 170, 0.18) !important; }
+body.skin-red .my-legend .legend-title { background: linear-gradient(135deg, #a01818, #c83030); color: #E1CD5E; padding: 10px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-align: center; margin-bottom: 0; }
+body.skin-red .my-legend .legend-scale ul { background-color: rgba(18, 4, 4, 0.96) !important; }
+body.skin-red .my-legend .legend-scale ul li { color: rgba(255, 220, 215, 0.82); }
+body.skin-red .my-legend .legend-source { background: rgba(18, 4, 4, 0.96); color: rgba(255, 180, 170, 0.40); }
+body.skin-red .my-legend a { color: #E1CD5E; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §L — DATEPICKER HORS #dateP/#dateJ — agenda4all + autres
+   On remplace les règles fixes de complement.css par des règles skin-aware.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════
+   §L — DATEPICKER GÉNÉRIQUES (HORS #dateP/#dateJ)
+   Cible tous les calendriers qui ne sont pas dans vos conteneurs spéciaux.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* --- SKIN-TAUPE (Agenda et autres) --- */
+
+/* Fond et Bordure */
+body.skin-taupe .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) {
+    background: #fdf8f0 !important;
+    border: 1px solid rgba(166, 125, 55, 0.22) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 20px rgba(122, 90, 32, 0.14) !important;
+}
+
+/* Header */
+body.skin-taupe .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) .ui-datepicker-header {
+    background: linear-gradient(135deg, #7a5a20, #a67d37) !important;
+    color: #f5e8cc !important;
+    border: none !important;
+}
+
+/* Dates classiques */
+body.skin-taupe .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) table td a {
+    color: #5c3d0e !important;
+    border-radius: 50% !important;
+}
+
+/* Date du jour */
+body.skin-taupe .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) table td.ui-datepicker-today a {
+    background: #a67d37 !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(122,90,32,0.30) !important;
+}
+
+/* --- SKIN-BLUE (Agenda et autres) --- */
+
+body.skin-blue .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) {
+    background: rgba(8, 18, 38, 0.97) !important;
+    border: 1px solid rgba(200, 220, 245, 0.18) !important;
+    border-radius: 14px !important;
+}
+
+body.skin-blue .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) .ui-datepicker-header {
+    background: linear-gradient(135deg, #123663, #1c4d85) !important;
+    color: #E1CD5E !important;
+}
+
+body.skin-blue .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) table td.ui-datepicker-today a {
+    background: #E1CD5E !important;
+    color: #123663 !important;
+}
+
+/* --- SKIN-DARK (Agenda et autres) --- */
+
+body.skin-dark .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) {
+    background: rgba(20, 20, 28, 0.97) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 14px !important;
+}
+
+body.skin-dark .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) .ui-datepicker-header {
+    background: linear-gradient(135deg, #1c1c28, #2c2c40) !important;
+    color: #E1CD5E !important;
+}
+
+body.skin-dark .ui-datepicker:not(#dateP .ui-datepicker):not(#dateJ .ui-datepicker) table td.ui-datepicker-today a {
+    background: #E1CD5E !important;
+    color: #1c1c28 !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §M — JS SKIN SWITCHER CORRIGÉ
+   Remplace le snippet du §32 de skinNew.css.
+   Changements :
+     - skin-taupe appliqué PAR DÉFAUT si rien dans localStorage
+     - body.classList corrigé (retire anciens skins AdminLTE aussi : skin-blue-light etc.)
+     - Mise à jour dot + label + état actif du dropdown
+
+   ─────── À METTRE EN PLACE DANS VOTRE FICHIER .js ─────────────────
+   (celui chargé via <h:outputScript>)
+
+   var SKINS = ['skin-taupe','skin-blue','skin-dark','skin-teal','skin-purple','skin-red'];
+   var SKIN_LABELS = {
+     'skin-taupe':'Taupe', 'skin-blue':'Bleu',   'skin-dark':'Sombre',
+     'skin-teal':'Sauge',  'skin-purple':'Violet','skin-red':'Rubis'
+   };
+
+   // Retire TOUS les skin-* (AdminLTE + custom) et applique le nouveau
+   window.changeSkin = function(skinClass, label) {
+     var body = document.body;
+     // retire les classes skin-* AdminLTE legacy
+     ['skin-blue','skin-blue-light','skin-black','skin-black-light',
+      'skin-red','skin-red-light','skin-yellow','skin-yellow-light',
+      'skin-purple','skin-purple-light','skin-green','skin-green-light'].forEach(function(s){
+       body.classList.remove(s);
+     });
+     SKINS.forEach(function(s) { body.classList.remove(s); });
+     body.classList.add(skinClass);
+     localStorage.setItem('appSkin', skinClass);
+
+     // Mise à jour bouton switcher
+     var dot  = document.getElementById('activeSkinDot');
+     var name = document.getElementById('activeSkinName');
+     if (dot)  dot.className  = 'sw-dot sw-swatch-' + skinClass.replace('skin-','');
+     if (name) name.textContent = label || SKIN_LABELS[skinClass] || skinClass;
+
+     // Mise à jour état actif dans dropdown
+     document.querySelectorAll('.sw-item').forEach(function(el) {
+       el.classList.remove('sw-active');
+       var oc = el.getAttribute('onclick') || '';
+       if (oc.indexOf("'" + skinClass + "'") > -1 || oc.indexOf('"' + skinClass + '"') > -1) {
+         el.classList.add('sw-active');
+       }
+     });
+
+     // Ferme le dropdown
+     var dd = document.getElementById('skinDropdown');
+     if (dd) dd.classList.remove('sw-open');
+   };
+
+   window.toggleSkinDropdown = function(btn) {
+     var dd = document.getElementById('skinDropdown');
+     if (dd) dd.classList.toggle('sw-open');
+   };
+
+   // Ferme si clic ailleurs
+   document.addEventListener('click', function(e) {
+     if (!e.target.closest('.skin-switcher-wrapper')) {
+       var dd = document.getElementById('skinDropdown');
+       if (dd) dd.classList.remove('sw-open');
+     }
+   });
+
+   // ── INIT au chargement : skin-taupe par défaut ──
+   document.addEventListener('DOMContentLoaded', function() {
+     var saved = localStorage.getItem('appSkin');
+     // Si rien sauvé OU skin sauvé inconnu → skin-taupe par défaut
+     if (!saved || SKINS.indexOf(saved) === -1) {
+       saved = 'skin-taupe';
+     }
+     window.changeSkin(saved, SKIN_LABELS[saved]);
+   });
+
+   ─────────────────────────────────────────────────────────────────────
+   IMPORTANT — HTML <body> :
+   Mettre class="skin-taupe sidebar-mini" (ou sans skin-blue/skin-* AdminLTE)
+   pour éviter le flash de thème avant l'exécution du JS.
+   ══════════════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   FIN skinNew_patch_v6.css
+   ══════════════════════════════════════════════════════════════════════ */

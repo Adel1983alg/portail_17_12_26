@@ -1,0 +1,2370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:adm="http://github.com/adminfaces">
+
+<f:view locale="#{param['local'] != null ? param['local'] : 'fr_FR'}">
+    <f:event type="preRenderView" listener="#{locali18n.preRenderView}" />
+    <h:head>
+        <title>#{adm['login.title']} — Portail BA</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <h:outputScript library="js" name="admintemplate.js"/>
+
+        <!--
+            ════════════════════════════════════════════════════════
+            RESSOURCES LOCALES — aucune dépendance internet
+            ════════════════════════════════════════════════════════
+            Arborescence attendue dans webapp/resources/ :
+              fonts/rajdhani-600.woff2
+              fonts/rajdhani-700.woff2
+              fonts/plusjakartasans-700.woff2
+              fonts/plusjakartasans-800.woff2
+              fonts/playfairdisplay-700.woff2
+              css/font-awesome.min.css
+              css/font-awesome/  (dossier webfonts FA)
+            ════════════════════════════════════════════════════════
+        -->
+        <link rel="stylesheet" href="#{resource['css/font-awesome.min.css']}"/>
+        <style>/*<![CDATA[*/
+/* ── LOCAL GOOGLE FONTS (self-hosted woff2) ── */
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 600;
+  font-display: swap;
+  src: url('#{resource["fonts/rajdhani-600.woff2"]}') format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 700;
+  font-display: swap;
+  src: url('#{resource["fonts/rajdhani-700.woff2"]}') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('#{resource["fonts/plusjakartasans-700.woff2"]}') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 800;
+  font-display: swap;
+  src: url('#{resource["fonts/plusjakartasans-800.woff2"]}') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 700;
+  font-display: swap;
+  src: url('#{resource["fonts/playfairdisplay-700.woff2"]}') format('woff2');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PORTAIL BA — FUSION LANDING + LOGIN
+   Style: Sci-Fi Futurist · Amber/Gold + Deep Navy
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --gold:      #e1cd5e;
+  --gold-dim:  rgba(225,205,94,0.25);
+  --gold-glow: rgba(225,205,94,0.45);
+  --amber:     #FFAB00;
+  --amber-hot: #FF6D00;
+  --blue-deep: #002f5c;
+  --blue-dark: #000f22;
+  --ink:       #020810;
+  --green:     #22c55e;
+  --red:       #ef4444;
+  --blue-stat: #3b82f6;
+  --orange:    #fb923c;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Rajdhani', 'Plus Jakarta Sans', sans-serif;
+  background: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+  margin: 0; padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* scrollbar defined below in the responsive section */
+
+/* ── METALLIC TEXT ── */
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #FFD54F 45%, #000000 49%, #000000 51%, #FF6D00 55%, #FFAB00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(255,171,0,0.4);
+  filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.9)) drop-shadow(0px 0px 20px rgba(255,171,0,0.15));
+}
+
+/* ── FONT HELPERS ── */
+.font-jakarta  { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+.font-rajdhani { font-family: 'Rajdhani', sans-serif !important; }
+.font-playfair { font-family: 'Playfair Display', Georgia, serif !important; }
+
+/* ── SYSTEM STATUS DOT ── */
+.system-status-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-online {
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: dotGlowGreen 2s ease-in-out infinite;
+}
+.dot-offline {
+  background: var(--red);
+  box-shadow: 0 0 6px var(--red);
+  animation: dotGlowRed 2s ease-in-out infinite;
+}
+@keyframes dotGlowGreen {
+  0%,100% { box-shadow: 0 0 4px rgba(34,197,94,0.5); opacity: 1; }
+  50%      { box-shadow: 0 0 16px rgba(34,197,94,1), 0 0 28px rgba(34,197,94,0.4); opacity: 0.75; }
+}
+@keyframes dotGlowRed {
+  0%,100% { box-shadow: 0 0 4px rgba(239,68,68,0.5); opacity: 1; }
+  50%      { box-shadow: 0 0 16px rgba(239,68,68,1), 0 0 28px rgba(239,68,68,0.4); opacity: 0.75; }
+}
+
+/* ── LOGO DOT PULSE (nav amber circle) ── */
+@keyframes logoDotPulse {
+  0%,100% { box-shadow: 0 0 4px #FFAB00, 0 0 0 0 rgba(255,171,0,0.4); }
+  50%      { box-shadow: 0 0 12px #FFAB00, 0 0 0 8px rgba(255,171,0,0); }
+}
+
+/* ════════════════════════════════════════════════════
+   REVEAL ANIMATION
+   ════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(10px);
+  transition: opacity 0.8s cubic-bezier(0.2,0.8,0.2,1),
+              transform 0.8s cubic-bezier(0.2,0.8,0.2,1),
+              filter 0.8s cubic-bezier(0.2,0.8,0.2,1);
+  will-change: opacity, transform, filter;
+}
+.reveal.active { opacity:1; transform:translateY(0); filter:blur(0px); }
+
+/* ════════════════════════════════════════════════════
+   GLOW CARD
+   ════════════════════════════════════════════════════ */
+.glow-card { position: relative; }
+.glow-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(800px circle at var(--mouse-x,-1000px) var(--mouse-y,-1000px),
+    rgba(255,171,0,0.08), transparent 40%);
+  z-index: 0; pointer-events: none; transition: opacity 0.3s ease;
+  opacity: 0; border-radius: inherit;
+}
+.glow-card::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mouse-x,-1000px) var(--mouse-y,-1000px),
+    rgba(255,171,0,0.8), transparent 40%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1px; z-index: 1; pointer-events: none; transition: opacity 0.3s ease; opacity: 0;
+}
+.glow-card:hover::before, .glow-card:hover::after { opacity: 1; }
+
+/* ════════════════════════════════════════════════════
+   NAV BUTTON — Sci-fi style from generated-page
+   ════════════════════════════════════════════════════ */
+.scifi-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 32px; cursor: pointer; overflow: hidden;
+  background: rgba(26,42,58,0.40); border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px); text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+}
+.scifi-btn .bar-l {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--amber); transition: width 0.2s ease;
+  box-shadow: 0 0 10px rgba(255,171,0,0.5);
+}
+.scifi-btn .bar-r {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--amber); transition: width 0.2s ease;
+  box-shadow: 0 0 10px rgba(255,171,0,0.5);
+}
+.scifi-btn .sweep {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255,171,0,0) 0%, rgba(255,171,0,0.12) 50%, rgba(255,171,0,0) 100%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.scifi-btn:hover .bar-l, .scifi-btn:hover .bar-r { width: 8px; background: #fff; }
+.scifi-btn:hover .sweep { opacity: 1; }
+.scifi-btn span {
+  position: relative; z-index: 10; font-family: 'Rajdhani', monospace;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff;
+  display: flex; align-items: center; gap: 8px; font-weight: 600;
+  transition: filter 0.3s ease;
+}
+.scifi-btn:hover span { filter: drop-shadow(0 0 8px rgba(255,255,255,0.8)); }
+
+/* ════════════════════════════════════════════════════
+   PORTAL BUTTON — WOW effect (cross-browser, no @property)
+   ════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════
+   PORTAL BUTTON — correct architecture:
+   outer wrapper (overflow:visible) → spinning ring div → inner content
+   overflow:hidden on ::before breaks clip-path so we use a child div
+   ════════════════════════════════════════════════════ */
+.portal-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none; background: transparent; border: none;
+  padding: 2px; /* ring thickness */
+}
+/* THE RING — child div spins, not a pseudo to avoid overflow:hidden conflict */
+.portal-btn .portal-ring-spin {
+  position: absolute; inset: 0;
+  border-radius: 4px;
+  background: conic-gradient(#FFAB00 0%, #FF6D00 18%, transparent 32%, transparent 68%, #e1cd5e 82%, #FFAB00 100%);
+  animation: portalBorderSpin 3s linear infinite;
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+.portal-btn:hover .portal-ring-spin { opacity: 1; }
+@keyframes portalBorderSpin { to { transform: rotate(360deg); } }
+
+/* INNER CONTENT */
+.portal-btn .inner {
+  position: relative; z-index: 2;
+  background: rgba(8, 12, 28, 0.96);
+  padding: 12px 32px;
+  display: flex; align-items: center; gap: 10px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+.portal-btn:hover .inner {
+  background: rgba(18, 24, 48, 0.98);
+  box-shadow: inset 0 0 20px rgba(255,171,0,0.08);
+}
+
+/* RIPPLE */
+.portal-btn .portal-ripple {
+  position: absolute; inset: 0; z-index: 1; border-radius: 4px;
+  background: radial-gradient(ellipse at center, rgba(255,171,0,0.18) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+}
+.portal-btn:hover .portal-ripple {
+  opacity: 1;
+  animation: portalPulse 1.8s ease-in-out infinite;
+}
+@keyframes portalPulse {
+  0%,100% { transform: scale(1);   opacity: 0.9; }
+  50%      { transform: scale(1.05); opacity: 0.4; }
+}
+
+/* TEXT + ICON inside portal button */
+.portal-btn span {
+  font-family: 'Rajdhani', monospace; font-size: 13px;
+  letter-spacing: 0.25em; text-transform: uppercase; color: #fff;
+  font-weight: 700; position: relative; z-index: 3;
+  transition: filter 0.3s ease;
+}
+.portal-btn:hover span { filter: drop-shadow(0 0 6px rgba(255,255,255,0.7)); }
+.portal-btn .pbi {
+  position: relative; z-index: 3;
+  display: inline-flex; align-items: center;
+  transition: transform 0.4s ease;
+}
+.portal-btn:hover .pbi { transform: rotate(180deg); }
+
+/* ════════════════════════════════════════════════════
+   LANDING SECTIONS
+   ════════════════════════════════════════════════════ */
+#landing-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ════════════════════════════════════════════════════
+   LOGIN SECTION — scroll target
+   ════════════════════════════════════════════════════ */
+#login-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+/* ── PORTAL GATEWAY REVEAL ── */
+#portal-gateway {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* The portal ring effect */
+.portal-ring-container {
+  position: relative;
+  width: 520px; max-width: 90vw;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.portal-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 0deg, rgba(225,205,94,0.8), rgba(255,107,0,0.5), transparent, rgba(225,205,94,0.8)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out; mask-composite: exclude;
+}
+.portal-ring-1 { width: 520px; height: 520px; animation: ringRotate 8s linear infinite; opacity: 0.6; }
+.portal-ring-2 { width: 460px; height: 460px; animation: ringRotate 12s linear infinite reverse; opacity: 0.4; border-width: 1px; }
+.portal-ring-3 { width: 400px; height: 400px; animation: ringRotate 6s linear infinite; opacity: 0.3; border-width: 1px; }
+@keyframes ringRotate { to { transform: rotate(360deg); } }
+
+.portal-glow {
+  position: absolute;
+  width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(225,205,94,0.06) 0%, rgba(0,47,92,0.12) 50%, transparent 70%);
+  animation: portalBreath 4s ease-in-out infinite;
+}
+@keyframes portalBreath {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* The login card wrapper — hidden initially, revealed with portal effect */
+#login-card-wrapper {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transform: scale(0.3) rotateY(90deg);
+  filter: blur(20px);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+#login-card-wrapper.portal-open {
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+  filter: blur(0px);
+  pointer-events: all;
+}
+
+/* Portal trigger button area */
+#portal-trigger-area {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  position: relative; z-index: 20;
+  transition: all 0.6s ease;
+}
+#portal-trigger-area.hidden-trigger {
+  opacity: 0; pointer-events: none; transform: translateY(-20px);
+}
+
+/* ════════════════════════════════════════════════════
+   SPLIT — stats left, login right (inside portal area)
+   ════════════════════════════════════════════════════ */
+.login-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 90px;
+  width: 100%;
+  max-width: 1200px;
+  align-items: start;
+}
+@media (max-width: 1160px) {
+  .login-split { gap: 56px; grid-template-columns: 1.1fr 0.9fr; }
+}
+@media (max-width: 1024px) {
+  .login-split { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ════════════════════════════════════════════════════
+   STATS PANEL (left side of login section)
+   ════════════════════════════════════════════════════ */
+.stats-panel {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.hero-eyebrow {
+  color: var(--gold); font-size: 11px;
+  letter-spacing: 4px; text-transform: uppercase;
+}
+.hero-title-login {
+  color: #fff; font-size: 32px; font-weight: 800;
+  margin: 0; line-height: 1.12;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.hero-title-login .accent {
+  background: linear-gradient(90deg, var(--gold), #fff 60%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.7; max-width: 420px;
+}
+.divider-gold {
+  width: 48px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px;
+}
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); padding-left: 10px;
+  border-left: 2px solid var(--gold); margin-bottom: 10px;
+}
+
+/* ── STAT CARDS 4-col ── */
+.stat-row {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+}
+@media (max-width:640px) { .stat-row { grid-template-columns: repeat(2,1fr); } }
+.stat-card {
+  background: linear-gradient(135deg, rgba(0,0,0,0.55), rgba(0,0,0,0.28));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px; padding: 12px 10px;
+  text-align: center; position: relative; overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.stat-card::before {
+  content: ''; position: absolute; inset: -1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, transparent 45%, rgba(225,205,94,0.06) 100%);
+  border-radius: 12px; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+}
+.stat-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.18); }
+.stat-card:hover::before { opacity: 1; }
+.stat-card .bar-fill {
+  position: absolute; bottom: 0; left: 0; height: 3px;
+  border-radius: 0 3px 0 0; transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  width: 0; max-width: 100%;
+}
+.stat-v {
+  font-size: 22px; font-weight: 800; line-height: 1;
+  background: linear-gradient(90deg, #e1cd5e, #ffffff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.stat-v.green { background: linear-gradient(90deg,#4ade80,#86efac); -webkit-background-clip:text; background-clip:text; }
+.stat-v.red   { background: linear-gradient(90deg,#f87171,#fca5a5); -webkit-background-clip:text; background-clip:text; }
+.stat-v.blue  { background: linear-gradient(90deg,#60a5fa,#93c5fd); -webkit-background-clip:text; background-clip:text; }
+.stat-v.orange{ background: linear-gradient(90deg,#fb923c,#fdba74); -webkit-background-clip:text; background-clip:text; }
+.stat-l { color: rgba(255,255,255,0.42); font-size: 9px; margin-top: 4px; letter-spacing: 0.8px; text-transform: uppercase; }
+
+/* ── KPI ROW ── */
+.info-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+}
+@media (max-width:640px) { .info-row { grid-template-columns: 1fr; } }
+.info-card {
+  background: linear-gradient(135deg, rgba(0,0,0,0.48), rgba(0,0,0,0.20));
+  backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.info-label { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
+.info-value { font-size: 18px; font-weight: 700; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; }
+.info-sub   { font-size: 9px; color: rgba(255,255,255,0.38); }
+
+/* ── RING ── */
+.ring-wrap  { display: flex; align-items: center; gap: 12px; }
+.ring-svg   { transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 5; }
+.ring-fill  { fill: none; stroke: url(#ringGrad); stroke-width: 5; stroke-linecap: round;
+              stroke-dasharray: 113.1; stroke-dashoffset: 113.1;
+              transition: stroke-dashoffset 1.5s cubic-bezier(0.16,1,0.3,1); }
+.ring-label { text-align: left; }
+.ring-pct   { font-size: 20px; font-weight: 800; color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; }
+.ring-desc  { font-size: 9px; color: rgba(255,255,255,0.38); letter-spacing: 0.8px; text-transform: uppercase; }
+
+/* ── SPARKLINE ── */
+.sparkline-canvas-wrap {
+  background: linear-gradient(135deg, rgba(0,0,0,0.50), rgba(0,0,0,0.22));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 10px 14px; height: 72px; position: relative;
+}
+#sparkCanvas { width: 100%; height: 100%; display: block; }
+
+/* ── FILE TYPES ── */
+.ft-block {
+  background: linear-gradient(145deg, rgba(0,0,0,0.55), rgba(0,0,0,0.28));
+  border: 1px solid rgba(255,255,255,0.07); border-radius: 13px; padding: 14px 16px;
+}
+.ft-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ft-ttl {
+  font-size: 8.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.28); padding-left: 7px; border-left: 2px solid var(--gold);
+}
+.ft-total { font-size: 9px; color: rgba(255,255,255,0.20); }
+.ft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: start; }
+.ft-card {
+  display: flex; align-items: center; gap: 11px; padding: 9px 11px; margin-bottom: 7px;
+  background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.05);
+  border-left: 3px solid var(--ft-color, rgba(255,255,255,0.15)); border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s; position: relative; overflow: hidden;
+}
+.ft-card:last-child { margin-bottom: 0; }
+.ft-card:hover { background: rgba(255,255,255,0.04); }
+.ft-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--ft-bg, rgba(255,255,255,0.06));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.4px;
+  color: var(--ft-color, rgba(255,255,255,0.60));
+  flex-shrink: 0; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.ft-rank {
+  position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--ft-color, rgba(255,255,255,0.40)); color: #000; font-size: 9px;
+  font-weight: 900; display: flex; align-items: center; justify-content: center;
+}
+.ft-info { flex: 1; min-width: 0; }
+.ft-name { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.80); margin-bottom: 4px;
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ft-bar-row { display: flex; align-items: center; gap: 6px; }
+.ft-bar-wrap { flex: 1; background: rgba(255,255,255,0.06); border-radius: 10px; height: 4px; overflow: hidden; }
+.ft-bar {
+  height: 100%; border-radius: 10px; background: var(--ft-color, #e1cd5e);
+  box-shadow: 0 0 8px var(--ft-color, #e1cd5e); width: 0;
+  transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+}
+.ft-pct { font-size: 9px; font-weight: 700; color: var(--ft-color, rgba(255,255,255,0.40)); min-width: 24px; text-align: right; }
+.ft-cnt-wrap { text-align: right; flex-shrink: 0; }
+.ft-count { font-size: 13px; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.ft-count-lbl { font-size: 8px; color: rgba(255,255,255,0.28); margin-top: 1px; display: block; }
+
+/* ════════════════════════════════════════════════════
+   LOGIN CARD
+   ════════════════════════════════════════════════════ */
+.av-ring-frame { position: relative; }
+.av-ring-svg {
+  position: absolute; inset: -20px; pointer-events: none; z-index: 0;
+  width: calc(100% + 40px); height: calc(100% + 40px);
+}
+
+.login-card {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 440px;
+  padding: 70px 34px 38px;
+  background: linear-gradient(135deg, rgba(0,0,0,0.60), rgba(0,15,34,0.50));
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-top: 1px solid rgba(255,255,255,0.50);
+  border-bottom: 1px solid rgba(225,205,94,0.35);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.70), 0 0 50px rgba(225,205,94,0.12),
+              0 0 0 1px rgba(255,255,255,0.10) inset, 0 1px 0 rgba(255,255,255,0.30) inset;
+  will-change: transform; opacity: 1;
+  transition: transform 0.09s linear, box-shadow 0.25s ease;
+}
+
+/* Metallic top sheen */
+.login-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 110px;
+  border-radius: 28px 28px 100% 100%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.13), rgba(255,255,255,0.02), transparent);
+  pointer-events: none;
+}
+.login-card::after {
+  content: ''; position: absolute; top: -72px; left: 50%; width: 136px; height: 136px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(2,8,16,1) 56%, rgba(2,8,16,0.92) 66%, transparent 75%);
+  z-index: -1;
+}
+
+/* ── AVATAR ── */
+.avatar-wrap {
+  position: absolute; top: -58px; left: 50%; transform: translateX(-50%);
+  width: 116px; height: 116px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.80), 0 0 30px rgba(225,205,94,0.15);
+  animation: avatarGlow 3s ease-in-out infinite; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-wrap::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(225,205,94,0.10) 20%,
+    var(--gold) 40%, #ffffff 50%, var(--gold) 60%, rgba(225,205,94,0.10) 80%, transparent 100%);
+  animation: spinVault 4s linear infinite; z-index: 0;
+}
+.avatar-wrap::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink); z-index: 1;
+}
+@keyframes spinVault { to { transform: rotate(360deg); } }
+@keyframes avatarGlow {
+  0%,100% { box-shadow: 0 15px 35px rgba(0,0,0,0.80), 0 0 20px rgba(225,205,94,0.18), 0 0 0 0 rgba(225,205,94,0.08); }
+  50%      { box-shadow: 0 15px 35px rgba(0,0,0,0.80), 0 0 50px rgba(225,205,94,0.50), 0 0 0 12px rgba(225,205,94,0); }
+}
+.avatar-inner {
+  position: relative; width: 102px; height: 102px; border-radius: 50%;
+  background: var(--blue-deep); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 6px 15px rgba(0,0,0,0.80), inset 0 0 0 1px rgba(255,255,255,0.10);
+  z-index: 2;
+}
+.avatar-inner img {
+  width: 100%; height: 100%; object-fit: contain; padding: 8px;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), filter 0.5s ease;
+  filter: brightness(0) saturate(100%) invert(85%) sepia(55%) saturate(600%) hue-rotate(350deg) brightness(1.05);
+}
+.avatar-inner::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset 0 8px 12px rgba(255,255,255,0.15), inset 0 -4px 8px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+
+/* ── CARD TITLE ── */
+.card-title { text-align: center; margin-bottom: 20px; }
+.title-main {
+  font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 1.5px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ── ALERTS ── */
+.alert {
+  padding: 10px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.alert-orange  { background: rgba(251,146,60,0.12); border: 1px solid rgba(251,146,60,0.30); color: #fdba74; }
+.alert-success { background: rgba(34,197,94,0.12);  border: 1px solid rgba(34,197,94,0.30);  color: #86efac; }
+.alert-warning { background: rgba(234,179,8,0.12);  border: 1px solid rgba(234,179,8,0.30);  color: #fde047; }
+.alert-danger  { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.30);  color: #fca5a5; }
+
+/* ── INPUTS ── */
+.input-group {
+  position: relative; margin-bottom: 14px;
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px; padding: 0 14px; gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-group:focus-within {
+  border-color: rgba(225,205,94,0.50);
+  box-shadow: 0 0 0 3px rgba(225,205,94,0.08);
+}
+.input-group i.fa { color: rgba(255,255,255,0.35); font-size: 14px; flex-shrink: 0; }
+.my-input {
+  flex: 1; background: transparent !important; border: none !important; outline: none !important;
+  color: #fff !important; font-size: 13px !important; padding: 14px 0 !important;
+  font-family: 'Rajdhani', sans-serif !important; letter-spacing: 0.5px;
+}
+.my-input::placeholder { color: rgba(255,255,255,0.30) !important; }
+.pass-group .fa-eye, .pass-group .fa-eye-slash {
+  cursor: pointer; color: rgba(255,255,255,0.35); font-size: 14px; flex-shrink: 0;
+  transition: color 0.2s;
+}
+.pass-group .fa-eye:hover, .pass-group .fa-eye-slash:hover { color: var(--gold); }
+.caps-warning {
+  display: none; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--amber-hot); background: rgba(255,107,0,0.12);
+  padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(255,107,0,0.30);
+}
+
+/* ── CAPTCHA ── */
+.captcha-section { margin-bottom: 14px; }
+.captcha-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.40); display: block; margin-bottom: 8px; }
+.captcha-row1 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.captcha-img-box img { border-radius: 8px; border: 1px solid rgba(255,255,255,0.10); height: 46px; }
+.refresh-btn img { width: 28px; opacity: 0.5; transition: opacity 0.2s; }
+.refresh-btn:hover img { opacity: 1; }
+
+/* ── LOGIN BUTTON ── */
+.login-btn-modern {
+  width: 100%; padding: 14px !important; border: none !important; border-radius: 12px !important;
+  background: linear-gradient(135deg, rgba(225,205,94,0.15) 0%, rgba(255,107,0,0.12) 100%) !important;
+  border: 1px solid rgba(225,205,94,0.35) !important;
+  color: #fff !important; font-size: 13px !important; font-weight: 700 !important;
+  letter-spacing: 0.2em !important; text-transform: uppercase !important;
+  cursor: pointer !important; margin-top: 6px !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 0 20px rgba(225,205,94,0.10), inset 0 1px 0 rgba(255,255,255,0.10) !important;
+  position: relative !important; overflow: hidden !important;
+}
+.login-btn-modern::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  transform: translateX(-100%); transition: transform 0.6s ease;
+}
+.login-btn-modern:hover { 
+  background: linear-gradient(135deg, rgba(225,205,94,0.25) 0%, rgba(255,107,0,0.22) 100%) !important;
+  box-shadow: 0 0 30px rgba(225,205,94,0.25), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+  transform: translateY(-1px);
+}
+.login-btn-modern:hover::before { transform: translateX(100%); }
+
+/* ── LANG BOTTOM ── */
+.lang-bottom { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+.lang-link {
+  font-size: 11px; color: rgba(255,255,255,0.30); text-decoration: none;
+  letter-spacing: 1px; transition: color 0.2s;
+}
+.lang-link.active, .lang-link:hover { color: var(--gold); }
+
+/* ════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR — cross-browser (Fix 4)
+   ════════════════════════════════════════════════════ */
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar              { width: 5px; height: 5px; }
+::-webkit-scrollbar-track        { background: #000; }
+::-webkit-scrollbar-thumb        { background: linear-gradient(180deg,#FFAB00,#FF6D00); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: linear-gradient(180deg,#ffe082,#FFAB00); }
+::-webkit-scrollbar-corner       { background: #000; }
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: #FFAB00 #000; }
+/* Smooth scroll native */
+html { scroll-behavior: smooth; }
+
+/* ════════════════════════════════════════════════════
+   BANK PARTNERS SECTION — élégant, sobre, premium
+   ════════════════════════════════════════════════════ */
+#banks-section {
+  position: relative; z-index: 10;
+  background: linear-gradient(180deg, #030303 0%, #000a16 50%, #030303 100%);
+  overflow: hidden;
+  padding: 80px 0 90px;
+}
+#banks-section::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,171,0,0.45), transparent);
+  z-index: 2;
+}
+#banks-section::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,171,0,0.25), transparent);
+  z-index: 2;
+}
+/* Soft ambient light — two slow-drifting glows instead of a hard scan line */
+.banks-glow {
+  position: absolute; border-radius: 50%; filter: blur(110px);
+  pointer-events: none; z-index: 0;
+}
+.banks-glow-a {
+  width: 420px; height: 420px; background: #c99a2e; opacity: 0.06;
+  top: -140px; left: -100px; animation: banksGlowA 17s ease-in-out infinite;
+}
+.banks-glow-b {
+  width: 360px; height: 360px; background: #1d4ed8; opacity: 0.055;
+  bottom: -120px; right: -100px; animation: banksGlowB 20s ease-in-out infinite;
+}
+@keyframes banksGlowA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(36px,26px); } }
+@keyframes banksGlowB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-32px,-24px); } }
+
+.banks-header {
+  position: relative; z-index: 3;
+  text-align: center;
+  max-width: 1280px; margin: 0 auto 52px; padding: 0 24px;
+}
+.banks-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; margin-bottom: 20px;
+  border: 1px solid rgba(255,171,0,0.20); background: rgba(92,58,11,0.28);
+  font-size: 10px; font-family: 'Rajdhani',monospace; letter-spacing: 0.25em;
+  text-transform: uppercase; color: #FFAB00;
+}
+.banks-title {
+  font-size: clamp(20px, 3vw, 34px);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.2;
+  margin-bottom: 12px;
+}
+.banks-sub {
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,240,230,0.50); line-height: 1.7;
+}
+
+/* LOGO GRID */
+.banks-grid {
+  position: relative; z-index: 3;
+  display: flex; flex-wrap: wrap;
+  justify-content: center; align-items: center;
+  gap: 14px; max-width: 1280px; margin: 0 auto; padding: 0 24px;
+}
+.bank-logo-card {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 132px; height: 74px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 2px solid rgba(255,255,255,0.045);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.2,0.8,0.2,1), border-color 0.32s ease, box-shadow 0.32s ease, background 0.32s ease;
+  cursor: default;
+}
+/* Soft golden spotlight behind the logo, revealed on hover */
+.bank-logo-card::before {
+  content: '';
+  position: absolute; left: 50%; top: 50%; width: 150%; height: 150%;
+  transform: translate(-50%,-50%) scale(0.6);
+  background: radial-gradient(circle, rgba(225,205,94,0.16) 0%, transparent 65%);
+  opacity: 0; transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2,0.8,0.2,1);
+  pointer-events: none; z-index: 0;
+}
+.bank-logo-card:hover::before { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+/* Diagonal shine sweep — subtle premium micro-interaction */
+.bank-logo-card::after {
+  content: '';
+  position: absolute; top: 0; left: -60%; width: 35%; height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,0.09), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.7s ease;
+  pointer-events: none; z-index: 1;
+}
+.bank-logo-card:hover::after { left: 130%; }
+.bank-logo-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225,205,94,0.30);
+  border-bottom-color: rgba(225,205,94,0.55);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,171,0,0.02));
+}
+.bank-logo-card img {
+  max-width: 78%; max-height: 46px; object-fit: contain;
+  filter: brightness(0.58) grayscale(0.2);
+  transition: filter 0.32s ease;
+  position: relative; z-index: 2;
+}
+.bank-logo-card:hover img { filter: brightness(1.05) grayscale(0) drop-shadow(0 0 6px rgba(225,205,94,0.35)); }
+
+/* ABBR fallback if image missing */
+.bank-abbr-fallback {
+  font-family: 'Rajdhani',monospace; font-size: 13px; font-weight: 700;
+  letter-spacing: 1.5px; color: rgba(255,255,255,0.35);
+  text-transform: uppercase; transition: color 0.32s ease;
+  position: relative; z-index: 2;
+}
+.bank-logo-card:hover .bank-abbr-fallback { color: rgba(225,205,94,0.85); }
+
+/* Inline stats strip */
+.banks-stats-strip {
+  display: flex; justify-content: center; gap: 0;
+  max-width: 700px; margin: 44px auto 0;
+  border-top: 1px solid rgba(255,171,0,0.10);
+  border-bottom: 1px solid rgba(255,171,0,0.10);
+  padding: 20px 0;
+}
+.bss-item {
+  flex: 1; text-align: center; padding: 0 20px;
+}
+.bss-item + .bss-item { border-left: 1px solid rgba(255,171,0,0.10); }
+.bss-num  { font-size: 28px; font-weight: 800; color: #FFAB00; font-family: 'Plus Jakarta Sans',sans-serif; }
+.bss-lbl  { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-top: 5px; }
+
+/* ════════════════════════════════════════════════════
+   RESPONSIVE — small desktops (Fix 3)
+   ════════════════════════════════════════════════════ */
+@media (max-width: 1280px) {
+  .hero { padding: 100px 28px 60px !important; }
+  .bento { grid-template-columns: 1fr !important; }
+  .bento-row2 { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 1200px) {
+  #landing-page .hero-right { display: none !important; }
+}
+@media (max-width: 1024px) {
+  nav > div { padding: 0 16px !important; }
+  .nav-links-modern { display: none !important; }
+  .login-split { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .stat-row { grid-template-columns: repeat(2,1fr) !important; }
+  .info-row { grid-template-columns: 1fr 1fr !important; }
+  .stats-section-grid { grid-template-columns: 1fr 1fr !important; }
+  .stats-section-grid .stats-stat-item:last-child { grid-column: span 2; border-left: none; border-top: 1px solid rgba(255,171,0,0.10); padding-top: 20px; }
+}
+@media (max-width: 860px) {
+  h1 { font-size: clamp(2rem,8vw,3.5rem) !important; }
+  .portal-section-label { padding: 40px 0 24px !important; }
+  .login-card { padding: 68px 22px 28px !important; }
+  .ft-grid { grid-template-columns: 1fr !important; }
+  .banks-grid .bank-logo-card { width: 100px; height: 56px; }
+  .bento-card { padding: 18px !important; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: repeat(2,1fr) !important; }
+  .info-row { grid-template-columns: 1fr !important; }
+  .kpi-row, .info-row { grid-template-columns: 1fr !important; }
+  .portal-ring-container { width: 90vw !important; }
+  .login-split { padding: 0 8px !important; }
+  .hero { padding: 90px 16px 40px !important; }
+  nav > div > .nav-links-modern { display: none !important; }
+  .nav-access-btn-area .scifi-btn span { font-size: 10px !important; }
+  .bss-item + .bss-item { border-left: none; border-top: 1px solid rgba(255,171,0,0.10); }
+  .banks-stats-strip { flex-direction: column; gap: 0; padding: 0; }
+  .bss-item { padding: 14px 0; }
+}
+
+/* ════════════════════════════════════════════════════
+   SERVER MESSAGE TOAST — futuristic, auto-dismiss
+   ════════════════════════════════════════════════════ */
+.toast-container {
+  position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
+  z-index: 500; display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none; width: 100%; max-width: 460px; padding: 0 16px;
+}
+.toast {
+  position: relative; pointer-events: all;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px 14px 14px;
+  border-radius: 12px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(6,10,20,0.92), rgba(0,15,30,0.88));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--toast-border, rgba(225,205,94,0.30));
+  box-shadow: 0 14px 34px rgba(0,0,0,0.55), 0 0 24px var(--toast-glow, rgba(225,205,94,0.10));
+  opacity: 0; transform: translateY(-16px) scale(0.96);
+  transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.toast.toast-show { opacity: 1; transform: translateY(0) scale(1); }
+.toast.toast-hide { opacity: 0; transform: translateY(-10px) scale(0.97); }
+
+.toast-icon {
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--toast-icon-bg, rgba(225,205,94,0.12));
+  color: var(--toast-icon-color, #e1cd5e);
+  font-size: 14px; margin-top: 1px;
+}
+.toast-body { flex: 1; min-width: 0; }
+.toast-title {
+  font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--toast-icon-color, #e1cd5e); margin-bottom: 3px;
+}
+.toast-msg {
+  font-family: 'Rajdhani', sans-serif; font-size: 13px; line-height: 1.45;
+  color: rgba(255,255,255,0.82);
+}
+.toast-close {
+  flex-shrink: 0; background: transparent; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.30); font-size: 13px; padding: 2px 4px;
+  transition: color 0.2s ease;
+}
+.toast-close:hover { color: rgba(255,255,255,0.75); }
+
+/* Countdown progress bar */
+.toast-progress-track {
+  position: absolute; left: 0; bottom: 0; right: 0; height: 2px;
+  background: rgba(255,255,255,0.06);
+}
+.toast-progress-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, var(--toast-icon-color,#e1cd5e), transparent);
+  transform-origin: left center;
+  /* duration set inline by JS (animation:toastShrink Xms linear forwards) — keeps the bar
+     perfectly in sync with the JS dismiss timer, no matter what value is passed in */
+}
+@keyframes toastShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Type variants */
+.toast-success { --toast-border: rgba(34,197,94,0.32);  --toast-glow: rgba(34,197,94,0.14);  --toast-icon-bg: rgba(34,197,94,0.14);  --toast-icon-color: #4ade80; }
+.toast-warning { --toast-border: rgba(251,146,60,0.32); --toast-glow: rgba(251,146,60,0.14); --toast-icon-bg: rgba(251,146,60,0.14); --toast-icon-color: #fb923c; }
+.toast-error   { --toast-border: rgba(239,68,68,0.32);  --toast-glow: rgba(239,68,68,0.14);  --toast-icon-bg: rgba(239,68,68,0.14);  --toast-icon-color: #f87171; }
+.toast-danger  { --toast-border: rgba(239,68,68,0.36);  --toast-glow: rgba(239,68,68,0.16);  --toast-icon-bg: rgba(239,68,68,0.16);  --toast-icon-color: #ef4444; }
+
+@media (max-width: 640px) {
+  .toast-container { top: 76px; padding: 0 10px; }
+}
+
+/* ════════════════════════════════════════════════════
+   LANG BAR
+   ════════════════════════════════════════════════════ */
+.lang-bar {
+  position: fixed; top: 20px; right: 20px; z-index: 200;
+  display: flex; gap: 5px;
+  background: rgba(0,0,0,0.50); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.10); border-radius: 50px; padding: 5px 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.lang-btn {
+  padding: 5px 14px; border-radius: 50px; border: none;
+  background: transparent; cursor: pointer;
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.45); transition: all 0.2s;
+  text-decoration: none;
+}
+.lang-btn:hover, .lang-btn.active {
+  background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(225,205,94,0.3);
+}
+
+/* ════════════════════════════════════════════════════
+   TICKER
+   ════════════════════════════════════════════════════ */
+.av-ticker {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  height: 44px; background: rgba(0,0,0,0.85); backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; overflow: hidden;
+}
+.av-ticker-label {
+  flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+  padding: 0 16px; border-right: 1px solid rgba(255,255,255,0.08);
+  height: 100%;
+}
+.ticker-live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+  box-shadow: 0 0 8px var(--green); animation: tickerPulse 2s ease-in-out infinite;
+}
+@keyframes tickerPulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+.av-ticker-label-text { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.av-ticker-track {
+  flex: 1; display: flex; align-items: center;
+  animation: avScroll 50s linear infinite;
+  overflow: hidden; min-width: 0;
+}
+.av-ticker-track:hover { animation-play-state: paused; }
+@keyframes avScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.av-ticker-inner { display: flex; align-items: center; gap: 0; padding: 0; white-space: nowrap; }
+.av-logo-img {
+  height: 26px; width: auto; max-width: 60px; object-fit: contain;
+  filter: brightness(0.60) grayscale(0.25); transition: filter 0.3s, transform 0.25s;
+  margin: 0 14px; cursor: default;
+}
+.av-logo-img:hover { filter: brightness(1.0) grayscale(0) drop-shadow(0 0 7px rgba(225,205,94,0.45)); transform: scale(1.08); }
+.av-logo-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.09); flex-shrink: 0; }
+.bank-chip {
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px 12px; margin: 0 4px; border-radius: 8px; height: 34px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.25s, border-color 0.25s, transform 0.2s; cursor: default; flex-shrink: 0;
+}
+.bank-chip:hover { background: rgba(225,205,94,0.07); border-color: rgba(225,205,94,0.22); transform: translateY(-1px); }
+
+/* ════════════════════════════════════════════════════
+   LOADER
+   ════════════════════════════════════════════════════ */
+.load-bar {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+}
+.bar {
+  width: 4px; height: 40px; background: var(--gold); border-radius: 2px;
+  animation: loadBounce 0.8s ease-in-out infinite;
+}
+.bar:nth-child(2) { animation-delay: 0.1s; background: var(--amber); }
+.bar:nth-child(3) { animation-delay: 0.2s; background: var(--amber-hot); }
+@keyframes loadBounce { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.2); } }
+
+/* ════════════════════════════════════════════════════
+   NAV — anchored scroll button area
+   ════════════════════════════════════════════════════ */
+.nav-access-btn-area {
+  display: flex; align-items: center; gap: 12px;
+}
+
+/* ── NAV LINKS — futuristic underline + scroll-spy ── */
+.nav-links-modern {
+  display: flex; align-items: center; gap: 30px;
+}
+.nav-link-item {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Rajdhani', monospace;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,240,230,0.55);
+  text-decoration: none; font-weight: 600;
+  padding: 6px 2px 10px;
+  transition: color 0.25s ease;
+}
+.nav-link-item i { font-size: 10px; color: rgba(255,171,0,0.45); transition: color 0.25s ease, transform 0.25s ease; }
+.nav-link-item::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px;
+  background: linear-gradient(90deg, #FFAB00, #FF6D00);
+  box-shadow: 0 0 8px rgba(255,171,0,0.6);
+  transition: width 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-link-item:hover { color: #fff; }
+.nav-link-item:hover i { color: #FFAB00; transform: scale(1.15); }
+.nav-link-item:hover::after { width: 100%; }
+/* Active state (scroll-spy driven) */
+.nav-link-item.nav-active { color: #FFD54F; }
+.nav-link-item.nav-active i { color: #FFAB00; }
+.nav-link-item.nav-active::after { width: 100%; }
+
+/* ════════════════════════════════════════════════════
+   SECTION DIVIDER — between landing and login
+   ════════════════════════════════════════════════════ */
+.portal-section-label {
+  text-align: center; position: relative; padding: 60px 0 40px;
+}
+.portal-section-label::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,171,0,0.4), transparent);
+}
+
+/* ════════════════════════════════════════════════════
+   ORBS background in login section
+   ════════════════════════════════════════════════════ */
+.login-orb {
+  position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.12;
+  pointer-events: none; will-change: transform;
+}
+.login-orb-1 { width: 500px; height: 500px; background: #1d4ed8; top: -150px; left: -150px; }
+.login-orb-2 { width: 400px; height: 400px; background: #0891b2; bottom: -100px; right: -100px; }
+.login-orb-3 { width: 280px; height: 280px; background: var(--gold); top: 40%; left: 55%; opacity: 0.06; }
+
+/* ─── ORBS animated ─── */
+@keyframes o1 { 0%,100%{ transform:translate(0,0) } 50%{ transform:translate(45px,32px) } }
+@keyframes o2 { 0%,100%{ transform:translate(0,0) } 50%{ transform:translate(-38px,-48px) } }
+@keyframes o3 { 0%,100%{ transform:translate(0,0) } 50%{ transform:translate(28px,-28px) } }
+.login-orb-1 { animation: o1 14s ease-in-out infinite; }
+.login-orb-2 { animation: o2 17s ease-in-out infinite; }
+.login-orb-3 { animation: o3 20s ease-in-out infinite; }
+
+/* Scan line across button */
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ════════════════════════════════════════════════════
+   STATS SECTION — sci-fi inspired
+   ════════════════════════════════════════════════════ */
+.stats-section-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+  border-top: 1px solid rgba(255,171,0,0.10);
+  border-bottom: 1px solid rgba(255,171,0,0.10);
+  padding: 48px 0;
+}
+.stats-stat-item { text-align: center; padding: 0 24px; }
+.stats-stat-item + .stats-stat-item { border-left: 1px solid rgba(255,171,0,0.10); }
+.stats-number { font-size: 36px; color: var(--amber); font-family: 'Plus Jakarta Sans',sans-serif; font-weight: 700; }
+.stats-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+        /*]]>*/</style>
+    </h:head>
+
+    <h:body>
+
+        <!-- ════════════════════════════════════════════════════
+             SERVER MESSAGE → TOAST BRIDGE
+             Ce div est invisible ; il transporte les messages EL
+             (erreur de connexion, logout, session expirée, session
+             multiple) vers le JavaScript qui affiche un toast
+             futuriste ET ouvre automatiquement le portail de connexion.
+             ════════════════════════════════════════════════════ -->
+        <div id="server-alert-data" style="display:none"
+             data-show="#{(param.expired eq 'true') or (param.logout eq 'success') or (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION']) or (param.nbrSession eq 'true') ? 'true' : 'false'}"
+             data-type="#{param.logout eq 'success' ? 'success' : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? 'error' : (param.nbrSession eq 'true' ? 'danger' : (param.expired eq 'true' ? 'warning' : '')))}"
+             data-title="#{param.logout eq 'success' ? 'Déconnexion' : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? 'Échec de connexion' : (param.nbrSession eq 'true' ? 'Session multiple' : (param.expired eq 'true' ? 'Session expirée' : '')))}"
+             data-message="#{param.logout eq 'success' ? adm['logout.success'] : (not empty sessionScope['SPRING_SECURITY_LAST_EXCEPTION'] ? adm[sessionScope['SPRING_SECURITY_LAST_EXCEPTION'].message] : (param.nbrSession eq 'true' ? 'Une session est déjà active sur un autre navigateur.' : (param.expired eq 'true' ? 'Votre session a expiré. Veuillez vous reconnecter.' : '')))}"/>
+
+        <!-- Toast notifications render here (JS-driven) -->
+        <div id="toastContainer" class="toast-container"/>
+
+        <!-- ════════════════════════════════════════════════════
+             FIXED BACKGROUND LAYERS
+             ════════════════════════════════════════════════════ -->
+
+        <!-- WebGL Canvas -->
+        <canvas id="webgl-canvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;opacity:0.55;"/>
+
+        <!-- Animated noodle beams -->
+        <svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.70" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <filter id="noodle-glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="0.15" result="blur"/>
+                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+            </defs>
+            <path d="M 15,-10 C 15,30 85,70 85,110" fill="none" stroke="rgba(255,171,0,0.05)" stroke-width="0.1"/>
+            <path d="M 15,-10 C 15,30 85,70 85,110" fill="none" stroke="#FF6D00" stroke-width="0.2" filter="url(#noodle-glow)" stroke-dasharray="10 150">
+                <animate attributeName="stroke-dashoffset" from="150" to="0" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <path d="M 85,-10 C 85,40 20,60 20,110" fill="none" stroke="rgba(255,171,0,0.05)" stroke-width="0.1"/>
+            <path d="M 85,-10 C 85,40 20,60 20,110" fill="none" stroke="#FFAB00" stroke-width="0.2" filter="url(#noodle-glow)" stroke-dasharray="15 150">
+                <animate attributeName="stroke-dashoffset" from="150" to="0" dur="8.5s" repeatCount="indefinite"/>
+            </path>
+            <path d="M 50,-10 C 65,30 35,60 50,110" fill="none" stroke="rgba(255,171,0,0.05)" stroke-width="0.1"/>
+            <path d="M 50,-10 C 65,30 35,60 50,110" fill="none" stroke="#E65100" stroke-width="0.15" filter="url(#noodle-glow)" stroke-dasharray="5 100">
+                <animate attributeName="stroke-dashoffset" from="100" to="0" dur="4.2s" repeatCount="indefinite"/>
+            </path>
+        </svg>
+
+        <!-- Noise overlay -->
+        <div style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.18;mix-blend-mode:overlay;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"/>
+
+        <!-- Scanlines -->
+        <div style="position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:0.25;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,171,0,0.08) 2px,rgba(255,171,0,0.08) 4px);background-size:100% 4px;"/>
+
+        <!-- Radial vignette -->
+        <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at center,transparent 0%,#000000 90%);"/>
+
+        <!-- Corner triangles -->
+        <div id="bg-orange-bottom" style="position:fixed;bottom:0;left:0;width:75%;height:75vh;background:#FF6D00;z-index:1;opacity:0.08;pointer-events:none;clip-path:polygon(0 100%, 0 20%, 80% 100%);"/>
+        <div id="bg-darkorange-bottom" style="position:fixed;bottom:0;left:0;width:66%;height:66vh;background:#E65100;z-index:1;opacity:0.10;pointer-events:none;clip-path:polygon(0 100%, 0 40%, 60% 100%);"/>
+        <div id="bg-orange-topleft" style="position:fixed;top:0;left:0;width:256px;height:100%;background:#FF6D00;z-index:1;opacity:0.04;pointer-events:none;clip-path:polygon(0 0, 100% 0, 40% 100%, 0 100%);"/>
+
+        <!-- ════════════════════════════════════════════════════
+             LANG BAR
+             ════════════════════════════════════════════════════ -->
+        <div class="lang-bar">
+            <h:link value="FR" styleClass="lang-btn active"><f:param name="local" value="fr"/></h:link>
+            <h:link value="EN" styleClass="lang-btn"><f:param name="local" value="en"/></h:link>
+            <h:link value="ع"  styleClass="lang-btn"><f:param name="local" value="ar"/></h:link>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             NAVIGATION
+             ════════════════════════════════════════════════════ -->
+        <nav style="position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(0,0,0,0.80);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,171,0,0.10);">
+            <div style="max-width:1280px;margin:0 auto;padding:0 24px;height:80px;display:flex;align-items:center;justify-content:space-between;">
+
+                <!-- Logo -->
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:24px;height:24px;border:1px solid rgba(255,171,0,0.7);display:flex;align-items:center;justify-content:center;background:rgba(92,58,11,0.4);position:relative;overflow:hidden;">
+                        <div style="width:8px;height:8px;background:#FF6D00;position:relative;z-index:1;animation:logoDotPulse 2s ease-in-out infinite;"/>
+                    </div>
+                    <span style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#fff;">PORTAIL BA</span>
+                </div>
+
+                <!-- Nav links (desktop) -->
+                <div class="nav-links-modern">
+                    <a href="#landing-page" class="nav-link-item" data-nav="landing-page">
+                        <i class="fas fa-satellite-dish"/><span>Portail</span>
+                    </a>
+                    <a href="#stats-section" class="nav-link-item" data-nav="stats-section">
+                        <i class="fas fa-chart-line"/><span>Statistiques</span>
+                    </a>
+                    <a href="#banks-section" class="nav-link-item" data-nav="banks-section">
+                        <i class="fas fa-building-columns"/><span>Banques</span>
+                    </a>
+                    <a href="#login-section" class="nav-link-item" data-nav="login-section">
+                        <i class="fas fa-right-to-bracket"/><span>Connexion</span>
+                    </a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="nav-access-btn-area">
+                    <!-- Scroll to login -->
+                    <a href="#login-section" class="scifi-btn" style="padding:10px 24px;">
+                        <div class="bar-l"/>
+                        <div class="bar-r"/>
+                        <div class="sweep"/>
+                        <span>
+                            <i class="fas fa-sign-in-alt" style="font-size:13px;"/>
+                            Accès Portail
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ════════════════════════════════════════════════════
+             LANDING PAGE SECTION
+             ════════════════════════════════════════════════════ -->
+        <div id="landing-page">
+            <main style="padding-top:128px;position:relative;z-index:10;">
+
+                <!-- ── HERO ── -->
+                <section style="min-height:80vh;display:flex;flex-direction:row;max-width:1280px;margin:0 auto;padding:0 40px;position:relative;align-items:center;">
+                    <div style="display:flex;flex-direction:column;flex:0 0 54%;align-items:flex-start;padding-top:48px;padding-bottom:48px;">
+
+                        <!-- Top accent -->
+                        <div id="top-accent" style="display:flex;flex-direction:column;align-items:flex-start;margin-bottom:24px;">
+                            <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,171,0,0.20);background:rgba(92,58,11,0.30);backdrop-filter:blur(4px);margin-bottom:16px;">
+                                <span style="font-size:10px;font-family:'Rajdhani',monospace;color:#fff;letter-spacing:0.2em;text-transform:uppercase;background:rgba(230,81,0,0.50);padding:2px 8px;border:1px solid rgba(230,81,0,0.80);">Sys_Update</span>
+                                <span style="font-size:10px;font-family:'Rajdhani',monospace;color:#FFD54F;letter-spacing:0.2em;text-transform:uppercase;">Portail BA · #{loginStatsMB.systemHealthy ? 'Actif' : 'Dégradé'}</span>
+                            </div>
+                            <div style="display:flex;gap:2px;height:4px;width:96px;opacity:0.8;">
+                                <div style="width:4px;background:#FFAB00;"/>
+                                <div style="width:8px;background:#FFAB00;"/>
+                                <div style="width:2px;background:#FFAB00;"/>
+                                <div style="width:12px;background:#FFAB00;"/>
+                                <div style="width:4px;background:#FFAB00;"/>
+                            </div>
+                        </div>
+
+                        <div id="pre-title" style="color:rgba(255,171,0,0.80);font-family:'Rajdhani',monospace;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:16px;">
+                            Séquence Activée — Banque d'Algérie
+                        </div>
+
+                        <h1 id="title-text" class="text-metallic font-jakarta" style="font-size:clamp(3rem,8vw,6rem);text-transform:uppercase;letter-spacing:-0.01em;line-height:1.05;margin-bottom:24px;font-weight:700;">
+                            Transmission<br/>Sécurisée
+                        </h1>
+
+                        <p style="font-family:'Rajdhani',monospace;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;line-height:1.8;max-width:520px;margin-bottom:40px;color:rgba(255,240,230,0.75);">
+                            Plateforme de téléversement sécurisé, téléchargement de canevas, suivi des traitements et historique des opérations centralisés et tracés.
+                        </p>
+
+                        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                            <!-- Primary CTA — scroll to login -->
+                            <a href="#login-section" class="scifi-btn">
+                                <div class="bar-l"/>
+                                <div class="bar-r"/>
+                                <div class="sweep"/>
+                                <span>
+                                    Accéder au Portail
+                                    <i class="fas fa-arrow-right" style="font-size:12px;"/>
+                                </span>
+                            </a>
+
+                            <!-- Portal REVEAL button -->
+                            <a href="#login-section" id="portal-preview-btn" class="portal-btn" onclick="openPortalDirect(event)">
+                                <div class="portal-ring-spin"/>
+                                <div class="portal-ripple"/>
+                                <div class="inner">
+                                    <i class="fas fa-circle-notch pbi" style="font-size:16px;color:#FFAB00;"/>
+                                    <span>Ouvrir le Portail</span>
+                                    <i class="fas fa-magic" style="font-size:13px;color:rgba(255,171,0,0.7);"/>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Graphic — tactical display -->
+                    <div style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:500px;height:500px;pointer-events:none;opacity:0.5;display:flex;align-items:center;justify-content:center;">
+                        <div style="position:absolute;width:120%;height:120%;border:1px solid rgba(255,171,0,0.08);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);"/>
+                        <div style="position:absolute;width:90%;height:90%;border:1px dashed rgba(255,171,0,0.15);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:ringRotate 20s linear infinite;"/>
+                        <div style="width:96px;height:96px;border:2px solid #FFAB00;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0F1A24;position:relative;">
+                            <div style="position:absolute;inset:0;background:#FFAB00;border-radius:50%;filter:blur(30px);opacity:0.15;"/>
+                            <div style="width:32px;height:32px;background:#FF6D00;transform:rotate(45deg);box-shadow:0 0 15px #FFAB00;"/>
+                        </div>
+                        <!-- Nodes -->
+                        <div style="position:absolute;top:18%;right:28%;border:1px solid rgba(255,171,0,0.30);background:#0F1A24;padding:12px;box-shadow:0 0 15px rgba(255,171,0,0.10);">
+                            <div style="width:14px;height:14px;background:rgba(230,81,0,0.80);border-radius:2px;box-shadow:0 0 10px #E65100;"/>
+                            <div style="font-size:9px;font-family:'Rajdhani',monospace;color:#FFAB00;margin-top:6px;text-transform:uppercase;letter-spacing:0.1em;">Node_BA</div>
+                        </div>
+                        <div style="position:absolute;bottom:28%;right:8%;border:1px solid rgba(255,171,0,0.30);background:#0F1A24;padding:12px;">
+                            <i class="fas fa-database" style="font-size:18px;color:#FFAB00;"/>
+                            <div style="font-size:9px;font-family:'Rajdhani',monospace;color:#FFAB00;margin-top:6px;text-transform:uppercase;letter-spacing:0.1em;">Secure</div>
+                        </div>
+                        <div style="position:absolute;bottom:8%;right:20%;background:#0F1A24;border:1px solid rgba(255,171,0,0.30);padding:14px;display:flex;align-items:center;gap:12px;min-width:200px;">
+                            <div class="system-status-dot #{loginStatsMB.systemHealthy ? 'dot-online' : 'dot-offline'}"/>
+                            <div>
+                                <div style="font-size:9px;font-family:'Rajdhani',monospace;color:#FFAB00;text-transform:uppercase;letter-spacing:0.1em;">#{loginStatsMB.systemHealthy ? 'Système Opérationnel' : 'Connexion Dégradée'}</div>
+                                <div style="font-size:8px;font-family:'Rajdhani',monospace;color:rgba(255,255,255,0.5);text-transform:uppercase;">Connexion sécurisée TLS</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── STATS SECTION ── -->
+                <section id="stats-section" style="background:#030303;margin-top:80px;position:relative;">
+                    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,171,0,0.50),transparent);pointer-events:none;"/>
+                    <div style="max-width:1280px;margin:0 auto;padding:60px 24px;">
+
+                        <div class="reveal" style="display:flex;justify-content:center;margin-bottom:24px;">
+                            <div style="padding:6px 12px;border:1px solid rgba(255,171,0,0.20);background:rgba(92,58,11,0.30);font-size:10px;font-family:'Rajdhani',monospace;color:#FFAB00;letter-spacing:0.2em;text-transform:uppercase;">
+                                Sys_Stats · Live
+                            </div>
+                        </div>
+
+                        <h2 class="reveal font-jakarta" style="font-size:clamp(20px,3vw,32px);letter-spacing:0.2em;text-align:center;color:#fff;max-width:700px;margin:0 auto 48px;line-height:1.3;text-transform:uppercase;font-weight:700;">
+                            Portail Central — Banque d'Algérie
+                        </h2>
+
+                        <div class="stats-section-grid reveal">
+                            <div class="stats-stat-item">
+                                <div class="stats-number count-up" data-target="#{loginStatsMB.banksConnected}">0</div>
+                                <div class="stats-label">Banques connectées</div>
+                            </div>
+                            <div class="stats-stat-item">
+                                <div class="stats-number count-up" data-target="#{loginStatsMB.filesThisMonth}">0</div>
+                                <div class="stats-label">Dépôts ce mois</div>
+                            </div>
+                            <div class="stats-stat-item">
+                                <div class="stats-number count-up" data-target="#{loginStatsMB.totalAllTime}">0</div>
+                                <div class="stats-label">Total historique</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── FEATURES BENTO ── -->
+                <section style="max-width:1280px;margin:0 auto;padding:80px 24px;">
+                    <div class="reveal" style="margin-bottom:48px;border-left:6px solid #FFAB00;padding-left:24px;box-shadow:inset 2px 0 10px rgba(255,171,0,0.10);">
+                        <div style="font-size:10px;font-family:'Rajdhani',monospace;color:#FFAB00;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;">System_Specs</div>
+                        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
+                            <h2 class="font-jakarta" style="font-size:clamp(22px,3vw,36px);letter-spacing:0.15em;text-transform:uppercase;font-weight:700;line-height:1.2;">
+                                Transferts sécurisés &amp; tracés
+                            </h2>
+                            <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.1em;text-transform:uppercase;max-width:320px;color:rgba(255,240,230,0.70);line-height:1.6;">
+                                Dépôt, validation, historique — sur un seul portail centralisé.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;">
+                        <!-- Feature 1 -->
+                        <div class="glow-card reveal" style="grid-column:span 5;padding:32px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(15,26,36,0.95),rgba(10,16,24,0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(255,171,0,0.05);border:1px solid rgba(255,171,0,0.20);">
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+                            <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:rgba(255,107,0,0.05);filter:blur(60px);"/>
+                            <div style="position:relative;z-index:10;">
+                                <div style="width:56px;height:56px;border:2px solid rgba(255,171,0,0.6);display:flex;align-items:center;justify-content:center;background:#000;box-shadow:0 0 15px rgba(255,171,0,0.20);margin-bottom:20px;">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size:24px;color:#FFAB00;"/>
+                                </div>
+                                <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:8px;text-transform:uppercase;font-weight:700;">Téléversement</h3>
+                                <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,240,230,0.65);line-height:1.7;">
+                                    Dépôt sécurisé de fichiers bancaires avec validation automatique de format.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="glow-card reveal" style="grid-column:span 7;padding:32px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(15,26,36,0.95),rgba(10,16,24,0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(255,171,0,0.05);border:1px solid rgba(255,171,0,0.20);">
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+                            <div style="position:relative;z-index:10;height:100%;display:flex;flex-direction:column;">
+                                <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:8px;text-transform:uppercase;font-weight:700;">Activité en temps réel</h3>
+                                <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,240,230,0.65);margin-bottom:20px;">Flux live — derniers 7 jours</p>
+                                <!-- Live sparkline preview -->
+                                <div style="flex:1;position:relative;border-bottom:1px solid rgba(255,171,0,0.10);padding-bottom:12px;min-height:100px;">
+                                    <svg style="position:absolute;inset:0;width:100%;height:100%;" preserveAspectRatio="none" viewBox="0 0 100 100">
+                                        <path d="M0,80 Q20,60 40,65 T75,35 T100,15" fill="none" stroke="#FFAB00" stroke-width="0.6" style="filter:drop-shadow(0 0 5px rgba(255,171,0,0.5));"/>
+                                        <path d="M0,80 Q20,60 40,65 T75,35 T100,15 L100,100 L0,100 Z" fill="url(#previewGrad)" opacity="0.10"/>
+                                        <defs>
+                                            <linearGradient id="previewGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#FFAB00"/>
+                                                <stop offset="100%" stop-color="transparent"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div style="position:absolute;top:20%;left:62%;display:flex;flex-direction:column;align-items:center;">
+                                        <div style="width:6px;height:6px;background:#FFAB00;border-radius:2px;box-shadow:0 0 5px #FFAB00;margin-bottom:6px;"/>
+                                        <div style="background:#000;border:1px solid rgba(255,171,0,0.30);padding:6px 10px;text-align:center;">
+                                            <p style="font-size:9px;font-family:'Rajdhani',monospace;color:#fff;letter-spacing:0.1em;text-transform:uppercase;">Aujourd'hui</p>
+                                            <p style="font-size:9px;font-family:'Rajdhani',monospace;color:#FFAB00;" class="count-up" data-target="#{loginStatsMB.filesToday}">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="glow-card reveal" style="grid-column:span 7;padding:32px;position:relative;overflow:hidden;height:280px;background:linear-gradient(135deg,rgba(15,26,36,0.95),rgba(10,16,24,0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(255,171,0,0.05);border:1px solid rgba(255,171,0,0.20);">
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+                            <div style="position:relative;z-index:10;display:flex;flex-direction:column;height:100%;justify-content:space-between;">
+                                <div style="width:56px;height:56px;border:2px solid #FFAB00;display:flex;align-items:center;justify-content:center;background:#000;box-shadow:0 0 15px rgba(255,171,0,0.20);margin-bottom:24px;">
+                                    <i class="fas fa-shield-alt" style="font-size:24px;color:#FFAB00;"/>
+                                </div>
+                                <div>
+                                    <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:8px;text-transform:uppercase;font-weight:700;">Validation Sécurisée</h3>
+                                    <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,240,230,0.65);">Contrôle de conformité métier automatisé.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feature 4 -->
+                        <div class="glow-card reveal" style="grid-column:span 5;padding:32px;position:relative;overflow:hidden;height:280px;background:linear-gradient(135deg,rgba(15,26,36,0.95),rgba(10,16,24,0.98));box-shadow:0 0 30px rgba(0,0,0,0.8),inset 0 0 20px rgba(255,171,0,0.05);border:1px solid rgba(255,171,0,0.20);">
+                            <div style="position:absolute;inset:0;pointer-events:none;opacity:0.03;background-image:repeating-linear-gradient(-45deg,transparent,transparent 10px,#fff 10px,#fff 11px);"/>
+                            <div style="position:relative;z-index:10;width:66%;">
+                                <h3 class="font-jakarta" style="font-size:18px;letter-spacing:0.15em;margin-bottom:8px;text-transform:uppercase;font-weight:700;">Suivi Historique</h3>
+                                <p style="font-size:11px;font-family:'Rajdhani',monospace;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,240,230,0.65);">Traçabilité complète de toutes les opérations.</p>
+                            </div>
+                            <!-- Radar decoration -->
+                            <div style="position:absolute;right:-32px;top:50%;transform:translateY(-50%);width:200px;height:200px;border:1px solid rgba(255,171,0,0.20);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                                <div style="width:150px;height:150px;border:1px dashed rgba(255,171,0,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:ringRotate 10s linear infinite;">
+                                    <div style="width:100px;height:100px;border:1px solid rgba(255,171,0,0.20);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                                        <div style="width:8px;height:8px;background:#E65100;border-radius:2px;box-shadow:0 0 10px #E65100;"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             BANK PARTNERS SECTION
+             ════════════════════════════════════════════════════ -->
+        <section id="banks-section">
+
+            <div class="banks-glow banks-glow-a"/>
+            <div class="banks-glow banks-glow-b"/>
+
+            <div class="banks-header reveal">
+                <div class="banks-eyebrow">
+                    <i class="fas fa-university" style="font-size:11px;"/>
+                    Réseau connecté · #{loginStatsMB.banksConnected} établissements
+                </div>
+                <h2 class="banks-title">
+                    Banques partenaires du portail
+                </h2>
+                <p class="banks-sub">
+                    Toutes les institutions financières agréées accèdent au portail via ce terminal centralisé
+                </p>
+            </div>
+
+            <!-- Logo grid — rendered from your existing bankAbbreviations list -->
+            <div class="banks-grid reveal">
+                <ui:repeat value="#{loginStatsMB.bankAbbreviations}" var="abbr">
+                    <div class="bank-logo-card" title="#{abbr}">
+                        <h:graphicImage rendered="#{loginStatsMB.bankLogoExists(abbr)}"
+                                        library="images" name="banq/#{abbr}_S.png"
+                                        alt="#{abbr}" title="#{abbr}"
+                                        onerror="this.style.display='none';this.nextSibling.style.display='flex'"/>
+                        <!-- Fallback text shown if image fails or missing -->
+                        <span class="bank-abbr-fallback"
+                              style="#{loginStatsMB.bankLogoExists(abbr) ? 'display:none' : 'display:flex'}">
+                            #{abbr}
+                        </span>
+                    </div>
+                </ui:repeat>
+            </div>
+
+            <!-- Mini stats strip -->
+            <div class="banks-stats-strip reveal">
+                <div class="bss-item">
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.banksConnected}">0</div>
+                    <div class="bss-lbl">Banques actives</div>
+                </div>
+                <div class="bss-item">
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.totalAllTime}">0</div>
+                    <div class="bss-lbl">Déclarations totales</div>
+                </div>
+                <div class="bss-item">
+                    <div class="bss-num count-up-lazy" data-target="#{loginStatsMB.filesThisMonth}">0</div>
+                    <div class="bss-lbl">Ce mois</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════
+             PORTAL DIVIDER — transition between landing and login
+             ════════════════════════════════════════════════════ -->
+        <div class="portal-section-label">
+            <div style="font-size:10px;font-family:'Rajdhani',monospace;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,171,0,0.5);margin-bottom:12px;">─── Portail d'accès sécurisé ───</div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             LOGIN SECTION (scroll target)
+             ════════════════════════════════════════════════════ -->
+        <section id="login-section">
+
+            <!-- Orbs -->
+            <div class="login-orb login-orb-1" id="orb1"/>
+            <div class="login-orb login-orb-2" id="orb2"/>
+            <div class="login-orb login-orb-3" id="orb3"/>
+
+            <div id="portal-gateway" style="width:100%;max-width:1200px;position:relative;">
+
+                <!-- Portal rings (decorative) -->
+                <div class="portal-ring-container" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;">
+                    <div class="portal-glow"/>
+                    <div class="portal-ring portal-ring-1"/>
+                    <div class="portal-ring portal-ring-2"/>
+                    <div class="portal-ring portal-ring-3"/>
+                </div>
+
+                <!-- Portal trigger area (shown by default, hides when portal opens) -->
+                <div id="portal-trigger-area" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px;">
+                    <div style="font-family:'Rajdhani',monospace;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,171,0,0.60);">— Authentification requise —</div>
+                    <button type="button" onclick="openPortal()" class="portal-btn" style="cursor:pointer;">
+                        <div class="portal-ring-spin"/>
+                        <div class="portal-ripple"/>
+                        <div class="inner">
+                            <i class="fas fa-circle-notch" style="font-size:20px;color:#FFAB00;"/>
+                            <span style="font-size:15px;">Ouvrir le Portail</span>
+                            <i class="fas fa-magic" style="font-size:15px;color:rgba(255,171,0,0.7);"/>
+                        </div>
+                    </button>
+                    <div style="font-size:10px;font-family:'Rajdhani',monospace;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.25);">Cliquez pour révéler le formulaire de connexion</div>
+                </div>
+
+                <!-- Content revealed through portal (hidden initially) -->
+                <div id="login-card-wrapper" style="width:100%;position:relative;z-index:10;">
+                    <div class="login-split">
+
+                        <!-- LEFT — Stats panel -->
+                        <div class="stats-panel">
+
+                            <!-- Hero text -->
+                            <div>
+                                <div class="hero-eyebrow">— Banque d'Algérie · Portail WEB</div>
+                                <h2 class="hero-title-login" style="margin-top:8px;">
+                                    Transmission sécurisée,<br/><span class="accent">centralisés &amp; tracés.</span>
+                                </h2>
+                                <p class="hero-sub" style="margin-top:12px;">Plateforme de téléversement sécurisé, téléchargement de canevas, suivi des traitements et historique des opérations.</p>
+                                <div class="divider-gold" style="margin-top:16px;"/>
+                            </div>
+
+                            <!-- STAT CARDS 4-col -->
+                            <div>
+                                <div class="section-label">Ce mois-ci</div>
+                                <div class="stat-row">
+                                    <div class="stat-card">
+                                        <div class="stat-v count-up" data-target="#{loginStatsMB.banksConnected}">0</div>
+                                        <div class="stat-l">Banques</div>
+                                        <div class="bar-fill" style="background:var(--gold)" data-pct="100"/>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-v blue count-up" data-target="#{loginStatsMB.filesThisMonth}">0</div>
+                                        <div class="stat-l">Dépôts</div>
+                                        <div class="bar-fill" style="background:#3b82f6" data-pct="100"/>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-v green count-up" data-target="#{loginStatsMB.filesValidated}">0</div>
+                                        <div class="stat-l">Traités</div>
+                                        <div class="bar-fill" id="barValidated" style="background:#22c55e" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesValidated * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-v red count-up" data-target="#{loginStatsMB.filesRejected}">0</div>
+                                        <div class="stat-l">Rejetés</div>
+                                        <div class="bar-fill" id="barRejected" style="background:#ef4444" data-pct="#{loginStatsMB.filesThisMonth gt 0 ? (loginStatsMB.filesRejected * 100.0 / loginStatsMB.filesThisMonth) : 0}"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- KPI ROW -->
+                            <div>
+                                <div class="section-label">Indicateurs clés</div>
+                                <div class="info-row">
+                                    <div class="info-card">
+                                        <div class="info-label">Aujourd'hui</div>
+                                        <div class="info-value count-up" data-target="#{loginStatsMB.filesToday}" style="color:#60a5fa">0</div>
+                                        <div class="info-sub">
+                                            ✓ <span class="count-up" data-target="#{loginStatsMB.validatedToday}">0</span> val.
+                                            &#160;✗ <span class="count-up" data-target="#{loginStatsMB.rejectedToday}">0</span> rej.
+                                        </div>
+                                    </div>
+                                    <div class="info-card" style="flex-direction:row;align-items:center;gap:10px;">
+                                        <svg class="ring-svg" width="52" height="52" viewBox="0 0 44 44">
+                                            <defs>
+                                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#e1cd5e"/>
+                                                    <stop offset="100%" stop-color="#22c55e"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <circle class="ring-track" cx="22" cy="22" r="18"/>
+                                            <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="18" data-pct="#{loginStatsMB.validationRatePct}"/>
+                                        </svg>
+                                        <div class="ring-label">
+                                            <div class="ring-pct" id="ringPct">0%</div>
+                                            <div class="ring-desc">Taux traité</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-card">
+                                        <div class="info-label">Global</div>
+                                        <div class="info-value count-up" data-target="#{loginStatsMB.totalAllTime}" style="color:var(--gold)">0</div>
+                                        <div class="info-sub">
+                                            ✓ <span class="count-up" data-target="#{loginStatsMB.totalValidated}">0</span>
+                                            &#160;✗ <span class="count-up" data-target="#{loginStatsMB.totalRejected}">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SPARKLINE -->
+                            <div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                    <div class="section-label" style="margin-bottom:0;">Activité — 7 derniers jours</div>
+                                    <span style="font-size:9px;color:rgba(255,255,255,0.25);">Mis à jour</span>
+                                </div>
+                                <div class="sparkline-canvas-wrap">
+                                    <canvas id="sparkCanvas" data-values="#{loginStatsMB.last7DaysJson}"/>
+                                </div>
+                            </div>
+
+                            <!-- FILE TYPES -->
+                            <div class="ft-block">
+                                <div class="ft-header">
+                                    <div class="ft-ttl">Top formats déposés</div>
+                                    <div class="ft-total">Historique</div>
+                                </div>
+                                <h:panelGroup rendered="#{loginStatsMB.topFileTypesAvailable}">
+                                    <div class="ft-grid">
+                                        <ui:repeat value="#{loginStatsMB.topFileTypes}" var="ft" varStatus="status">
+                                            <div class="ft-card" style="--ft-color:#{ft['cssColor']};--ft-bg:#{ft['cssBg']};">
+                                                <div class="ft-icon">
+                                                    #{ft['ext']}
+                                                    <span class="ft-rank">#{status.index + 1}</span>
+                                                </div>
+                                                <div class="ft-info">
+                                                    <div class="ft-name">#{ft['label']}</div>
+                                                    <div class="ft-bar-row">
+                                                        <div class="ft-bar-wrap">
+                                                            <div class="ft-bar count-bar" data-pct="#{ft['pct']}"/>
+                                                        </div>
+                                                        <span class="ft-pct" id="ftpct_#{status.index}">0%</span>
+                                                    </div>
+                                                </div>
+                                                <div class="ft-cnt-wrap">
+                                                    <span class="ft-count count-up" data-target="#{ft['count']}">0</span>
+                                                    <span class="ft-count-lbl">fichiers</span>
+                                                </div>
+                                            </div>
+                                        </ui:repeat>
+                                    </div>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{not loginStatsMB.topFileTypesAvailable}">
+                                    <div style="font-size:10px;color:rgba(255,255,255,0.22);text-align:center;padding:12px 0;">Données en cours de chargement…</div>
+                                </h:panelGroup>
+                            </div>
+                        </div><!-- /stats-panel -->
+
+                        <!-- RIGHT — Login card -->
+                        <div style="display:flex;align-items:center;justify-content:center;padding:40px 0;">
+                            <div class="av-ring-frame">
+                                <svg class="av-ring-svg" viewBox="0 0 500 600" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="avRingG" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#e1cd5e" stop-opacity="0.8"/>
+                                            <stop offset="50%" stop-color="#e1cd5e" stop-opacity="0.1"/>
+                                            <stop offset="100%" stop-color="#e1cd5e" stop-opacity="0.8"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="2" y="2" width="496" height="596" rx="32" fill="none" stroke="url(#avRingG)" stroke-width="1.5"/>
+                                </svg>
+
+                                <div class="login-card" id="loginCard">
+
+                                    <!-- Avatar -->
+                                    <div class="avatar-wrap">
+                                        <div class="avatar-inner">
+                                            <h:graphicImage library="images" name="IMG/t0.png"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Title -->
+                                    <div class="card-title">
+                                        <div class="title-main">Banque d'Algérie</div>
+                                    </div>
+
+                                    <!-- Alerts -->
+                                    <h:panelGroup rendered="#{param.expired eq 'true'}">
+                                        <div class="alert alert-orange">⌛ Votre session a expiré. Veuillez vous reconnecter.</div>
+                                    </h:panelGroup>
+                                    <h:panelGroup rendered="#{param.logout eq 'success'}">
+                                        <div class="alert alert-success">✓ #{adm['logout.success']}</div>
+                                    </h:panelGroup>
+                                    <c:if test="${not empty SPRING_SECURITY_LAST_EXCEPTION}">
+                                        <div class="alert alert-warning">⚠ #{adm[sessionScope['SPRING_SECURITY_LAST_EXCEPTION'].message]}</div>
+                                    </c:if>
+                                    <h:panelGroup rendered="#{param.nbrSession eq 'true'}">
+                                        <div class="alert alert-danger">⛔ Session déjà active sur un autre navigateur.</div>
+                                    </h:panelGroup>
+
+                                    <!-- FORM — Spring Security compatible -->
+                                    <h:form id="loginForm" prependId="false">
+
+                                        <!-- Username -->
+                                        <div class="input-group">
+                                            <i class="fa fa-user"/>
+                                            <p:inputText id="username" required="true"
+                                                         styleClass="my-input"
+                                                         placeholder="#{adm['login.placeholde.usernamer']}"
+                                                         autocomplete="off"/>
+                                            <span id="textu" class="caps-warning">CAPS LOCK</span>
+                                        </div>
+
+                                        <!-- Password -->
+                                        <div class="input-group pass-group">
+                                            <i class="fa fa-lock"/>
+                                            <p:password id="password" required="true"
+                                                        weakLabel="#{adm['login.password.weak']}"
+                                                        goodLabel="#{adm['login.password.good']}"
+                                                        strongLabel="#{adm['login.password.strong']}"
+                                                        promptLabel=""
+                                                        styleClass="my-input"
+                                                        placeholder="#{adm['login.placehold.passworder']}"
+                                                        feedback="false">
+                                                <p:keyFilter preventPaste="true"/>
+                                            </p:password>
+                                            <i class="fa fa-eye" id="passEye" onclick="togglePwd()" style="cursor:pointer;color:rgba(255,255,255,0.35);font-size:14px;flex-shrink:0;transition:color 0.2s;" onmouseover="this.style.color='#e1cd5e'" onmouseout="this.style.color='rgba(255,255,255,0.35)'"/>
+                                            <span id="text" class="caps-warning" style="display:none">CAPS LOCK</span>
+                                        </div>
+
+                                        <!-- CAPTCHA -->
+                                        <div class="captcha-section">
+                                            <label class="captcha-label">#{adm['login.placehold.captchaLabel']}</label>
+                                            <div class="captcha-row1">
+                                                <div class="captcha-img-box">
+                                                    <img id="im" src="#{request.contextPath}/captchas" alt="captcha"/>
+                                                </div>
+                                                <h:commandLink id="ref" styleClass="refresh-btn"
+                                                               onclick="document.getElementById('im').src='#{request.contextPath}/captchas?'+Math.random();return false;">
+                                                    <h:graphicImage library="images" name="ref_cyam.png"/>
+                                                </h:commandLink>
+                                            </div>
+                                            <div class="input-group">
+                                                <p:inputText id="j_captcha" required="true"
+                                                             styleClass="my-input captcha-input"
+                                                             placeholder="#{adm['login.captcha']}"
+                                                             autocomplete="off"/>
+                                                <span id="textc" class="caps-warning">#{adm['login.caps']}</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Submit -->
+                                        <p:commandButton id="submit"
+                                                         value="#{adm['login.sign']}"
+                                                         styleClass="login-btn-modern"
+                                                         ajax="false"
+                                                         onclick="showBar()"/>
+
+                                        <!-- Hidden locale -->
+                                        <input name="loc" id="idloc" value="#{locali18n.lo}" type="hidden"/>
+                                    </h:form>
+
+                                    <!-- Language bottom -->
+                                    <div class="lang-bottom">
+                                        <h:link value="Français" styleClass="lang-link active"><f:param name="local" value="fr"/></h:link>
+                                        <h:link value="English"  styleClass="lang-link"><f:param name="local" value="en"/></h:link>
+                                        <h:link value="عربية"    styleClass="lang-link"><f:param name="local" value="ar"/></h:link>
+                                    </div>
+                                </div><!-- /login-card -->
+                            </div>
+                        </div><!-- /right -->
+                    </div><!-- /login-split -->
+                </div><!-- /login-card-wrapper -->
+            </div><!-- /portal-gateway -->
+        </section>
+
+        <!-- Loader dialog -->
+        <div id="loader" class="load-bar" style="display:none">
+            <div class="bar"/>
+            <div class="bar"/>
+            <div class="bar"/>
+        </div>
+
+        <!-- AdminFaces dialog -->
+        <p:dialog id="adminStatusDialog" modal="true" widgetVar="statusDialog"
+                  draggable="false" closable="false" resizable="false"
+                  responsive="true" showHeader="false" appendTo="@(body)"
+                  styleClass="transparent-dialog">
+            <p:graphicImage library="images" name="#{adminConfig.loadingImage}"/>
+        </p:dialog>
+
+        <!-- TICKER — retiré (banques déjà affichées dans #banks-section)
+             CSS (.av-ticker, .bank-chip, etc.) et JS (fixTickerPadding, fixTickerScroll)
+             conservés intentionnellement : ils sont no-op si aucun élément .av-ticker
+             n'existe dans le DOM (guard clauses déjà en place), donc aucun risque
+             de casser quoi que ce soit si vous décidez de le réactiver plus tard. -->
+
+
+        <!-- ════════════════════════════════════════════════════
+             SCRIPTS
+             ════════════════════════════════════════════════════ -->
+        <h:outputScript target="body">
+        //<![CDATA[
+
+        /* ─── WEBGL BEAM ─── */
+        (function initWebGL() {
+            var canvas = document.getElementById('webgl-canvas');
+            if (!canvas) return;
+            var gl = canvas.getContext('webgl');
+            if (!gl) return;
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            var vert = 'attribute vec2 position;void main(){gl_Position=vec4(position,0.0,1.0);}';
+            var frag = [
+                'precision mediump float;',
+                'uniform float u_time; uniform vec2 u_resolution;',
+                'float rand(vec2 n){return fract(sin(dot(n,vec2(12.9898,4.1414)))*43758.5453);}',
+                'float noise(vec2 p){vec2 ip=floor(p);vec2 u=fract(p);u=u*u*(3.0-2.0*u);',
+                'float a=rand(ip);float b=rand(ip+vec2(1.0,0.0));',
+                'float c=rand(ip+vec2(0.0,1.0));float d=rand(ip+vec2(1.0,1.0));',
+                'return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}',
+                'float fbm(vec2 st){float v=0.0;float a=0.5;',
+                'for(int i=0;i<5;i++){v+=a*noise(st);st*=2.0;a*=0.5;}return v;}',
+                'void main(){',
+                'vec2 uv=gl_FragCoord.xy/u_resolution.xy;',
+                'vec2 p=uv*2.0-1.0;p.x*=u_resolution.x/u_resolution.y;',
+                'float bx=-0.1;float dist=abs(p.x-bx);',
+                'float core=0.001/dist;core=smoothstep(0.0,1.0,core);',
+                'float glow=0.02/(dist+0.05);',
+                'vec2 smUV=vec2(p.x,p.y-u_time*0.1);',
+                'float smNoise=fbm(smUV*3.0+vec2(u_time*0.05,0.0));',
+                'float smScat=smoothstep(0.8,0.0,dist);float smoke=smNoise*smScat*0.4;',
+                'float pulse=sin(u_time*2.0)*0.1+0.9;',
+                'vec3 beam=vec3(1.0,0.67,0.0);vec3 smColor=vec3(0.8,0.4,0.0);vec3 coreC=vec3(1.0,1.0,1.0);',
+                'vec3 fc=core*coreC+glow*beam*pulse+smoke*smColor;',
+                'float edge=smoothstep(1.0,0.4,abs(p.x))*smoothstep(1.0,0.2,abs(p.y));',
+                'gl_FragColor=vec4(fc*edge,1.0);}'].join('');
+            function compile(src, type) {
+                var sh = gl.createShader(type);
+                gl.shaderSource(sh, src); gl.compileShader(sh); return sh;
+            }
+            var prog = gl.createProgram();
+            gl.attachShader(prog, compile(vert, gl.VERTEX_SHADER));
+            gl.attachShader(prog, compile(frag, gl.FRAGMENT_SHADER));
+            gl.linkProgram(prog);
+            var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+            var loc = gl.getAttribLocation(prog, 'position');
+            gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+            gl.useProgram(prog);
+            var tLoc = gl.getUniformLocation(prog, 'u_time');
+            var rLoc = gl.getUniformLocation(prog, 'u_resolution');
+            var t0 = performance.now();
+            function render() {
+                gl.uniform1f(tLoc, (performance.now()-t0)/1000);
+                gl.uniform2f(rLoc, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            render();
+        }());
+
+        /* ─── BOOT SEQUENCE (pure JS — no GSAP needed) ─── */
+        document.addEventListener('DOMContentLoaded', function() {
+            /* Initial hidden states */
+            var ids = ['bg-orange-bottom','bg-darkorange-bottom','bg-orange-topleft'];
+            document.getElementById('bg-orange-bottom').style.cssText    += ';transform:translate(-100%,100%);transition:transform 1.5s cubic-bezier(0.4,0,0.2,1)';
+            document.getElementById('bg-darkorange-bottom').style.cssText += ';transform:translate(-100%,100%);transition:transform 1.5s 0.2s cubic-bezier(0.4,0,0.2,1)';
+            document.getElementById('bg-orange-topleft').style.cssText    += ';transform:translateX(-100%);transition:transform 1.2s cubic-bezier(0.4,0,0.2,1)';
+            var topAccent  = document.getElementById('top-accent');
+            var preTitle   = document.getElementById('pre-title');
+            var titleText  = document.getElementById('title-text');
+            topAccent.style.cssText  += ';opacity:0;transform:translateY(-20px);transition:opacity 0.8s 0.8s ease,transform 0.8s 0.8s ease';
+            preTitle.style.cssText   += ';opacity:0;letter-spacing:0.5em;transition:opacity 1s 1.1s ease,letter-spacing 1s 1.1s ease';
+            titleText.style.cssText  += ';opacity:0;transform:scale(1.1);filter:blur(10px);transition:opacity 1.5s 1.3s cubic-bezier(0.16,1,0.3,1),transform 1.5s 1.3s cubic-bezier(0.16,1,0.3,1),filter 1.5s 1.3s cubic-bezier(0.16,1,0.3,1)';
+
+            /* Trigger on next frame */
+            requestAnimationFrame(function() {
+                setTimeout(function() {
+                    document.getElementById('bg-orange-topleft').style.transform     = 'translateX(0)';
+                    document.getElementById('bg-orange-bottom').style.transform      = 'translate(0,0)';
+                    document.getElementById('bg-darkorange-bottom').style.transform  = 'translate(0,0)';
+                    topAccent.style.opacity    = '1';
+                    topAccent.style.transform  = 'translateY(0)';
+                    preTitle.style.opacity     = '1';
+                    preTitle.style.letterSpacing = '0.1em';
+                    titleText.style.opacity    = '1';
+                    titleText.style.transform  = 'scale(1)';
+                    titleText.style.filter     = 'blur(0px)';
+                }, 50);
+            });
+
+            /* Glow cards */
+            document.querySelectorAll('.glow-card').forEach(function(card) {
+                card.addEventListener('mousemove', function(e) {
+                    var r = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+                    card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+                });
+            });
+
+            /* Scroll reveal */
+            var obs = new IntersectionObserver(function(entries) {
+                var delay = 0;
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        setTimeout(function() { entry.target.classList.add('active'); }, delay);
+                        delay += 100;
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+
+            /* ─── NAV SCROLL-SPY ─── */
+            var navLinks = document.querySelectorAll('.nav-link-item');
+            var spySections = ['landing-page','stats-section','banks-section','login-section']
+                .map(function(id) { return document.getElementById(id); })
+                .filter(Boolean);
+            if (navLinks.length && spySections.length) {
+                var spyObs = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (!entry.isIntersecting) return;
+                        var id = entry.target.id;
+                        navLinks.forEach(function(link) {
+                            link.classList.toggle('nav-active', link.getAttribute('data-nav') === id);
+                        });
+                    });
+                }, { threshold: 0, rootMargin: '-45% 0px -50% 0px' });
+                spySections.forEach(function(sec) { spyObs.observe(sec); });
+            }
+        });
+
+        /* ─── PORTAL OPEN EFFECT ─── */
+        var portalOpened = false;
+
+        function openPortal() {
+            if (portalOpened) return;
+            portalOpened = true;
+            var trigger = document.getElementById('portal-trigger-area');
+            var wrapper = document.getElementById('login-card-wrapper');
+
+            /* Pulse rings then reveal */
+            trigger.style.transition = 'all 0.5s ease';
+            trigger.style.opacity = '0';
+            trigger.style.transform = 'scale(1.2)';
+
+            setTimeout(function() {
+                trigger.classList.add('hidden-trigger');
+
+                /* Flash effect */
+                var flash = document.createElement('div');
+                flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at center,rgba(225,205,94,0.15) 0%,transparent 60%);z-index:50;pointer-events:none;animation:flashFade 1s ease forwards;';
+                document.body.appendChild(flash);
+                setTimeout(function() { document.body.removeChild(flash); }, 1000);
+
+                /* Reveal card */
+                wrapper.classList.add('portal-open');
+                wrapper.style.pointerEvents = 'all';
+
+                /* Run animations */
+                runLoginAnimations();
+
+            }, 500);
+        }
+
+        function openPortalDirect(e) {
+            e.preventDefault();
+            document.getElementById('login-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(openPortal, 600);
+        }
+
+        /* Flash fade keyframe */
+        var styleEl = document.createElement('style');
+        styleEl.textContent = '@keyframes flashFade { 0%{opacity:0} 30%{opacity:1} 100%{opacity:0} }';
+        document.head.appendChild(styleEl);
+
+        /* ════════════════════════════════════════════════════
+           TOAST NOTIFICATIONS — futuristic, auto-dismiss
+           ════════════════════════════════════════════════════ */
+        var TOAST_META = {
+            success: { icon: 'fa-circle-check',        label: 'Succès' },
+            warning: { icon: 'fa-triangle-exclamation', label: 'Attention' },
+            error:   { icon: 'fa-circle-xmark',         label: 'Erreur' },
+            danger:  { icon: 'fa-shield-halved',        label: 'Alerte' }
+        };
+
+        function showToast(type, title, message, durationMs) {
+            var container = document.getElementById('toastContainer');
+            if (!container) return;
+            durationMs = durationMs || 7000;
+            var meta = TOAST_META[type] || TOAST_META.warning;
+
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.innerHTML =
+                '<div class="toast-icon"><i class="fas ' + meta.icon + '"/></div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + (title || meta.label) + '</div>' +
+                    '<div class="toast-msg">' + message + '</div>' +
+                '</div>' +
+                '<button type="button" class="toast-close" aria-label="Fermer">✕</button>' +
+                '<div class="toast-progress-track"><div class="toast-progress-fill" style="animation:toastShrink ' + durationMs + 'ms linear forwards;"/></div>';
+
+            container.appendChild(toast);
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() { toast.classList.add('toast-show'); });
+            });
+
+            var dismissed = false;
+            function dismiss() {
+                if (dismissed) return;
+                dismissed = true;
+                toast.classList.remove('toast-show');
+                toast.classList.add('toast-hide');
+                setTimeout(function() {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 420);
+            }
+            var timer = setTimeout(dismiss, durationMs);
+            toast.querySelector('.toast-close').addEventListener('click', function() {
+                clearTimeout(timer);
+                dismiss();
+            });
+        }
+
+        /* ─── SERVER ALERT BRIDGE ─── */
+        (function initServerAlert() {
+            var data = document.getElementById('server-alert-data');
+            if (!data || data.getAttribute('data-show') !== 'true') return;
+
+            var type    = data.getAttribute('data-type') || 'warning';
+            var title   = data.getAttribute('data-title') || '';
+            var message = data.getAttribute('data-message') || '';
+            if (!message) return;
+
+            /* Toast only — no auto-scroll, no auto-open of the portal.
+               The user stays exactly where they are; the message comes to them. */
+            showToast(type, title, message, 8000);
+        }());
+
+        /* ─── LOGIN ANIMATIONS (run after portal opens) ─── */
+        function runLoginAnimations() {
+            animateCounters();
+            animateBars();
+            animateFtBars();
+            animateRing();
+            drawSparkline();
+            initParallaxTilt();
+            initCapsLock();
+        }
+
+        /* If user scrolls directly to login (no portal click), auto-open after delay */
+        var loginSection = document.getElementById('login-section');
+        var autoObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting && !portalOpened) {
+                    setTimeout(openPortal, 800);
+                    autoObs.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+        if (loginSection) autoObs.observe(loginSection);
+
+        /* ─── SPARKLINE ─── */
+        function drawSparkline() {
+            var canvas = document.getElementById('sparkCanvas');
+            if (!canvas) return;
+            var raw = canvas.getAttribute('data-values') || '[0,0,0,0,0,0,0]';
+            var values;
+            try { values = JSON.parse(raw); } catch(e) { values = [0,0,0,0,0,0,0]; }
+            var ctx = canvas.getContext('2d');
+            var dpr = window.devicePixelRatio || 1;
+            var rect = canvas.parentElement.getBoundingClientRect();
+            var W = rect.width - 28;
+            var H = rect.height - 20;
+            canvas.width  = W * dpr; canvas.height = H * dpr;
+            canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+            ctx.scale(dpr, dpr);
+            var max = Math.max.apply(null, values); if (max === 0) max = 1;
+            var n = values.length;
+            var PAD_TOP = 14, PAD_BOTTOM = 14, PAD_SIDE = 10;
+            var GRAPH_H = H - PAD_TOP - PAD_BOTTOM;
+            var stepX = (W - PAD_SIDE * 2) / (n - 1);
+            var grad = ctx.createLinearGradient(0, 0, 0, H);
+            grad.addColorStop(0,   'rgba(225,205,94,0.6)');
+            grad.addColorStop(1,   'rgba(225,205,94,0.00)');
+            var pts = values.map(function(v, i) {
+                return { x: PAD_SIDE + i * stepX, y: PAD_TOP + (GRAPH_H - (v/max)*GRAPH_H) };
+            });
+            ctx.beginPath(); ctx.moveTo(pts[0].x, H);
+            pts.forEach(function(p) { ctx.lineTo(p.x, p.y); });
+            ctx.lineTo(pts[n-1].x, H); ctx.closePath();
+            ctx.fillStyle = grad; ctx.fill();
+            ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+            for (var i = 1; i < pts.length; i++) {
+                var xc = (pts[i-1].x + pts[i].x) / 2;
+                ctx.bezierCurveTo(xc, pts[i-1].y, xc, pts[i].y, pts[i].x, pts[i].y);
+            }
+            ctx.strokeStyle = 'rgba(225,205,94,0.85)'; ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+            var labels = ['J-6','J-5','J-4','J-3','J-2','J-1','Auj'];
+            ctx.textAlign = 'center';
+            pts.forEach(function(p, i) {
+                ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+                ctx.fillStyle = i === n-1 ? '#e1cd5e' : 'rgba(225,205,94,0.55)'; ctx.fill();
+                if (values[i] > 0) {
+                    ctx.fillStyle = i === n-1 ? '#e1cd5e' : 'rgba(255,255,255,0.45)';
+                    ctx.font = '9px Rajdhani, sans-serif';
+                    ctx.fillText(values[i].toLocaleString('fr-FR'), p.x, Math.max(10, p.y-10));
+                }
+                ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.font = '9px Rajdhani, sans-serif';
+                ctx.fillText(labels[i], p.x, H-3);
+            });
+        }
+
+        /* ─── RING ANIMATION ─── */
+        function animateRing() {
+            var circle = document.getElementById('ringFill');
+            var pctEl  = document.getElementById('ringPct');
+            if (!circle || !pctEl) return;
+            var target = parseFloat(circle.getAttribute('data-pct')) || 0;
+            var C = 113.1; var duration = 1600; var start = null;
+            circle.style.strokeDasharray  = C;
+            circle.style.strokeDashoffset = C;
+            function step(ts) {
+                if (!start) start = ts;
+                var elapsed  = ts - start;
+                var progress = Math.min(elapsed/duration, 1);
+                var ease = 1 - Math.pow(1-progress, 3);
+                var current = target * ease;
+                circle.style.strokeDashoffset = (C - C * current/100).toFixed(2);
+                pctEl.textContent = Math.round(current) + '%';
+                if (progress < 1) requestAnimationFrame(step);
+                else { circle.style.strokeDashoffset = (C - C * target/100).toFixed(2); pctEl.textContent = target.toFixed(1) + '%'; }
+            }
+            setTimeout(function() { requestAnimationFrame(step); }, 300);
+        }
+
+        /* ─── COUNT-UP ─── */
+        function animateCounters() {
+            var els = document.querySelectorAll('.count-up');
+            var DURATION = 2000;
+            function animateOne(el) {
+                var target = parseInt(el.getAttribute('data-target'), 10);
+                if (isNaN(target) || target <= 0) { el.textContent = '0'; return; }
+                var startTime = null;
+                function step(ts) {
+                    if (!startTime) startTime = ts;
+                    var elapsed  = ts - startTime;
+                    var progress = Math.min(elapsed/DURATION, 1);
+                    var ease = 1 - Math.pow(1-progress, 5);
+                    el.textContent = Math.round(target * ease).toLocaleString('fr-FR');
+                    if (progress < 1) requestAnimationFrame(step);
+                    else el.textContent = target.toLocaleString('fr-FR');
+                }
+                requestAnimationFrame(step);
+            }
+            els.forEach(function(el, i) { setTimeout(function() { animateOne(el); }, i * 80); });
+        }
+
+        /* ─── BAR FILLS ─── */
+        function animateBars() {
+            var bars = document.querySelectorAll('.stat-card .bar-fill');
+            bars.forEach(function(bar) {
+                var pct = Math.min(100, Math.max(0, parseFloat(bar.getAttribute('data-pct')) || 0));
+                setTimeout(function() { bar.style.width = pct + '%'; }, 600);
+            });
+        }
+
+        /* ─── FILE TYPE BARS ─── */
+        function animateFtBars() {
+            var bars = document.querySelectorAll('.ft-bar.count-bar');
+            bars.forEach(function(bar, i) {
+                var pct = Math.min(100, Math.max(0, parseFloat(bar.getAttribute('data-pct')) || 0));
+                setTimeout(function() { bar.style.width = pct + '%'; }, 800);
+                var pctEl = document.getElementById('ftpct_' + i);
+                if (pctEl) {
+                    var start2 = null, dur = 1400;
+                    setTimeout(function() {
+                        requestAnimationFrame(function step(ts) {
+                            if (!start2) start2 = ts;
+                            var p = Math.min((ts-start2)/dur, 1);
+                            var e = 1 - Math.pow(1-p, 3);
+                            pctEl.textContent = Math.round(pct * e) + '%';
+                            if (p < 1) requestAnimationFrame(step);
+                            else pctEl.textContent = pct + '%';
+                        });
+                    }, 800);
+                }
+            });
+        }
+
+        /* ─── PARALLAX + TILT ─── */
+        function initParallaxTilt() {
+            var card = document.getElementById('loginCard');
+            var o1   = document.getElementById('orb1');
+            var o2   = document.getElementById('orb2');
+            var o3   = document.getElementById('orb3');
+            if (!card) return;
+            var isFocused = false;
+            var tiltReady = false;
+            function enableTilt() { if (tiltReady) return; card.style.animation = 'none'; tiltReady = true; }
+            setTimeout(enableTilt, 1050);
+            function resetCard() {
+                var sc = isFocused ? 1.020 : 1;
+                card.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg) scale(' + sc + ')';
+            }
+            document.addEventListener('mousemove', function(e) {
+                var dx = (e.clientX - window.innerWidth/2) / (window.innerWidth/2);
+                var dy = (e.clientY - window.innerHeight/2) / (window.innerHeight/2);
+                if (o1) o1.style.transform = 'translate(' + (dx*28) + 'px,' + (dy*22) + 'px)';
+                if (o2) o2.style.transform = 'translate(' + (dx*-22) + 'px,' + (dy*-28) + 'px)';
+                if (o3) o3.style.transform = 'translate(' + (dx*16) + 'px,' + (dy*-16) + 'px)';
+            });
+            card.addEventListener('mousemove', function(e) {
+                if (!tiltReady) return;
+                var r  = card.getBoundingClientRect();
+                var cx = r.left + r.width/2; var cy = r.top + r.height/2;
+                var tx = Math.max(-1.5, Math.min(1.5, (e.clientX-cx)/(r.width/2)));
+                var ty = Math.max(-1.5, Math.min(1.5, (e.clientY-cy)/(r.height/2)));
+                var sc = isFocused ? 1.020 : 1;
+                card.style.transform = 'perspective(1100px) rotateY(' + (tx*10) + 'deg) rotateX(' + (-ty*8) + 'deg) scale(' + sc + ')';
+            });
+            card.addEventListener('mouseleave', resetCard);
+            document.querySelectorAll('.my-input').forEach(function(inp) {
+                inp.addEventListener('focus', function() { isFocused = true;  resetCard(); });
+                inp.addEventListener('blur',  function() { isFocused = false; resetCard(); });
+            });
+        }
+
+        /* ─── CAPS LOCK ─── */
+        function initCapsLock() {
+            var pairs = [['username','textu',true],['password','text',false],['j_captcha','textc',true]];
+            pairs.forEach(function(pair) {
+                var el   = document.getElementById(pair[0]);
+                var warn = document.getElementById(pair[1]);
+                if (!el || !warn) return;
+                function update(e) {
+                    var caps = e.getModifierState && e.getModifierState('CapsLock');
+                    warn.style.display = caps ? 'flex' : 'none';
+                    el.classList.toggle('caps-on', !!caps);
+                }
+                el.addEventListener('keyup', update);
+                el.addEventListener('keydown', update);
+            });
+        }
+
+        /* ─── LAZY COUNT-UP (banks section — triggers on scroll into view) ─── */
+        (function initLazyCounters() {
+            var lazyEls = document.querySelectorAll('.count-up-lazy');
+            if (!lazyEls.length) return;
+            var lazyObs = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (!entry.isIntersecting) return;
+                    var el = entry.target;
+                    var target = parseInt(el.getAttribute('data-target'), 10);
+                    if (isNaN(target) || target <= 0) { el.textContent = '0'; return; }
+                    var startTime = null;
+                    var DURATION = 2200;
+                    requestAnimationFrame(function step(ts) {
+                        if (!startTime) startTime = ts;
+                        var p = Math.min((ts - startTime) / DURATION, 1);
+                        var ease = 1 - Math.pow(1 - p, 5);
+                        el.textContent = Math.round(target * ease).toLocaleString('fr-FR');
+                        if (p < 1) requestAnimationFrame(step);
+                        else el.textContent = target.toLocaleString('fr-FR');
+                    });
+                    lazyObs.unobserve(el);
+                });
+            }, { threshold: 0.4 });
+            lazyEls.forEach(function(el) { lazyObs.observe(el); });
+        }());
+
+        /* ─── BODY PADDING for fixed ticker ─── */
+        (function fixTickerPadding() {
+            var ticker = document.querySelector('.av-ticker');
+            if (ticker) {
+                document.body.style.paddingBottom = '44px';
+            }
+        }());
+
+        /* ─── TICKER: ensure seamless scroll width ─── */
+        (function fixTickerScroll() {
+            var track = document.querySelector('.av-ticker-track');
+            if (!track) return;
+            /* Remove the padding-left offset — it breaks seamless 50% loop */
+            track.style.paddingLeft = '0';
+            /* Each inner must be identical width; pause on hover whole ticker */
+            var ticker = document.querySelector('.av-ticker');
+            if (ticker) {
+                ticker.addEventListener('mouseenter', function() {
+                    track.style.animationPlayState = 'paused';
+                });
+                ticker.addEventListener('mouseleave', function() {
+                    track.style.animationPlayState = 'running';
+                });
+            }
+        }());
+
+        /* ─── GLOBAL HELPERS ─── */
+        function togglePwd() {
+            var inp  = document.getElementById('password');
+            var icon = document.getElementById('passEye');
+            if (!inp || !icon) return;
+            if (inp.type === 'password') { inp.type = 'text'; icon.className = 'fa fa-eye-slash'; }
+            else { inp.type = 'password'; icon.className = 'fa fa-eye'; }
+        }
+
+        function showBar() {
+            try { PF('statusDialog').show(); } catch(e) { console.warn('statusDialog introuvable', e); }
+        }
+
+        //]]>
+        </h:outputScript>
+
+    </h:body>
+</f:view>
+</html>

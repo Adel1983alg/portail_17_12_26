@@ -1,0 +1,74 @@
+<ui:composition template="#{layoutMB.template}"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:of="http://omnifaces.org/functions"
+                xmlns:sec="http://www.springframework.org/security/tags">
+
+
+    <ui:define name="body">
+    
+    
+      <div class="row">
+            <div class="ui-g-12"> 
+                <div class="error-page">
+                    <h2 class="headline text-red">#{adm['label.500.header']}</h2>
+
+                    <div class="error-content" style="font-size: 1.1em">
+                        <h3>
+                            <i class="fa fa-warning text-red"></i> #{adm['label.500.message']}.
+                        </h3>
+
+                        <p>
+                            #{adm['label.go-back']} <p:link style="text-decoration: underline" outcome="/#{adminConfig.indexPage}" value="#{adm['label.home']}"
+                                                            escape="false"/> #{adm['label.or-to']} <a href="#{sessionScope.requestedUri}" class="ui-link" style="text-decoration: underline">#{adm['label.previous-page']}</a>.
+                        </p>
+                    </div>
+                </div>    
+         </div>
+      </div>          
+
+     <div class="row">
+         <div class="ui-g-12"> 
+        <div class="box box-solid box-danger">
+                <div class="box-header with-border" style="padding-top: 1px">
+                    <h3>#{adm['label.500.title']}</h3>
+                </div>
+                <div class="box-body" style="overflow: auto">
+                    <ul>
+                        <li><b>Date/time:</b> #{of:formatDate(now, adminConfig.dateFormat)}</li>
+                        <li><b>User agent:</b> #{sessionScope.userAgent}</li>
+                        <li>
+                            <b>User IP:</b> #{sessionScope.userIp}
+                        </li>
+                        <li><b>Request URI:</b> <a
+                                href="#{sessionScope.requestedUri}">#{sessionScope.requestedUri}</a>
+                        </li>
+                        <li><b>Ajax request:</b> #{facesContext.partialViewContext.ajaxRequest ? 'Yes' : 'No'}</li>
+                        
+                        <li><b>Message:</b> #{sessionScope.errorMessage}</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <sec:authorize  access="hasAnyRole('UPLOAD_BOSS')">
+            <div class="box box-solid box-warning">
+                <div class="box-header with-border" style="padding-top: 1px">
+                    <h3>#{adm['label.500.detail']}</h3>
+                </div>
+                <div class="box-body" style="overflow: auto">
+                    <pre>
+#{of:printStackTrace(sessionScope.stacktrace)}
+					</pre>
+                </div>
+
+            </div>
+            </sec:authorize>
+        </div>
+      </div>
+        <adm:sidebar collapsed="true"/>
+    </ui:define>
+
+</ui:composition>

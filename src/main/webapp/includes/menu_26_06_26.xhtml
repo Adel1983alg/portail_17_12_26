@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<!--
+  menu.xhtml — data-label ajoutés sur TOUS les <li class="treeview">
+  et sur le <li> Accueil pour que le tooltip fonctionne en mode mini.
+  Aucun autre changement.
+-->
+
+<ul class="sidebar-menu tree" data-widget="tree">
+
+  <!-- ═══ ACCUEIL ═══ -->
+  <sec:fullyAuthenticated>
+    <li >
+      <p:link outcome="/index" onclick="clearBreadCrumbs()">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </i>
+        <span>#{adm['menu.home']}</span>
+      </p:link>
+    </li>
+  </sec:fullyAuthenticated>
+
+  <!-- ═══ BIGBOSS — RÉFÉRENTIEL ═══ -->
+  <sec:authorize access="hasAnyRole('BIGBOSS')">
+
+    <li class="treeview tour-admin-menu" data-label="#{adm['menu.referentiel']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </i>
+        <span>#{adm['menu.referentiel']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/listOrganisme">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></i>
+          <span>Référentiel Organisme</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listUsers">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></i>
+          <span>#{adm['menu.users']}</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listFiles">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></i>
+          <span>Référentiel Fichiers</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listSecteur">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i>
+          <span>Référentiel Secteurs</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/listDirection">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></i>
+          <span>Référentiel Directions</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/History_Stat">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></i>
+          <span>History Upload</span>
+        </p:link></li>        
+        <li><p:link outcome="/admin/downLoadFile">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></i>
+          <span>Upload To System</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/paramTools">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></i>
+          <span>Parameter Reload</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/poolMetrics" styleClass="tour-pool-link">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></i>
+          <span>Pool Metrics</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/activeUsers" styleClass="tour-activeusers-link">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg></i>
+          <span>Active Users</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Historique">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></i>
+        <span>Historique</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/historique_1.xhtml">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></i>
+          <span>Historique Téléchargement</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Table Paramètre">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>
+        <span>Table Paramètre</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/parametre">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>
+          <span>Table Paramètre</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Fichier Télécharger">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></i>
+        <span>Fichier Télécharger</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/downloadindex">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></i>
+          <span>Table Download</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+    <li class="treeview" data-label="Mail">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></i>
+        <span>Mail</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li><p:link outcome="/admin/Mail">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></i>
+          <span>Création Mail</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailUser">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i>
+          <span>Mail Utilisateurs</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailOrganisme">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></i>
+          <span>Mail Organismes</span>
+        </p:link></li>
+        <li><p:link outcome="/admin/MailFile">
+          <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></i>
+          <span>Mail Fichier</span>
+        </p:link></li>
+      </ul>
+    </li>
+
+  </sec:authorize>
+
+  <!-- ═══ OPÉRATIONS SUR LES FICHIERS ═══ -->
+  <sec:authorize access="hasAnyRole('UPLOAD','EDITCOMPLEMENT','CONSULT')">
+    <li class="treeview tour-files-menu" data-label="Opérations fichiers">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        </i>
+        <span>#{adm['menu.file']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link id="linkUP3" outcome="/user/fileUploadTabView" styleClass="tour-upload-link">
+            <i class="sb-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </i>
+            <span>#{adm['menu.file.up']}</span>
+          </p:link>
+        </li>
+        <li>
+          <p:link id="linkDown" outcome="/user/downloadFiles" styleClass="tour-download-link">
+            <i class="sb-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </i>
+            <span>#{adm['menu.download']}</span>
+            <small class="label pull-right bg-down">#{sessionMB.nbrFileToDown}</small>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ STATISTIQUES / AGENDA ═══ -->
+  <sec:authorize access="hasAnyRole('CONSULTDGE','CONSULTDGIG','UPLOAD','EDITCOMPLEMENT','CONSULTBP','MANAGER_BANK','VALIDER_FILES','CONSULTFILES','METIER')">
+    <li class="treeview tour-stats-menu" data-label="Statistiques" >
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </i>
+        <span>#{adm['menu.statistiques']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/agenda4all" styleClass="tour-agenda-link">
+            <i class="sb-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </i>
+            <span>#{adm['menu.uploaded']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ BALANCE PAIEMENT ═══ -->
+  <sec:authorize access="hasAnyRole('ADD_BP')">
+    <li class="treeview" data-label="#{adm['menu.transaction']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </i>
+        <span>#{adm['menu.transaction']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/transactionBanque">
+            <i class="sb-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></i>
+            <span>#{adm['menu.transaction.span']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ COMMENTAIRES ═══ -->
+  <sec:fullyAuthenticated>
+    <li class="treeview tour-avis-menu" >
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </i>
+        <span>#{adm['menu.avis.span']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/user/avis">
+            <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></i>
+            <span>#{adm['menu.avis.span1']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:fullyAuthenticated>
+
+  <!-- ═══ BANK MANAGER ═══ -->
+  <sec:authorize access="hasAnyRole('BANK_MANAGER')">
+    <li class="treeview" data-label="#{adm['menu.referentiel']}">
+      <a href="#" class="ui-link ui-widget">
+        <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>
+        <span>#{adm['menu.referentiel']}</span>
+        <i class="fa fa-angle-left pull-right"></i>
+      </a>
+      <ul class="treeview-menu">
+        <li>
+          <p:link outcome="/bank/bankManager">
+            <i class="sb-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></i>
+            <span>#{adm['menu.users']}</span>
+          </p:link>
+        </li>
+      </ul>
+    </li>
+  </sec:authorize>
+
+  <!-- ═══ DÉCONNEXION ═══ -->
+  <li class="tour-logout-sidebar" style="margin-top:8px; border-top:1px solid rgba(0,47,92,0.10); padding-top:4px;">
+    <a href="#{request.contextPath}/logout" style="color:rgba(180,40,40,0.70) !important;"  class="ui-link ui-widget tour-logout-link">
+      <i class="sb-icon" style="background:rgba(200,50,50,0.08) !important;">
+        <svg viewBox="0 0 24 24" style="stroke:rgba(180,40,40,0.65) !important;">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+          <polyline points="16,17 21,12 16,7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </i>
+      <span style="color:rgba(180,40,40,0.70) !important; font-weight:600;">#{adm['menu.deconection']}</span>
+    </a>
+  </li>
+
+</ul>
+
+</ui:composition>

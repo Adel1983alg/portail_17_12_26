@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="false"/>
+    </ui:define>
+
+    <ui:define name="title">
+        <h2 class="align-center">
+            This page is for <span class="text-aqua"> Admin </span> users only!
+            <br/>
+            
+        </h2>
+
+
+
+    </ui:define>
+    
+    <ui:define name="body">
+    
+    <h:form id="form">
+    <p:growl id="growl" showDetail="true" />
+
+    <p:panel header="RTGS Administration">
+
+        <p:commandButton value="Reload Parameters"
+                         type="button"
+                         onclick="callApi('POST', '/api/rtgs/reload-params')" />
+
+        <p:commandButton value="Parameters Status"
+                         type="button"
+                         onclick="callApi('GET', '/api/rtgs/params-status')" />
+
+        <p:commandButton value="Process RTGS"
+                         type="button"
+                         onclick="callApi('POST', '/api/rtgs/process')" />
+
+        <p:commandButton value="Beneficiaires Expiring"
+                         type="button"
+                         onclick="callApi('POST', '/api/rtgs/benefAllez')" />
+
+        <p:commandButton value="Reload All Referentials"
+                         type="button"
+                         onclick="callApi('POST', '/api/rtgs/reload-ref')" />
+                         
+                         <p:commandButton value="Reload Validation Rules"
+                 type="button"
+                 onclick="callApi('POST', '/api/rtgs/reload-validation-rules')" />
+
+        <br/><br/>
+
+        <h:outputLabel value="Referential Key: " />
+        <p:inputText id="refKey" widgetVar="refKeyWidget" placeholder="BANK" />
+
+        <p:commandButton value="Reload One Referential"
+                         type="button"
+                         onclick="reloadOneRef()" />
+
+        <br/><br/>
+
+        <p:inputTextarea id="result"
+                         widgetVar="resultWidget"
+                         rows="12"
+                         cols="100"
+                         readonly="true" />
+
+    </p:panel>
+    
+    
+    
+    <!--                                  HICKARIS                         -->
+ 
+ 
+ <p:separator/>
+
+<p:panel header="Connection Pool Monitoring"
+         style="margin-top:20px;">
+
+    <p:commandButton value="Refresh Pool Status"
+                     type="button"
+                     icon="pi pi-refresh"
+                     onclick="loadPoolDashboard()"
+                     styleClass="ui-button-success"/>
+
+    <p:commandButton value="HTTP Metrics"
+                     type="button"
+                     icon="pi pi-chart-line"
+                     onclick="loadHttpMetrics()"
+                     styleClass="ui-button-info"/>
+
+    <p:commandButton value="JVM Metrics"
+                     type="button"
+                     icon="pi pi-server"
+                     onclick="loadJvmMetrics()"
+                     styleClass="ui-button-warning"/>
+
+    <p:commandButton value="FULL Diagnostics"
+                     type="button"
+                     icon="pi pi-bolt"
+                     onclick="loadFullDiagnostics()"
+                     styleClass="ui-button-danger"/>
+                     
+                     <p:commandButton value="Reload Validation Rules"
+                 type="button"
+                 onclick="callApi('POST', '/api/rtgs/reload-validation-rules')" />
+
+    <br/><br/>
+
+    <div id="poolCards"
+         style="display:grid;
+                grid-template-columns:repeat(4,1fr);
+                gap:15px;">
+
+    </div>
+
+    <br/>
+
+    <div id="diagnosticBox"
+         style="
+            padding:20px;
+            border-radius:12px;
+            background:rgba(255,255,255,0.05);
+            border-left:6px solid #2196F3;
+            font-family:monospace;
+            white-space:pre-wrap;
+            min-height:120px;
+         ">
+         Diagnostics...
+    </div>
+
+</p:panel>   
+    
+    
+    
+    
+    
+</h:form>
+
+<h:outputScript>
+    const ctx = "#{request.contextPath}";
+
+    async function callApi(method, path) {
+        try {
+            const response = await fetch(ctx + path, {
+                method: method,
+                credentials: "same-origin",
+                headers: { "Accept": "application/json,text/plain,*/*" }
+            });
+
+            const text = await response.text();
+            PF('resultWidget').jq.val("HTTP " + response.status + "\n\n" + text);
+        } catch (e) {
+            PF('resultWidget').jq.val("ERROR\n\n" + e);
+        }
+    }
+
+    function reloadOneRef() {
+        const key = PF('refKeyWidget').jq.val();
+        callApi('POST', '/api/rtgs/reload-ref/' + encodeURIComponent(key));
+    }
+    
+    
+    async function loadPoolDashboard() {
+
+    try {
+
+        const response = await fetch(
+            ctx + '/api/admin/metrics/pool',
+            {
+                method: 'GET',
+                credentials: 'same-origin'
+            }
+        );
+
+        const data = await response.json();
+
+        renderPoolCards(data);
+
+    } catch(e) {
+
+        document.getElementById('diagnosticBox').innerHTML =
+            'ERROR LOADING POOL METRICS\n\n' + e;
+    }
+}
+
+async function loadHttpMetrics() {
+
+    const response = await fetch(
+        ctx + '/api/admin/metrics/http',
+        {
+            method: 'GET',
+            credentials: 'same-origin'
+        }
+    );
+
+    const text = await response.text();
+
+    document.getElementById('diagnosticBox').innerHTML = text;
+}
+
+async function loadJvmMetrics() {
+
+    const response = await fetch(
+        ctx + '/api/admin/metrics/jvm',
+        {
+            method: 'GET',
+            credentials: 'same-origin'
+        }
+    );
+
+    const text = await response.text();
+
+    document.getElementById('diagnosticBox').innerHTML = text;
+}
+
+async function loadFullDiagnostics() {
+
+    const response = await fetch(
+        ctx + '/api/admin/metrics/diagnostics',
+        {
+            method: 'GET',
+            credentials: 'same-origin'
+        }
+    );
+
+    const text = await response.text();
+
+    document.getElementById('diagnosticBox').innerHTML = text;
+}
+
+function renderPoolCards(data) {
+
+    const cards = document.getElementById('poolCards');
+
+    cards.innerHTML = '';
+
+    cards.appendChild(
+        createMetricCard(
+            'ACTIVE',
+            data.active,
+            data.activeColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'IDLE',
+            data.idle,
+            data.idleColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'PENDING',
+            data.pending,
+            data.pendingColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'MAX',
+            data.max,
+            '#2196F3'
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'ACQUIRE ms',
+            data.acquireMs,
+            data.acquireColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'USAGE ms',
+            data.usageMs,
+            data.usageColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'TIMEOUTS',
+            data.timeoutCount,
+            data.timeoutColor
+        )
+    );
+
+    cards.appendChild(
+        createMetricCard(
+            'HTTP REQ',
+            data.httpRequests,
+            '#9C27B0'
+        )
+    );
+    
+    cards.appendChild(
+    createMetricCard(
+        'BUSY THREADS',
+        data.busyThreads,
+        data.busyThreadsColor
+    )
+);
+
+cards.appendChild(
+    createMetricCard(
+        'CPU %',
+        data.cpuUsage,
+        data.cpuColor
+    )
+);
+
+    document.getElementById('diagnosticBox').innerHTML =
+        data.diagnostics;
+}
+
+function createMetricCard(title, value, color) {
+
+    const div = document.createElement('div');
+
+    div.style = `
+        background:${color};
+        padding:20px;
+        border-radius:14px;
+        color:white;
+        font-weight:bold;
+        box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        min-height:100px;
+    `;
+
+    div.innerHTML = `
+        <div style="font-size:14px;">${title}</div>
+        <div style="
+            font-size:30px;
+            margin-top:10px;
+        ">
+            ${value}
+        </div>
+    `;
+
+    return div;
+}
+</h:outputScript>
+    
+    </ui:define>
+    
+    
+    
+
+
+</ui:composition>

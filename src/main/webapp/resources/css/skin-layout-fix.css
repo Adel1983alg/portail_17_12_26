@@ -1,0 +1,1013 @@
+@charset "UTF-8";
+  @charset "UTF-8";
+/* ════════════════════════════════════════════════════════════════════
+   skin-layout-fix.css  —  COUCHE STRUCTURELLE INCONDITIONNELLE
+   ║ Chargé EN DERNIER (après tous les skins) → l'emporte sur TOUT.
+   ─────────────────────────────────────────────────────────────────────
+   POURQUOI CE FICHIER EXISTE
+   Tout le design (skinNew + patches + skins) était écrit par
+   ÉNUMÉRATION de noms de skins :
+       .skin-taupe .main-sidebar, .skin-blue .main-sidebar, ...
+   Conséquence : dès que le body porte une classe absente de la liste
+   (skin-neon-glass, skin-prestige, un nouveau skin, une coquille…),
+   AUCUNE règle ne s'applique et la mise en page retombe sur le CSS
+   AdminLTE d'origine → sidebar en haut à gauche qui déborde sur le
+   logo, icônes non dimensionnées, fonds gris par défaut.
+
+   Ici, aucune condition de skin : les règles s'appliquent toujours.
+   On ne touche QUE la structure (position, dimension, alignement) —
+   les couleurs restent pilotées par les variables --sp-* du skin actif.
+   ════════════════════════════════════════════════════════════════════ */
+:root, body {
+  --lf-sidebar-w:  260px;
+  --lf-sidebar-mini: 52px;
+  --lf-header-h:    61px;
+  --lf-gap:         20px;
+  --lf-radius:      26px;
+/* arrondis generos demandes */
+/* BARRE DU LOGO — c'est la hauteur de l'ile posee sur la sidebar.
+     Les chemins sont RELATIFS a ce fichier CSS (WebContent/css/) donc
+     ils fonctionnent quel que soit le context-path de l'application.
+     they pointent vers WebContent/resources/images/IMG/ */
+  --lf-logo-h:      58px;
+/* RESPIRATION entre la barre du logo et la sidebar. Explicite et
+     identique en mode etendu ET en mode MINI (avant elle n'existait
+     que par hasard, via le padding-top de la sidebar). */
+  --lf-logo-gap:    14px;
+  --lf-logo-full:   url("../resources/images/IMG/full.png");
+  --lf-logo-mini:   url("../resources/images/IMG/claire.png");
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §1  SIDEBAR — île flottante centrée verticalement, à gauche
+   Ne déborde jamais sur la barre du logo.
+   ───────────────────────────────────────────────────────────────────── */
+.main-sidebar {
+  position:           fixed   !important;
+/* CENTREE VERTICALEMENT, jamais collee en haut — pour TOUS les skins
+     (regle neutre : aucun nom de theme dedans). */
+  top:                50%     !important;
+  left:               0       !important;
+  transform:          translateY(-50%) !important;
+  width:              var(--sidebar-w, var(--lf-sidebar-w)) !important;
+  height:             fit-content !important;
+  min-height:         0       !important;
+  max-height:        calc(100vh - var(--lf-gap, 20px) * 2 - var(--logo-h, var(--lf-logo-h)) - var(--logo-gap, var(--lf-logo-gap))) !important;
+  margin:             0 0 0 var(--gap, var(--lf-gap)) !important;
+  padding-top:        8px     !important;
+  padding-bottom:     10px    !important;
+/* visible (et non hidden/auto) : la barre du logo est un pseudo-element
+     pose AU-DESSUS de la sidebar (bottom:100%). Un overflow:auto la
+     rognerait. Aucun risque de debordement horizontal : en mode etendu
+     les sous-menus d'AdminLTE poussent les elements vers le bas. */
+  overflow:           visible !important;
+  border-radius:      var(--radius, var(--lf-radius)) !important;
+  z-index:            810     !important;
+  box-sizing:         border-box !important;
+}
+/* SPECIFICITE — l'ancien skinNew.css pose sur les 8 vieux skins :
+       .skin-taupe .main-sidebar { overflow-y:auto !important;
+                                   overflow-x:hidden !important; }
+   soit (0,2,0) en !important, ce qui batait ma regle (0,1,0) et
+   rognait la barre du logo — c'etait le bug "taupe n'affiche pas le
+   logo, navy/or si". On re-asserte ici a (0,2,1) : gagne partout,
+   sans nommer un seul theme. */
+body .main-sidebar.main-sidebar {
+  overflow: visible !important;
+/* L'ancien max-height (0,2,0) ne reservait pas la place du logo :
+     on le re-calcule ici pour que la barre ne sorte jamais de l'ecran. */
+  max-height: calc(100vh - var(--lf-gap, 20px) * 2 - var(--logo-h, var(--lf-logo-h)) - var(--logo-gap, var(--lf-logo-gap))) !important;
+}
+/* Annule les géométries concurrentes (ex. skin-neon-glass : height 100vh-20px) */
+.main-sidebar, body .main-sidebar {
+  min-height: 0 !important;
+  bottom: auto !important;
+}
+/* Le defilement revient sur l'element interne du menu (section/aside
+   "sidebar" d'AdminLTE), pas sur .main-sidebar elle-meme : c'est ce qui
+   permet a la barre du logo de deborder AU-DESSUS du cadre sans etre
+   rognee. Un selecteur "enfant direct" plutot que ".sidebar" pour
+   tolerer les deux structures possibles du JAR. */
+.main-sidebar > * {
+  max-height:    100%       !important;
+  overflow-y:    auto       !important;
+  overflow-x:    visible    !important;
+  min-height:    0          !important;
+}
+/* ── MODE MINI : ce conteneur ne doit PAS rogner ni defiler ─────────
+     ⚠ LA CAUSE DU "RIEN AU SURVOL" + DE LA PETITE SCROLL BAR
+     La regle ci-dessus pose `overflow-y: auto` ET `overflow-x: visible`
+     sur le meme element. Or la spec CSS dit que si un seul axe est
+     different de `visible`, le `visible` se convertit en `auto` :
+         overflow-x: visible  ==>  calcule a  auto
+     Resultat : une BARRE DE DEFILEMENT HORIZONTALE apparait en bas de
+     la sidebar, et le panneau volant — qui est en absolute a
+     left:60px, donc dehors du rail — se fait ROGNER. On obtenait
+     exactement le symptome "un gabari se dessine mais rien n'apparait".
+     En mode etendu c'est sans consequence (les sous-menus poussent les
+     lignes vers le bas). En mode MINI, le panneau doit sortir du rail :
+     on neutralise donc les deux axes, ici et seulement ici. */
+body.sidebar-mini.sidebar-collapse .main-sidebar > *, body.sidebar-collapse .main-sidebar > * {
+  max-height:  none !important;
+  overflow:    visible !important;
+  height:      auto !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §2  HEADER — le logo et la navbar ne sont jamais chevauchés
+   ───────────────────────────────────────────────────────────────────── */
+.main-header {
+  position: relative !important;
+  z-index:  820    !important;
+  height:   auto    !important;
+/* respiration autour du header : plus rien ne colle au bord du navigateur */
+  margin: var(--lf-gap, 20px) var(--lf-gap, 20px) 0 var(--lf-gap, 20px) !important;
+}
+.main-header .logo {
+  position:   relative  !important;
+  float:      left      !important;
+  width:      var(--sidebar-w, var(--lf-sidebar-w)) !important;
+  height:     var(--header-h, var(--lf-header-h)) !important;
+  line-height: var(--header-h, var(--lf-header-h)) !important;
+  z-index:    830      !important;
+}
+.main-header .navbar {
+  position:         relative   !important;
+  height:           var(--header-h, var(--lf-header-h)) !important;
+/* La barre du logo n'occupe plus la colonne du header, MAIS la top-bar
+     doit rester alignee verticalement avec le content-wrapper :
+        main-header margin-left = gap        (20)
+        + navbar  margin-left = sidebar+gap (280)
+        = 300  ==  content-wrapper margin-left (sidebar + 2*gap)
+     Si on reduit ce decalage, la top-bar deborde a gauche du contenu. */
+  margin-left:      calc(var(--sidebar-w, var(--lf-sidebar-w)) + var(--gap, var(--lf-gap))) !important;
+  margin-right:     0 !important;
+  overflow:         visible    !important;
+  display:          flex       !important;
+  align-items:      center     !important;
+  justify-content:  space-between !important;
+/* Arrondis generos sur la barre du haut */
+  border-radius:    var(--sp-radius, var(--lf-radius)) !important;
+  border:           1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  box-shadow:       var(--sp-shadow-sm, 0 4px 14px rgba(var(--k-bka,0,0,0),0.10)) !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §2b  BARRE DU LOGO — élément de la SIDEBAR, 100 % CSS, 0 % JS
+   ─────────────────────────────────────────────────────────────────────
+   Elle est un pseudo-element de .main-sidebar (position:fixed, donc
+   parent positionné) et se pose avec bottom:100% => son bas colle au
+   haut de la sidebar.
+
+   Pourquoi c'est mieux que le calcul JS :
+   la position depend uniquement de la BOITE de la sidebar, donc quand
+   un sous-menu s'ouvre et la fait grandir, le logo remonte tout seul.
+   Plus de var --logo-top, plus de ResizeObserver, plus de course entre
+   la taille de la sidebar et celle du logo. Fonctionne a l'identique
+   sur index, upload, agenda, download, et sur les 11 skins.
+
+   Deux couches : ::before = l'ile (degrade, rayon, ombre),
+   ::after = l'image, seule teinte par --sp-logo-tint. Si l'image ne
+   charge pas, l'ile reste visible. */
+.main-sidebar::before {
+  content:          ""                        !important;
+  position:         absolute                  !important;
+  bottom:           calc(100% + var(--logo-gap, var(--lf-logo-gap))) !important;
+  left:             0                         !important;
+  right:            0                         !important;
+  height:           var(--logo-h, var(--lf-logo-h)) !important;
+/* La barre du logo FLOTTE : c'est --sp-logo-frame (defini par chaque
+      theme) qui decide s'il y a un pave et un cadre. Un theme qui le
+      met a "none" ne laisse que l'image, sans boite autour — c'est la
+      demande sur navy/or et or/navy, ou le pave rendait le logo
+      illisible. Defaut = pave + cadre, comme les 9 autres skins. */
+  background:       var(--sp-logo-bg, var(--sp-glass, var(--scene-glass))) !important;
+  background-image: none                      !important;
+  border-radius:    var(--sp-radius, var(--lf-radius)) !important;
+/* --sp-logo-frame = none => NI pave NI cadre : le logo flotte seul.
+     C'est ce jeton, et non --sp-logo-bg, qui supprime le cadre : poser
+     seulement --sp-logo-bg:transparent laissait la bordure visible,
+     ce qui donnait precisement "un cadre sans fond". */
+  border:           var(--sp-logo-frame, 1px solid var(--sp-glass-edge, var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)))) !important;
+  box-shadow:       var(--sp-logo-frame-shadow, var(--sp-shadow-sm, 0 4px 14px rgba(var(--k-bka,0,0,0),0.10))) !important;
+  z-index:          2                         !important;
+  pointer-events:   none                      !important;
+  transition:       width .3s ease-in-out, height .3s ease-in-out !important;
+}
+.main-sidebar::after {
+  content:          ""                                     !important;
+  position:         absolute                               !important;
+  bottom:           calc(100% + var(--logo-gap, var(--lf-logo-gap))) !important;
+  left:             0                                      !important;
+  right:            0                                      !important;
+  height:           var(--logo-h, var(--lf-logo-h))       !important;
+/* pas de background: la couleur vient de ::before, sinon le filtre
+     ci-dessous teinterait aussi le degrade de l'ile. */
+  background-image: var(--lf-logo-src, var(--lf-logo-full)) !important;
+  background-repeat:   no-repeat                           !important;
+  background-position: center                             !important;
+  background-size:     contain                             !important;
+/* teinte pour CONTRASTER avec sa barre (or sur marine, marine sur or) */
+  filter:          var(--sp-logo-tint, none)              !important;
+  z-index:          3                                      !important;
+  pointer-events:   none                                   !important;
+  transition:       width .3s ease-in-out, height .3s ease-in-out !important;
+}
+/* Les deux <div class="logo"> / "logo-mini" du template sont masques :
+   la barre du logo est desormais portee par la sidebar. Aucun doublon,
+   et plus aucun combat de specificite avec le theme.css du JAR. */
+.main-header .logo, .main-header .logo-mini {
+  display: none !important;
+}
+.main-header .navbar::before, .main-header .navbar::after {
+  display: none !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §3  CONTENT / FOOTER — décalés pour ne pas passer sous la sidebar
+   ───────────────────────────────────────────────────────────────────── */
+.content-wrapper {
+  margin-left:  calc(var(--sidebar-w, var(--lf-sidebar-w)) + var(--gap, var(--lf-gap)) * 2) !important;
+  margin-right: var(--gap, var(--lf-gap)) !important;
+  margin-top:   var(--gap, var(--lf-gap)) !important;
+  height:       auto !important;
+  min-height:   calc(100vh - var(--header-h, var(--lf-header-h)) - var(--gap, var(--lf-gap)) * 4) !important;
+  border-radius: var(--sp-radius, var(--lf-radius)) !important;
+  overflow:     hidden !important;
+}
+.main-footer {
+  margin-left:  calc(var(--sidebar-w, var(--lf-sidebar-w)) + var(--gap, var(--lf-gap)) * 2) !important;
+  margin-right: var(--gap, var(--lf-gap)) !important;
+  margin-bottom: var(--gap, var(--lf-gap)) !important;
+  border-radius: var(--sp-radius, var(--lf-radius)) !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §4  MODE MINI (sidebar repliée) — pilule centrée
+   ───────────────────────────────────────────────────────────────────── */
+body.sidebar-mini.sidebar-collapse .main-sidebar, body.sidebar-collapse .main-sidebar {
+  width:        var(--sidebar-mini-w, var(--lf-sidebar-mini)) !important;
+  max-height:   none    !important;
+  overflow:     visible !important;
+  border-radius: var(--radius, var(--lf-radius)) !important;
+/* reste centree verticalement une fois repliee */
+  top:          50%     !important;
+  transform:    translateY(-50%) !important;
+}
+body.sidebar-mini.sidebar-collapse .main-header .navbar, body.sidebar-collapse .main-header .navbar {
+  margin-left: calc(var(--sidebar-mini-w, var(--lf-sidebar-mini)) + var(--gap, var(--lf-gap))) !important;
+}
+/* Mode MINI : la barre du logo se resserre sur le rail de 52 px et
+   bascule sur le logo reduit (ba1.png). C'est un simple changement de
+   variable d'image : plus aucun affichage/masquage a piloter, donc plus
+   aucun desync possible — c'est exactement le bug du theme taupe. */
+body.sidebar-mini.sidebar-collapse .main-sidebar::after, body.sidebar-collapse .main-sidebar::after {
+  --lf-logo-src: var(--lf-logo-mini) !important;
+  background-size: auto 82% !important;
+}
+body.sidebar-mini.sidebar-collapse .main-sidebar::before, body.sidebar-collapse .main-sidebar::before, body.sidebar-mini.sidebar-collapse .main-sidebar::after, body.sidebar-collapse .main-sidebar::after {
+  height: var(--logo-h-mini, 52px) !important;
+}
+body.sidebar-mini.sidebar-collapse .content-wrapper, body.sidebar-mini.sidebar-collapse .main-footer, body.sidebar-collapse .content-wrapper, body.sidebar-collapse .main-footer {
+  margin-left: calc(var(--sidebar-mini-w, var(--lf-sidebar-mini)) + var(--gap, var(--lf-gap)) * 2) !important;
+}
+/* Icones CENTREES dans le rail etroit (52px) quand la sidebar est
+   repliee. Sans cela l'icone reste collee a gauche du rail et parait
+   desalignee. Regle neutre : vaut pour les 12 skins.
+   On masque le <span> (libelle) mais JAMAIS le <i class="sb-icon">
+   le selecteur cible uniquement le span, et le libelle survol
+   reste assure par l'attribut data-label d'AdminLTE. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li > a, body.sidebar-collapse .sidebar-menu.sidebar-menu > li > a, body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu > li > a, body.sidebar-collapse .sidebar-menu .treeview-menu > li > a {
+  justify-content: center !important;
+  align-items:     center     !important;
+  padding-left:    0          !important;
+  padding-right:   0          !important;
+  gap:             0          !important;
+  text-align:      center     !important;
+}
+/* BUG : ces regles masquaient aussi les libelles DANS le sous-menu
+   (`.treeview-menu > li > a > span`). Or en mode MINI le survol fait
+   apparaitre le sous-menu : ses libelles etant caches, le panneau
+   sortait vide => rien ne s'affichait au survol.
+   On ne masque donc QUE le libelle du niveau 1 (sidebar-menu direct).
+   Les libelles du sous-menu restent visibles : c'est eux qui donnent
+   leur contenu au panneau volant. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li > a > span, body.sidebar-collapse .sidebar-menu.sidebar-menu > li > a > span {
+  display: none !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu .sb-icon, body.sidebar-collapse .sidebar-menu .sb-icon, body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon, body.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon {
+  margin: 0 auto !important;
+  flex:   0 0 28px !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon, body.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon {
+  width:  28px !important;
+  height: 28px !important;
+  min-width:  28px !important;
+  min-height: 28px !important;
+  max-width:  28px !important;
+  max-height: 28px !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon svg, body.sidebar-collapse .sidebar-menu .treeview-menu .sb-icon svg {
+  width:  14px !important;
+  height: 14px !important;
+  max-width:  14px !important;
+  max-height: 14px !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §5  ICONES — cadre fixe et aligné (corrige les icônes décalées)
+   Gabarit calqué sur la référence Taupe : cadre 28×28, SVG 14×14,
+   espacement porté par le `gap` du parent (PAS de marge, sinon le gap
+   s'additionne et l'icône se retrouve à 18px du texte).
+   ───────────────────────────────────────────────────────────────────── */
+.sidebar-menu .sb-icon {
+  display:        inline-flex  !important;
+  align-items:    center      !important;
+  justify-content: center     !important;
+  width:          28px        !important;
+  height:         28px        !important;
+  min-width:      28px        !important;
+  max-width:      28px        !important;
+  flex:           0 0 28px    !important;
+  box-sizing:     border-box  !important;
+  border-radius:  7px         !important;
+  margin:         0           !important;
+  padding:        0           !important;
+  overflow:       visible     !important;
+  vertical-align: middle      !important;
+}
+.sidebar-menu .sb-icon svg {
+  display: block !important;
+  width:  14px !important;
+  height: 14px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  flex: none !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+/* COULEUR DES ICONES — regle GENERIQUE (tous les skins).
+   Avant, le `stroke` n'etait pose que dans skinNew.css, a l'interieur
+   de selecteurs scopes aux anciens skins (.skin-taupe, .skin-blue...) :
+   les nouveaux themes n'avaient donc AUCUNE couleur et les SVG
+   retombaient sur leur attribut interne (or) -> invisibles sur une
+   sidebar or. Ici on passe par le token du skin, avec currentColor
+   en secours pour les skins qui ne le definissent pas. */
+.sidebar-menu .sb-icon svg, .sidebar-menu .sb-icon svg * {
+  stroke: var(--sp-icon-stroke, currentColor) !important;
+}
+/* L'icone d'un item ACTIF suit le texte de l'item actif, donc elle
+   reste lisible sur le fond plein --sp-menu-active-bg. */
+.sidebar-menu li.active > a .sb-icon svg, .sidebar-menu li.active > a .sb-icon svg *, .sidebar-menu .treeview-menu li.active > a .sb-icon svg, .sidebar-menu .treeview-menu li.active > a .sb-icon svg *, .sidebar-menu li.ui-state-active > a .sb-icon svg, .sidebar-menu li.ui-state-active > a .sb-icon svg * {
+  stroke: var(--sp-text-on-active, var(--sp-icon-stroke, currentColor)) !important;
+}
+/* Sous-menus : icônes plus discrètes */
+.sidebar-menu .treeview-menu .sb-icon {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  flex: 0 0 22px !important;
+  border-radius: 6px !important;
+  margin: 0 !important;
+}
+.sidebar-menu .treeview-menu .sb-icon svg {
+  width: 11px !important;
+  height: 11px !important;
+  max-width: 11px !important;
+  max-height: 11px !important;
+}
+/* Alignement des lignes de menu */
+.sidebar-menu > li > a, .sidebar-menu .treeview-menu > li > a {
+  display:        flex      !important;
+  align-items:    center    !important;
+  gap:            10px     !important;
+  flex-wrap:      nowrap   !important;
+  min-height:     38px     !important;
+  box-sizing:     border-box !important;
+}
+.sidebar-menu > li > a > span:not(.sb-icon):not(.pull-right):not(.label), .sidebar-menu .treeview-menu > li > a > span:not(.sb-icon):not(.pull-right):not(.label) {
+  flex: 1 1 auto !important;
+  min-width: 0    !important;
+  line-height: 1.35 !important;
+}
+/* La flèche de dépliage ne se colle pas au texte */
+.sidebar-menu > li > a > i.fa-angle-left, .sidebar-menu > li > a > .fa-angle-left {
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+  transition: transform .25s ease !important;
+}
+.sidebar-menu > li.menu-open > a > i.fa-angle-left, .sidebar-menu > li.menu-open > a > .fa-angle-left {
+  transform: rotate(-90deg) !important;
+}
+/* Les badges compteur restent à droite */
+.sidebar-menu .pull-right, .sidebar-menu > li > a > small.label {
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §5bis  SURVOL DES LIGNES DE MENU — 반응Moderne et lisible
+   Le survol est le seul moment ou l'utilisateur "decouvre" le menu, donc
+   il doit etre immediat et doux : un fond qui s'eclaire, une legere
+   montee, une icone qui gagne en contraste. Tout passe par les jetons
+   du theme, donc valable sur les 11 skins sans code par skin.
+   ───────────────────────────────────────────────────────────────────── */
+.sidebar-menu > li > a, .sidebar-menu .treeview-menu > li > a {
+  position:    relative !important;
+  border-radius: var(--sp-radius-sm, 11px) !important;
+  transition:  background-color .22s cubic-bezier(.4, 0, .2, 1),
+               box-shadow .22s cubic-bezier(.4, 0, .2, 1),
+               transform .22s cubic-bezier(.4, 0, .2, 1),
+               color .22s ease !important;
+}
+.sidebar-menu > li > a:hover, .sidebar-menu .treeview-menu > li > a:hover {
+  transform: translateY(-1px) !important;
+}
+/* La ligne survolee s'illumine par-dessus le fond du theme, sans le
+   remplacer : on compose le fond au lieu de l'ecraser, sinon les skins
+   qui ont un degrade d'item perdent leur identite. */
+.sidebar-menu > li > a:hover .sb-icon, .sidebar-menu .treeview-menu > li > a:hover .sb-icon {
+  transform: scale(1.08) !important;
+  transition: transform .22s cubic-bezier(.4, 0, .2, 1) !important;
+}
+.sidebar-menu .sb-icon {
+  transition: transform .22s cubic-bezier(.4, 0, .2, 1),
+              background-color .22s ease,
+              color .22s ease !important;
+}
+/* ── SOUS-MENU VOLANT — NEUTRE, pour les 11 skins ────────────────────
+   skinNew.css §14 (L1216-1332) contient deja un flyout correct, MAIS
+   uniquement dans un @media (min-width: 768px) et seulement pour les 9
+   skins qu'il nomme un par un (taupe, blue, dark, teal, purple, red,
+   royal, royal-glass). navy-gold, gold-navy et prestige n'y sont pas :
+   ils n'avaient donc AUCUN flyout, d'ou "rien au survol".
+   Ce bloc est generique (aucun nom de skin) et skin-layout-fix.css est
+   charge apres skinNew.css : il couvre donc les 11 skins, et remplace
+   le behavior quand il est plus precis. On pilote nous-memes
+   l'ouverture, ce qui evite de dependre du selecteur de declenchement
+   d'AdminLTE qui peut ne pas correspondre. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li, body.sidebar-collapse .sidebar-menu.sidebar-menu > li {
+  position: relative !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li > .treeview-menu, body.sidebar-collapse .sidebar-menu.sidebar-menu > li > .treeview-menu {
+  display:         none    !important;
+}
+/* SURVOL : copie fidele de la recette qui fonctionne en prod
+   (css_prod\skinNew.css L1153-1214). Meme top, meme left, meme largeur,
+   meme animation : on ne reinvente rien, on comble juste le trou des
+   skins absents de la liste (navy-gold, gold-navy, prestige).
+   Ces selecteurs (0,5,2) sont MOINS specifiques que ceux de skinNew.css
+   (0,6,2) : les 8 skins deja couverts gardent donc exactement leur
+   comportement d'avant, et ce bloc ne sert que ceux qui n'en avaient
+   aucun. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu, body.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu {
+  display:           block     !important;
+  position:          absolute  !important;
+  top:               44px      !important;
+  left:              60px      !important;
+  width:             220px     !important;
+  background:        var(--sp-flyout-bg, var(--sp-dropdown-bg, var(--sp-glass-nav))) !important;
+  backdrop-filter:   blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border:            1px solid var(--sp-flyout-border, var(--sp-island-border)) !important;
+  border-radius:     0 15px 15px 15px !important;
+  box-shadow:        0 15px 35px rgba(var(--k-bka,0,0,0),0.40) !important;
+  padding:           12px 8px  !important;
+  margin:            0         !important;
+  z-index:           10000     !important;
+  animation:         slideInTooltip 0.25s ease-out;
+}
+/* lignes du panneau : fond transparent, libelles lisibles, survor */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a, body.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a {
+  background:    transparent            !important;
+  color:         var(--sp-text, rgb(var(--k-wht,255,255,255)))   !important;
+  padding:       10px 15px             !important;
+  margin-bottom: 4px                   !important;
+  border-radius: 8px                   !important;
+  transition:    all 0.2s ease         !important;
+  display:       flex                  !important;
+  align-items:   center                !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover, body.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover {
+  background: var(--sp-icon-bg-hover)  !important;
+  color:      var(--sp-accent)          !important;
+  transform:  translateX(5px)           !important;
+}
+/* Lignes du panneau volant : elles doivent avoir leur libelle. C'etait
+   la cause du panneau vide : une regle masquait
+   ".treeview-menu > li > a > span" en mode replie. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu > li > a, body.sidebar-collapse .sidebar-menu .treeview-menu > li > a {
+  justify-content:  flex-start !important;
+  text-align:       start    !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu > li > a > span, body.sidebar-collapse .sidebar-menu .treeview-menu > li > a > span {
+  display: inline-block !important;
+  visibility: visible   !important;
+  width:        auto      !important;
+  height:       auto      !important;
+  position:     static    !important;
+  padding:      0         !important;
+  margin:       0         !important;
+  white-space:  nowrap    !important;
+  flex:         1 1 auto  !important;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   §6ter  PANNEAU VOLANT — DESIGN MODERNE, VALABLE SUR LES 11 SKINS
+   ══════════════════════════════════════════════════════════════════════
+   Trois defauts du rendu natif, corriges ici :
+
+   1. LE TITRE PARENT N'AVAIT AUCUN FOND. skinNew.css ne declare la
+      barre de titre que pour 8 skins nommes un par un ; navy/or,
+      gold/navy et prestige n'y etaient pas. Le titre s'affichait donc
+      en texte seul sur le rail : a peine lisible, et sans lien visuel
+      avec le panneau qui sortait dessous. On la dessine pour TOUS les
+      skins avec le degrade du theme : elle devient le "chapeau" du
+      panneau, ce qui dit clairement que le menu y est rattache.
+
+   2. AUCUN CONTRASTE GARANTI. La couleur du titre est lue dans un jeton
+      (--sp-text-on-active), donc elle reste lisible sur les 11 themes,
+      unlike une valeur codee en dur.
+
+   3. LIGNES UNIFORMES ET PLATES. Elles ont maintenant une hauteur
+      fixe, un rayon, une zone d'icone, et un survol qui glisse en
+      revelant un filet d'accent.
+   ────────────────────────────────────────────────────────────────────── */
+/* ── (1+2) LA BARRE DE TITRE : le chapeau du panneau ──────────────────
+   ⚠ SPECIFICITE : skinNew.css pose cette regle en
+      body.skin-taupe.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not().not().not()
+      soit 8 classes + 4 elements = (0,8,4). Pour la remplacer sur ces
+   8 skins-la, il faut depasser (0,8,4) : on triple .sidebar-menu, ce
+   qui porte le total a 9 classes = (0,9,4). Le design moderne
+   l'emporte donc partout, sans nommer un seul theme. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label), body.sidebar-collapse         .sidebar-menu.sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label) {
+  display:        block       !important;
+  position:       absolute    !important;
+  top:            0           !important;
+  left:           64px        !important;
+/* meme largeur EXACTE que la carte (220px) et meme "left" : c'est
+     ce qui fait un en-tete. Un chapeau plus etroit se lisait comme une
+     barre flottante a cote de la carte ; a largeur egale et aligne, les
+     deux ne font plus qu'un seul bloc. */
+  width:          220px       !important;
+  min-width:      0           !important;
+  max-width:      none        !important;
+/* les 4 arrondis : le chapeau est une carte flottante a part
+     entiere, pas une barre collee a la carte en dessous. */
+  border-radius:  12px        !important;
+  height:         38px        !important;
+  line-height:    38px        !important;
+  padding:        0 18px     !important;
+  background:     var(--sp-text-grad, var(--sp-tooltip-bg, rgb(var(--k-G7h,225,205,94)))) !important;
+  color:          var(--sp-text-on-active, var(--sp-tooltip-text, rgb(var(--k-N1t,11,27,48)))) !important;
+  font-size:      12.5px      !important;
+  font-weight:    700         !important;
+  letter-spacing: .3px        !important;
+  text-transform: none        !important;
+  text-shadow:    none        !important;
+  text-align:     start       !important;
+  white-space:    nowrap      !important;
+/* ⚠ PAS DE `overflow: hidden` ICI. Une version anterieure en posait
+     un (pour faire une ellipse sur un titre trop long) — et il ROGNAIT
+     la pointe de gauche, dont left est negatif. C'est exactement
+     pourquoi la fleche ne s'affichait pas. Les libelles du menu tenant
+     dans 220px a 12.5px, l'ellipse n'est pas necessaire ; si un jour
+     un libelle deborde, on prefere qu'il soit lisible. */
+  visibility:     visible     !important;
+  opacity:        1           !important;
+  box-shadow:     var(--sp-shadow-sm, 0 2px 8px rgba(var(--k-bka,0,0,0),0.4)) !important;
+  z-index:        10001       !important;
+}
+/* ── LA POINTE : meme mecanisme que le popup de la top-bar ───────────
+   Le popup de la top-bar fait sa fleche avec un CARRE 9x9 tourne a 45deg
+   et deux bordures (gauche + haut). On reprend la technique a
+   l'identique, mais tournee de -45deg et avec les bordures gauche +
+   bas, ce qui donne une pointe orientee a GAUCHE. Elle sort du bord du
+   chapeau, meurt sur le bord du rail, et pointe donc exactement vers
+   l'icone survolee.
+   Deux details qui font toute la difference avec la version qui ne
+   s'affichait pas :
+     - z-index: 1 (et non -1) : elle doit passer DEVANT le chapeau ;
+     - aucun `filter`, donc pas de couche de rendu qui pourrait la
+       perdre, et le fond vient du meme jeton que le chapeau.
+   Le ::before de ce <span> est libre : le systeme d'infobulle
+   n'utilise ::before que sur .lf-tg et .lf-lng. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label)::before, body.sidebar-collapse         .sidebar-menu.sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label)::before {
+  content:        ""      !important;
+  position:       absolute !important;
+  top:            50%     !important;
+  left:           -5px    !important;
+  width:          10px    !important;
+  height:         10px    !important;
+  transform:      translateY(-50%) rotate(-45deg) !important;
+  background:     var(--sp-text-grad, var(--sp-tooltip-bg, rgb(var(--k-G7h,225,205,94)))) !important;
+  border-left:    1px solid var(--sp-flyout-border, var(--sp-island-border)) !important;
+  border-bottom:  1px solid var(--sp-flyout-border, var(--sp-island-border)) !important;
+  box-shadow:     -2px 2px 5px rgba(var(--k-bka,0,0,0),0.32) !important;
+  pointer-events: none     !important;
+  z-index:        1        !important;
+}
+/* ══════════════════════════════════════════════════════════════════
+   FLYOUT — LEVEMENT REEL AU-DESSUS DU JAR
+   Le JAR impose, en (0,7,2) :
+     .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse
+       .sidebar-menu>li:hover>.treeview-menu
+         { display:block !important; position:absolute;
+           width:180px; left:50px }
+         { top:44px; margin-left:0 }
+   Deux consequences observables :
+     - `left:50px` = LA LARGEUR EXACTE DU RAIL. Le panneau etait donc
+       colle au cadre de la sidebar, sans gouttiere. C'est le reproche
+       "la carte est collee au cadre".
+     - `top:44px` alors que le chapeau fait 38px : 6px de vide entre
+       les deux. Au passage de la souris de l'icone vers un lien du
+       panneau, le pointeur traverse ce vide, quitte le <li>, le
+       :hover tombe, le panneau disparait. C'est le "je bouge la souris
+       pour cliquer et ca disparait".
+   Regles ci-dessous a (0,8,2) : 4 repetitions de .sidebar-menu, plus
+   .sidebar-mini + .sidebar-collapse + :hover + .treeview-menu.
+   1 > 7, donc le JAR ne peut plus rien impose ici. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.pull-right):not(.label), body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu.sidebar-menu > li:hover > .treeview-menu {
+  left:        62px  !important;
+  width:       220px !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu.sidebar-menu > li:hover > .treeview-menu {
+/* 38 = hauteur du chapeau : les deux blocs se touchent, donc plus de
+     trou vertical par lequel la souris pourrait s'echapper. */
+  top:         38px     !important;
+  margin-left: 0        !important;
+  padding:     8px      !important;
+  border-radius: 14px   !important;
+  border:      1px solid var(--sp-flyout-border, var(--sp-island-border)) !important;
+}
+/* ── LE PONT DE SURVOL (corrige le "ca disparait quand je clique") ───
+   Entre le bord du rail (x=50) et le panneau (x=62) il y a 12px de
+   gouttiere : une bande ou AUCUN element ne capte la souris. En
+   traversant, le pointeur quitte le <li> et le :hover est perdu.
+   Ce ::before est INVISIBLE mais present dans le layout : il rend la
+   bande 50->62 cliquable, et le panneau ne peut plus disparaitre quand
+   on va vers un lien. Il ne porte ni fond ni bordure, et surtout PAS
+   pointer-events:none — un pseudo-element transparent reste testable
+   au pointeur, contrairement a un element en visibility:hidden. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu.sidebar-menu.sidebar-menu > li:hover > .treeview-menu::before {
+  content:    ""    !important;
+  position:   absolute !important;
+  left:       -14px  !important;
+  top:        -38px  !important;
+  width:      14px   !important;
+  height:     calc(100% + 38px) !important;
+  background: none   !important;
+  border:     none   !important;
+  box-shadow: none   !important;
+}
+/* ══════════════════════════════════════════════════════════════════
+   ETATS ACTIFS DE LA SIDEBAR — degrade lumineux, SANS effet "3D"
+   Le degrade, c'est la demande : tous les fonds actifs doivent passer
+   de l'aplat au degrade lumineux.
+   En revanche j'avais pose sur ces pavés le cadre du bouton de
+   disposition (liseré blanc + deux ombres internes + ombre portee).
+   Sur 220px de large ça lit comme "un bouton 3D mal fait" : il suffit
+   donc du degrade, RIEN D'AUTRE. Pas de border, pas de box-shadow,
+   pas de backdrop-filter. Le contraste vient de l'ecart entre la
+   borne sombre et la borne claire du degrade.
+   Specificite : `.sidebar-menu` x3 + li.active = (0,4,x), qui bat
+   skinNew.css (.skin-x .sidebar-menu > li.active > a) en (0,2,2) et
+   skin-navy-gold.css (body.skin-x .sidebar-menu > li.active > a) en
+   (0,3,2). Aucune couleur en dur : la teinte vient du jeton. */
+body .sidebar-menu.sidebar-menu.sidebar-menu > li.active > a, body .sidebar-menu.sidebar-menu.sidebar-menu > li.menu-open > a, body .sidebar-menu.sidebar-menu.sidebar-menu > li.active > a.ui-link, body .sidebar-menu.sidebar-menu.sidebar-menu > li.menu-open > a.ui-link {
+  background:  var(--sp-layout-active-grad, var(--sp-menu-active-bg)) !important;
+}
+/* le sous-menu actif : meme degrade, meme traitement plat */
+body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.active > a, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.menu-open > a, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.active > a.ui-link, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.menu-open > a.ui-link {
+  background:  var(--sp-layout-active-grad, var(--sp-menu-active-bg)) !important;
+}
+/* ── LES ICONES SVG des deux etats ─────────────────────────────────
+   Meme raison que sur la top-bar : on ecrit le jeton sur le stroke,
+   sans currentColor, sinon theme.css (JAR) recolore l'icone. Le fill
+   est force a none parce que les <rect> de menu.xhtml n'ont pas
+   d'attribut fill : ils se rempliraient en aplat et masqueraient le
+   trait. */
+body .sidebar-menu.sidebar-menu.sidebar-menu > li.active > a .sb-icon svg, body .sidebar-menu.sidebar-menu.sidebar-menu > li.active > a .sb-icon svg *, body .sidebar-menu.sidebar-menu.sidebar-menu > li.menu-open > a .sb-icon svg, body .sidebar-menu.sidebar-menu.sidebar-menu > li.menu-open > a .sb-icon svg *, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon svg, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon svg *, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.menu-open > a .sb-icon svg, body .sidebar-menu.sidebar-menu.sidebar-menu .treeview-menu > li.menu-open > a .sb-icon svg * {
+  stroke: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+  fill:   none !important;
+}
+/* ── (3) LE PANNEAU : une carte, pas un rectangle ───────────────────── */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu {
+/* 44 = 38 (chapeau) + 6 d'espace : les deux blocs sont des cartes
+     flottantes distinctes, chacun arrondi de son cote. */
+  top:            44px      !important;
+/* 64px et non 52 : le rail fait 52px de large, donc 52 DONNAIT LE
+     BORD DE LA CARTE AU CADRE DE LA SIDEBAR — elle tenait au mur au
+     lieu de flotter. 64 laisse 12px de gouttiere, et la pointe de
+     gauche (qui sort de ~14px) vientlauboucher pour designer l'icone. */
+  left:           64px      !important;
+  padding:        8px       !important;
+/* arrondi aux 4 coins, comme le chapeau */
+  border-radius:  14px      !important;
+  border:        1px solid var(--sp-flyout-border, var(--sp-island-border)) !important;
+  box-shadow:    var(--sp-shadow, 0 18px 40px rgba(var(--k-bka,0,0,0),0.45)),
+                 inset 0 1px 0 rgba(var(--k-wha,255,255,255),0.06) !important;
+}
+/* ── (3) LES LIGNES ─────────────────────────────────────────────────── */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a {
+  position:        relative       !important;
+  height:          38px           !important;
+  min-height:      38px           !important;
+  padding:         0 12px         !important;
+  margin-bottom:   3px            !important;
+  border-radius:   9px            !important;
+  background:      transparent     !important;
+  color:           var(--sp-text)  !important;
+  font-size:       12.5px         !important;
+  font-weight:     600            !important;
+  gap:             10px           !important;
+  transition:      background-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+/* le filet d'accent, replie au repos : il ne sort qu'au survol */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a::before, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a::before {
+  content:        ""       !important;
+  position:       absolute !important;
+  left:           0        !important;
+  top:            50%      !important;
+  transform:      translateY(-50%) !important;
+  width:          3px      !important;
+  height:         0        !important;
+  border-radius:  3px      !important;
+  background:     var(--sp-accent) !important;
+  transition:     height .2s ease !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover {
+  background:     var(--sp-icon-bg-hover, rgba(var(--k-whc,255,255,255),0.10)) !important;
+  color:          var(--sp-text) !important;
+  transform:      translateX(4px) !important;
+}
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover::before, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a:hover::before {
+  height:         18px !important;
+}
+/* ligne active : la seule qui porte le pave plein */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li.active > a, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li.active > a {
+  background:  var(--sp-text-grad, var(--sp-accent)) !important;
+  color:       var(--sp-text-on-active, rgb(var(--k-N1t,11,27,48))) !important;
+  font-weight: 700 !important;
+}
+/* zone d'icone des lignes */
+body.sidebar-mini.sidebar-collapse .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a .sb-icon, body.sidebar-collapse         .sidebar-menu.sidebar-menu > li:hover > .treeview-menu > li > a .sb-icon {
+  margin:     0        !important;
+  flex:       0 0 26px !important;
+  width:      26px     !important;
+  height:     26px     !important;
+  min-width:  26px     !important;
+  min-height: 26px     !important;
+  border-radius: 8px   !important;
+  display:    flex     !important;
+  align-items: center  !important;
+  justify-content: center !important;
+}
+/* ── Sous-menu volant au survol (mode MINI) ───────────────────────────
+   ⚠ ON NE FAIT PAS opacity:0 ICI.
+   Une version precedente posait "opacity: 0 !important" sur TOUS les
+   .treeview-menu du mode replie, en comptant sur un :hover pour les
+   rallumer. Or le declencheur d'AdminLTE n'est pas toujours un
+   "li:hover > .treeview-menu" : quand le selecteur ne correspondait
+   exactement pas, le panneau restait a opacite 0 — donc INVISIBLE. C'est
+   exactement le symptome "rien ne s'affiche au survol".
+   On laisse donc l'ouverture et la visibilite a AdminLTE (regles
+   d'affichage), et on ne pose que ce qui manque vraiment : le passage
+   au-dessus du contenu, l'ombre, et une transition douce. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu, body.sidebar-collapse .sidebar-menu .treeview-menu {
+  z-index:     1000 !important;
+  box-shadow:  var(--sp-shadow, 0 18px 44px rgba(var(--k-bka,0,0,0),0.28)) !important;
+  border-radius: var(--sp-radius, var(--lf-radius)) !important;
+  transition:  opacity .2s ease, transform .2s cubic-bezier(.4, 0, .2, 1) !important;
+}
+/* Si le panneau vole "ouvert" sans hover (focus clavier, ou le declencheur
+   d'AdminLTE), on garantit qu'il n'est jamais laisse a opacite 0. */
+body.sidebar-mini.sidebar-collapse .sidebar-menu .treeview-menu[style*="block"], body.sidebar-collapse .sidebar-menu .treeview-menu[style*="block"] {
+  opacity: 1 !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §6  FONDS — NEUTRALISATION STRUCTURELLE UNIQUEMENT
+   On n'impose AUCUN background ici : chaque skin possède déjà ses
+   propres variables (--sp-* pour la majorité, --pf-* pour prestige,
+   --glass-* pour neon-glass) et doit rester maître de ses couleurs.
+   Le rôle de cette section est seulement d'annuler les fonds durs
+   d'AdminLTE (gris #ddd / #222) LORSQUE le skin ne les redéfinit pas,
+   en ne touchant qu'aux conteneurs structurels transparents.
+   ───────────────────────────────────────────────────────────────────── */
+.wrapper, .main-sidebar .sidebar, .treeview-menu, .sidebar-menu {
+  background-color: transparent !important;
+}
+/* Le menu ne doit jamais avoir de fond blanc AdminLTE sur skin sombre */
+.sidebar-menu > li > a, .treeview-menu > li > a {
+  background-color: transparent !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §7  SWITCHER DE THÈMES — UI cohérente + Guaranteed visible
+   ───────────────────────────────────────────────────────────────────── */
+.skin-switcher-wrapper {
+  position: relative !important;
+  display:    inline-flex !important;
+  align-items: center     !important;
+  z-index:    950         !important;
+}
+.skin-switcher-btn {
+  display:        inline-flex !important;
+  align-items:    center     !important;
+  gap:            7px        !important;
+  height:         30px       !important;
+  padding:        0 11px     !important;
+  border-radius:  999px      !important;
+  font-size:      12px       !important;
+  font-weight:    600        !important;
+  cursor:         pointer    !important;
+  white-space:    nowrap     !important;
+  color:          var(--sp-text, rgb(var(--k-N2t,0,47,92))) !important;
+  background:     var(--sp-island, rgba(var(--k-whc,255,255,255),0.80)) !important;
+  border:         1px solid var(--sp-island-border, rgba(var(--k-wha,255,255,255),0.70)) !important;
+  box-shadow:     0 2px 10px rgba(var(--k-bka,0,0,0),0.10) !important;
+}
+.skin-switcher-btn:hover {
+  border-color: var(--sp-accent, rgb(var(--k-G7h,225,205,94))) !important;
+}
+.skin-switcher-dropdown {
+  position:   absolute !important;
+  top:        calc(100% + 8px) !important;
+  right:      0            !important;
+  min-width:  268px        !important;
+  max-height: 70vh         !important;
+  overflow-y: auto          !important;
+  padding:    10px         !important;
+  border-radius: 16px      !important;
+  background: var(--sp-dropdown-bg, rgba(var(--k-whc,255,255,255),0.97)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-wha,255,255,255),0.70)) !important;
+  box-shadow: 0 18px 44px rgba(var(--k-bka,0,0,0),0.28) !important;
+  z-index: 960 !important;
+  display: none;
+}
+/* ATTENTION : le vrai skin.js bascule la classe "sw-open" (et non .open).
+   Sans cette ligne, le menu ne s'affiche jamais. */
+.skin-switcher-dropdown.sw-open, .skin-switcher-dropdown.open, .skin-switcher-dropdown.show, .skin-switcher-dropdown[style*="block"] {
+  display: block !important;
+}
+.skin-switcher-dropdown .sw-label {
+  display: block !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .10em !important;
+  text-transform: uppercase !important;
+  color: var(--sp-text-muted, rgba(var(--k-N2t,0,47,92),0.60)) !important;
+  padding: 0 8px 8px !important;
+}
+.skin-switcher-dropdown .sw-item {
+  display:     flex       !important;
+  align-items: center     !important;
+  gap:         10px      !important;
+  width:       100%       !important;
+  padding:     8px 10px  !important;
+  margin:      2px 0      !important;
+  border-radius: 10px     !important;
+  background:  transparent !important;
+  border:      1px solid transparent !important;
+  color:       var(--sp-text, rgb(var(--k-N2t,0,47,92))) !important;
+  text-align:  left        !important;
+  text-decoration: none !important;
+  cursor:      pointer     !important;
+  transition:  all .16s ease !important;
+}
+.skin-switcher-dropdown .sw-item:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,0,47,92),0.08)) !important;
+  border-color: var(--sp-accent, rgb(var(--k-G7h,225,205,94))) !important;
+}
+/* Thème actif : pastille d'état + coche */
+.skin-switcher-dropdown .sw-item.sw-active {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,0,47,92),0.08)) !important;
+  border-color: var(--sp-accent, rgb(var(--k-G7h,225,205,94))) !important;
+}
+.skin-switcher-dropdown .sw-item.sw-active::after {
+  content:       "\2713" !important;
+  position:      absolute  !important;
+  right:         10px      !important;
+  top:           50%       !important;
+  transform:     translateY(-50%) !important;
+  color:         var(--sp-accent, rgb(var(--k-G7t,225,205,94))) !important;
+  font-size:     13px      !important;
+  font-weight:   700       !important;
+}
+.skin-switcher-dropdown .sw-item {
+  position: relative !important;
+}
+.skin-switcher-dropdown .sw-item-name {
+  display: block !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  color: var(--sp-text, rgb(var(--k-N2t,0,47,92))) !important;
+}
+.skin-switcher-dropdown .sw-item-desc {
+  display: block !important;
+  font-size: 10.5px !important;
+  color: var(--sp-text-muted, rgba(var(--k-N2t,0,47,92),0.60)) !important;
+}
+.skin-switcher-dropdown .sw-divider {
+  height: 1px !important;
+  margin: 6px 8px !important;
+  background: var(--sp-island-border, rgba(var(--k-N2a,0,47,92),0.12)) !important;
+}
+.skin-switcher-dropdown .sw-swatch, .skin-switcher-btn .sw-dot {
+  flex: 0 0 auto !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--k-bka,0,0,0),0.12) !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §8  ÉLÉMENTS DE MENU À COULEUR SÉMANTIQUE
+   Le menu.xhtml ne contient plus aucun color: en dur (rgba(0,47,92,.10)
+   était invisible sur les skins sombres). Tout passe par ces classes,
+   pilotées par --sp-* donc correctes sur les 12 thèmes.
+   ───────────────────────────────────────────────────────────────────── */
+.menu-logout-item {
+  margin-top:   8px  !important;
+  padding-top:  4px  !important;
+  border-top:   1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+}
+.menu-logout-link, .menu-logout-link > span {
+  color: var(--sp-logout, rgb(var(--k-rd5t,180,40,40))) !important;
+  font-weight: 600 !important;
+}
+.menu-logout-link:hover {
+  background: var(--sp-logout-bg, rgba(var(--k-rd5a,200,50,50),0.10)) !important;
+  color: var(--sp-logout-hover, rgb(var(--k-rd4t,143,29,29))) !important;
+}
+.sb-icon-danger {
+  background: var(--sp-logout-bg, rgba(var(--k-rd5a,200,50,50),0.10)) !important;
+  color: var(--sp-logout, rgb(var(--k-rd5t,180,40,40))) !important;
+}
+.sb-icon-danger svg {
+  stroke: var(--sp-logout, rgb(var(--k-rd5t,180,40,40))) !important;
+}
+/* Badge compteur du menu (fichiers à télécharger) */
+.sidebar-menu .label.pull-right {
+  background: var(--sp-badge-bg, rgba(var(--k-rd5a,200,50,50),0.90)) !important;
+  color: rgb(var(--k-wht,255,255,255)) !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §9  FOOTER — navigation HTML5 (remplace l'ancien <p:dock>)
+   ───────────────────────────────────────────────────────────────────── */
+.lf-footer-nav {
+  display:     inline-flex !important;
+  align-items: center     !important;
+  gap:         6px       !important;
+  flex-wrap:   wrap      !important;
+}
+.lf-footer-nav a {
+  display:       inline-flex !important;
+  align-items:   center     !important;
+  gap:           7px       !important;
+  padding:       7px 13px  !important;
+  border-radius: 999px     !important;
+  font-size:     12.5px    !important;
+  font-weight:   600       !important;
+  color:         var(--sp-text, rgb(var(--k-N2t,13,43,78))) !important;
+  background:    var(--sp-icon-bg, rgba(var(--k-N2a,13,43,78),0.07)) !important;
+  border:        1px solid transparent !important;
+  text-decoration: none    !important;
+  transition:    background .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+.lf-footer-nav a:hover {
+  background:   var(--sp-icon-bg-hover, rgba(var(--k-G5a,201,162,39),0.22)) !important;
+  border-color: var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+  transform:    translateY(-1px) !important;
+  opacity: 1 !important;
+}
+.lf-footer-nav a i.fa {
+  font-size: 13px !important;
+  opacity: .85 !important;
+}
+.lf-footer-brand {
+  color: var(--sp-text-muted, rgba(var(--k-N2t,13,43,78),0.62)) !important;
+  font-size: 12.5px !important;
+  text-decoration: none !important;
+}
+.lf-footer-brand:hover {
+  opacity: .8 !important;
+}
+.lf-footer-version {
+  color: var(--sp-text-muted, rgba(var(--k-N2t,13,43,78),0.62)) !important;
+  font-size: 12px !important;
+  float: right !important;
+}
+/* ─────────────────────────────────────────────────────────────────────
+   §10  DÉFILEMENT
+   ───────────────────────────────────────────────────────────────────── */
+.main-sidebar::-webkit-scrollbar {
+  width: 5px !important;
+}
+.main-sidebar::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: var(--sp-scrollthumb, rgba(var(--k-N2a,0,47,92),0.22)) !important;
+  border-radius: 3px !important;
+}

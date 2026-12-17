@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/admin-top.xhtml"> <!--template="/admin-top.xhtml>" to use horizontal layout -->
+<ui:define name="metadata">
+<h:outputStylesheet  name="css/portailBA.css" />
+<h:outputStylesheet  name="css/skinNew.css" /> 
+<style>
+div#lab2{
+    position: absolute;
+    left: 0.5%;
+    top: 100%;
+    font-family: Open Sans Bold;
+}
+
+
+</style>
+</ui:define>
+    
+
+    <ui:define name="logo">
+        <!-- <label id="lab">#{adm['login.title']}</label>  -->
+        <p:graphicImage value="/resources/images/IMG/logo_full.png" style="width:70%;"/>
+    </ui:define>
+
+     <ui:define name="menu">
+         <ui:include src="/includes/menubar.xhtml"/>
+     </ui:define>
+
+    <ui:define name="top-menu">
+        <ui:include src="/includes/top-bar.xhtml"/>
+    </ui:define>
+    
+    <!-- below is just an example on how to define more tabs for control sidebar --> 
+    <ui:define name="controlsidebar-tabs">
+        <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
+        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
+    </ui:define>
+     
+   <ui:define name="controlsidebar-content">
+        <ui:include src="/includes/controlsidebar-tabs-content.xhtml"/>
+    </ui:define>
+    
+
+
+    <ui:define name="footer">
+          <a target="_blank"  href="http://bankofalgeria.dz"> Belattar Bank of Algeria - © 2021-2022     </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i>#{msg['starter.version']}</i>
+        </div>
+
+    </ui:define>
+
+
+</ui:composition>

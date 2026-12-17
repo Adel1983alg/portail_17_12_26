@@ -1,0 +1,434 @@
+@charset "UTF-8";
+
+/* ══════════════════════════════════════════════════════════════════
+   complement_index_v2.css — Styles spécifiques index.xhtml
+   Charger APRÈS complement.css dans ui:define name="head"
+   N'interfère pas avec skinNew.css — utilise les variables --sp-*
+   ══════════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §1 — BA-DASHBOARD : remplace div.box.box-info
+   ══════════════════════════════════════════════════════════════════ */
+
+.ba-dashboard {
+  background:      var(--sp-island, linear-gradient(160deg, rgba(188,158,110,.88), rgba(255,246,232,.82), rgba(188,158,110,.85))) !important;
+  backdrop-filter: blur(16px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.45)) !important;
+  border-radius:   16px !important;
+  box-shadow:      var(--glass-shadow, 0 8px 32px rgba(0,0,0,.18)), var(--glass-inset, inset 0 1px 0 rgba(255,255,255,.55)) !important;
+  padding:         14px 16px !important;
+  margin-bottom:   14px !important;
+}
+
+/* Barre supérieure : label + badge rapport actif */
+.ba-report-top {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  padding:     0 0 12px 0;
+  border-bottom: 1px solid var(--sp-island-border, rgba(188,158,110,.22));
+  margin-bottom: 12px;
+}
+
+.ba-report-top .ba-report-label {
+  font-size:      11px;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color:          var(--sp-text-muted, rgba(0,47,92,.55));
+  white-space:    nowrap;
+}
+
+/* Le p:inputText.fileBack qui affiche le nom du rapport */
+.ba-report-top .fileBack,
+.ba-dashboard .fileBack {
+  flex:          1 !important;
+  width:         100% !important;
+  border-radius: 8px !important;
+  font-size:     13px !important;
+  font-weight:   600 !important;
+  letter-spacing:.02em !important;
+}
+
+/* Fieldset toggle "Rapport Selection" */
+.ba-dashboard .ui-fieldset {
+  margin-top: 0 !important;
+  border-radius: 10px !important;
+}
+
+.ba-dashboard .ui-selectonemenu {
+  border-radius: 8px !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §2 — BA-CAL-GRID : layout 3 colonnes (tagcloud+legend | mois | jours)
+   Remplace les deux div.ui-g existants
+   ══════════════════════════════════════════════════════════════════ */
+
+.ba-cal-grid {
+  display:   flex;
+  gap:       14px;
+  align-items: stretch;   /* ← remplace flex-start */
+  flex-wrap: wrap;         /* repasse en colonne sur petit écran */
+  margin-bottom: 14px;
+}
+
+/* Colonne gauche : tagcloud + légende */
+.ba-col-left {
+  flex:      0 0 auto;
+  width:     200px;
+  min-width: 180px;
+  display:   flex;
+  flex-direction: column;
+  gap:       10px;
+}
+
+/* Colonne centrale : dateP (mois) */
+.ba-col-mid {
+  flex:    1 1 auto;
+  min-width: 220px;
+}
+
+/* Colonne droite : dateJ (jours) */
+.ba-col-right {
+  flex:    1 1 auto;
+  min-width: 220px;
+}
+
+/* Conteneur commun pour chaque datepicker inline */
+.ba-col-mid   > span,
+.ba-col-mid   > div:not(#ym1),
+.ba-col-right > span,
+.ba-col-right > div {
+  display: block;
+  width:   100%;
+}
+
+/* added after */
+/* Les colonnes prennent toute la hauteur du flex container */
+.ba-col-left,
+.ba-col-mid,
+.ba-col-right {
+  display:        flex;
+  flex-direction: column;
+}
+
+/* Ajuster les widths — modifiable selon besoin */
+.ba-col-left  { flex: 0 0 190px; }   /* légende + tagcloud : largeur fixe */
+.ba-col-mid   { flex: 1 1 220px; }   /* dateP : élastique */
+.ba-col-right { flex: 1 1 220px; }   /* dateJ : élastique */
+
+/* END added After*/
+
+
+/* #ym1 (input monthpicker texte) : garde sa place discrète */
+#ym1 {
+  margin-bottom: 6px;
+}
+
+/* ── Îles glassmorphism pour chaque colonne ── */
+.ba-col-mid,
+.ba-col-right {
+  background:      var(--sp-content-bg, rgba(255,246,232,.55)) !important;
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+  border:          1px solid var(--sp-island-border, rgba(188,158,110,.22)) !important;
+  border-radius:   14px !important;
+  box-shadow:      0 4px 18px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.50) !important;
+  padding:         10px !important;
+}
+
+/* Titre au-dessus de chaque datepicker */
+.ba-dp-title {
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color:          var(--sp-text-muted, rgba(0,47,92,.50));
+  margin-bottom:  6px;
+  padding:        0 4px;
+}
+
+/* ── Responsive : sous 768px → colonne ── */
+@media (max-width: 767px) {
+  .ba-cal-grid    { flex-direction: column; }
+  .ba-col-left,
+  .ba-col-mid,
+  .ba-col-right   { width: 100% !important; min-width: unset; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §3 — TAGCLOUD ISLAND — île glassmorphism pour le tagcloud
+   ══════════════════════════════════════════════════════════════════ */
+
+.ba-tagcloud-wrap {
+  background:      var(--sp-island, rgba(255,246,232,.75)) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border:          1px solid var(--sp-island-border, rgba(188,158,110,.28)) !important;
+  border-radius:   12px !important;
+  box-shadow:      0 4px 14px rgba(0,0,0,.08) !important;
+  overflow:        hidden;
+}
+
+.ba-tagcloud-title {
+  background:     var(--sp-island-nav, linear-gradient(135deg, rgba(188,158,110,.82), rgba(255,246,232,.72))) !important;
+  border-bottom:  1px solid var(--sp-island-border, rgba(188,158,110,.22)) !important;
+  padding:        7px 12px !important;
+  font-size:      10px !important;
+  font-weight:    700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .07em !important;
+  color:          var(--sp-text, #002f5c) !important;
+}
+
+.ba-tagcloud-body {
+  padding: 8px 10px;
+}
+
+/* Overrides ui-tagcloud dans ce contexte */
+.ba-tagcloud-wrap .ui-tagcloud {
+  width:      100% !important;
+  max-width:  100% !important;
+  background: transparent !important;
+  border:     none !important;
+  padding:    0 !important;
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        5px;
+}
+
+.ba-tagcloud-wrap .ui-tagcloud li {
+  list-style: none;
+}
+
+.ba-tagcloud-wrap .ui-tagcloud li a {
+  display:       inline-block;
+  background:    linear-gradient(135deg, #123663, #1c4d85) !important;
+  color:         #E1CD5E !important;
+  border-radius: 20px !important;
+  padding:       4px 12px !important;
+  font-size:     11px !important;
+  font-weight:   600 !important;
+  text-decoration: none !important;
+  box-shadow:    0 2px 6px rgba(18,54,99,.25);
+  transition:    all .18s ease;
+}
+
+.ba-tagcloud-wrap .ui-tagcloud li a:hover {
+  transform:  translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(18,54,99,.35) !important;
+}
+
+/* outputLabel au-dessus du tagcloud */
+.ba-col-left > .ui-outputlabel,
+.ba-col-left .ui-outputlabel {
+  display:   block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color:     var(--sp-text-muted, rgba(0,47,92,.50));
+  padding:   0 2px 4px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §4 — MY-LEGEND dans ba-col-left — arrondi et compact
+   ══════════════════════════════════════════════════════════════════ */
+
+.ba-col-left .my-legend {
+  border-radius: 12px !important;
+  overflow:      hidden;
+  font-size:     11px !important;
+}
+
+.ba-col-left .legend-scale ul li {
+  padding: 3px 10px !important;
+  line-height: 22px !important;
+}
+
+/* Pastilles de couleur dans la légende */
+.ba-col-left ul.legend-labels li span {
+  margin-top: 4px;
+}
+
+/* Panel PrimeFaces wrappant les li — transparent */
+.ba-col-left .my-legend .ui-panel,
+.ba-col-left .my-legend .ui-panel-content {
+  background: transparent !important;
+  border:     none        !important;
+  box-shadow: none        !important;
+  padding:    0           !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §5 — PANEL grid1 (panel PrimeFaces wrappant le tagcloud) — transparent
+   ══════════════════════════════════════════════════════════════════ */
+
+#grid1.ui-panel,
+#grid1 .ui-panel-content,
+#grid1 .ui-panel-titlebar {
+  background: transparent !important;
+  border:     none        !important;
+  box-shadow: none        !important;
+  padding:    0           !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §6 — Pastilles légendaires (blue99, red5099, orange99, green99)
+   Taille adaptée à la légende compacte
+   ══════════════════════════════════════════════════════════════════ */
+
+span.blue99 {
+  display: inline-block;
+  width:   18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a4a90, #254375);
+  box-shadow: 0 1px 4px rgba(37,67,117,.30);
+  float: left; margin-right: 6px; margin-top: 3px;
+}
+span.red5099 {
+  display: inline-block;
+  width:   18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f03030, #D61919);
+  box-shadow: 0 1px 4px rgba(214,25,25,.28);
+  float: left; margin-right: 6px; margin-top: 3px;
+}
+span.orange99 {
+  display: inline-block;
+  width:   18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0d860, #E1CD5E);
+  box-shadow: 0 1px 4px rgba(225,205,94,.30);
+  float: left; margin-right: 6px; margin-top: 3px;
+}
+span.green99 {
+  display: inline-block;
+  width:   18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c0ee88, #A9E26F);
+  box-shadow: 0 1px 4px rgba(169,226,111,.28);
+  float: left; margin-right: 6px; margin-top: 3px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §7 — Datepicker inline : fit container width
+   ══════════════════════════════════════════════════════════════════ */
+
+.ba-col-mid   span#dateP .ui-datepicker,
+.ba-col-mid   span#dateP > .ui-datepicker {
+  width: 100% !important;
+  min-width: unset !important;
+  max-width: 100% !important;
+}
+
+.ba-col-right span#dateJ .ui-datepicker,
+.ba-col-right span#dateJ > .ui-datepicker {
+  width: 100% !important;
+  min-width: unset !important;
+  max-width: 100% !important;
+}
+
+/* Override jquery-ui 17em */
+#dateP .ui-datepicker,
+#dateJ .ui-datepicker,
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  width: 100% !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §8 — Bouton scroll-to-top #myBtn
+   ══════════════════════════════════════════════════════════════════ */
+
+#myBtn {
+  position:     fixed !important;
+  bottom:       24px !important;
+  right:        24px !important;
+  z-index:      1050 !important;
+  border-radius:50% !important;
+  box-shadow:   0 4px 16px rgba(0,0,0,.22) !important;
+  transition:   transform .2s ease, box-shadow .2s ease !important;
+  display:      none;
+}
+#myBtn:hover {
+  transform:  translateY(-2px) !important;
+  box-shadow: 0 6px 22px rgba(0,0,0,.28) !important;
+}
+#myBtn img { border-radius: 50%; }
+
+
+
+
+/* ── Légende couleurs — remplace div.box.box-solid ── */
+.ba-legend-bar {
+  display:         flex;
+  align-items:     center;
+  gap:             8px;
+  flex-wrap:       wrap;
+  padding:         10px 14px;
+  background:      var(--sp-island, linear-gradient(160deg,rgba(188,158,110,.82),rgba(255,246,232,.72),rgba(188,158,110,.80)));
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.40));
+  border-radius:   12px;
+  box-shadow:      0 4px 14px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.50);
+  margin-bottom:   var(--sch-gap);
+}
+
+.ba-legend-bar .ba-legend-title {
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color:          var(--sp-text-muted, rgba(0,47,92,.50));
+  margin-right:   6px;
+}
+
+.ba-legend-pill {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       5px 12px 5px 8px;
+  border-radius: 20px;
+  font-size:     11px;
+  font-weight:   600;
+  border:        1px solid rgba(255,255,255,.28);
+  box-shadow:    0 2px 6px rgba(0,0,0,.12);
+  cursor:        default;
+}
+
+.ba-legend-pill-dot {
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  box-shadow:    0 1px 3px rgba(0,0,0,.20);
+}
+
+.ba-legend-green  { background: linear-gradient(135deg,rgba(169,226,111,.28),rgba(169,226,111,.18)); color:#1a5200; }
+.ba-legend-blue   { background: linear-gradient(135deg,rgba(37,67,117,.28),rgba(37,67,117,.18));    color:#0a1e40; }
+.ba-legend-red    { background: linear-gradient(135deg,rgba(214,25,25,.20),rgba(214,25,25,.12));    color:#7a0000; }
+
+.ba-legend-orange { background: linear-gradient(135deg,rgba(240,216,96,.22),rgba(225,205,94,.14)); color:#6b5000; }
+body.skin-blue .ba-legend-orange,
+body.skin-dark .ba-legend-orange { color:rgba(240,216,96,.90); }
+
+/* Skins sombres : adapter texte des légendes */
+body.skin-blue .ba-legend-green,
+body.skin-dark .ba-legend-green { color:rgba(169,226,111,.90); }
+body.skin-blue .ba-legend-blue,
+body.skin-dark .ba-legend-blue  { color:rgba(200,220,245,.88); }
+body.skin-blue .ba-legend-red,
+body.skin-dark .ba-legend-red   { color:rgba(255,140,140,.90); }
+

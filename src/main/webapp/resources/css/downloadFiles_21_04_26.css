@@ -1,0 +1,235 @@
+@charset "UTF-8";
+
+
+/* ── Île principale ── */
+.ba-dl-island {
+  background:      var(--sp-island, linear-gradient(160deg,rgba(188,158,110,.88),rgba(255,246,232,.82),rgba(188,158,110,.85)));
+  backdrop-filter: blur(16px) saturate(1.30);
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.42));
+  border-radius:   16px;
+  box-shadow:      var(--glass-shadow, 0 12px 40px rgba(0,0,0,.18)), var(--glass-inset, inset 0 1px 0 rgba(255,255,255,.55));
+  overflow:        hidden;
+  margin-bottom:   14px;
+}
+
+.ba-dl-header {
+  background:    linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.12));
+  border-bottom: 1px solid rgba(255,255,255,.28);
+  padding:       10px 16px;
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+}
+
+.ba-dl-badge {
+  background:    linear-gradient(135deg, var(--sp-primary,#123663), var(--sp-blue2,#1c4d85));
+  color:         var(--sp-accent, #E1CD5E);
+  border-radius: 6px;
+  padding:       4px 10px;
+  font-size:     11px;
+  font-weight:   700;
+  box-shadow:    0 2px 5px rgba(18,54,99,.25);
+}
+
+.ba-dl-count {
+  background:    rgba(225,205,94,.20);
+  border:        1px solid rgba(225,205,94,.35);
+  border-radius: 20px;
+  padding:       3px 12px;
+  font-size:     11px;
+  font-weight:   600;
+  color:         var(--sp-text, #002f5c);
+}
+
+.ba-dl-collapse { margin-left: auto; }
+
+/* ── Tabs horizontaux ── */
+.ba-dl-tabs .ui-tabs-nav {
+  background:   rgba(255,255,255,.10) !important;
+  border:       none !important;
+  border-bottom:1px solid rgba(255,255,255,.25) !important;
+  padding:      8px 12px 0 !important;
+  gap:          4px !important;
+  display:      flex !important;
+}
+
+.ba-dl-tabs .ui-tabs-nav li {
+  background:    rgba(255,255,255,.14) !important;
+  border:        1px solid transparent !important;
+  border-radius: 8px 8px 0 0 !important;
+  border-bottom: none !important;
+  margin:        0 !important;
+  transition:    all .18s !important;
+}
+
+.ba-dl-tabs .ui-tabs-nav li:hover {
+  background:    rgba(255,255,255,.30) !important;
+}
+
+.ba-dl-tabs .ui-tabs-nav li.ui-state-active {
+  background:    linear-gradient(135deg, var(--sp-primary,#123663), var(--sp-blue2,#1c4d85)) !important;
+  border-color:  rgba(225,205,94,.30) !important;
+}
+
+.ba-dl-tabs .ui-tabs-nav li.ui-state-active a {
+  color:       var(--sp-accent, #E1CD5E) !important;
+  font-weight: 700 !important;
+}
+
+.ba-dl-tabs .ui-tabs-nav li a {
+  font-size:   11px !important;
+  font-weight: 500 !important;
+  color:       var(--sp-text, #002f5c) !important;
+  padding:     7px 14px !important;
+}
+
+.ba-dl-tabs > .ui-tabs-panel {
+  background:   transparent !important;
+  border:       none !important;
+  padding:      0 !important;
+}
+
+/* ── Panel contenu ── */
+.ba-dl-panel { padding: 12px; }
+
+/* ── File card ── */
+.ba-file-card {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+  padding:     12px 14px;
+  border-radius:12px;
+  background:  rgba(255,255,255,.40);
+  border:      1px solid rgba(255,255,255,.50);
+  box-shadow:  0 2px 8px rgba(0,0,0,.06);
+  transition:  all .20s;
+  margin-bottom:2px;
+}
+
+.ba-file-card:hover {
+  background:   rgba(255,255,255,.62);
+  transform:    translateY(-1px);
+  box-shadow:   0 5px 18px rgba(0,0,0,.10);
+  border-color: rgba(225,205,94,.40);
+}
+
+.ba-fc-num {
+  width:           26px;
+  height:          26px;
+  border-radius:   50%;
+  background:      linear-gradient(135deg, var(--sp-primary,#123663), var(--sp-blue2,#1c4d85));
+  color:           var(--sp-accent, #E1CD5E);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       10px;
+  font-weight:     700;
+  flex-shrink:     0;
+  box-shadow:      0 2px 6px rgba(18,54,99,.28);
+}
+
+/* ── Icônes SVG type fichier (même logique que fileUploadTabView) ── */
+.ba-ftype-icon {
+  position:        relative;
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  width:           38px;
+  height:          46px;
+  flex-shrink:     0;
+}
+
+.ba-file-svg { width: 38px; height: 46px; display: block; }
+
+/* Couleurs selon type MIME → classe typeIcon depuis le bean */
+.ba-ftype-xlsx .ba-file-bg,
+.ba-ftype-xls  .ba-file-bg { fill: #1D6F42; }
+.ba-ftype-xlsx .ba-file-strip,
+.ba-ftype-xls  .ba-file-strip { fill: #107C41; }
+.ba-ftype-xlsx .ba-file-corner,
+.ba-ftype-xls  .ba-file-corner { fill: #134E2A; }
+
+.ba-ftype-pdf  .ba-file-bg     { fill: #cc0000; }
+.ba-ftype-pdf  .ba-file-strip  { fill: #990000; }
+.ba-ftype-pdf  .ba-file-corner { fill: #660000; }
+
+.ba-ftype-xml  .ba-file-bg     { fill: #e67e00; }
+.ba-ftype-xml  .ba-file-strip  { fill: #c96500; }
+.ba-ftype-xml  .ba-file-corner { fill: #9e4f00; }
+
+/* Défaut */
+.ba-file-bg    { fill: #123663; }
+.ba-file-strip { fill: #0e2a4f; }
+.ba-file-corner{ fill: #091e38; }
+
+.ba-file-ext {
+  position:     absolute;
+  bottom:       5px;
+  left:         50%;
+  transform:    translateX(-50%);
+  font-size:    7px;
+  font-weight:  800;
+  color:        #fff;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  text-shadow:  0 1px 1px rgba(0,0,0,.30);
+}
+
+.ba-fc-info { flex: 1; min-width: 0; }
+
+.ba-fc-label {
+  font-size:   13px;
+  font-weight: 600;
+  color:       var(--sp-text, #002f5c);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow:ellipsis;
+}
+
+.ba-fc-desc {
+  font-size: 10px;
+  color:     var(--sp-text-muted, rgba(0,47,92,.55));
+}
+
+/* ── Bouton télécharger ── */
+a.ba-dl-btn {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             7px;
+  background:      linear-gradient(135deg, var(--sp-primary,#123663), var(--sp-blue2,#1c4d85));
+  color:           var(--sp-accent, #E1CD5E) !important;
+  border-radius:   10px;
+  padding:         8px 16px;
+  font-size:       12px;
+  font-weight:     600;
+  text-decoration: none !important;
+  box-shadow:      0 3px 10px rgba(18,54,99,.28);
+  transition:      all .18s;
+  flex-shrink:     0;
+  border:          none;
+  cursor:          pointer;
+}
+
+a.ba-dl-btn:hover {
+  filter:    brightness(1.15);
+  transform: translateY(-1px);
+  box-shadow:0 5px 16px rgba(18,54,99,.35);
+}
+
+.ba-dl-icon {
+  width:           15px;
+  height:          15px;
+  stroke:          var(--sp-accent, #E1CD5E);
+  fill:            none;
+  stroke-width:    2;
+  stroke-linecap:  round;
+  stroke-linejoin: round;
+  flex-shrink:     0;
+}
+
+.ba-fc-sep {
+  height:     1px;
+  background: rgba(255,255,255,.35);
+  margin:     6px 0;
+}

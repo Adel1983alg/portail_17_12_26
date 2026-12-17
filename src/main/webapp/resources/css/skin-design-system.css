@@ -1,0 +1,2043 @@
+@charset "UTF-8";
+  @charset "UTF-8";
+/* ════════════════════════════════════════════════════════════════════
+   skin-design-system.css  —  DESIGN SYSTEM MODERNE (PrimeFaces + HTML)
+   ║ Chargé après tous les skins, avant skin-layout-fix.css.
+   ─────────────────────────────────────────────────────────────────────
+   PRINCIPE : ce fichier ne contient QUE de l'habillage « moderne »
+   (rayons, bordures fines, ombres douces, espacements, focus, micro-
+   animations) piloté par les variables --sp-* du skin ACTIF.
+
+   Pourquoi ça marche pour les 12 skins sans les casser :
+   --sp-text       est clair sur les skins sombres, marine sur les clairs
+   --sp-content-bg est sombre sur les skins sombres, ivoire sur les clairs
+   --sp-primary / --sp-accent portent la couleur d'accent de chaque thème
+   ⇒ le MÊME fichier produit un rendu cohérent en clair ET en sombre.
+   On n'écrit donc jamais une couleur en dur : uniquement var(--sp-*).
+
+   On modernise l'ASPECT sans remplacer la logique JSF : les composants
+   PrimeFaces gardent leurs IDs, leurs outcomes et leurs messages.
+   ════════════════════════════════════════════════════════════════════ */
+:root, body {
+  --ds-radius:    18px;
+  --ds-radius-sm: 12px;
+  --ds-gap:       4px;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §1  BASE
+   ════════════════════════════════════════════════════════════════════ */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Un anneau de focus UNIFORME et visible partout (accessibilité clavier).
+   Remplace les focus outline par défaut, quasi invisibles. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible, .ui-component:focus-visible {
+  outline: 2px solid var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--sp-ring, rgba(var(--k-G5a,201,162,39),0.22)) !important;
+  border-radius: var(--ds-radius-sm) !important;
+}
+/* Sélection de texte aux couleurs du thème */
+::selection {
+  background: var(--sp-accent, rgb(var(--k-G5h,201,162,39)));
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255)));
+}
+/* Barres de défilement cohérentes sur toute l'application */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sp-scrollthumb, rgba(var(--k-N2a,13,43,78),0.22)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--sp-scrollthumb, rgba(var(--k-N2a,13,43,78),0.22));
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sp-accent, rgb(var(--k-G5h,201,162,39)));
+  background-clip: content-box;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §2  BOUTONS
+   ════════════════════════════════════════════════════════════════════ */
+.ui-button {
+  border-radius: var(--ds-radius-sm) !important;
+  border: 1px solid transparent !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  padding: .58em 1.15em !important;
+  background: var(--sp-primary) !important;
+  border-color: var(--sp-primary) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+  box-shadow: 0 2px 6px rgba(var(--k-bka,0,0,0),.14) !important;
+  transition: transform .16s cubic-bezier(.2,.8,.3,1),
+              box-shadow .16s ease,
+              filter .16s ease !important;
+}
+.ui-button:hover {
+  filter: brightness(1.08) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 20px rgba(var(--k-bka,0,0,0),.20) !important;
+}
+.ui-button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 3px rgba(var(--k-bka,0,0,0),.16) !important;
+}
+.ui-button:disabled, .ui-button.ui-state-disabled {
+  opacity: .5 !important;
+  filter: grayscale(.35) !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+/* Variante secondaire : contour seul, beaucoup plus discrète */
+.ui-button.ui-button-secondary, .ui-button-secondary {
+  background: transparent !important;
+  border-color: var(--sp-island-border, rgba(var(--k-G5a,201,162,39),0.35)) !important;
+  color: var(--sp-text) !important;
+  box-shadow: none !important;
+}
+.ui-button.ui-button-secondary:hover, .ui-button-secondary:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  border-color: var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+  box-shadow: var(--ds-shadow-sm, 0 3px 12px rgba(var(--k-bka,0,0,0),.10)) !important;
+}
+/* Boutons de la barre d'outils PrimeFaces */
+.ui-toolbar {
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.06)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  padding: .7em .9em !important;
+}
+.ui-toolbar .ui-button {
+  padding: .45em .95em !important;
+  font-size: 12.5px !important;
+}
+/* Boutons liens (AdminLTE .btn) harmonisés */
+.btn {
+  border-radius: var(--ds-radius-sm) !important;
+  font-weight: 600 !important;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+}
+.btn:hover {
+  transform: translateY(-1px) !important;
+}
+.btn:active {
+  transform: translateY(0) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §3  CHAMPS DE SAISIE
+   ════════════════════════════════════════════════════════════════════ */
+.ui-inputtext, .ui-textarea, .ui-selectonemenu, .ui-inputnumber-input, .ui-inputmask-input, .ui-datepicker-input, input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], input[type="date"], input[type="tel"], input[type="url"], select, textarea {
+  border-radius: var(--ds-radius-sm) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.20)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.7)) !important;
+  color: var(--sp-text) !important;
+  padding: .55em .8em !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  box-shadow: inset 0 1px 2px rgba(var(--k-bka,0,0,0),.05) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+.ui-inputtext:hover, .ui-textarea:hover, .ui-selectonemenu:hover, input:hover, select:hover, textarea:hover {
+  border-color: var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+}
+.ui-inputtext:focus, .ui-textarea:focus, .ui-selectonemenu:focus, input:focus, select:focus, textarea:focus {
+  border-color: var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.7)) !important;
+  box-shadow: 0 0 0 3px var(--sp-ring, rgba(var(--k-G5a,201,162,39),0.22)) !important;
+  outline: none !important;
+}
+textarea {
+  min-height: 90px !important;
+  resize: vertical !important;
+}
+/* Le placeholder doit rester lisible sur fond sombre comme clair */
+::placeholder {
+  color: var(--sp-text-muted, rgba(var(--k-N2t,13,43,78),0.55)) !important;
+  opacity: 1 !important;
+}
+/* Groupe de boutons segmenté (inputgroup) */
+.ui-inputgroup > .ui-inputgroup-addon, .ui-inputgroup-addon {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.20)) !important;
+  color: var(--sp-text) !important;
+}
+/* Cases à cocher et boutons radio */
+.ui-chkbox-box, .ui-radiobutton-box {
+  border-radius: 5px !important;
+  border-color: var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.28)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.7)) !important;
+  transition: all .16s ease !important;
+}
+.ui-chkbox-box.ui-state-active, .ui-radiobutton-box.ui-state-active {
+  background: var(--sp-primary) !important;
+  border-color: var(--sp-primary) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §4  TABLEAUX (p:dataTable)
+   ════════════════════════════════════════════════════════════════════ */
+.ui-datatable {
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text) !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 24px rgba(var(--k-bka,0,0,0),.10) !important;
+}
+.ui-datatable table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+/* En-tête */
+.ui-datatable-thead > tr > th {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  padding: .8em 1em !important;
+  white-space: nowrap !important;
+}
+/* En-tête de la p:dataTable "header facet" */
+.ui-datatable-header {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  padding: .9em 1em !important;
+  color: var(--sp-text) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+/* Cellules */
+.ui-datatable-tbody > tr {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  transition: background .14s ease !important;
+}
+.ui-datatable-tbody > tr > td {
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.10)) !important;
+  padding: .68em 1em !important;
+  font-size: 13px !important;
+  vertical-align: middle !important;
+}
+.ui-datatable-tbody > tr:nth-child(even) {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.05)) !important;
+}
+.ui-datatable-tbody > tr:hover > td {
+  background: var(--sp-icon-bg-hover, rgba(var(--k-G5a,201,162,39),0.16)) !important;
+}
+/* Ligne sélectionnée */
+.ui-datatable-tbody > tr.ui-state-highlight, .ui-datatable-tbody > tr.ui-state-highlight > td {
+  background: var(--sp-sub-active-bg, rgba(var(--k-G5a,201,162,39),0.24)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 600 !important;
+}
+/* Tri */
+.ui-datatable-columnheader .ui-column-title, .ui-datatable-sortable-column .ui-column-title {
+  font-weight: 700 !important;
+}
+.ui-sortable-column-icon {
+  color: var(--sp-accent, rgb(var(--k-G5t,201,162,39))) !important;
+}
+/* Filtres de colonne */
+.ui-column-filter {
+  width: 100% !important;
+  margin-top: .4em !important;
+}
+/* Pied de table */
+.ui-datatable-tfoot > tr > td {
+  border: none !important;
+  border-top: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  background: transparent !important;
+  padding: .7em 1em !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §5  PAGINATOR
+   ════════════════════════════════════════════════════════════════════ */
+.ui-paginator {
+  background: transparent !important;
+  border: none !important;
+  padding: .7em 0 0 !important;
+  color: var(--sp-text) !important;
+}
+.ui-paginator .ui-paginator-page, .ui-paginator .ui-paginator-first, .ui-paginator .ui-paginator-prev, .ui-paginator .ui-paginator-next, .ui-paginator .ui-paginator-last {
+  border-radius: var(--ds-radius-sm) !important;
+  border: 1px solid transparent !important;
+  color: var(--sp-text) !important;
+  transition: all .16s ease !important;
+}
+.ui-paginator .ui-paginator-page:hover, .ui-paginator .ui-paginator-first:hover, .ui-paginator .ui-paginator-prev:hover, .ui-paginator .ui-paginator-next:hover, .ui-paginator .ui-paginator-last:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  border-color: var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.18)) !important;
+}
+.ui-paginator .ui-paginator-page.ui-state-current {
+  background: var(--sp-primary) !important;
+  border-color: var(--sp-primary) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+  font-weight: 700 !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §6  ONGLETS
+   ════════════════════════════════════════════════════════════════════ */
+.ui-tabs {
+  border: none !important;
+  background: transparent !important;
+}
+.ui-tabs .ui-tabs-nav {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  padding: 0 !important;
+  gap: 2px !important;
+}
+.ui-tabs .ui-tabs-nav > li {
+  border: none !important;
+  background: transparent !important;
+  margin: 0 2px !important;
+}
+.ui-tabs .ui-tabs-nav > li > a, .ui-tabs .ui-tabs-nav > li > .ui-tabs-anchor {
+  border: none !important;
+  border-radius: var(--ds-radius-sm) var(--ds-radius-sm) 0 0 !important;
+  background: transparent !important;
+  color: var(--sp-text-muted, rgba(var(--k-N2t,13,43,78),0.62)) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: .7em 1.1em !important;
+  transition: background .16s ease, color .16s ease !important;
+}
+.ui-tabs .ui-tabs-nav > li > a:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  color: var(--sp-text) !important;
+}
+.ui-tabs .ui-tabs-nav > li.ui-state-active > a, .ui-tabs .ui-tabs-nav > li.ui-state-active > .ui-tabs-anchor {
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text) !important;
+  box-shadow: inset 0 -2px 0 var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+}
+.ui-tabs .ui-tabs-panel {
+  border: none !important;
+  background: transparent !important;
+  padding: 1.1em .2em .2em !important;
+}
+/* Onglets à droite (vertical) */
+.ui-tabs-right > .ui-tabs-nav {
+  border-bottom: none !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §7  DIALOGUES
+   ════════════════════════════════════════════════════════════════════ */
+.ui-dialog {
+  border-radius: var(--sp-radius, var(--ds-radius)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.18)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.9)) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  color: var(--sp-text) !important;
+  box-shadow: 0 24px 70px rgba(var(--k-bka,0,0,0),.34) !important;
+  overflow: hidden !important;
+}
+.ui-dialog .ui-dialog-titlebar {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  font-size: 14.5px !important;
+  padding: 1em 1.2em !important;
+  border-radius: 0 !important;
+}
+.ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+  font-weight: 700 !important;
+}
+.ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-icon {
+  color: var(--sp-text) !important;
+  border-radius: 8px !important;
+  transition: background .16s ease !important;
+}
+.ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-icon:hover {
+  background: var(--sp-icon-bg-hover, rgba(var(--k-G5a,201,162,39),0.2)) !important;
+}
+.ui-dialog .ui-dialog-content {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  padding: 1.2em !important;
+}
+.ui-dialog .ui-dialog-footer {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.05)) !important;
+  border: none !important;
+  border-top: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  padding: .9em 1.2em !important;
+}
+/* Voile assombri, adapté au thème */
+.ui-widget-overlay {
+  background: rgba(var(--k-N0a,8,12,20),.55) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §8  PANELS, FIELDSETS, CARTES
+   ════════════════════════════════════════════════════════════════════ */
+.ui-panel {
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text) !important;
+  box-shadow: 0 6px 24px rgba(var(--k-bka,0,0,0),.10) !important;
+}
+.ui-panel .ui-panel-titlebar {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  border-radius: var(--ds-radius) var(--ds-radius) 0 0 !important;
+  padding: .85em 1.1em !important;
+}
+.ui-panel .ui-panel-content {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  padding: 1.1em !important;
+}
+.ui-fieldset {
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.18)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.55)) !important;
+  color: var(--sp-text) !important;
+}
+.ui-fieldset > legend {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase !important;
+  border: none !important;
+  padding: 0 .5em !important;
+  width: auto !important;
+  border-radius: 0 !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §9  MENUS ET OVERLAYS (selectOneMenu, contextMenu)
+   ════════════════════════════════════════════════════════════════════ */
+.ui-menu, .ui-menuitem, .ui-selectonemenu-panel, .ui-multiselect-panel {
+  background: var(--sp-dropdown-bg, rgba(var(--k-whc,255,255,255),0.97)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.18)) !important;
+  border-radius: var(--ds-radius) !important;
+  color: var(--sp-text) !important;
+  box-shadow: 0 18px 44px rgba(var(--k-bka,0,0,0),.24) !important;
+  overflow: hidden !important;
+}
+.ui-menuitem-link, .ui-menuitem .ui-menuitem-link {
+  border-radius: 0 !important;
+  color: var(--sp-text) !important;
+  padding: .6em 1em !important;
+  transition: background .14s ease !important;
+}
+.ui-menuitem-link:hover, .ui-state-hover > .ui-menuitem-link {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  color: var(--sp-text) !important;
+}
+.ui-menuitem-link.ui-state-active {
+  background: var(--sp-menu-active-bg, rgba(var(--k-N2a,13,43,78),0.9)) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-item {
+  border-radius: 0 !important;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-item:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+  color: var(--sp-text) !important;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-item.ui-state-highlight {
+  background: var(--sp-menu-active-bg, rgba(var(--k-N2a,13,43,78),0.9)) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §10  MESSAGES ET NOTIFICATIONS
+   ════════════════════════════════════════════════════════════════════ */
+.ui-message, .ui-messages, .ui-message-info, .ui-message-warn, .ui-message-error, .ui-message-success, .ui-message-fatal {
+  border-radius: var(--ds-radius-sm) !important;
+  border: 1px solid !important;
+  font-size: 13px !important;
+  padding: .8em 1em !important;
+  box-shadow: var(--ds-shadow-sm, 0 3px 12px rgba(var(--k-bka,0,0,0),.10)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+.ui-message-info, .ui-messages-info {
+  border-color: rgb(var(--k-N6h,59,157,216)) !important;
+  background: rgba(var(--k-N6a,59,157,216),.13) !important;
+  color: var(--sp-text) !important;
+}
+.ui-message-success, .ui-messages-success {
+  border-color: rgb(var(--k-gn5h,53,160,106)) !important;
+  background: rgba(var(--k-gn5a,53,160,106),.14) !important;
+  color: var(--sp-text) !important;
+}
+.ui-message-warn, .ui-messages-warn {
+  border-color: rgb(var(--k-G6h,217,154,38)) !important;
+  background: rgba(var(--k-G6a,217,154,38),.15) !important;
+  color: var(--sp-text) !important;
+}
+.ui-message-error, .ui-messages-error, .ui-message-fatal {
+  border-color: rgb(var(--k-rd6h,207,75,75)) !important;
+  background: rgba(var(--k-rd6a,207,75,75),.14)  !important;
+  color: var(--sp-text) !important;
+}
+.ui-message .ui-message-icon, .ui-messages .ui-message-icon {
+  color: inherit !important;
+}
+.ui-message-detail {
+  font-weight: 500 !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   GROWL PREMIUM v2 — navy dégradé riche + texte or dégradé (toutes pages)
+   Sélecteurs renforcés par :not(#gw) (poids d'un id) afin de gagner sur
+   skinNew.css / skinNew_patch_v6_growl_fix.css quel que soit l'ordre.
+   Uniquement du CSS : aucune modification JSF/JS.
+   ════════════════════════════════════════════════════════════════════ */
+/* 1. Conteneur global (#msgs_container …) : aucun cadre, aucune ombre */
+body div.ui-growl:not(#gw) {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  min-width: 280px !important;
+  max-width: min(480px, calc(100vw - 24px)) !important;
+  max-height: calc(100vh - 32px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: inherit !important;
+  pointer-events: none;
+  z-index: 9999 !important;
+}
+body div.ui-growl:not(#gw):not(:has(.ui-growl-item-container)) {
+  display: none !important;
+}
+/* 2. Carte : navy dégradé riche (même recette que la carte secteur active) */
+body .ui-growl .ui-growl-item-container:not(#gw) {
+/* INFO (par défaut) */
+  --gw-base: rgb(var(--k-N2h,18,54,99));
+  --gw-hi: 110,165,255;
+  --gw-acc: rgb(var(--k-G7h,225,205,94));
+  --gw-acc-rgb: 225,205,94;
+  --gw-t1: rgb(var(--k-G10h,255,243,184));
+  --gw-t2: rgb(var(--k-G7h,232,211,106));
+  --gw-t3: rgb(var(--k-G6h,201,168,92));
+/* dégradé du titre */
+  --gw-d1: rgb(var(--k-G10h,251,241,184));
+  --gw-d2: rgb(var(--k-G7h,225,205,94));
+  --gw-d3: rgb(var(--k-W7h,188,158,110));
+/* pastille d'icône */
+  --gw-msg: rgb(var(--k-W10h,244,236,203));
+  --gw-ch: "i";
+  --gw-gf: italic 700 22px/1 Georgia, "Times New Roman", serif;
+  --gw-gc: rgb(var(--k-N1h,12,35,71));
+  position: relative;
+  box-sizing: border-box;
+  pointer-events: auto;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  color: var(--gw-msg) !important;
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(var(--gw-acc-rgb), .32), transparent 52%),
+    radial-gradient(80% 120% at 0% 0%, rgba(var(--gw-hi), .30), transparent 55%),
+    radial-gradient(100% 100% at 0% 100%, rgba(var(--k-N0a,0,6,20),.72), transparent 62%),
+    linear-gradient(145deg, rgba(var(--k-whc,255,255,255),.12), rgba(var(--k-whc,255,255,255),0) 45%),
+    var(--gw-base) !important;
+  box-shadow:
+    0 24px 44px -18px rgba(var(--k-N1a,5,16,38),.80),
+    0 6px 14px rgba(var(--k-N1a,5,16,38),.30),
+    0 0 40px -14px rgba(var(--gw-acc-rgb), .45),
+    inset 0 1px 0 rgba(var(--k-wha,255,255,255),.20),
+    inset 0 0 0 1px rgba(var(--gw-acc-rgb), .42) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: gwIn .42s cubic-bezier(.22,1,.36,1) both !important;
+}
+/* barre d'accent à gauche (centrée verticalement) */
+body .ui-growl .ui-growl-item-container:not(#gw)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 4px;
+  z-index: 1;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(180deg, var(--gw-d1), var(--gw-acc) 55%, var(--gw-d3));
+  box-shadow: 0 0 14px rgba(var(--gw-acc-rgb), .7);
+}
+/* reflet qui balaie la carte */
+body .ui-growl .ui-growl-item-container:not(#gw)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 38%, rgba(var(--k-whc,255,255,255),.16) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: gwShine 5.5s ease-in-out 0.6s infinite;
+}
+/* 3. Ligne interne (supprime le « petit cadre » intérieur) */
+body .ui-growl .ui-growl-item-container:not(#gw) > .ui-growl-item {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  margin: 0 !important;
+  padding: 15px 44px 15px 22px !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: inherit !important;
+}
+body .ui-growl .ui-growl-item-container:not(#gw) > .ui-growl-item > div[style*="clear"] {
+  display: none !important;
+}
+/* 4. Pastille d'icône : disque dégradé + glyphe en TEXTE CSS (aucune image, aucun SVG)
+      -> s'affiche toujours, même si un data-URI est bloqué ou réécrit. */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-image {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  display: block !important;
+  flex: 0 0 38px;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  text-indent: 0 !important;
+  overflow: visible !important;
+  background: linear-gradient(145deg, var(--gw-d1), var(--gw-d2) 55%, var(--gw-d3)) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.75), inset 0 -5px 9px rgba(var(--k-bka,0,0,0),.16),
+              0 10px 18px -6px rgba(var(--gw-acc-rgb), .70) !important;
+}
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-image::before {
+  content: var(--gw-ch);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--gw-gf);
+  color: var(--gw-gc);
+  text-shadow: 0 1px 0 rgba(var(--k-wha,255,255,255),.35);
+}
+/* 5. Textes */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 400 13.5px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  color: var(--gw-msg) !important;
+  opacity: 1 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+/* Titre : texte or dégradé. Les propriétés de découpe sont en !important :
+   le raccourci « background … !important » remet background-clip à border-box,
+   et un background-clip non important perdait → bloc doré plein, texte invisible. */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-title {
+  display: block;
+  margin: 0 0 3px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: 700 15px/1.3 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: .01em;
+  color: var(--gw-t2) !important;
+/* repli : or uni */
+  background: none !important;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-title {
+    background-image: linear-gradient(180deg, var(--gw-t1) 0%, var(--gw-t2) 52%, var(--gw-t3) 100%) !important;
+    background-color: transparent !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 1px rgba(var(--k-bka,0,0,0),.40));
+  }
+}
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-message p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--gw-msg) !important;
+  -webkit-text-fill-color: var(--gw-msg);
+  font-size: 13.5px !important;
+}
+/* 6. Croix de fermeture : deux barres CSS (pas d'image) */
+/* 6. Croix de fermeture : X doré en SVG direct (sans masque) */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-icon-close {
+  position: absolute !important;
+  top: 11px !important;
+  right: 11px !important;
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+/* Arrière-plan du bouton rond */
+  background-color: rgba(var(--k-whc,255,255,255),.10) !important;
+/* SVG direct encodé du X doré (#E1CD5E -> %23E1CD5E / #F4E7A0 -> %23F4E7A0) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4E7A0' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 14px 14px !important;
+/* Taille de la croix X à l'intérieur */
+  opacity: .85;
+  cursor: pointer;
+  transition: background-color .2s ease, opacity .2s ease, transform .25s ease !important;
+}
+/* Neutralisation des anciens pseudos-éléments de la croix en lignes CSS */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-icon-close::before, body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-icon-close::after {
+  content: none !important;
+  display: none !important;
+}
+/* Effet au survol : rotation et changement de la lueur de fond */
+body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-icon-close:hover {
+  background-color: rgba(var(--gw-acc-rgb), .28) !important;
+  opacity: 1 !important;
+  transform: rotate(90deg) !important;
+}
+/* 7. Sévérités : seules les variables changent (structure identique) */
+body .ui-growl .ui-growl-item-container.ui-growl-warn:not(#gw), body .ui-growl .ui-growl-item-container.ui-growl-message-warn:not(#gw) {
+  --gw-base: rgb(var(--k-W2h,107,68,10));
+  --gw-hi: 255,214,130;
+  --gw-acc: rgb(var(--k-G7h,245,181,68));
+  --gw-acc-rgb: 245,181,68;
+  --gw-t1: rgb(var(--k-G10h,255,241,201));
+  --gw-t2: rgb(var(--k-G8h,250,210,131));
+  --gw-t3: rgb(var(--k-G6h,224,162,58));
+  --gw-d1: rgb(var(--k-G9h,255,227,160));
+  --gw-d2: rgb(var(--k-G7h,245,181,68));
+  --gw-d3: rgb(var(--k-G6h,217,150,43));
+  --gw-msg: rgb(var(--k-W10h,251,239,214));
+  --gw-ch: "!";
+  --gw-gf: 800 21px/1 "Segoe UI", Arial, sans-serif;
+  --gw-gc: rgb(var(--k-W1h,59,37,6));
+}
+body .ui-growl .ui-growl-item-container.ui-growl-error:not(#gw), body .ui-growl .ui-growl-item-container.ui-growl-message-error:not(#gw) {
+  --gw-base: rgb(var(--k-rd3h,125,20,40));
+  --gw-hi: 255,160,150;
+  --gw-acc: rgb(var(--k-rd9h,255,138,128));
+  --gw-acc-rgb: 255,138,128;
+  --gw-t1: rgb(var(--k-W11h,255,238,235));
+  --gw-t2: rgb(var(--k-W10h,255,201,195));
+  --gw-t3: rgb(var(--k-rd9h,255,144,134));
+  --gw-d1: rgb(var(--k-W10h,255,208,202));
+  --gw-d2: rgb(var(--k-rd9h,255,138,128));
+  --gw-d3: rgb(var(--k-rd7h,229,88,78));
+  --gw-msg: rgb(var(--k-W11h,253,232,229));
+  --gw-ch: "\00d7";
+  --gw-gf: 600 30px/1 "Segoe UI", Arial, sans-serif;
+  --gw-gc: rgb(var(--k-rd1h,74,10,20));
+}
+body .ui-growl .ui-growl-item-container.ui-growl-fatal:not(#gw), body .ui-growl .ui-growl-item-container.ui-growl-message-fatal:not(#gw) {
+  --gw-base: rgb(var(--k-rd3h,143,11,30));
+  --gw-hi: 255,120,110;
+  --gw-acc: rgb(var(--k-rd7h,255,59,78));
+  --gw-acc-rgb: 255,59,78;
+  --gw-t1: rgb(var(--k-G10h,255,243,184));
+  --gw-t2: rgb(var(--k-G7h,232,211,106));
+  --gw-t3: rgb(var(--k-G6h,201,168,92));
+/* titre or, comme en prod */
+  --gw-d1: rgb(var(--k-rd9h,255,139,150));
+  --gw-d2: rgb(var(--k-rd7h,255,59,78));
+  --gw-d3: rgb(var(--k-rd4h,196,15,38));
+  --gw-msg: rgb(var(--k-W11h,255,233,230));
+  --gw-ch: "!";
+  --gw-gf: 800 21px/1 "Segoe UI", Arial, sans-serif;
+  --gw-gc: rgb(var(--k-whh,255,255,255));
+}
+body .ui-growl .ui-growl-item-container.ui-growl-fatal:not(#gw) .ui-growl-image, body .ui-growl .ui-growl-item-container.ui-growl-message-fatal:not(#gw) .ui-growl-image {
+  animation: gwPulse 2.2s ease-out infinite;
+}
+@keyframes gwIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gwShine {
+  0% {
+    background-position: 130% 0;
+  }
+  55%, 100% {
+    background-position: -40% 0;
+  }
+}
+@keyframes gwPulse {
+  0% {
+    box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6), 0 0 0 0 rgba(var(--k-rd7a,255,59,78),.60);
+  }
+  80%, 100% {
+    box-shadow: inset 0 1px 0 rgba(var(--k-wha,255,255,255),.6), 0 0 0 11px rgba(var(--k-rd7a,255,59,78),0);
+  }
+}
+/* 8. Responsive */
+@media (max-width: 520px) {
+  body div.ui-growl:not(#gw) {
+    top: 10px !important;
+    width: calc(100vw - 20px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+  body .ui-growl .ui-growl-item-container:not(#gw) {
+    border-radius: 14px !important;
+  }
+  body .ui-growl .ui-growl-item-container:not(#gw) > .ui-growl-item {
+    padding: 12px 40px 12px 18px !important;
+    gap: 11px;
+  }
+  body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-image {
+    flex-basis: 32px;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-title {
+    font-size: 14px !important;
+  }
+  body .ui-growl .ui-growl-item-container:not(#gw) .ui-growl-message {
+    font-size: 13px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .ui-growl .ui-growl-item-container:not(#gw), body .ui-growl .ui-growl-item-container:not(#gw)::after, body .ui-growl .ui-growl-image {
+    animation: none !important;
+  }
+}
+/* ════════════════════════════════════════════════════════════════════
+   §11  ARBRES, LISTES, ACCORDÉON
+   ════════════════════════════════════════════════════════════════════ */
+.ui-tree {
+  border: none !important;
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  padding: 0 !important;
+}
+.ui-treenode-content {
+  border-radius: var(--ds-radius-sm) !important;
+  color: var(--sp-text) !important;
+  padding: .38em .6em !important;
+  transition: background .14s ease !important;
+}
+.ui-treenode-content:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+}
+.ui-treenode-selected > .ui-treenode-content, .ui-treenode-content.ui-state-highlight {
+  background: var(--sp-menu-active-bg, rgba(var(--k-N2a,13,43,78),0.9)) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+.ui-treenode-children {
+  padding-left: 1em !important;
+  border-left: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  margin-left: .8em !important;
+}
+.ui-listbox, .ui-listbox-list {
+  border-radius: var(--ds-radius) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.18)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text) !important;
+}
+.ui-listbox-item {
+  border-radius: var(--ds-radius-sm) !important;
+  color: var(--sp-text) !important;
+  transition: background .14s ease !important;
+}
+.ui-listbox-item:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+}
+.ui-listbox-item.ui-state-highlight {
+  background: var(--sp-primary) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+.ui-accordion-header {
+  border-radius: var(--ds-radius-sm) !important;
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.06)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 600 !important;
+  transition: background .16s ease !important;
+}
+.ui-accordion-header:hover {
+  background: var(--sp-icon-bg-hover, rgba(var(--k-G5a,201,162,39),0.16)) !important;
+}
+.ui-accordion-header > a {
+  border: none !important;
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  font-weight: 600 !important;
+}
+.ui-accordion-content {
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  border-top: none !important;
+  border-radius: 0 0 var(--ds-radius-sm) var(--ds-radius-sm) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.5)) !important;
+  color: var(--sp-text) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   §12  DIVERS
+   ════════════════════════════════════════════════════════════════════ */
+/* Info-bulle */
+.ui-tooltip {
+  background: var(--sp-tooltip-bg, rgb(var(--k-N2h,13,43,78))) !important;
+  color: var(--sp-tooltip-text, rgb(var(--k-G8t,232,214,138))) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--sp-flyout-border, rgba(var(--k-G5a,201,162,39),0.4)) !important;
+  font-size: 12px !important;
+  padding: .5em .8em !important;
+  box-shadow: 0 8px 24px rgba(var(--k-bka,0,0,0),.28) !important;
+}
+/* Barre de progression */
+.ui-progressbar {
+  border-radius: 999px !important;
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.10)) !important;
+  border: none !important;
+  height: 8px !important;
+}
+.ui-progressbar-value {
+  background: linear-gradient(90deg, var(--sp-accent, rgb(var(--k-G5h,201,162,39))), var(--sp-primary)) !important;
+  border-radius: 999px !important;
+}
+/* Curseurs */
+.ui-slider .ui-slider-range, .ui-slider .ui-slider-handle {
+  background: var(--sp-accent, rgb(var(--k-G5h,201,162,39))) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+.ui-slider .ui-slider-handle {
+  border-radius: 50% !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-top: -7px !important;
+  box-shadow: 0 2px 8px rgba(var(--k-bka,0,0,0),.3) !important;
+}
+/* Calendrier */
+.ui-datepicker table td > a, .ui-datepicker table td > span {
+  border-radius: 8px !important;
+  transition: background .14s ease !important;
+}
+.ui-datepicker table td > a:hover {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.08)) !important;
+}
+.ui-datepicker table td.ui-state-active > a {
+  background: var(--sp-primary) !important;
+  color: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+}
+/* Étiquettes et badges */
+.ui-label, .badge {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+}
+/* Liens */
+a:not(.btn):not(.ui-button) {
+  text-decoration: none !important;
+  transition: color .16s ease, opacity .16s ease !important;
+}
+a:not(.btn):not(.ui-button):hover {
+  opacity: .82 !important;
+}
+/* Titres */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em !important;
+}
+/* NB : on n'applique volontairement PAS de `color: inherit` global sur
+   div/span/p — cela écraserait les couleurs légitimes de certains
+   composants PrimeFaces. Chaque skin reste maître de ses couleurs. */
+/* Cartes génériques (Bootstrap/AdminLTE) alignées sur le thème */
+.box {
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+  border: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text) !important;
+  box-shadow: 0 6px 24px rgba(var(--k-bka,0,0,0),.10) !important;
+}
+.box-header {
+  background: var(--sp-menu-hover-bg, rgba(var(--k-N2a,13,43,78),0.06)) !important;
+  border-bottom: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.14)) !important;
+  color: var(--sp-text) !important;
+  font-weight: 700 !important;
+  border-radius: var(--ds-radius) var(--ds-radius) 0 0 !important;
+}
+.box-body {
+  color: var(--sp-text) !important;
+}
+/* Séparateurs */
+hr {
+  border: none !important;
+  border-top: 1px solid var(--sp-island-border, rgba(var(--k-N2a,13,43,78),0.16)) !important;
+  opacity: 1 !important;
+  margin: 1.1em 0 !important;
+}
+/* ===================================================================
+   ZONE CADRES — plus aucune bordure "moche", pour TOUS les skins
+   ===================================================================
+   Regle 100 % TOKENS : aucun nom de theme. Donc valable pour
+   skin-taupe, blue, dark, teal, purple, red, prestige, royal,
+   royal-glass, gold-navy, navy-gold, et tout skin ajoute ensuite.
+   On remplace la separation par BORDURE par une separation par
+   FOND + OMBRE, plus moderne et plus propre. */
+body .ui-panel, body .ui-fieldset, body .ui-widget-content, body .ui-datatable, body .ui-datatable-table, body .content-wrapper .box {
+  border: none !important;
+  box-shadow: var(--sp-shadow-sm, 0 4px 14px rgba(var(--k-bka,0,0,0),0.10)) !important;
+  background: var(--sp-content-bg, rgba(var(--k-whc,255,255,255),0.6)) !important;
+  color: var(--sp-text, rgb(var(--k-N2t,18,54,99))) !important;
+  border-radius: var(--sp-radius-md, var(--ds-radius)) !important;
+}
+/* le theme.css du JAR impose .ui-widget-content { border:1px solid #e2e2e2;
+   background:#fff; color:#222 } -> on casse ce bloc blanc sur TOUTES pages */
+body .ui-widget-content {
+  background: var(--sp-content-bg, transparent) !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--sp-text, inherit) !important;
+}
+/* idem pour les .ui-panel blanc/gris laisse par le JAR (#xmlPanel...) */
+body .ui-panel {
+  background: var(--sp-content-bg, transparent) !important;
+  border: none !important;
+  overflow: visible !important;
+}
+body .ui-panel .ui-panel-titlebar, body .ui-fieldset .ui-fieldset-legend {
+  background: var(--sp-menu-hover-bg, transparent) !important;
+  border: none !important;
+  color: var(--sp-text, inherit) !important;
+}
+/* surlignage de ligne : teinte du theme tres diluee (effet verre),
+   le texte ne disparait jamais */
+body .ui-datatable-tbody > tr:hover > td, body .ui-selectonelistbox .ui-selectlistbox-item:hover, body .ui-selectlistitem:hover {
+  background: var(--sp-row-hover, var(--sp-icon-bg-hover, rgba(var(--k-bka,0,0,0),0.04))) !important;
+  color: var(--sp-text, inherit) !important;
+}
+/* ═══════════════════════════════════════════════════════════════════
+   § JETONS NEUTRES PAR DEFAUT
+   ───────────────────────────────────────────────────────────────────
+   11 skins, mais seulement 4 definissent la famille --sp-*. Sans ce
+   bloc, les 7 autres heritaient des valeurs codees en dur (bleu/or) et
+   le nouveau design leur imposait une palette qui n'etait pas la leur.
+
+   Selecteur volontairement "body" (0,0,1) et NON ":root" (0,1,0) :
+   tous les themes declarent leurs jetons sur "body.skin-xxx" (0,1,1),
+   donc ils gagnent TOUJOURS, quel que soit l'ordre de chargement.
+   Charger ce fichier apres les themes ne peut donc rien ecraser.
+   ═══════════════════════════════════════════════════════════════════ */
+body {
+/* les jetons absents de tous les skins, ou presents seulement sur 2 */
+  --sp-title-glow:    transparent;
+  --sp-icon-stroke:   currentColor;
+  --sp-text-on-active:rgb(var(--k-wht,255,255,255));
+/* --sp-shadow-sm et --sp-text-grad n'existaient dans AUCUN skin :
+     ils sont donc declares ici pour que les pastilles actives aient de
+     la profondeur sur les 11 skins, pas seulement sur 2. */
+  --sp-shadow-sm:     0 1px 3px rgba(var(--k-bka,0,0,0),0.35);
+  --sp-text-grad:     var(--sp-primary, rgb(var(--k-N5t,60,141,188)));
+/* Utilises par la top-bar et le survol du menu, absents de la plupart
+     des skins : sans ces deux jetons, `var(--sp-shadow)` etait non
+     resolu sur 9 themes sur 11 et l'ombre tombait a none. */
+  --sp-shadow:        0 10px 40px rgba(var(--k-bka,0,0,0),0.18);
+  --sp-radius-sm:     11px;
+/* "inherit" et non un gris : sur un skin clair le texte reprend la
+     couleur reelle de la navbar, donc jamais illisible. */
+  --sp-text-muted:    inherit;
+/* ── LE DEGRADE LUMINEUX DU BOUTON LAYOUT ACTIF ────────────────────
+     POURQUOI LES ANCIENS GRADIENTS NE SE VOYAIENT PAS.
+     Ils n'etaient pas absents, ils etaient SANS CONTRASTE :
+       navy  : #002F5C -> #144978   (deux bleus sombres quasi jumeaux)
+       or    : #E1CD5E -> #BC9E6E   (deux tons moyens voisins)
+     L'oeil lit "un aplat". Un degrade n'est lumineux que si les deux
+     bornes sont eloignees : une tone profonde + une tone Claire.
+     D'ou la recette en 3 arrrets, Minuit -> Or/Teinte moyenne ->
+     Lumiere. C'est le contraste qui cree la luminosite, pas un voile
+     blanc pose par-dessus.
+     `--sp-layout-active-grad` est declare ici en valeur marine, et
+     chaque skin le redEFinit quand il a sa propre teinte d'or a
+     utiliser : ce qui se voit, c'est le skin qui parle. AUCUNE couleur
+     en dur dans les regles ci-dessous, uniquement ce jeton. */
+  --sp-layout-active-grad:
+      linear-gradient(135deg,
+                      rgb(var(--k-N1h,0,26,51)) 0%,
+                      rgb(var(--k-N3h,10,74,138)) 48%,
+                      rgb(var(--k-N8h,140,192,240)) 100%);
+/* Chaque skin peut redefinir ce jeton pour sa propre teinte. Les deux
+     exemples ci-dessous montrent la recette attendue : une borne
+     profonde, une borne moyenne, une borne CLAIRE.
+       • or lumineux : #7A5F14 -> #E1CD5E -> #FFF3C4
+       • navy lumineux: #001A33 -> #0A4A8A -> #8CC0F0
+     Ne pas mettre deux tones voisins : l'oeil lit alors un aplat. */
+}
+/* ═══════════════════════════════════════════════════════════════════
+   § TOP-BAR — refonte complete des COMPOSANTS
+   ───────────────────────────────────────────────────────────────────
+   NEUTRE : aucun nom de theme, tout passe par --sp-*.
+
+   1. LA TOP-BAR DEVIENT UNE ILE CENTREE SUR LE CONTENT-WRAPPER
+      On ramene D'ABORD l'empan du .main-header a celui du
+      .content-wrapper (meme bord gauche, meme bord droit), puis on
+      centre l'ile dedans. Geometrie :
+        .content-wrapper margin-left = sidebar + 2*gap  (260 + 40 = 300)
+        .content-wrapper margin-right = gap            (20)
+        idem pour .main-header (pose ici), et navbar margin: auto.
+      => l'ile est centree au-dessus du content-wrapper, exactement comme
+         le sidebar est centre verticalement dans la page (top:50% +
+         translateY(-50%)). Elle n'est PAS calee sur le sidebar ni
+         centree dans le navigateur, et elle ne fait plus la largeur du
+         contenu : width:max-content la reduit a ses composants, donc le
+         vide entre le titre et les controles disparait par construction.
+
+   2. POURQUOI DES CLASSES NEUVES (lf-*)
+      Les anciens .disp-btn / .lang-btn / .disp-bar / .lang-bar sont
+      RESTYLES PAR SKIN dans skinNew.css (§20), skinNew_patch_v6.css
+      (§E) et complement.css, avec des selecteurs "body.skin-x .disp-btn"
+      de specificite (0,3,1) : ils battaient tout design generique
+      (0,2,1) quel que soit l'ordre de chargement. C'est pour ca que le
+      composant "restait comme avant" et que, sur navy/or, la pastille
+      active se retrouvait avec un fond et un texte de la meme couleur.
+      En changeant de nom, ces trois fichiers ne s'appliquent plus :
+      le nouveau composant est dessine par une seule source, ici, sur
+      les 11 skins.
+
+   3. INFO-BULLES MAISON (data-tip)
+      Aucun fichier du projet ne stylisait .tooltip : les info-bulles
+      etaient celles de Bootstrap (boite noire carree). Ici une bulle
+      verre, arrondie, avec fleche, ombre profonde et apparition animee,
+      qui suit le theme via --sp-*. 100% CSS, aucune dependance JS,
+      donc aucune initialisation a oublier.
+   ═══════════════════════════════════════════════════════════════════ */
+/* ── 1. LA TOP-BAR, ILE COMPACTE ───────────────────────────────────── */
+/* Le .main-header (conteneur pleine largeur) doit rester TOTALEMENT
+   transparent, sinon c'est lui qui peint une bande sur toute la largeur
+   et l'ile ne se voit plus. Selecteur "main-header.main-header" (0,2,1)
+   pour battre les ".skin-x .main-header" (0,2,0) de skinNew.css et
+   skinNew_patch_v6.css. */
+body .main-header.main-header {
+  background:       transparent !important;
+  background-color: transparent !important;
+  box-shadow:       none !important;
+  border:           none !important;
+/* les info-bulles sortent SOUS la barre : aucun ancetre ne doit les
+     rogner. */
+  overflow:         visible !important;
+/* L'EMPAN DU HEADER EST RAMENE A CELUI DU CONTENT-WRAPPER.
+     skin-layout-fix.css pose l'ile a l'interieur du header avec un
+     margin-left de sidebar+gap, et le header lui-meme demarre au bord
+     du navigateur (margin 20). Resultat : l'ile etait alignee a GAUCHE
+     du contenu. Ici le header prend exactement les memes bords
+     gauche/droite que .content-wrapper (sidebar + 2*gap a gauche, gap a
+     droite). L'ile peut alors se CENTRER dans cet empan, comme le
+     sidebar est centre verticalement dans la page. */
+  margin-left:  calc(var(--sidebar-w, var(--lf-sidebar-w)) + var(--gap, var(--lf-gap)) * 2) !important;
+  margin-right: var(--gap, var(--lf-gap)) !important;
+}
+/* meme empan que le content-wrapper quand la sidebar est repliee */
+body.sidebar-collapse .main-header.main-header, body.sidebar-mini.sidebar-collapse .main-header.main-header {
+  margin-left: calc(var(--sidebar-mini-w, var(--lf-sidebar-mini)) + var(--gap, var(--lf-gap)) * 2) !important;
+}
+body .main-header .navbar.navbar {
+/* largeur = contenu (donc reduite), et CENTREE au-dessus du
+     content-wrapper : les deux marges automatiques repartissent l'espace
+     restant une fois le header ramene a l'empan du contenu. */
+  width:        max-content !important;
+  max-width:    100%        !important;
+  margin-left:  auto        !important;
+  margin-right: auto        !important;
+  padding:      0 var(--lf-gap, 20px) 0 var(--lf-gap, 20px) !important;
+  display:      flex !important;
+  align-items:  center !important;
+  overflow:     visible !important;
+/* Le gap entre la marque (#lab2) et le premier controle : #lab2 est un
+     FRERE du <ul class="nav navbar-nav"> dans le flux, pas un <li>. Sans
+     ce gap explicite, le label vient toucher le theme-switcher. */
+  gap:          18px      !important;
+}
+/* SIDEBAR REPLIEE : skinNew.css (L771-778) force le navbar de chaque
+   theme a "margin-left: sidebar-mini + gap" avec une specificite (0,5,1),
+   ce qui recollait l'ile a gauche et la desalignait de son header.
+   Ce selecteur monte a (0,6,1) pour remettre le centrage. */
+body.sidebar-collapse .main-header.main-header .navbar.navbar, body.sidebar-mini.sidebar-collapse .main-header.main-header .navbar.navbar {
+  margin-left:  auto !important;
+  margin-right: auto !important;
+}
+body .main-header .navbar > .nav.navbar-nav {
+  display:     flex        !important;
+  align-items: center      !important;
+  flex-wrap:   nowrap      !important;
+  gap:         10px        !important;
+  margin:      0 auto 0 0  !important;
+  padding:     0           !important;
+  min-width:   0           !important;
+  width:       max-content !important;
+}
+body .main-header .navbar > .nav.navbar-nav > li {
+  float:       none    !important;
+  display:     flex    !important;
+  align-items: center !important;
+  margin:      0       !important;
+  padding:     0       !important;
+  height:      auto    !important;
+  line-height: 1       !important;
+}
+/* la zone statuts reste a droite SUR LA LIGNE, mais comme la barre fait
+   la largeur du contenu, elle ne cree plus de vide : elle suit. */
+body .main-header .navbar > .nav.navbar-nav > li.tb-status {
+  margin-left: 4px !important;
+}
+body .main-header .navbar .nav.navbar-nav form {
+  margin:  0 !important;
+  padding: 0 !important;
+}
+/* ── RESPIRATION HORIZONTALE — le vrai rythme de la barre ─────────────
+   ⚠ POURQUOI LES BLOCS ETAIENT COLLES
+   Le <ul class="nav navbar-nav"> ne contient QUE les <li> de droite
+   (bascule, langues, switcher). La marque #lab2 est un FRERE du <ul>,
+   pas un <li> : le `gap:10px` du <ul> ne peut donc pas la separer du
+   switcher, d'ou les blocs collees. Pire, le <form> qui emballe chaque
+   groupe porte "margin: 0 15px" en attribut style (top-bar.xhtml L699),
+   et skinNew.css (L558) remet `margin:0 !important` — donc cet
+   espacement voulu par le markup est annule partout.
+   On retablit donc l'espacement la ou il est reellement visible :
+   - #lab2 recoit une marge droite (elle est entre la marque et le <ul>)
+   - chaque <li> recoit une marge droite (bascule | langues | switcher)
+   Le resultat tient meme si le DOM exact differe, car les deux
+   selecteurs sont poses sur les elements reels. */
+body #lab2 {
+  margin-right: 20px !important;
+}
+body .main-header .navbar > .nav.navbar-nav > li {
+  margin-right: 14px !important;
+}
+body .main-header .navbar > .nav.navbar-nav > li:last-child {
+  margin-right: 0 !important;
+}
+/* et on neutralise les 15px inline poses sur chaque <form> */
+body .main-header .navbar > .nav.navbar-nav > li > form {
+  margin: 0 !important;
+}
+@media (max-width: 900px) {
+  body #lab2 {
+    margin-right: 12px !important;
+  }
+  body .main-header .navbar > .nav.navbar-nav > li {
+    margin-right: 9px !important;
+  }
+}
+/* ── 2. LA MARQUE (#lab2 / #lab5) — ciblee par ID seul (1,0,0) ─────── */
+body #lab2 {
+  display:        flex      !important;
+  align-items:    center    !important;
+  gap:            11px     !important;
+  height:         auto     !important;
+  margin:         0        !important;
+  padding:        6px 16px !important;
+  min-width:      0        !important;
+  flex:           0 1 auto !important;
+  white-space:    nowrap   !important;
+  line-height:    1        !important;
+  text-align:     start    !important;
+  position:       relative !important;
+  left:           auto     !important;
+  top:            auto     !important;
+  background:          var(--sp-glass-nav) !important;
+  backdrop-filter:     blur(10px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2) !important;
+  border:              1px solid var(--sp-island-border) !important;
+  border-radius:       12px !important;
+  box-shadow:          var(--sp-shadow-sm) !important;
+  transition:          box-shadow .18s, transform .18s !important;
+}
+/* la marque n'est pas cliquable : on ne fait PAS de lift au survol
+   (ca faisait "sauter" le titre). On eveille seulement le halo. */
+body #lab2:hover {
+  transform:  none !important;
+  box-shadow: var(--sp-shadow, 0 10px 40px rgba(var(--k-bka,0,0,0),0.18)) !important;
+}
+/* RESPIRATION : la marque et le theme-switcher sont deux blocs distincts.
+   #lab2 est un FRERE du <ul class="nav navbar-nav"> (ce n'est pas un
+   <li>), donc le `gap` du <ul> ne peut pas les separer. On pose donc la
+   marge directement sur #lab2 : c'est sur, quel que soit le conteneur. */
+body #lab2 {
+  margin-right: 22px !important;
+}
+@media (max-width: 767px) {
+  body #lab2 {
+    margin-right: 12px !important;
+  }
+}
+body #lab2::before {
+  content:        ""  !important;
+  flex:           0 0 3px !important;
+  width:          3px   !important;
+  height:         22px  !important;
+  border-radius:  3px   !important;
+  background:     var(--sp-text-grad) !important;
+}
+body #lab5 {
+  margin:          0         !important;
+  padding:         0         !important;
+  font-size:       clamp(11px, 1.2vw, 13px) !important;
+  font-weight:     800       !important;
+  letter-spacing:  .25px     !important;
+  line-height:     1         !important;
+  white-space:     nowrap    !important;
+  position:        relative  !important;
+  text-transform:  uppercase !important;
+  color:           var(--sp-text) !important;
+  text-shadow:     0 0 18px var(--sp-title-glow) !important;
+  will-change:     transform, filter, letter-spacing !important;
+  transition:      transform .25s ease, filter .25s ease, letter-spacing .25s ease !important;
+}
+body #lab2:hover #lab5 {
+  letter-spacing: .18px !important;
+  filter:         drop-shadow(0 0 10px var(--sp-title-glow)) !important;
+}
+/* ── Marque : un vrai traitement de logo, pas un texte dans un cadre ──
+   #lab2 est trop plat : une carte grise avec un texte. On lui donne une
+   VRAIE identite — un filet degrade sur le dessus, une pastille d'accent
+   qui reaccorde l'icone au label, et une ombre portee. Le titre garde
+   son degrade (@supports plus bas) donc il suit le theme. */
+body #lab2 {
+  overflow:      hidden            !important;
+  padding-top:   9px              !important;
+  padding-bottom:9px              !important;
+  box-shadow:    var(--sp-shadow-sm),
+                  inset 0 1px 0 var(--sp-hairline, rgba(var(--k-wha,255,255,255),0.10)) !important;
+}
+/* filet lumineux sur le bord superieur : donne du relief a la carte */
+body #lab2::after {
+  content:        ""                    !important;
+  position:       absolute              !important;
+  top:            0                     !important;
+  left:           0                     !important;
+  right:          0                     !important;
+  height:         2px                   !important;
+  background:     var(--sp-text-grad)   !important;
+  opacity:        .85                   !important;
+  border-radius:  0 0 3px 3px            !important;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body #lab5 {
+    background: var(--sp-text-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+}
+/* ── 3. BASCULE DE DISPOSITION — segmentee, pouce coulissant ─────────
+   Largeur : 2 pastilles de 34px + 3px de marge interne = ~74px, contre
+   ~300px pour les deux longs libelles d'avant. AUCUN libelle visible :
+   le nom est dans l'info-bulle au survol.
+   Le pouce (.lf-toggle::before) glisse d'une position a l'autre quand
+   la classe d'etat .is-left / .is-top change : c'est une vraie
+   animation, pas un simple changement de fond. */
+/* Le rail : creux, pas un simple rectangle. L'ombre interne en haut
+   donne l'impression d'un logement dans lequel le pouce glisse. */
+body .lf-toggle {
+  position:      relative      !important;
+  display:       inline-flex   !important;
+  align-items:   center        !important;
+  gap:           3px           !important;
+  padding:       3px           !important;
+  border-radius: 999px         !important;
+/* Le rail est un LOGEMENT, pas une plaque : un degrade vertical
+     (haut sombre = creux) plus une ombre interne haute, et un liseré
+     clair en bas qui accroche la lumiere. C'est ce qui donnait au
+     bouton son aspect "plat". */
+  background:    linear-gradient(180deg, rgba(var(--k-bka,0,0,0),0.26), rgba(var(--k-whc,255,255,255),0.05)),
+                 var(--sp-icon-bg) !important;
+  border:        1px solid var(--sp-island-border) !important;
+  box-shadow:    inset 0 2px 4px rgba(var(--k-bka,0,0,0),0.32),
+                 inset 0 -1px 0 var(--sp-hairline, rgba(var(--k-wha,255,255,255),0.10)),
+                 0 1px 2px rgba(var(--k-bka,0,0,0),0.20) !important;
+  flex:          0 0 auto      !important;
+  transition:    box-shadow .3s ease, border-color .3s ease, transform .18s ease !important;
+}
+/* ── LE POUCE : une vraie pastille, pas un aplat ─────────────────────
+   Ce qui faisait "moche" : un aplat de degrade plat, sans relief, sans
+   bordure, et une icone posee dessus sans contraste garanti.
+   On lui donne : le degrade du theme, un liseré clair en haut, une
+   ombre portee qui le detache du rail, et une bague colorée. */
+body .lf-toggle.lf-toggle:hover {
+  border-color: var(--sp-accent) !important;
+  box-shadow:    inset 0 1px 2px rgba(var(--k-bka,0,0,0),0.28),
+                 inset 0 -1px 0 var(--sp-hairline, rgba(var(--k-wha,255,255,255),0.08)),
+                 0 0 0 3px var(--sp-icon-bg-hover) !important;
+}
+body .lf-toggle.lf-toggle:active {
+  transform: scale(.97) !important;
+}
+body .lf-toggle::before {
+  content:        "" !important;
+  position:       absolute   !important;
+  top:            3px        !important;
+  left:           3px        !important;
+  width:          30px       !important;
+  height:         30px       !important;
+  border-radius:  999px      !important;
+  background:     var(--sp-text-grad) !important;
+  border:         1px solid rgba(var(--k-wha,255,255,255),0.34) !important;
+/* quatre couches : une bague d'accent qui detache la pastille du
+     rail, une ombre portee, un reflet speculaire en haut, et une
+     ombre interne basse. C'est ce cocktail qui fait "premium". */
+  box-shadow:     0 0 0 2px var(--sp-icon-bg-hover, rgba(var(--k-wha,255,255,255),0.10)),
+                  0 6px 14px rgba(var(--k-bka,0,0,0),0.42),
+                  inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),0.45),
+                  inset 0 -2px 3px rgba(var(--k-bka,0,0,0),0.18) !important;
+  transition:     transform .38s cubic-bezier(.34, 1.42, .5, 1),
+                  box-shadow .3s ease !important;
+  pointer-events: none       !important;
+  z-index:        0           !important;
+}
+/* ── LE REFLET (::after) : il glisse AVEC le pouce ─────────────────────
+   Une pastille matte parait toujours un peu plate. On ajoute donc un
+   reflet elliptique en haut de la pastille. Il est positionne sur le
+   meme offset que le pouce et partage sa transition, donc il ne peut
+   pas "rester en arriere" quand on change de cote. On le met a
+   z-index:0 comme le pouce (l'icone est a 1, donc reste au-dessus) :
+   c'est bien un reflet SUR la pastille, pas un voile sur l'icone. */
+body .lf-toggle::after {
+  content:        "" !important;
+  position:       absolute   !important;
+  top:            6px        !important;
+  left:           8px        !important;
+  width:          18px       !important;
+  height:         8px        !important;
+  border-radius:  50%        !important;
+  background:     linear-gradient(180deg, rgba(var(--k-whc,255,255,255),0.55), rgba(var(--k-whc,255,255,255),0)) !important;
+  transform:      translateX(0) !important;
+  transition:     transform .38s cubic-bezier(.34, 1.42, .5, 1) !important;
+  pointer-events: none       !important;
+  z-index:        0           !important;
+}
+body .lf-toggle.is-top::before, body .lf-toggle.is-top::after {
+  transform: translateX(33px) !important;
+}
+body .lf-tg {
+  position:        relative !important;
+  z-index:         1 !important;
+  display:         inline-flex !important;
+  align-items:     center !important;
+  justify-content: center !important;
+  width:           34px !important;
+  height:          30px !important;
+  padding:         0    !important;
+  border:          0    !important;
+  border-radius:   999px !important;
+  background:      transparent !important;
+  text-decoration: none !important;
+  transition:      color .25s ease, transform .18s ease !important;
+  will-change:     transform !important;
+}
+body .lf-tg:active {
+  transform: scale(.94) !important;
+}
+/* ── DIFFERENCIATION DES DEUX ETATS (c'etait le fond du "simple") ─────
+   Les deux icones avaient la meme taille et la meme intensite : rien ne
+   distinguait visuellement l'etat actif de l'inactif, et le bouton
+   paraissait inerte. On module les deux : l'active est un peu plus
+   grande et nette, l'inactive est plus petite et attenuee. C'est la
+   hierarchie visuelle qui manquait. */
+body .lf-toggle.lf-toggle .lf-tg.lf-tg svg, body .lf-toggle.lf-toggle .lf-tg.lf-tg svg * {
+  width:         16px !important;
+  height:        16px !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off svg {
+  transform:  scale(.88) !important;
+  opacity:    .55  !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on svg {
+  transform:  scale(1)   !important;
+  opacity:    1    !important;
+}
+/* ── COULEUR DES TRAITS : NE PAS PASSER PAR currentColor ─────────────
+   ⚠ C'EST LA CAUSE DU "BLEU CLAIR" SUR NAVY/OR
+   Les traits venaient de `stroke: currentColor`. Or theme.css (JAR)
+   impose `color` sur `.main-header .navbar a`, et sur navy/or ce JAR
+   n'est PAS contrarie : currentColor vaut donc le bleu clair du JAR, et
+   l'icone prenait sa couleur d'un fichier qu'on ne controle pas.
+   (C'est exactement ce que tu constates : sur taupe, skinNew.css
+   contre-attaque avec `body.skin-taupe .main-header .navbar a` en
+   !important, et le trait devient bleu marine ; sur navy/or il n'y a
+   pas d'attaque equivalente, donc le JAR gagne.)
+   On n'ecrit donc plus currentColor : on ecrit LE JETON directement.
+   Le trait ne depend plus de la couleur du lien, donc plus rien du JAR
+   ne peut le recolorer. Classes doublees = (0,5,2), au-dessus de tout
+   ce que theme.css peut poser sur un <a>. */
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on svg, body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on svg *, body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on path, body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on rect {
+  stroke: var(--sp-text-on-active, rgb(var(--k-N1t,11,27,48))) !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off svg, body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off svg *, body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off path, body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off rect {
+  stroke: var(--sp-icon-stroke, var(--sp-text-muted, rgb(var(--k-N7t,138,155,184)))) !important;
+}
+/* et on re-neutralise quand meme la couleur heritee, au cas ou */
+body .lf-toggle.lf-toggle .lf-tg {
+  color: transparent !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on {
+  color: var(--sp-text-on-active, rgb(var(--k-N1t,11,27,48))) !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off {
+  color: var(--sp-icon-stroke, var(--sp-text-muted, rgb(var(--k-N7t,138,155,184)))) !important;
+}
+/* ⚠ POURQUOI L'ICONE DEPASSAIT DU CERCLE
+   Le <svg> n'a ni width ni height dans le HTML (seulement viewBox). Il
+   herite donc d'une taille par defaut, et le CSS lui en imposait une
+   seule fois — en 18px — alors que le pouce fait 34x30. Le trait
+   stroke-width:2.2 sur un viewBox de 20 units etait ensuite re-echelle
+   par le navigateur, d'ou des traits qui debordaient du pave actif.
+   On fixe la taille ET le stroke, et on passe en fill pour que la
+   forme reste nette a cette echelle. 16px dans un pouce de 34x30 laisse
+   9px de marge de chaque cote. */
+body .lf-toggle.lf-toggle .lf-tg svg, body .lf-toggle.lf-toggle .lf-tg svg * {
+  width:         16px          !important;
+  height:        16px          !important;
+  fill:          none           !important;
+  stroke:        currentColor   !important;
+  stroke-width:  1.9            !important;
+  stroke-linecap: round         !important;
+  stroke-linejoin: round        !important;
+  vector-effect: non-scaling-stroke !important;
+  overflow:      visible        !important;
+  transition:    transform .25s ease, filter .25s ease !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on svg {
+  filter: drop-shadow(0 1px 2px rgba(var(--k-bka,0,0,0),0.28)) !important;
+}
+/* l'etat actif : texte/icone dans la couleur lisible SUR le pouce.
+   Classe doublee + ancetre .lf-toggle pour atteindre (0,4,1) et battre
+   "body.skin-x .main-header .navbar a { color: ... !important }"
+   (0,3,2) de skinNew_patch_v6.css, qui imposait sinon la couleur du
+   skin a TOUS les liens de la navbar. */
+/* ⚠ ARITHMETIQUE DE SPECIFICITE — c'est ici que se jouait le toggle bleu.
+   skinNew_patch_v6.css (L456-463) impose sur TOUS les liens de la navbar :
+       body.skin-taupe .main-header .navbar a   -> (0,3,2)
+                                                    3 classes, 2 elements
+   Une version anterieure de ces regles utilisait
+       body .lf-toggle .lf-tg--on.lf-tg--on     -> (0,3,1)
+                                                    3 classes, 1 element
+   (0,3,1) est PLUS FAIBLE que (0,3,2) : le skin gagnait, et le toggle
+   restait bleu. Doubler la classe ne suffisait donc pas.
+   Il faut 4 CLASSES pour depasser (0,3,2) :
+       body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on  -> (0,4,1)
+   D'ou le doubling de .lf-toggle en plus du doubling de .lf-tg--on. */
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on {
+  color:      var(--sp-text-on-active) !important;
+  cursor:     default !important;
+}
+/* meme correction pour l'etat inactif */
+body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off {
+  color:          var(--sp-text-muted) !important;
+  opacity:        .5 !important;
+  cursor:         not-allowed !important;
+  pointer-events: none !important;
+}
+body .lf-tg--on:hover svg {
+  transform: scale(1.06) !important;
+}
+/* ── HAUTEUR UNIFORME DES 3 GROUPES ───────────────────────────────────
+   ⚠ POURQUOI LES CADRES AVAIENT DES HAUTEURS DIFFERENTES
+   .lf-toggle : 3px padding + 30px (le pouce) + 2px border = 38px
+   .lf-lang   : 3px padding + 30px + 2px border            = 38px
+   switcher   : height 34px + 2px border                   = 36px  <-- plus court
+   Le switcher etait donc plus bas, et les deux autres paraissaient
+   differents selon le rendu des polices. On impose 30px de contenu et
+   3px de gouttiere partout : les 3 font 38px, alignes sur la ligne. */
+body .lf-toggle, body .lf-lang {
+  height:        38px     !important;
+  min-height:    38px     !important;
+  box-sizing:    border-box !important;
+  align-items:   center   !important;
+}
+body .skin-switcher-btn.skin-switcher-btn {
+  height:        36px     !important;
+  min-height:    36px     !important;
+  box-sizing:    border-box !important;
+}
+/* ── GEOMETRIE : 30 x 30 PARTOUT (un vrai cercle) ─────────────────────
+   ⚠ POURQUOI LE "CERCLE" N'ETAIT PAS ROND
+   Le pouce (::before) faisait width:34px mais height:30px. Un rectangle
+   34x30 arrondi en border-radius:999px donne une ELLIPSE, pas un
+   cercle. Et comme le second bouton .lf-tg faisait 30x30, les deux
+   icones n'etaient pas centrees sur la meme largeur : decalage visible
+   entre le bouton actif et l'inactif.
+   Regle : la pastille est CARRÉE (30x30), le pouce se deplace donc
+   exactement de 30 + 3 (le gap) = 33px. Les trois elements font 30x30. */
+body .lf-toggle.lf-toggle .lf-tg {
+  width:           30px !important;
+  height:          30px !important;
+}
+body .lf-toggle.lf-toggle::before {
+  width:           30px !important;
+  height:          30px !important;
+}
+body .lf-toggle.lf-toggle.is-top::before {
+  transform: translateX(33px) !important;
+}
+/* et l'icone elle-meme : 15px dans 30px = 7.5px de marge partout */
+body .lf-toggle.lf-toggle .lf-tg svg, body .lf-toggle.lf-toggle .lf-tg svg * {
+  width:         15px !important;
+  height:        15px !important;
+}
+/* ══════════════════════════════════════════════════════════════════
+   BASCULE — GEOMETRIE ET FINITIONS DEFINITIVES (tout est ici)
+   Regle en un seul endroit, en fin de fichier, avec une specificite
+   (0,2,1) / (0,3,1).
+
+   ⚠ POURQUOI REGROUPER ICI, ET PAS SUR PLACE
+   Les declarations plus haut (34x30, translateX(37px), icones 15px)
+   etaient posees avec la MEME specificite que les corrections. En CSS,
+   a specificite egale, c'est la DERNIERE regle du fichier qui gagne —
+   donc une correction placee avant se faisait ecraser par une ancienne
+   regle placee apres, et le rendu ne changeait rien. C'est precisement
+   le symptome "j'ai modifie le CSS mais rien ne bouge". Ici, plus rien
+   en aval ne peut contrer ce bloc. */
+body .lf-toggle.lf-toggle {
+  gap:         2px  !important;
+  padding:     2px  !important;
+  height:      38px !important;
+  min-height:  38px !important;
+/* Le rail est un CREUX SOMBRE sur les 11 skins (voile noir sur le
+     fond translucide, donc lisible sur fond clair comme sur fond
+     sombre). C'est la MOITIE DU CONTRASTE de la bascule : un rail
+     presque invisible etait justement la raison pour laquelle le
+     bouton paraissait inerte. */
+  background:  linear-gradient(180deg, rgba(var(--k-bka,0,0,0),0.46), rgba(var(--k-bka,0,0,0),0.24)),
+               var(--sp-icon-bg) !important;
+  box-shadow:  inset 0 2px 5px rgba(var(--k-bka,0,0,0),0.50),
+               inset 0 -1px 0 rgba(var(--k-wha,255,255,255),0.10),
+               0 1px 2px rgba(var(--k-bka,0,0,0),0.28) !important;
+}
+body .lf-toggle.lf-toggle .lf-tg.lf-tg {
+  width:       32px !important;
+  height:      32px !important;
+/* AUCUNE ombre et AUCUN fond propres sur le bouton : c'est le POUCE
+     qui les porte. Un fond ici masquerait la pastille glissante. */
+  box-shadow:  none !important;
+/* Le.zero sur backdrop-filter n'est pas cosmetique : skinNew.css
+     posait `backdrop-filter: blur(10px)` sur #layout-menu_button, et
+     ce flou s'appliquait AU POUCE situé juste dessous, qui devenait
+     donc une bouillie grise. Neutralise ici aussi, en renfort du
+     nettoyage fait dans skinNew.css. */
+  backdrop-filter:          none !important;
+  -webkit-backdrop-filter:  none !important;
+}
+body .lf-toggle.lf-toggle .lf-tg.lf-tg svg, body .lf-toggle.lf-toggle .lf-tg.lf-tg svg * {
+  width:       18px !important;
+  height:      18px !important;
+}
+/* le pouce : 32x32, il remplit presque le rail (au lieu de 30 dans 38) */
+body .lf-toggle.lf-toggle::before {
+  top:          2px   !important;
+  left:         2px   !important;
+  width:        32px  !important;
+  height:       32px  !important;
+  border:       1px solid rgba(var(--k-wha,255,255,255),0.55) !important;
+/* 5 couches, et un contraste franc : liseré blanc net, halo de la
+     couleur du theme, ombre portee forte, reflet speculaire haut,
+     ombre interne basse. `saturate` renforce le degrade pour qu'il
+     ne paraisse pasterne sur un skin clair. */
+  box-shadow:   0 0 0 2px rgba(var(--k-wha,255,255,255),0.10),
+                0 0 16px 3px var(--sp-icon-bg-hover, rgba(var(--k-wha,255,255,255),0.25)),
+                0 7px 16px rgba(var(--k-bka,0,0,0),0.50),
+                inset 0 2px 0 rgba(var(--k-wha,255,255,255),0.55),
+                inset 0 -3px 4px rgba(var(--k-bka,0,0,0),0.22) !important;
+  filter:       saturate(1.3) contrast(1.06) !important;
+  transition:   transform .38s cubic-bezier(.34, 1.42, .5, 1),
+                box-shadow .3s ease !important;
+}
+/* LE REFLET : place AU-DESSUS de l'icone, sinon l'icone le masque
+   entierement. Le pouce commence a top:2 ; l'icone 18px centree dans
+   32px occupe 7 -> 25 ; le reflet occupe 4 -> 10. */
+body .lf-toggle.lf-toggle::after {
+  top:          4px   !important;
+  left:         9px   !important;
+  width:        14px  !important;
+  height:       6px   !important;
+  border-radius: 50%  !important;
+  background:   linear-gradient(180deg, rgba(var(--k-whc,255,255,255),0.75), rgba(var(--k-whc,255,255,255),0)) !important;
+}
+/* deplacement = 32 (pouce) + 2 (gap) = 34px */
+body .lf-toggle.lf-toggle.is-top::before, body .lf-toggle.lf-toggle.is-top::after {
+  transform: translateX(34px) !important;
+}
+/* LES DEUX ETATS, enfin distincts : c'etait le vrai manque. */
+body .lf-toggle.lf-toggle .lf-tg--on.lf-tg--on svg {
+  transform: scale(1)    !important;
+  opacity:   1           !important;
+}
+body .lf-toggle.lf-toggle .lf-tg--off.lf-tg--off svg {
+  transform: scale(.80)  !important;
+  opacity:   .45         !important;
+}
+/* ══════════════════════════════════════════════════════════════════
+   BASCULE — APPARENCE DEFINITIVE
+   On abandonne la POUCE glissante. Elle n'a jamais pu etre vue : le JAR
+   et skinNew.css dessinaient chacun leur propre fond sur les boutons,
+   par-dessus. Et surtout ce n'est pas ce que vous demandiez : vous
+   decrivez les deux boutons du layout menu comme "ancres", "pousses en
+   arriere dans leur conteneur". Le modele est donc :
+     1. le CONTENEUR est en relief  (liseré clair en haut)
+     2. l'ACTIF est ENFONCE         (ombre interne en haut, liseré clair
+                                     en bas) et porte le dégradé du theme
+     3. l'INACTIF est plat          (aucun fond), icone attenuee
+   C'est ce que vous decrivez du bouton "menu gauche" sur navy/or
+   (or degrade, blanc au coin haut) et sur skinNew (navy degrade).
+   Classes triplees : (0,3,x), au-dessus de skinNew_patch_v6 (0,3,2)
+   et de tout ce qui precede. */
+body .lf-toggle.lf-toggle.lf-toggle {
+  background:  linear-gradient(180deg, rgba(var(--k-whc,255,255,255),0.12), rgba(var(--k-bka,0,0,0),0.20)) !important;
+  border:      1px solid var(--sp-island-border) !important;
+  box-shadow:  inset 0 1px 0 rgba(var(--k-wha,255,255,255),0.14),
+               inset 0 -1px 0 rgba(var(--k-bka,0,0,0),0.28),
+               0 1px 3px rgba(var(--k-bka,0,0,0),0.22) !important;
+}
+/* la pastille glissante est desactivee : c'est elle qui a ecarte le
+   design pendant des dizaines de tours. Le conteneur et les boutons
+   suffisent a exprimer l'etat. */
+body .lf-toggle.lf-toggle.lf-toggle::before, body .lf-toggle.lf-toggle.lf-toggle::after {
+  display: none !important;
+}
+body .lf-toggle.lf-toggle.lf-toggle .lf-tg.lf-tg.lf-tg {
+  width:       32px   !important;
+  height:      32px   !important;
+  border-radius: 999px !important;
+  background:  transparent           !important;
+  box-shadow:  none                  !important;
+  backdrop-filter:         none      !important;
+  -webkit-backdrop-filter: none      !important;
+}
+/* 2. L'ACTIF : enfonce + degrade du theme + verre. C'est la ligne qui
+   reproduit le fond du bouton "menu gauche" que vous trouvez joli. */
+body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on {
+  background:  var(--sp-text-grad, var(--sp-primary, rgb(var(--k-N5h,60,141,188)))) !important;
+  backdrop-filter:         blur(10px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.35) !important;
+  border:      1px solid rgba(var(--k-wha,255,255,255),0.26) !important;
+  box-shadow:  inset 0 2px 5px rgba(var(--k-bka,0,0,0),0.30),
+               inset 0 -1.5px 0 rgba(var(--k-wha,255,255,255),0.45),
+               0 1px 3px rgba(var(--k-bka,0,0,0),0.30) !important;
+}
+/* 3. L'INACTIF : plat et legerement enfonce, sans aucun fond. */
+body .lf-toggle.lf-toggle.lf-toggle .lf-tg--off.lf-tg--off.lf-tg--off {
+  box-shadow:  inset 0 1px 3px rgba(var(--k-bka,0,0,0),0.22) !important;
+}
+/* ══════════════════════════════════════════════════════════════════
+   ETAT ACTIF LUMINEUX — LE BOUTON LAYOUT, ET LUI SEUL
+   C'est le SEUL endroit ou le degrade lumineux a ete vu : le bouton
+   de disposition quand il est actif. Les menus et sous-menus de la
+   sidebar ne recoivent RIEN ici — ils gardent le rendu de skinNew.css
+   (un pave simple). Le cadre "3D" que j'y avais pose a ete retire :
+   sur un pave de 220px il lisait comme un bouton en relief mal fait.
+   Sur ce petit bouton de 32px, en revanche, le liseré blanc + le
+   reflet du coin haut sont exactement ce qui donne la luminosite. */
+body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on {
+  background:  var(--sp-layout-active-grad, var(--sp-menu-active-bg)) !important;
+  border:      1px solid rgba(var(--k-wha,255,255,255),0.30) !important;
+  box-shadow:  inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),0.55) !important;
+}
+/* la langue active revient au rendu de skinNew.css : pas de surbrillance
+   lumineuse, c'etaitReserve au bouton layout. */
+body .lf-lang .lf-lng.lf-lng.is-on.lf-lng.is-on {
+  background:  var(--sp-layout-active-grad, var(--sp-menu-active-bg)) !important;
+  border:      1px solid rgba(var(--k-wha,255,255,255),0.30) !important;
+  box-shadow:  inset 0 1.5px 0 rgba(var(--k-wha,255,255,255),0.55) !important;
+}
+/* L'icone de l'etat actif suit la couleur de texte du theme : c'est
+   elle qui rend le pave lisible. On ecrit le jeton DIRECTEMENT sur le
+   stroke et le fill, sans passer par currentColor, parce que theme.css
+   (JAR) impose `color` sur `.main-header .navbar a` et contaminait
+   l'icone d'une couleur venue d'un fichier qu'on ne controle pas. */
+body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on .sb-icon svg, body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on .sb-icon svg *, body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on svg, body .lf-toggle.lf-toggle.lf-toggle .lf-tg--on.lf-tg--on.lf-tg--on svg * {
+  stroke: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+  fill:   none !important;
+}
+body .lf-lang .lf-lng.lf-lng.is-on.lf-lng.is-on .sb-icon svg, body .lf-lang .lf-lng.lf-lng.is-on.lf-lng.is-on .sb-icon svg * {
+  stroke: var(--sp-text-on-active, rgb(var(--k-wht,255,255,255))) !important;
+  fill:   none !important;
+}
+/* les langues : meme hauteur de segment, donc meme ligne de base */
+body .lf-lang .lf-lng.lf-lng {
+  min-width:     30px !important;
+  height:        30px !important;
+}
+/* ── 4. LANGUE — segmentee, sans globe ─────────────────────────────
+   L'etat actif prend le degrade du theme (--sp-text-grad) et le texte
+   dans --sp-text-on-active : c'est ce qui corrige le "fond bleu + texte
+   bleu" sur navy/or. Sur les skins qui n'ont pas de degrade, --sp-text-grad
+   vaut la couleur primaire unie, donc le contraste reste garanti. */
+body .lf-lang {
+  display:       inline-flex !important;
+  align-items:   center   !important;
+  gap:           2px      !important;
+  padding:       3px      !important;
+  border-radius: 999px    !important;
+  background:    var(--sp-icon-bg) !important;
+  border:        1px solid var(--sp-island-border) !important;
+  box-shadow:    inset 0 1px 0 var(--sp-hairline, rgba(var(--k-wha,255,255,255),0.10)) !important;
+  flex:          0 0 auto  !important;
+}
+/* Classes doublees + ancetre : (0,4,1)/(0,5,2), au-dessus du (0,3,2) de
+   skinNew_patch_v6.css ("body.skin-x .main-header .navbar a") qui
+   forcait la couleur du skin sur tous les liens. Sans ca, sur navy/or
+   l'etat actif restait bleu sur un fond bleu, donc invisible. */
+body .lf-lang .lf-lng.lf-lng {
+  display:         inline-flex !important;
+  align-items:     center !important;
+  justify-content: center !important;
+  min-width:       30px !important;
+  height:          30px !important;
+  padding:         0 6px !important;
+  border-radius:   999px !important;
+  border:          0    !important;
+  font-size:       11px !important;
+  font-weight:     700  !important;
+  letter-spacing:  .2px !important;
+  line-height:     1    !important;
+  text-decoration: none !important;
+  white-space:     nowrap !important;
+  background:      transparent !important;
+  color:           var(--sp-text-muted) !important;
+  transition:      background .25s ease, color .25s ease, transform .2s ease !important;
+}
+body .lf-lang .lf-lng.lf-lng:not(.is-on):hover {
+  color:      var(--sp-text) !important;
+  background: var(--sp-icon-bg-hover) !important;
+  transform:  translateY(-1px) !important;
+}
+body .lf-lang .lf-lng.lf-lng.is-on {
+  background: var(--sp-text-grad) !important;
+  color:      var(--sp-text-on-active) !important;
+  box-shadow: var(--sp-shadow-sm) !important;
+}
+/* ── 5. SWITCHER DE THEME ──────────────────────────────────────────── */
+body .skin-switcher-btn.skin-switcher-btn {
+  height:        34px  !important;
+  padding:       0 12px !important;
+  font-size:     12px  !important;
+  font-weight:   600   !important;
+  gap:           8px   !important;
+  border-radius: 999px !important;
+  background:    var(--sp-icon-bg) !important;
+  border:        1px solid var(--sp-island-border) !important;
+  color:         var(--sp-text) !important;
+  cursor:        pointer !important;
+  white-space:   nowrap !important;
+  transition:    background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+body .skin-switcher-btn.skin-switcher-btn:hover {
+  background:    var(--sp-icon-bg-hover) !important;
+  border-color:  var(--sp-primary) !important;
+  transform:     translateY(-1px) !important;
+  box-shadow:    var(--sp-shadow-sm) !important;
+}
+body .skin-switcher-btn.skin-switcher-btn:active {
+  transform: translateY(0) !important;
+}
+body .skin-switcher-btn.skin-switcher-btn svg {
+  stroke: var(--sp-icon-stroke) !important;
+  fill:   none !important;
+}
+body .skin-switcher-btn.skin-switcher-btn .sw-dot {
+  width:        12px  !important;
+  height:       12px  !important;
+  flex:         0 0 12px !important;
+  border-radius: 50%   !important;
+  box-shadow:   0 0 0 2px rgba(var(--k-wha,255,255,255),0.25) inset !important;
+}
+/* ── 6. PANNEAU DE THEMES — moderne ─────────────────────────────────
+   Le .skin-switcher-dropdown de skinNew.css etait un panneau tres
+   "admin". Ici : verre du theme, coins generreux, ombre profonde,
+   apparition animee, items au survol marque. Classe double pour battre
+   les regles existantes. */
+body .skin-switcher-dropdown.skin-switcher-dropdown {
+  border-radius:     18px !important;
+  background:        var(--sp-dropdown-bg, var(--sp-glass-nav)) !important;
+  backdrop-filter:   blur(18px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3) !important;
+  border:            1px solid var(--sp-island-border) !important;
+  box-shadow:        0 24px 60px rgba(var(--k-bka,0,0,0),0.45),
+                     0 2px 8px rgba(var(--k-bka,0,0,0),0.30),
+                     inset 0 1px 0 var(--sp-hairline, rgba(var(--k-wha,255,255,255),0.10)) !important;
+  padding:           10px !important;
+  animation:         lf-pop .22s cubic-bezier(.2, .9, .3, 1.2) !important;
+  transform-origin:  top right;
+}
+@keyframes lf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)    scale(1);
+  }
+}
+body .skin-switcher-dropdown.skin-switcher-dropdown .sw-item {
+  border-radius: 12px !important;
+  transition:    background .18s ease, transform .18s ease !important;
+}
+body .skin-switcher-dropdown.skin-switcher-dropdown .sw-item:hover {
+  background: var(--sp-icon-bg-hover) !important;
+  transform:  translateX(2px) !important;
+}
+body .skin-switcher-dropdown.skin-switcher-dropdown .sw-label {
+  font-size:      11px !important;
+  letter-spacing: .8px !important;
+  text-transform: uppercase !important;
+  opacity:        .65 !important;
+}
+/* ── 7. INFO-BULLES MAISON — data-tip ───────────────────────────────
+   Purement CSS, donc rien a initialiser. Placees SOUS l'element
+   (la top-bar est en haut de page : au-dessus, la bulle sortirait de
+   l'ecran). Apparition animee, fleche par un carre en rotation.
+
+   ⚠ POURQUOI UNE VERSION data-tip ET UNE VERSION .lf-*
+   Les <h:commandLink> de la bascule et des langues sont des composants
+   JSF : JSF ne restitue PAS leurs attributs inconnus dans le HTML, donc
+   data-tip n'arrivait JAMAIS sur ces elements et leur bulle restait
+   muette (seul le theme-switcher, un <div> brut, en Profitait). On garde
+   data-tip pour les elements HTML natifs, et on ajoute un texte en dur
+   par classe pour les composants JSF : le CSS ne depend plus de
+   l'attribut. */
+body [data-tip], body .lf-tg, body .lf-lng {
+  position: relative !important;
+}
+/* --- le TEXTE des bulles, ecrit par classe et non par attr() ---
+   On ne passe PAS par attr(data-tip) ici : h:commandLink ne restitue pas
+   ses attributs inconnus dans le HTML, la bulle restait donc vide.
+   Ces selecteurs (0,4,1) battent le generique (0,2,1) plus bas.
+
+   ⚠ ECHAPEMENTS CSS : une sequence \backslash attend JUSQU'À 6 chiffres
+   hexadecimaux. "\00E7ais" se lisait donc \00E7a = U+00E7A (caractere
+   inexistant, affiche comme un carre vide) suivi de "is" — d'ou le "ç"
+   manquant. Il faut separateur, ou sequence complete sur 6 chiffres. */
+body .lf-toggle .lf-tg--left.lf-tg--left::after {
+  content: "Menu gauche"          !important;
+}
+body .lf-toggle .lf-tg--top.lf-tg--top::after {
+  content: "Menu haut \2014 bient\000F4t" !important;
+}
+body .lf-lang .lf-lng--fr.lf-lng--fr::after {
+  content: "Fran\0000E7ais"      !important;
+}
+body .lf-lang .lf-lng--en.lf-lng--en::after {
+  content: "English"               !important;
+}
+body .lf-lang .lf-lng--ar.lf-lng--ar::after {
+  content: "\0627\0644\0639\0631\0628\064A\0629" !important;
+}
+body [data-tip]::after, body .lf-tg::after, body .lf-lng::after {
+/* ⚠ REGRESSION CORRIGEE : le theme-switcher s'est mis a n'afficher que
+     la fleche, sans texte. Cause : en ajoutant .lf-tg::after et
+     .lf-lng::after a ce groupe, j'avais REMPLACE la declaration
+     "content: attr(data-tip)" au lieu de l'ADJOINRE. Les deux nouveaux
+     selecteurs n'ont pas de content, donc pas d'attr() non plus — et le
+     switcher, lui, avait besoin de attr() pour afficher son texte.
+     Resultat : ::before (la fleche, content:"" explicite) s'affichait
+     toujours, ::after (la boite) sortait vide. D'ou "seulement la
+     fleche". attr(data-tip) est donc reapplique ICI, et les textes
+     .lf-* restent ecrits en dur plus haut, en prioritaire. */
+  content:         attr(data-tip) !important;
+  position:        absolute !important;
+  top:             calc(100% + 11px) !important;
+  left:            50% !important;
+  transform:       translate(-50%, -4px) !important;
+  z-index:         4000 !important;
+  padding:         7px 12px !important;
+  border-radius:   10px !important;
+  background:      var(--sp-dropdown-bg, var(--sp-glass-nav)) !important;
+  backdrop-filter: blur(12px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.3) !important;
+  border:          1px solid var(--sp-island-border) !important;
+  box-shadow:      0 14px 34px rgba(var(--k-bka,0,0,0),0.42), 0 2px 6px rgba(var(--k-bka,0,0,0),0.28) !important;
+  color:           var(--sp-text) !important;
+  font-size:       12px !important;
+  font-weight:     600  !important;
+  letter-spacing:  .1px !important;
+  line-height:     1    !important;
+  white-space:     nowrap !important;
+  opacity:         0 !important;
+  pointer-events:  none !important;
+  transition:      opacity .18s ease, transform .18s cubic-bezier(.2,.9,.3,1.2) !important;
+}
+/* la fleche : petit carre tourne a 45deg, meme fond + meme bordure */
+body [data-tip]::before, body .lf-tg::before, body .lf-lng::before {
+  content:       "" !important;
+  position:      absolute !important;
+  top:           calc(100% + 7px) !important;
+  left:          50% !important;
+  width:         9px !important;
+  height:        9px !important;
+  z-index:       4001 !important;
+  transform:     translate(-50%, -4px) rotate(45deg) !important;
+  background:    var(--sp-dropdown-bg, var(--sp-glass-nav)) !important;
+  border-left:   1px solid var(--sp-island-border) !important;
+  border-top:    1px solid var(--sp-island-border) !important;
+  opacity:       0 !important;
+  pointer-events: none !important;
+  transition:    opacity .18s ease, transform .18s cubic-bezier(.2,.9,.3,1.2) !important;
+}
+body [data-tip]:hover::after, body [data-tip]:focus-visible::after, body .lf-tg:hover::after, body .lf-tg:focus-visible::after, body .lf-lng:hover::after, body .lf-lng:focus-visible::after {
+  opacity:   1 !important;
+  transform: translate(-50%, 0) !important;
+}
+body [data-tip]:hover::before, body [data-tip]:focus-visible::before, body .lf-tg:hover::before, body .lf-tg:focus-visible::before, body .lf-lng:hover::before, body .lf-lng:focus-visible::before {
+  opacity:   1 !important;
+  transform: translate(-50%, 0) rotate(45deg) !important;
+}
+/* La pastille de la bascule est COUVERTE par le pouce (::before, meme
+   zone) : sans pointer-events le survol de l'icone ne montrait pas la
+   bulle. */
+body .lf-toggle::before {
+  pointer-events: none !important;
+}
+/* les elements deja porteurs d'un ::before/::after structurel ne sont
+   pas concernes : on ne cible que la top-bar, ou aucun de ces
+   composants n'utilise ces pseudo-elements. */
+/* ── 8. FOCUS CLAVIER ─────────────────────────────────────────────── */
+body .lf-tg:focus-visible, body .lf-lng:focus-visible, body .skin-switcher-btn:focus-visible, body #layout-setup:focus-visible {
+  outline:        2px solid var(--sp-primary) !important;
+  outline-offset: 2px !important;
+}

@@ -1,0 +1,216 @@
+@charset "UTF-8";
+
+ @media (max-width: 480px) {
+                div.ui-dialog.dialog-login {
+                    width: 350px !important;
+                }
+            }
+              
+            body .ui-dialog.ui-widget-content.dlg2 {
+                z-index:1032!important;
+            }
+            
+            body .ui-dialog.ui-widget-content.dlg3 {
+                z-index:1033!important;
+            }
+            
+            #text, #text1, #textOld {
+display:none;
+color:#ff7800;
+font-style: italic;
+font-family:  cursive;
+}
+
+.card .card-header-primary {
+    box-shadow: 0 5px 20px 0 rgba(0,0,0,.2),0 13px 24px -11px rgba(156,39,176,.6);
+    background: linear-gradient(0deg,#07e5f0,#044b56);
+    color: white;
+}
+
+.card-login .card-header {
+    margin: -40px 90px 20px;
+    padding: 10px 0;
+    border-radius: 50%;
+}
+
+.btn.btn-round{
+border-radius: 30%;
+}
+
+.p{
+color: #ab47bc;	
+	
+}
+
+.form-group>label {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-group>label#u {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-group>label#pass {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-group>label#pass1 {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-group>label#passOld {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-group>label#email {
+  bottom: 27px;
+  left: 15px;
+  position: relative;
+  background-color: white;
+  padding: 0px 5px 0px 5px;
+  font-size: 1.1em;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.form-control:focus~label {
+  bottom: 55px;
+}
+
+.form-control:valid~label {
+  bottom: 55px;
+}
+
+#inptUsername:placeholder-shown~label#u {
+  bottom: 27px;
+  color: #f00;
+  font-style: italic;
+}
+
+#inptUsername:not(:placeholder-shown)~label#u {
+  bottom: 55px;
+   color: #0064ff;
+  font-style: italic;
+  
+}
+
+#inptUsername:focus~label#u {
+  bottom: 55px;
+  color: #0064ff;
+  font-style: italic;
+}
+
+#inptPassword1:placeholder-shown~label#pass1 {
+  bottom: 28px;
+  color: #f00;
+  font-style: italic;
+}
+
+#inptPassword1:not(:placeholder-shown)~label#pass1 {
+  bottom: 55px;
+   color: #0064ff;
+  font-style: italic;
+}
+
+#inptPassword1:focus~label#pass1 {
+  bottom: 55px;
+  color: #0064ff;
+  font-style: italic;
+}
+
+#inptPassword:placeholder-shown~label#pass {
+  bottom: 28px;
+  color: #f00;
+  font-style: italic;
+}
+
+#inptPassword:not(:placeholder-shown)~label#pass {
+  bottom: 55px;
+   color: #0064ff;
+  font-style: italic;
+}
+
+#inptPassword:focus~label#pass {
+  bottom: 55px;
+  color: #0064ff;
+  font-style: italic;
+}
+
+
+
+#inptPasswordOld:placeholder-shown~label#passOld {
+  bottom: 27px;
+  color: #f00;
+  font-style: italic;
+}
+
+#inptPasswordOld:not(:placeholder-shown)~label#passOld {
+  bottom: 55px;
+   color: #0064ff;
+  font-style: italic;
+}
+
+#inptPasswordOld:focus~label#passOld {
+  bottom: 55px;
+  color: #0064ff;
+  font-style: italic;
+}
+
+#email2:placeholder-shown~label#email {
+  bottom: 27px;
+  color: #f00;
+  font-style: italic;
+}
+
+#email2:not(:placeholder-shown)~label#email {
+  bottom: 55px;
+   color: #0064ff;
+  font-style: italic;
+  
+}
+
+#email2:focus~label#email {
+  bottom: 55px;
+  color: #0064ff;
+  font-style: italic;
+}
+
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container{
+width: 100%;	
+	
+}

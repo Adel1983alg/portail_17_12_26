@@ -1,0 +1,287 @@
+{
+  "_version": "3.0",
+  "_note": "All selectors use tour-* CSS classes. Apply menu-patch.md to your XHTML first.",
+  "welcome": {
+    "id": "welcome",
+    "icon": "🏦",
+    "title": "Bienvenue sur le Portail BA",
+    "roles": null,
+    "steps": [
+      {
+        "selector": ".main-header .logo, .navbar-brand, .logo-lg",
+        "title": "Portail Banque d'Algérie",
+        "body": "Bienvenue ! Ce portail gère les déclarations réglementaires de la Banque d'Algérie. Votre profil actuel : <strong>#{ROLE}</strong>."
+      },
+      {
+        "selector": "ul.sidebar-menu.tree",
+        "fallback": "#sb, .sidebar",
+        "title": "Navigation adaptée à votre rôle",
+        "body": "Le menu latéral affiche uniquement les sections autorisées pour votre profil. Si une section manque, contactez votre administrateur."
+      },
+      {
+        "selector": ".tour-files-menu, li.treeview:has(.tour-upload-link)",
+        "fallback": ".sidebar-menu li.treeview",
+        "title": "Menu Opérations sur les fichiers",
+        "body": "Ce menu contient <strong>deux sous-menus</strong> :<br><strong>① Téléverser</strong> — déposer un rapport réglementaire rempli (xlsx, csv, pdf)<br><strong>② Télécharger</strong> — télécharger des <em>canevas vides</em> de déclarations mis à disposition par la Banque d'Algérie, à remplir au niveau de votre banque avant de les téléverser.",
+        "beforeShow": "expandFilesMenu"
+      },
+      {
+        "selector": ".tour-stats-menu, li.treeview:has(.tour-agenda-link)",
+        "fallback": ".sidebar-menu li.treeview:nth-child(2)",
+        "title": "Menu Statistiques & Agenda",
+        "body": "Ce menu donne accès à l'<strong>Agenda des dépôts</strong> : un calendrier mensuel interactif. Chaque pastille représente un fichier que vous avez téléversé. Vous pouvez :<br>• <strong>Consulter l'état</strong> de chaque dépôt (validé ✅, rejeté ❌, en attente 🔵)<br>• <strong>Voir le détail</strong> du dépôt (montants, période, date)<br>• <strong>Télécharger le PDF</strong> de la déclaration générée<br>• <strong>Télécharger le rapport associé</strong> s'il existe (fichier lié au dépôt)",
+        "beforeShow": "expandStatsMenu"
+      },
+      {
+        "selector": ".tour-profile-menu, li.dropdown.user.user-menu",
+        "fallback": ".navbar-right .dropdown:first-child",
+        "title": "Votre profil utilisateur",
+        "body": "Cliquez sur votre photo ou votre nom pour accéder à votre compte, <strong>modifier votre mot de passe</strong> ou vous déconnecter en toute sécurité.",
+        "beforeShow": "openProfileDropdown"
+      },
+      {
+        "selector": ".tour-theme-switcher, .skin-switcher-wrapper, .skin-switcher-btn",
+        "fallback": ".navbar-right li:last-child",
+        "title": "Personnalisation du thème",
+        "body": "7 thèmes disponibles : <strong>Taupe Doré</strong>, <strong>Bleu Marine</strong>, <strong>Sombre</strong>, <strong>Sauge</strong>, <strong>Violet</strong>, <strong>Rubis</strong>, <strong>Néon Glass</strong>. Votre choix est sauvegardé pour la session.",
+        "beforeShow": "openThemeSwitcher"
+      },
+      {
+        "selector": ".sidebar-menu > li:last-child > a, a[href*='logout'].ui-link",
+        "fallback": ".sidebar-menu li:last-child a",
+        "title": "Déconnexion depuis le menu latéral",
+        "body": "Vous pouvez aussi vous déconnecter directement via ce bouton rouge dans le menu latéral. Il ferme votre session de manière sécurisée. <strong>Pensez toujours à vous déconnecter</strong> avant de quitter votre poste de travail."
+      }
+    ]
+  },
+  "upload": {
+    "id": "upload",
+    "icon": "📤",
+    "title": "Déposer un fichier",
+    "roles": [
+      "UPLOAD",
+      "EDITCOMPLEMENT"
+    ],
+    "navigateFirst": "/user/fileUploadTabView",
+    "steps": [
+      {
+        "selector": ".tour-files-menu, li.treeview:has(.tour-upload-link)",
+        "fallback": ".sidebar-menu li.treeview",
+        "title": "Menu — Opérations sur les fichiers",
+        "body": "Ce menu regroupe le <strong>Téléversement</strong> et la <strong>Consultation / Téléchargement</strong>. Il s'ouvre automatiquement pendant la visite.",
+        "beforeShow": "expandFilesMenu"
+      },
+      {
+        "selector": ".tour-upload-link, a[id$='linkUP3']",
+        "fallback": ".sidebar-menu .treeview-menu li:first-child a",
+        "title": "Accéder au Téléversement",
+        "body": "Ce lien vous amène à la page de dépôt de fichiers réglementaires. En production : navigue vers <em>/user/fileUploadTabView.xhtml</em>.",
+        "beforeShow": "expandFilesMenu"
+      },
+      {
+        "selector": "#tabViewId .ui-tabs-nav, .ui-tabview-nav, #tabViewId",
+        "fallback": ".ui-tabview",
+        "title": "Étape 1 — Catégorie du rapport",
+        "body": "Sélectionnez l'onglet correspondant au type de document à déposer :<br>• <strong>Rapport mensuel</strong><br>• <strong>ALC / ALU</strong> — allocations touristiques<br>• <strong>Balance Paiement</strong>",
+        "delay": 400
+      },
+      {
+        "selector": ".ui-selectlistbox, #advanced, .ui-selectlistbox-list",
+        "fallback": "form .ui-panel:first-of-type",
+        "title": "Étape 2 — Choisir le rapport",
+        "body": "Sélectionnez le nom exact du rapport dans la liste. Utilisez le filtre de recherche pour trouver rapidement. La fenêtre de dépôt s'ouvrira automatiquement."
+      },
+      {
+        "selector": ".ui-fileupload-content, .ui-fileupload",
+        "fallback": "form .ui-panel",
+        "title": "Étape 3 — Glisser-déposer",
+        "body": "Faites glisser votre fichier ici, ou cliquez sur <em>Choisir</em> pour parcourir votre poste de travail.<br>Formats acceptés : <strong>.xlsx</strong>, <strong>.csv</strong>, <strong>.pdf</strong> — Max 50 Mo."
+      },
+      {
+        "selector": ".ui-fileupload-buttonbar .ui-fileupload-upload, button.ui-fileupload-upload",
+        "fallback": ".ui-fileupload-buttonbar",
+        "title": "Étape 4 — Envoyer",
+        "body": "Cliquez pour lancer le téléversement. Le traitement est <strong>asynchrone</strong> — un indicateur vous informera du résultat. Vous recevrez une notification par email."
+      },
+      {
+        "selector": "#pdfDownloadPanel, #pdfDownloadPanelFsWrapper, .ui-panel[id*='pdf']",
+        "fallback": ".layout-main-content .ui-panel:last-of-type",
+        "title": "Étape 5 — Télécharger votre PDF",
+        "body": "Le PDF de votre déclaration apparaît ici après traitement. Téléchargez-le immédiatement ou retrouvez-le plus tard dans l'<strong>Agenda</strong>.",
+        "delay": 200
+      }
+    ]
+  },
+  "download": {
+    "id": "download",
+    "icon": "📥",
+    "title": "Télécharger un fichier",
+    "roles": null,
+    "steps": [
+      {
+        "selector": ".tour-files-menu, li.treeview:has(.tour-download-link)",
+        "fallback": ".sidebar-menu li.treeview",
+        "title": "Menu — Opérations sur les fichiers",
+        "body": "Ouvrez ce menu pour accéder à la consultation et au téléchargement de vos fichiers déposés.",
+        "beforeShow": "expandFilesMenu"
+      },
+      {
+        "selector": ".tour-download-link, a[id$='linkDown']",
+        "fallback": ".sidebar-menu .treeview-menu li:nth-child(2) a",
+        "title": "Télécharger des canevas vides",
+        "body": "Cette section vous permet de télécharger les <strong>canevas vides</strong> des déclarations réglementaires mis à disposition par la Banque d'Algérie. Téléchargez le modèle, remplissez-le au niveau de votre banque, puis revenez le <strong>téléverser</strong> via la section Upload.",
+        "beforeShow": "expandFilesMenu"
+      }
+    ]
+  },
+  "agenda": {
+    "id": "agenda",
+    "icon": "📅",
+    "title": "Agenda des dépôts",
+    "roles": null,
+    "navigateFirst": "/user/agenda4all",
+    "steps": [
+      {
+        "selector": ".fc-toolbar, .fc-header-toolbar, #fOrg .fc-toolbar",
+        "fallback": "#fOrg",
+        "title": "Calendrier des dépôts",
+        "body": "L'agenda affiche tous vos dépôts sous forme de calendrier mensuel. Naviguez avec les flèches ou choisissez directement une année.",
+        "delay": 500
+      },
+      {
+        "selector": ".ba-legend-bar, .ba-legend-pill, .ba-legend",
+        "fallback": ".fc-view-container",
+        "title": "Légende des couleurs",
+        "body": "<span style='color:#4ade80'>●</span> <strong>Vert</strong> = Validé &nbsp;|&nbsp; <span style='color:#60a5fa'>●</span> <strong>Bleu</strong> = Déposé &nbsp;|&nbsp; <span style='color:#f87171'>●</span> <strong>Rouge</strong> = Rejeté &nbsp;|&nbsp; <span style='color:#fbbf24'>●</span> <strong>Jaune</strong> = En traitement"
+      },
+      {
+        "selector": ".fc-event, .fc-daygrid-event, .fc-event-main",
+        "fallback": ".fc-daygrid-body",
+        "title": "Détails d'un dépôt",
+        "body": "Cliquez sur une pastille pour afficher les détails complets :<br>• Nom du fichier déposé et période concernée<br>• État du traitement et motif de rejet éventuel<br>• <strong>Télécharger le PDF</strong> de la déclaration générée<br>• <strong>Télécharger le rapport associé</strong> s'il existe"
+      },
+      {
+        "selector": "#inptOrganisme, [id$='inptOrganisme'], .form-group select",
+        "fallback": null,
+        "title": "Filtrer par organisme",
+        "body": "Ce sélecteur vous permet de consulter l'agenda d'une banque spécifique. Disponible selon votre profil : Valideur, Consultant, Métier.",
+        "skipIfMissing": true
+      }
+    ]
+  },
+  "validate": {
+    "id": "validate",
+    "icon": "✅",
+    "title": "Valider des fichiers",
+    "roles": [
+      "VALIDER_FILES"
+    ],
+    "navigateFirst": "/user/agenda4all",
+    "steps": [
+      {
+        "selector": "#inptOrganisme, [id$='inptOrganisme']",
+        "fallback": "form .form-group:first-child",
+        "title": "Étape 1 — Sélectionner une banque",
+        "body": "Choisissez la banque dont vous souhaitez traiter les dépôts. La liste complète des organismes autorisés est disponible.",
+        "delay": 400
+      },
+      {
+        "selector": ".fc-toolbar, .fc-header-toolbar",
+        "fallback": "#fOrg",
+        "title": "Étape 2 — Naviguer dans l'agenda",
+        "body": "L'agenda affiche les dépôts de la banque sélectionnée. Les pastilles <span style='color:#60a5fa'>bleues</span> sont les dépôts en attente de validation."
+      },
+      {
+        "selector": ".fc-event, .fc-daygrid-event",
+        "fallback": ".fc-daygrid-body",
+        "title": "Étape 3 — Traiter un dépôt",
+        "body": "Cliquez sur une pastille <span style='color:#60a5fa'>bleue</span> (en attente) pour l'ouvrir. Vous pouvez alors :<br>• <strong>Valider</strong> le dépôt ✅<br>• <strong>Rejeter</strong> avec un motif ❌"
+      }
+    ]
+  },
+  "admin": {
+    "id": "admin",
+    "icon": "⚙️",
+    "title": "Administration",
+    "roles": [
+      "BIGBOSS"
+    ],
+    "steps": [
+      {
+        "selector": ".tour-admin-menu, .sidebar-menu .treeview[data-label*='eferentiel']",
+        "fallback": ".sidebar-menu .treeview:first-child",
+        "title": "Référentiel",
+        "body": "Gérez les <strong>organismes</strong>, <strong>utilisateurs</strong>, <strong>secteurs</strong>, <strong>directions</strong> et <strong>fichiers</strong>. Ces données alimentent toutes les fonctionnalités du portail.",
+        "beforeShow": "expandAdminMenu"
+      },
+      {
+        "selector": ".tour-pool-link, a[href*='poolMetrics']",
+        "fallback": ".sidebar-menu .treeview-menu a:nth-child(8)",
+        "title": "Pool Metrics",
+        "body": "Surveillance en temps réel des exécuteurs asynchrones :<br>• Threads actifs (upload / mail)<br>• Taille de la file d'attente<br>• Tâches complétées<br>À vérifier en priorité en cas de lenteur.",
+        "beforeShow": "expandAdminMenu"
+      },
+      {
+        "selector": ".tour-activeusers-link, a[href*='activeUsers']",
+        "fallback": ".sidebar-menu .treeview-menu a:nth-child(9)",
+        "title": "Utilisateurs actifs",
+        "body": "Liste des sessions en cours sur le portail. Utile pour le diagnostic et la supervision en temps réel.",
+        "beforeShow": "expandAdminMenu"
+      }
+    ]
+  },
+  "profile": {
+    "id": "profile",
+    "icon": "👤",
+    "title": "Profil & Mot de passe",
+    "roles": null,
+    "steps": [
+      {
+        "selector": ".tour-profile-menu, li.dropdown.user.user-menu",
+        "fallback": ".navbar-right .dropdown:first-child",
+        "title": "Ouvrir le menu profil",
+        "body": "Cliquez sur votre <strong>photo</strong> ou votre <strong>nom</strong> en haut à droite pour ouvrir votre menu personnel.",
+        "beforeShow": "openProfileDropdown"
+      },
+      {
+        "selector": ".tour-change-password, a[href*='changeUserPassword'], .user-footer .btn-success",
+        "fallback": ".user-footer",
+        "title": "Modifier le mot de passe",
+        "body": "Cliquez sur le bouton vert <em>Changer mot de passe</em>. Choisissez un mot de passe fort d'au moins 8 caractères combinant lettres, chiffres et symboles.",
+        "beforeShow": "openProfileDropdown"
+      },
+      {
+        "selector": ".tour-logout-link, a[href*='logout'], .user-footer .btn-danger",
+        "fallback": ".user-footer",
+        "title": "Déconnexion sécurisée",
+        "body": "Le bouton rouge <em>Déconnecter</em> ferme votre session de manière sécurisée. <strong>Déconnectez-vous toujours</strong> avant de quitter votre poste de travail.",
+        "beforeShow": "openProfileDropdown"
+      }
+    ]
+  },
+  "theme": {
+    "id": "theme",
+    "icon": "🎨",
+    "title": "Changer le thème",
+    "roles": null,
+    "steps": [
+      {
+        "selector": ".tour-theme-switcher, .skin-switcher-btn, .skin-switcher-wrapper",
+        "fallback": ".navbar-right li:last-child",
+        "title": "Ouvrir le sélecteur de thème",
+        "body": "Cliquez sur l'icône palette 🎨 dans la barre supérieure pour ouvrir la liste des thèmes disponibles.",
+        "beforeShow": "openThemeSwitcher"
+      },
+      {
+        "selector": ".skin-switcher-dropdown, #skinDropdown, .skin-switcher-wrapper .dropdown-menu",
+        "fallback": ".skin-switcher-wrapper",
+        "title": "7 thèmes disponibles",
+        "body": "• <strong>Taupe Doré</strong> — chaud, institutionnel<br>• <strong>Bleu Marine</strong> — officiel, nuit<br>• <strong>Sombre</strong> — anthracite, épuré<br>• <strong>Sauge</strong> — émeraude, naturel<br>• <strong>Violet</strong> — profond, élégant<br>• <strong>Rubis</strong> — bordeaux, intense<br>• <strong>Néon Glass</strong> — électrique, moderne<br>Le choix est sauvegardé pour la session.",
+        "beforeShow": "openThemeSwitcher"
+      }
+    ]
+  },
+  "_logoNote": "LOGO PATH STRATEGY: companion.js first looks for any <img src='*t0*'> already rendered by JSF on the page and reuses its src directly. Fallback: {CTX}/javax.faces.resource/IMG/t0.png?ln=images  (JSF library='images' → ?ln=images, name=IMG/t0.png → path is IMG/t0.png NOT images/IMG/t0.png)",
+  "_navigateNote": "navigateFirst triggers redirect only if NOT already on target page AND cp_pending_tour != tourId. This prevents infinite redirect loops.",
+  "_adminContact": "belattar@bank-of-algeria.dz"
+}

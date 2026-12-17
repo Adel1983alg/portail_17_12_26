@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:o="http://omnifaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+    <ui:define name="metadata">
+     <ui:param name="title" value="User listing"/>    <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            .btnsuccess{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #03ffe1, #4e7805)!important;
+            }
+            
+            .btnAdd{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+            
+             .btnEdit{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #ff6203, #935c06)!important;
+            }
+            
+            td.centeredColumnContent{
+              text-align: center;
+           }
+           
+           .ui-selectbooleanbutton.ui-button.ui-state-default {
+ background: #E1CD5E !important;
+border: 1px solid #002f5c !important ;
+font-weight: normal;
+color: #002f5c!important;
+border-radius: 3px;
+-moz-border-radius: 3px;
+-webkit-border-radius: 3px;
+ 
+ }
+ 
+ .ui-selectbooleanbutton.ui-button.ui-state-active {
+ background: #A9E26F!important;
+border: 1px solid #4a913b!important;
+color: #002f5c!important;
+ 
+ }
+ 
+ #text, #text, #text10, #text11 {
+display:none;
+color:#ff7800;
+font-style: italic;
+font-family:  cursive;
+}
+
+.ui-filter-column .ui-column-customfilter .custom-filter {
+        width: 100%;
+        box-sizing: border-box;
+    }
+        </style>
+    </ui:define>
+    
+    <ui:define name="head">
+    
+    <f:facet name="last">
+          <!-- <h:outputStylesheet name="css/breadCrump.Button.css"/>
+          <h:outputStylesheet name="css/input.material.css"/> -->
+          <h:outputScript name="js/password.css.js"/>
+          
+       </f:facet>
+    </ui:define>
+
+    <ui:define name="description">
+        Find User by Name, Organisme or Direction
+    </ui:define>
+
+    <ui:define name="body">
+    
+     <f:facet name="last">
+      
+       </f:facet>
+       <p:growl id="msgs" showDetail="true" keepAlive="5600" />
+        <h:form id="fTR">
+        
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <p:toolbar >
+                      <p:toolbarGroup >
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                    
+                   
+                    
+                    <p:commandLink value="View selected" update="@(.ui-dialog)" styleClass="btnsuccess"
+                                         disabled="#{empty usersForm.selectedUser }"
+                                         oncomplete="PF('selectedUsers').show()" >
+                                         <i class="fa fa-search pull-left"/>
+                                         <f:setPropertyActionListener target="#{usersForm.selectedUser}" value="#{usersForm.selectedUser}"/>
+                                         </p:commandLink>
+                                         
+                                         <p:commandLink value="#{usersForm.buttonName}" update="manage-product-content, btnN, PanelReset1" styleClass="#{usersForm.className}"
+                                         actionListener="#{usersForm.openNew}" id="btnN"
+                                         oncomplete="PF('dlgLogin').show()" >
+                                         <i class="#{usersForm.iClass}"/>
+                                         <f:setPropertyActionListener target="#{usersForm.selectedUser}" value="#{usersForm.selectedUser}"/>
+                                         </p:commandLink>
+                                         
+                                         <p:commandLink value="deselect" update="@(.ui-dialog)" styleClass="btnsuccess"
+                                         disabled="#{empty usersForm.selectedUser }"
+                                         >
+                                         <i class="fa fa-search pull-left"/>
+                                         <f:setPropertyActionListener target="#{usersForm.selectedUser}" value="#{usersForm.selectedUser}"/>
+                                         </p:commandLink>
+                                         
+                   
+                    
+                    
+                              
+                    
+                    </div>
+</p:toolbarGroup>
+</p:toolbar>
+                   
+
+                    <p:separator/>
+                    <p:dataTable widgetVar="carsTable" var="c" value="#{usersForm.users}" rows="5" id="table"
+                                 rowKey="#{c.idUser}" lazy="true" paginator="true" emptyMessage="Aucun enregistrement trouvé"
+                                 filteredValue="#{usersForm.filteredValue}"
+                                 paginatorPosition="bottom" selection="#{usersForm.selectedUser}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[ {startRecord} to {endRecord} of {totalRecords} ]"
+                                 rowsPerPageTemplate="5,10,15,20,30" tableStyle="table-layout:auto;"
+                         >
+
+                       
+   
+                        
+                        <p:ajax event="rowSelectRadio" update="@(.ui-button, .ui-confirm-dialog, .ui-dialog, .ui-commandlink)" 
+                        listener="#{usersForm.select}" />
+
+
+
+          
+
+                       
+                        <p:column selectionMode="single" width="5%" styleClass="align-center"/>
+
+                        
+                        
+                        
+                        
+                        <p:column headerText="username" filterBy="#{c.username}"
+                                   styleClass="centeredColumnContent" >
+                            
+                             <h:outputText value="#{c.username}"/>
+
+                        </p:column>
+                        
+                        <p:column headerText="Organisme">
+                        <p:graphicImage value="/resources/images/banq/#{c.organisme.image_small}.png"
+                        style="display: block; margin: 0px auto;"/>
+                        
+                        </p:column>
+                       
+                        <p:column headerText="Direction" sortBy="#{c.idDirection}" filterBy="#{c.idDirection}">
+                          
+                            #{c.idDirection.directionname}
+                        </p:column>
+                        <p:column headerText="Profile" sortBy="#{c.getRoleUser()}" filterBy="#{c.roleUser}" 
+                                   width="auto">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            
+                            
+                             <p:panelGrid  columns="1">
+                             <p:repeat value="#{c.roleUser}" var="role" varStatus="myVar">
+                             <f:attribute name="collectionType" value="java.util.HashSet"/>
+                            
+                              <span class="btn btn-primary">#{myVar.index +1} - #{role.roleName}</span> <br />
+                             </p:repeat>
+                             </p:panelGrid>
+                             
+                             
+                              
+                           
+                            
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Created By" sortBy="#{c.createdBy}" filterBy="#{c.createdBy}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            #{c.createdBy}
+                        </p:column>
+                        
+                        <p:column headerText="Date Creation" sortBy="#{c.dateCreation}" filterBy="#{c.dateCreation}">
+                            <f:facet name="filter">
+                               
+                            </f:facet>
+                            #{c.dateCreation}
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{c.status}" filterBy="#{c.status}">
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                            <p:graphicImage id="status" value="/resources/images/fileUpload/#{c.status}.png"
+                            style="display: block; margin: 0px auto;"/>
+                        </p:column>
+                        
+                        
+                    </p:dataTable>
+                </div>
+            </div>
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+
+
+
+        
+
+
+<p:dialog header="User Info" widgetVar="selectedUsers" modal="true" showEffect="fade" hideEffect="fade" 
+          styleClass="box-success" style="text-align:center;" resizable="true">
+        <p:outputPanel id="carDetail" style="text-align:center;">
+            <p:panelGrid  columns="2" rendered="#{not empty usersForm.selectedUser}" columnClasses="label,value">
+                <f:facet name="header">
+                    <p:graphicImage value="/resources/images/banq/#{usersForm.selectedUser.idDirection.idOrganisme.image_small}.png"/> 
+                </f:facet>
+                 
+                <h:outputText value="Id: " />
+                <h:outputText value="#{usersForm.selectedUser.idUser}" />
+ 
+                <h:outputText value="Username: " />
+                <h:outputText value="#{usersForm.selectedUser.username}" />
+                
+                <h:outputText value="Direction: " />
+                <h:outputText value="#{usersForm.selectedUser.idDirection.directionname}" />
+                              
+                <h:outputText value="Role: " />
+                
+                <p:repeat value="#{usersForm.selectedUser.getRoleUser()}" var="role">
+                            #{role.getRoleId().toUpperCase()}
+                            </p:repeat>
+                
+                
+                <h:outputText value="Created By: " />
+                <h:outputText value="#{usersForm.selectedUser.createdBy}" />
+                
+                <h:outputText value="Status: " />
+                <h:outputText value="#{usersForm.selectedUser.status}" />
+            </p:panelGrid>
+        </p:outputPanel>
+    </p:dialog>
+
+
+<p:scrollPanel style="width:250px;height:200px" mode="native">
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="750px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" maximizable="true" minimizable="true"
+                  >
+            
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty usersForm.selectedUser}">
+            <h:form prependId="false" id="fdlgLogin">
+                
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{usersForm.buttonName}</h2>
+             </div>
+             
+             
+             <div class="card-body">    
+                
+                    
+                 <div class="form-outline">
+                  <div class="form-group">
+                   <span class="ui-float-label">
+                   <p:inputText id="inptUsername" value="#{usersForm.selectedUser.username}"  class="form-control" required="true"
+                                 requiredMessage="username required"  disabled="#{not usersForm.edit}" 
+                                 validatorMessage="ce nom utilisateur exist">
+                      <p:ajax event="change"  listener="#{usersForm.changeU}" update="msgs" />      
+                     
+                            </p:inputText>
+                   <p:outputLabel for="@previous" value="#{adm['login.placeholde.usernamer']}"/> 
+                   </span>
+                   
+                   <h:panelGroup>        <p:message for="inptUsername" showDetail="true" id="uMessage" />   </h:panelGroup>
+                  </div>  
+                 </div>
+             
+            <p:panel id="PanelReset1"  visible="#{not usersForm.edit}" style="border: none;">
+             <DIV class="row">
+                 <div class="form-group"  > 
+                 <p:outputLabel value="Voulez vous  réinitialisé aussi le mot de passe: " id="defProvText" />
+                  
+                 <p:selectBooleanButton value="#{usersForm.defProv}" offLabel="Non" onLabel="Oui" style="width:8rem" id="boolB3" 
+				                              widgetVar="bool"   title="Cliquez ici pour modifier" onIcon="pi pi-check" offIcon="pi pi-times" >
+				       
+				                   <p:ajax update="msgs, PanelReset" listener="#{usersForm.addMessage}"/>           
+				 </p:selectBooleanButton>
+				 </div>
+             </DIV>
+             </p:panel>
+             <p:panel id="PanelReset"  visible="#{usersForm.defProv}" style="border: none;">
+                   <div class="row">
+               <div class="col-lg-6 col-6">
+                 <div class="form-group"  > 
+                   
+                           <!-- rendered="#{usersForm.edit}" disabled="#{not usersForm.edit}" --> 
+                        <span class="ui-float-label">    
+                            <p:password  id="inptPassword10" 
+			                           feedback="true" weakLabel="#{adm['login.password.weak']}"   match="inptPassword11" 
+			                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+			                          validatorMessage="Les 2 password sont different"  promptLabel="#{adm['login.password.prompt']}"  value="#{usersForm.passwordReset}" 
+			                          styleClass="form-control" >
+			                         <i style="left: 90%;position: relative;top: 30px;" class="fa fa-eye" id="passEye10" onclick="myFunction()"></i>                                 
+                            </p:password>
+                           <p:outputLabel for="@previous" value="#{adm['login.placehold.passworder']}"/> 
+                         </span>   
+                    
+                    <small id="emailHelp10" class="form-text text-muted"></small>
+                            <p id="text10">#{adm['login.caps']}</p>
+                            <h:panelGroup>        <p:message for="inptPassword10" showDetail="true" />   </h:panelGroup>                    
+                   
+                  </div>
+                  </div>  
+               <div class="col-lg-6 col-6"> 
+                 <div class="form-group">
+                   
+                       <span class="ui-float-label">    
+	                            <p:password  id="inptPassword11" 
+				                            feedback="true" weakLabel="#{adm['login.password.weak']}"   
+				                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+				                            promptLabel="#{adm['login.password.prompt']}" styleClass="form-control" >
+				                            <i style="left: 90%;position: relative;top: 30px;" class="fa fa-eye orange-text" id="passEye11" onclick="myFunction1()"></i>                 	                                
+	                            </p:password>
+	                        <p:outputLabel for="@previous" value="#{adm['login.placehold.passworder.new.confirm']}"/> 
+	                    </span>        
+	                          
+	                            <p id="text11">#{adm['login.caps']}</p>
+	                            
+	                            <h:panelGroup> <p:message for="inptPassword11" showDetail="true" /> </h:panelGroup>
+                   
+                  </div>
+                 
+               </div>   
+             </div> 
+                   
+             </p:panel>
+             
+             <p:panel id="PanelID"  visible="#{usersForm.edit}" style="border: none;">  
+             <div class="row">
+               <div class="col-lg-6 col-6">
+                 <div class="form-group"  > 
+                   
+                           <!-- rendered="#{usersForm.edit}" disabled="#{not usersForm.edit}" --> 
+                        <span class="ui-float-label">    
+                            <p:password  id="inptPassword"  required="true" 
+			                          requiredMessage="required"   feedback="true" weakLabel="#{adm['login.password.weak']}"   match="inptPassword1" 
+			                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+			                          validatorMessage="Les 2 password sont different"  promptLabel="#{adm['login.password.prompt']}"  value="#{usersForm.selectedUser.password}" 
+			                          styleClass="form-control"  disabled="#{not usersForm.edit}">
+			                         <i style="left: 90%;position: relative;top: 30px;" class="fa fa-eye" id="passEye" onclick="myFunction1()"></i>                                 
+                            </p:password>
+                           <p:outputLabel for="@previous" value="#{adm['login.placehold.passworder']}"/> 
+                         </span>   
+                    
+                    <small id="emailHelp" class="form-text text-muted"></small>
+                            <p id="text">#{adm['login.caps']}</p>
+                            <h:panelGroup>        <p:message for="inptPassword" showDetail="true" />   </h:panelGroup>                    
+                   
+                  </div>
+                  </div>  
+               <div class="col-lg-6 col-6"> 
+                 <div class="form-group">
+                   
+                       <span class="ui-float-label">    
+	                            <p:password  id="inptPassword1"  required="true" disabled="#{not usersForm.edit}"
+				                            feedback="true" weakLabel="#{adm['login.password.weak']}"   
+				                            goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}"
+				                            promptLabel="#{adm['login.password.prompt']}" styleClass="form-control" >
+				                            <i style="left: 90%;position: relative;top: 30px;" class="fa fa-eye orange-text" id="passEye1" onclick="myFunction1()"></i>                 	                                
+	                            </p:password>
+	                        <p:outputLabel for="@previous" value="#{adm['login.placehold.passworder.new.confirm']}"/> 
+	                    </span>        
+	                          
+	                            <p id="text1">#{adm['login.caps']}</p>
+	                            
+	                            <h:panelGroup> <p:message for="inptPassword1" showDetail="true" /> </h:panelGroup>
+                   
+                  </div>
+                 
+               </div>   
+             </div> 
+            </p:panel> 
+             <div class="row">
+                 <div class="col-lg-6 col-6">
+                 <p:outputLabel value="Update organisme" rendered="#{not usersForm.edit}" />
+                  <div class="form-group">
+                              <p:selectOneMenu id="inptOrganisme" value="#{usersForm.organisme}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"     var="t" style="width:100%" filter="true" label="select org"
+					                   styleClass="form-control" filterMatchMode="startsWith"  disabled="#{not usersForm.edit}">
+					            <f:selectItem   itemLabel="#{usersForm.organisme.organismename}" itemValue="#{usersForm.organisme}" />
+					            
+					            <f:selectItems  value="#{usersForm.organismeList}" var="org" itemLabel="#{org.organismename}" itemValue="#{org}" />
+					              <p:ajax  event="valueChange" listener="#{usersForm.handlevalueChange()}" update="inptDirection, filesList" />
+					              
+					           
+					           
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/banq/#{t.image_small}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t.organismename}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{usersForm.organismeList.size()} Organismes" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+					        
+                      </div>
+                     </div>
+                     
+                  <div class="col-lg-6 col-6">
+                   <p:outputLabel value="Update Direction" rendered="#{not usersForm.edit}"/>
+                   <div class="form-group">      
+                            <p:selectOneMenu id="inptDirection" value="#{usersForm.selectedUser.idDirection}"  panelStyle="width:32%"  converter="entityConverter"
+					                       var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+					                         placeholder=""> <!-- disabled="#{not usersForm.edit}"> -->
+					            <f:selectItem   itemLabel="#{usersForm.selectedUser.idDirection.directionname}" itemValue="#{usersForm.selectedUser.idDirection}" />
+					            
+					            <f:selectItems value="#{usersForm.directionList}" var="direction" itemLabel="#{direction.directionname}" itemValue="#{direction}" />
+					              
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/banq/#{t.idOrganisme.image_small}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t.directionname}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{usersForm.directionList.size()} Directions" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+										       
+                     </div>                   
+                    </div>
+                 </div>
+                  
+                  <div class="row">
+                    <div class="col-lg-4 col-4">
+		                  <p:outputLabel value="Update Roles" rendered="#{not usersForm.edit}"/> <!-- rendered="#{not usersForm.edit}"/> -->
+		                  <div class="form-group">
+		                    <p:selectCheckboxMenu id="chkmenu-multiple1"  required="true" styleClass="form-control" style="width:100%" 
+		                                     multiple="true" filter="true" filterMatchMode="startsWith" label="Select role"
+		                                     value="#{usersForm.selectedUser.roleUser}" converter="#{roleConverter}" converterMessage="fail role">
+		                        <f:attribute name="collectionType" value="java.util.HashSet"/>
+		                        <f:selectItems value="#{usersForm.liRoles}" var="role" itemLabel="#{role.roleName}" itemValue="#{role}"/>
+		                    </p:selectCheckboxMenu>
+		                 </div>  
+		            </div>    
+		               
+					<div class="col-lg-4 col-4">                
+		                <p:outputLabel value="Update Status" rendered="#{not usersForm.edit}"/>
+		                <div class="form-group">
+		                                        
+		                    <p:selectOneMenu id="stat" value="#{usersForm.selectedUser.status}"  panelStyle="width:32%" 
+							                         var="t" style="width:100%" filter="true" filterMatchMode="startsWith" styleClass="form-control"
+							                         placeholder="" >
+							            <f:selectItem   itemLabel="select status" itemValue="" />
+							            
+							            <f:selectItems value="#{usersForm.statusList}" var="stat" itemLabel="#{stat}" itemValue="#{stat}" />
+							              
+							            <p:column style="width:10%">
+							                <f:facet name="header">
+							                   <h:outputText value="Logo"/>
+							                </f:facet>
+							                <h:graphicImage name="/images/fileUpload/#{t}.png" alt="vide" styleClass="ui-theme" />
+							            </p:column>
+							 
+							            <p:column>
+							               <f:facet name="header">
+							                   <h:outputText value="Name"/>
+							                </f:facet>
+							                <h:outputText value="#{t}" />
+							            </p:column>
+							             
+							            <f:facet name="footer">
+							               <p:separator />
+							               <h:outputText value="#{usersForm.statusList.size()} etats" style="font-weight:bold;"/>
+							            </f:facet>
+							        </p:selectOneMenu>
+							 
+		                    </div>     
+		                 </div>
+		                
+		                   
+		                 <!-- <p:spacer height="10"/> -->   
+		                 <div class="col-lg-4 col-4">
+		                   <div class="form-group">
+		                       <span class="ui-float-label">  
+			                       <p:inputText id="email2" value="#{usersForm.selectedUser.email1}" validatorMessage="Email non valide" styleClass="form-control"
+						            required="false" >
+						            <p:ajax event="change"  listener="#{usersForm.changeMail}" update="msgs" />     
+						                 <!-- <f:validator validatorId="emailValidator" /> -->
+						            </p:inputText>
+						            <p:outputLabel for="@previous" value="Email"/> 
+					            </span>
+					            
+					            
+					            <h:panelGroup>        <p:message for="email2" showDetail="true" />   </h:panelGroup>
+		                   </div>     
+		                 </div>
+		              </div>   
+                   
+                 </div>
+             
+                  <div class="row">
+                    <div class="col-lg12 col-12">
+                     
+	                     <p:pickList id="filesList" value="#{usersForm.filesList}" var="file" 
+				                    itemValue="#{file}" itemLabel="#{file.filesname}" showSourceControls="true"
+				                    showTargetControls="true" showCheckbox="true"
+				                    showSourceFilter="true" showTargetFilter="true" filterMatchMode="contains"
+				                     responsive="true" converter="entityConverter" styleClass="form-control">
+				<!-- <o:converter converterId="omnifaces.ListConverter" list="#{usersForm.listFilesSource}" /> -->
+				
+				            <f:facet name="sourceCaption">Fichiers Existants</f:facet>
+				            <f:facet name="targetCaption">Fichiers affectés</f:facet>
+				<p:ajax event="transfer" listener="#{usersForm.onTransfer}" />
+				            <!-- <p:ajax event="transfer" listener="#{usersForm.onTransfer}" update="msg"/>
+				            <p:ajax event="select" listener="#{usersForm.onSelect}" update="msg"/>
+				            <p:ajax event="unselect" listener="#{usersForm.onUnselect}" update="msg"/>
+				            <p:ajax event="reorder" listener="#{usersForm.onReorder}" update="msg"/> -->
+				
+				            <p:column style="width:94%">
+				                <div class="p-d-flex p-ai-center">
+				                    <h:graphicImage name="/images/#{file.filestype}.png" alt="vide" style="border-radius: 50%;"/>
+				                    <h:outputText value="#{file.codeFile} --- #{file.filesname} --- #{file.idfiles}"/>
+				                </div>
+				            </p:column>
+				        </p:pickList>
+	                     
+                    </div>
+                  
+                  
+                  </div>
+              
+              <div class="card-footer">
+              
+              
+                <p:separator/>
+                <!-- <p:button styleClass=" btn btn-danger btn-round pull-left" value="Close" onclick="PF('dlgLogin').hide();return false"/> -->
+                <p:outputPanel id="panelBtn" rendered="#{usersForm.show != 'n'}"> 
+                   <p:commandLink value="Save" id="saveBtn" 
+                                 update="manage-product-content"  
+                                 action="#{usersForm.save}" process="@form"
+                                 ignoreAutoUpdate="true" validateClient="true"
+                                 oncomplete="handleLoginRequest(xhr, status, args)"/> 
+                </p:outputPanel>
+                
+              
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+        </p:dialog>
+
+</p:scrollPanel>
+
+
+        
+        
+       
+
+ <script type="text/javascript">
+ function handleComplete(xhr, status, args) {
+	alert('comp');
+}           
+ 
+ function handleLoginRequest(xhr, status, args) {
+                if (args.validationFailed || !args.loggedIn) {
+                    PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                } else {
+                    PF('dlgLogin').hide();
+                    $('#loginLink').fadeOut();
+                }
+            }
+            
+          //<![CDATA[
+            /**
+             * Faces Validator
+             */
+            PrimeFaces.validator['custom.emailValidator'] = {
+
+                pattern: /\S+@\S+/,
+
+                validate: function (element, value) {
+                    //use element.data() to access validation metadata, in this case there is none.
+                    if (!this.pattern.test(value)) {
+                        throw {
+                            summary: 'Validation Error',
+                            detail: value + ' is not a valid email.',
+                            severity: 'error'
+                        }
+                    }
+                }
+            };
+            //]]>
+
+          
+            function myFunction() {
+         	   alert('pass');
+         	   var x10 = document.getElementById("inptPassword10"); 
+         	  var x11 = document.getElementById("inptPassword11");
+         	   if (x10.type === "password") {
+         	     //alert('pass');
+         	     $('#passEye10').removeClass( "fa-eye" );
+                     $('#passEye10').addClass( "fa-eye-slash" );
+         		   x10.type = "text";
+         	   } else {
+         		   $('#passEye10').removeClass( "fa-eye-slash" );
+                    $('#passEye10').addClass( "fa-eye" );
+         		   x10.type = "password";
+         	   }
+         	  if (x11.type === "password") {
+          	     //alert('pass');
+          	     $('#passEye11').removeClass( "fa-eye" );
+                      $('#passEye11').addClass( "fa-eye-slash" );
+          		   x11.type = "text";
+          	   } else {
+          		   $('#passEye11').removeClass( "fa-eye-slash" );
+                     $('#passEye11').addClass( "fa-eye" );
+          		   x11.type = "password";
+          	   }
+         	 }
+            
+            function myFunction1() {
+          	  // alert('pass1');
+          	   var x = document.getElementById("inptPassword"); 
+          	  var x1 = document.getElementById("inptPassword1");
+          	   if (x.type === "password") {
+          	     //alert('pass');
+          	     $('#passEye').removeClass( "fa-eye" );
+                      $('#passEye').addClass( "fa-eye-slash" );
+          		   x.type = "text";
+          	   } else {
+          		   $('#passEye').removeClass( "fa-eye-slash" );
+                     $('#passEye').addClass( "fa-eye" );
+          		   x.type = "password";
+          	   }
+          	  if (x1.type === "password") {
+           	     //alert('pass');
+           	     $('#passEye1').removeClass( "fa-eye" );
+                       $('#passEye1').addClass( "fa-eye-slash" );
+           		   x1.type = "text";
+           	   } else {
+           		   $('#passEye1').removeClass( "fa-eye-slash" );
+                      $('#passEye1').addClass( "fa-eye" );
+           		   x1.type = "password";
+           	   }
+          	 } 
+            
+            
+            var inpass = document.getElementById("inptPassword");
+            var inpass1 = document.getElementById("inptPassword1");
+            var inpass10 = document.getElementById("inptPassword10");
+            var inpass11 = document.getElementById("inptPassword11");
+            var text = document.getElementById("text");
+            var text1 = document.getElementById("text1");
+            var text10 = document.getElementById("text10");
+            var text11 = document.getElementById("text11");
+            
+            inpass.addEventListener("keyup", function(event) {
+
+         	   if (event.getModifierState("CapsLock")) {
+         	       //alert('caps');
+         		   text.style.display = "block";
+         	     } else {
+         	       //alert('no caps')
+         	    	 text.style.display = "none"
+         	     }
+         	   });
+            
+            inpass1.addEventListener("keyup", function(event) {
+
+         	   if (event.getModifierState("CapsLock")) {
+         	       //alert('caps');
+         		   text1.style.display = "block";
+         	     } else {
+         	       //alert('no caps')
+         	    	 text1.style.display = "none"
+         	     }
+         	   });
+            
+            inpass10.addEventListener("keyup", function(event) {
+
+            if (event.getModifierState("CapsLock")) {
+                //alert('caps');
+         	   text10.style.display = "block";
+              } else {
+                //alert('no caps')
+             	 text10.style.display = "none"
+              }
+            });
+            inpass11.addEventListener("keyup", function(event) {
+
+                if (event.getModifierState("CapsLock")) {
+                    //alert('caps');
+             	   text11.style.display = "block";
+                  } else {
+                    //alert('no caps')
+                 	 text11.style.display = "none"
+                  }
+                });
+
+            
+            
+          </script>
+
+      
+
+    </ui:define>
+
+</ui:composition>

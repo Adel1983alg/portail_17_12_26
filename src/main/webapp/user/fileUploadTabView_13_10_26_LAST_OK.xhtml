@@ -1,0 +1,2426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:adm="http://github.com/adminfaces"
+								xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['menu.file.upload']}</title>
+
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        
+        <h:outputStylesheet library="css" name="starter.css"/>
+        
+
+
+<f:facet name="last">
+            <h:outputStylesheet library="css" name="fileUploadTabView.css"/> 
+         <h:outputStylesheet library="css" name="fileUploadTabView_v2.css"/> 
+         <h:outputStylesheet library="css" name="fileUploadTabView_fixcss.css"/>
+		 		 <h:outputStylesheet library="css" name="fileUploadTabView_carousel.css"/>
+				 				 <h:outputScript library="js" name="fileUploadTabView_fx.js" target="body"/>
+         <!--<h:outputStylesheet library="css" name="fileUploadTabView_neon-glass.css"/>-->
+</f:facet>       
+<!-- <h:outputStylesheet library="css" name="notif.css"/>   removed 02/04/26-->   
+<!--         <style>
+           .progress-bar{
+             background-color: #002f5c;
+             color: #E1cd5e;
+           }
+
+           .progress .progress-bar{
+             border-radius: 50px;
+                        -moz-border-radius: 50px;
+                        -webkit-border-radius: 50px;
+           }
+
+           #sp.label{
+             border-radius: .90em;
+                        -moz-border-radius: .90em;
+                        -webkit-border-radius: .90em;
+           }
+           
+           /*  .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+             color: #fff;
+           }
+           
+           body .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-active {
+             background: #f00;
+           } */
+           
+           .ui-tabs.ui-tabs-top .ui-tabs-nav.ui-widget-header li {
+              border-radius: 50%;
+            } 
+            
+
+.ui-selectlistbox-filter.ui-inputfield{
+width: 100%;
+}
+
+.ui-selectonelistbox .ui-selectlistbox-listcontainer{
+   
+    height: auto !important;
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload {
+    color: #fff;
+    background: #3E66FB !important;
+    box-shadow: 4px 8px 15px #002f5c94;
+    /*box-shadow: 4px 8px 15px #A9E26F;*/
+    transition: all 0.3s ease 0s;
+    border: none;
+    /*border-radius: 50%;*/
+}
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload span.ui-icon-arrowreturnthick-1-n::before{
+color:#e1cd5e;
+}
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload:hover, div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload.ui-state-hover {
+    background-color: #5CC0F9 !important;
+    color: white;
+}
+
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel {
+    color: #e1cd5e;
+    
+    background: #D61919 !important;
+    /*border-radius: 50%;*/
+    
+    border: none;
+    box-shadow: 4px 8px 15px #002f5c94;
+    transition: all 0.3s ease 0s;
+
+}
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel span.ui-icon-cancel::before{
+color: #e1cd5e;
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload :hove {
+background-color: #2EE59D;
+  box-shadow: 0px 15px 15px #002f5c94; /*rgba(46, 229, 157, 0.4);*/
+  color: #fff;
+ 
+
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose {
+    color: #e1cd5e;
+    /*border-radius: 50%;*/
+    border: none;
+    padding: 3px;
+    background: linear-gradient(to bottom, #002f5c, #002f5c) !important;
+    box-shadow: 4px 8px 15px #002f5c94;
+}
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-icon-plusthick::before {
+    color: #e1cd5e;
+    top: 5px;
+    left: 1px;
+}
+
+/* .ui-datepicker-header.ui-widget-header.ui-helper-clearfix.ui-corner-all{
+background-color: #00a65a!important;
+} */
+
+/* #dialogRapport{
+width: 100%;
+overflow: hidden;
+text-overflow: ellipsis;
+} */
+
+/* .fileBackN {
+  display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #002f5c !important;
+  color: #E1CD5E !important;
+  border-radius: 10px;
+  border: none !important;
+  width: max-content;
+} */
+.ui-state-highlight, .ui-widget-content .ui-state-highlight{
+    /*background-image: linear-gradient(to bottom,#E1cd5e ,#A4741F);*/
+    background: #BC9E6E;
+}
+
+ .ui-selectbooleanbutton.ui-button.ui-state-default {
+ background: #E1CD5E;
+border: 1px solid #002f5c;
+font-weight: normal;
+color: #002f5c;
+border-radius: 3px;
+-moz-border-radius: 3px;
+-webkit-border-radius: 3px;
+ 
+ }
+ 
+ .ui-selectbooleanbutton.ui-button.ui-state-active {
+ background: #A9E26F;
+border: 1px solid #4a913b;
+color: #002f5c;
+ 
+ }
+
+
+div.ui-growl{
+	width: fit-content;
+	left: 5%;
+	overflow-y: auto;
+    max-height: 700px;
+}
+
+div.ui-growl-info > div.ui-growl-item {
+  color: #E1CD5E;
+  background-color: #002f5c;
+  border-color: #E1CD5E;
+}
+
+div.ui-growl-warn > div.ui-growl-item {
+  color: #002f5c;
+  background-color: #E1CD5E;
+  border-color: #C3A03F;
+}
+
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li {
+    /*border-radius: 30px;*/
+}
+
+body .ui-tabs .ui-tabs-nav > li.ui-state-default {
+    background: #b7c2d7; /*#dce3ef;*/
+   
+}
+body .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li.ui-state-active.box-info.box-solid {
+    background: linear-gradient(to bottom,#BC9E6E,#FFF6E8 ); /*linear-gradient(to bottom,#e1cd5e ,#A4741F);*/
+    border-color: #BC9E6E;
+    /*border-radius: 30px;*/
+   
+}
+body .ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header li.ui-state-active.box-info.box-solid a{
+color: #002f5c;
+}
+.ui-tabs.ui-tabs-left .ui-tabs-nav.ui-widget-header {
+    border-right: 3px solid #002f5c;
+}
+
+.ui-tabs-left > .ui-tabs-nav{
+height: auto;
+}
+
+.ui-fileupload-content .ui-progressbar{
+  width: 200px;
+  height: 23px;
+  margin: 0;
+  font-size: 12px;
+  text-align-last: center;
+  top: 5px;
+}
+
+.ui-progressbar .ui-progressbar-value {
+  border: 1px solid #E1CD5E;
+  background: #002f5c;
+  color: #E1CD5E;
+}
+
+
+/*  .ui-steps .ui-steps-item {
+                width: 24%;
+    
+            }
+
+            .ui-state-highlight {
+                text-shadow: none !important;
+            }
+ .ui-steps.custom {
+                margin-bottom: 60px;
+                margin-top: 20px;
+            }
+
+            .ui-steps.custom .ui-steps-item .ui-menuitem-link {
+                height: 10px;
+                padding: 0 1em;
+                background-color:#002f5c; 
+                border: 2px solid #E1CD5E;
+            }
+
+            .ui-steps.custom .ui-steps-item .ui-steps-number {
+                background-color: #002f5c;
+                color: #E1CD5E;
+                display: inline-block;
+                width: 30px;
+                border-radius: 50px;
+                margin-top: -20px;
+                margin-bottom: 10px;
+            }
+
+            .ui-steps.custom .ui-steps-item.ui-state-highlight .ui-steps-title {
+                color: #002f5c;
+            }
+            
+div#pStep.ui-steps.ui-steps-readonly.ui-widget.ui-helper-clearfix.custom{
+  /*left: 15%;*/
+ 
+  /*position: relative;*/
+} 
+ */
+li.ui-steps-item.ui-state-default.ui-state-disabled.ui-corner-all{
+border-color: #002f5c;
+height: 10px;
+} 
+
+.match-ok {
+    color: green;
+    font-weight: bold;
+}
+.match-ko {
+    color: red;
+    font-weight: bold;
+}
+.missing-field {
+    background-color: #ffe0e0;
+    border: 1px solid #ff6b6b;
+    padding: 2px 4px;
+}
+.selected-match {
+    border: 2px solid green;
+    background-color: #f6fff6 ; 
+    border-radius: 8px;
+}
+
+.warn-summary {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 0.75em;
+    margin-bottom: 1em;
+    font-weight: bold;
+    color: #856404;
+    border-radius: 4px;
+}
+
+.centered-button {
+        display: block;
+        margin: 20px auto; /* Centre horizontalement */
+        width: fit-content;
+    }
+
+    .btn-green1 {
+        background-color: #28a745 !important; /* Vert Bootstrap */
+        border-color: #28a745 !important;
+        color: #fff !important;
+    }
+
+    .btn-blue1 {
+        background-color: #007bff !important; /* Bleu Bootstrap */
+        border-color: #007bff !important;
+        color: #fff !important;
+    }
+    
+    .forbidden-field {
+		  background-color: #fff3cd; /* jaune pâle */
+		  padding: 2px 4px;
+		  border-radius: 3px;
+		}
+    
+          
+</style> -->
+
+<style>
+/* .badge-echeancier {
+    margin-left: 8px;
+    padding: 2px 6px;
+    background: #123663;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+} */
+</style>
+
+       
+
+       <f:facet name="last">
+<!--      <h:outputScript name="js/loadgo.js" />   -->
+          <h:outputScript name="js/loadgo-nojquery.min.js"/>
+     
+          
+       </f:facet>
+
+
+    </ui:define>
+
+
+    <ui:define name="title">
+        <!-- Upload Files dash bord -->
+    </ui:define>
+
+    <!-- <ui:define name="description">
+        Use of dashbord
+    </ui:define> -->
+
+    <ui:define name="body">
+            <adm:breadcrumb title="#{adm['menu.file.up']}" link="UploadFiles.ba"/>
+   <h:outputStylesheet library="css" name="complement.css" />         
+
+
+<h:commandLink onclick="topFunction()" id="myBtn" title="#{adm['scroll.title']}">
+							            <h:graphicImage  name="images/IMG/ba1.png"  style="border-radius:50%"/>
+							            
+						          </h:commandLink>  
+
+ <!-- <p:outputPanel   >#{notifPoll.nbrNotif}</p:outputPanel>  -->
+ 
+ <!--                            tableau de bord                     -->
+
+                                          <!--        List file to upload by nature      -->
+   
+   
+   
+   
+   <h:form id="form" prependId="false">
+
+              <div class="box box-success fu-sectors">
+				<div class="box-header with-border">
+					            
+					
+					  <div class="fu-hero">
+					    <span class="fu-hero-kicker">Espace de téléversement</span>
+					    <div class="fu-hero-title">Choisissez un <em>secteur</em> pour accéder à ses rapports</div>
+					    <ol class="fu-steps">
+					      <li><span>1</span>Sélectionnez un secteur</li>
+					      <li><span>2</span>Cliquez sur un rapport</li>
+					      <li><span>3</span>Téléversez votre fichier</li>
+					    </ol>
+						<button type="button" class="fu-hero-hint" onclick="if(window.fuGoReports){fuGoReports();}">
+						  <svg class="fu-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5l6.5 6 6.5-6"/><path d="M5.5 10.5l6.5 6 6.5-6"/><path d="M5.5 16.5l6.5 6 6.5-6"/></svg>
+						  <span>Les rapports du secteur actif s'affichent <b>juste sous les cartes</b></span>
+						</button>
+					  </div>
+					 
+					
+					            <div class="box-tools pull-right">
+					               				                
+					                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
+					                </button>
+					               
+					            </div>
+		        </div>
+		        <!-- /.box-header -->
+					        <div class="box-body" >
+		                        <p:tabView value="#{fileUploadController.listNatureDocument}" var="listNature"  widgetVar="tabNat"
+							             effect="fade" effectDuration="normal" id="tabViewId"
+							             prependId="false" dynamic="true" cache="false" orientation="left" >
+							            
+	                             <p:ajax event="tabChange" listener="#{fileUploadController.onTabChange}" update="msgs"/>						     
+							     
+							     
+							    <p:tab  title="#{listNature.libNatureDocument}" titletip="#{listNature.descriptionNatureDocument}" id="tab_#{listNature.codeNatureDocument}"  titleStyleClass="sec-card sec-#{listNature.codeNatureDocument}">
+							    
+								<f:facet name="title">
+								  <h:panelGroup styleClass="sec-in">
+								    <span class="sec-ico"></span>
+								    <span class="sec-txt">
+								      <span class="sec-t">#{fn:contains(listNature.libNatureDocument,' - ') ? fn:substringBefore(listNature.libNatureDocument,' - ') : listNature.libNatureDocument}</span>
+								      <span class="sec-s">#{fn:contains(listNature.libNatureDocument,' - ') ? fn:substringAfter(listNature.libNatureDocument,' - ') : ''}</span>
+								    </span>								    
+									
+									<span class="sec-count" title="Nombre de rapports téléversés dans ce secteur">
+										<b>#{fn:length(fileUploadController.filesByNature[listNature.libNatureDocument])}</b>
+										<i>#{fn:length(fileUploadController.filesByNature[listNature.libNatureDocument]) == 1 ? 'rapport' : 'rapports'}</i>
+									</span>									
+								  </h:panelGroup>
+								</f:facet>
+		
+			<div class="form-group">
+				<div class="fu-reports-head">
+				  <span class="fu-reports-eyebrow">Rapports du secteur</span>
+				  <span class="fu-reports-name">#{listNature.libNatureDocument}</span>
+				  <span class="fu-reports-line"></span>
+				  <span class="fu-reports-count">#{fn:length(fileUploadController.filesByNature[listNature.libNatureDocument])} #{fn:length(fileUploadController.filesByNature[listNature.libNatureDocument]) gt 1 ? 'rapports' : 'rapport'}</span>
+				</div>
+			
+			<p:outputLabel styleClass="fileBack" style="margin-bottom:-30px;" value="Aucun fichiers a Téléversé dans la category: #{listNature.libNatureDocument} pour le moment" id="emptyID" rendered="#{fileUploadController.disableTab}"/>			              
+            <p:selectOneListbox id="advanced" value="#{fileUploadController.fuzzyFileSelected}" 
+                var="c" filter="true" filterMatchMode="contains"  style="width:100%;height:auto;" widgetVar="selOne" converter="entityConverter" 
+                >
+                <f:selectItems value="#{fileUploadController.liFuzzyFiles}" var="li" itemLabel="#{li.filesname}" itemValue="#{li}" />
+                
+                <p:ajax  event="click" listener="#{fileUploadController.handlevalueChange()}" update="pan,dialogRapport,fileUpId1,boolB3,defProvText,fileCode"  oncomplete="PF('uploadFileWidget').show(); document.getElementById('fileUpId1_input').click();"/>
+                
+                
+                <p:column style="width:10%">
+                 <f:facet name="header">
+							                   <h:outputText value="Type"/>
+							                </f:facet>
+                  <!--   <h:graphicImage name="/images/#{c.filestype}.png" alt="vide" /> -->
+                    
+                    <span class="ftype-icon ftype-#{c.filestype}">
+    
+					    <p:graphicImage name="/images/#{c.filestype}.svg" styleClass="file-svg" />					
+					    <span class="file-badge">
+					        #{c.filestype}
+					    </span>
+
+					</span>
+                </p:column>
+                
+                <p:column style="flex:1; min-width:0;">
+                 <f:facet name="header">
+							                   <h:outputText value="Nom"/>
+							                </f:facet>
+							                
+                    
+                <span class="fileBackN"><h:outputText value="#{c.filesname}"/></span>
+                
+                <span class="badge-echeancier badge-#{c.idEcheancier.idecheancier}">
+		            <h:outputText value="#{c.idEcheancier.echeanciername}"/>
+		        </span>
+               
+                </p:column>
+            </p:selectOneListbox>
+            </div>
+							    </p:tab>
+							    
+							    </p:tabView>
+
+
+                           </div> <!-- body class nature doc -->
+             </div> <!-- box collapsed -->
+   
+   </h:form> <!-- form nature doc -->
+   
+
+
+
+
+
+
+
+
+<p:growl id="msgs1" showDetail="true" skipDetailIfEqualsSummary="false" escape="false"/>
+   
+              
+    <h:form id="fremote" >
+    
+     <p:remoteCommand name="CheckName" id="checkID"  actionListener="#{fileUploadController.checkFile}"  
+         update="gr, che, pan" oncomplete="getLayoutAreSelectedResult(xhr,status,args)"/>
+    
+    </h:form>           
+
+<!--                                                        end                                              -->
+
+<!--     begin progres  -->
+           <!-- <div class="row" style="margin-top:10px;">
+            <div class="col-sm-4 col-sm-offset-4">
+              <img id="disney" src="../Progress/img/r_remp_test.png"
+alt="Logo Non disponible" class="img-responsive logo"
+style="margin: 0 auto;" />
+              <h3> <span id="sp" class="label label-danger "
+inputmode="text" style="margin: 40% ;">0 %
+#{adm['fileupload.progress']}</span> </h3> 
+            </div>
+          </div> -->
+          
+<!--     end progress -->
+            
+            <!-- <adm:breadcrumb title="Files Upload" /> -->
+
+          
+   <h:form id="formPoll" prependId="false">
+
+<p:poll id="poll" widgetVar="myPoll" autoStart="false" interval="1" update="premot83, premot, premot831,pStep" immediate="true" global="false" listener="#{fileUploadController.refreshValidationProgress}" />
+
+    <p:inputText label="progress 1" value="#{fileUploadController.progress}"  id="premot83" style="display:none"> </p:inputText>   <br> </br>                   
+                                    
+            </h:form>     
+
+       <p:inputText label="progress 1" value="#{fileUploadController.pro}"  id="premot831" style="display:none" > </p:inputText>   <br> </br>   
+      <p:inputText id="prog" rendered="true"  label="prog" style="display:none"></p:inputText>
+      <p:inputText id="progLang" rendered="true"   value="#{adm['fileupload.progress']}" label="progLang" style="display:none"></p:inputText>
+      
+       <p:inputText label="progress" value="#{fileUploadController.pro}"  id="premot" style="display:none"> </p:inputText>   <br> </br>
+
+
+<p:growl  id="gr" widgetVar="growlWV" showDetail="true" keepAlive="false" sticky="true" escape="false" />
+
+<p:growl  id="grALC" widgetVar="growlALC" showDetail="true" keepAlive="false" sticky="true" escape="false" />
+                                    
+<p:growl  id="msgs" showDetail="true" keepAlive="false" escape="false" sticky="true"/>
+
+        
+
+               
+					
+            
+            <p:inputText id="pid" value="#{fileUploadController.organisme}" rendered="false" style="display:block"></p:inputText>
+                <input id="in" name="organisme1" hidden="false"></input>
+            
+              <p:inputText id="che" value="#{fileUploadController.che}" style="display:none"></p:inputText>
+                                 
+        <p:inputText id="fileCode" value="#{fileUploadController.fileCode}" style="display:none"></p:inputText>
+
+
+                                                              <!--  End Upload                 -->
+                                                              
+                                                              
+                <h:form>
+                <p:remoteCommand name="rCreatePDF" action="#{fileUploadController.createPDF}" global="false" >
+                  
+                </p:remoteCommand>
+                </h:form>
+                                                              
+                                                              <!--  Start Error Found From DTD -->
+            <h:outputText value="#{fileUploadController.hideFielSetError}"/>
+            <h:outputText value="#{fileUploadController.hideFielSetSuccess}"/> 
+        
+        <h:form id="formReset" prependId="false">
+		    <p:remoteCommand  name="resetStepsRemote" 
+		                     actionListener="#{fileUploadController.resetUploadState}"
+		                     update="pStep pdfDownloadPanel pdfDownloadPanelFsWrapper gr"
+		                     
+		                     process="@none" />
+		</h:form>    
+            
+            
+  <p:dialog id="uploadNcstFileDialog" closable="true"  onHide="PF('myFileUploader1').cancelButton.click()"  responsive="true" widgetVar="uploadFileWidget" header="" modal="true" appendTo="@(body)" closeOnEscape="true" resizable="false" 
+         width="950px" >
+      <h:form id="uploadFileForm" prependId="false" enctype="multipart/form-data">  
+        <div class="row" style="margin-top:10px;">
+	            <div class="col-sm-4 col-sm-offset-4">
+	              <img id="disney"  src="#{resource['images/IMG/logo_full.png']}" 
+					   alt="Logo Non disponible" class="img-responsive logo" style="margin: 0 auto;" />
+					  
+	            </div>
+        </div> 
+        <br/>        
+       <h:panelGroup id="stepsWrapper" layout="block" style="display:none;">   
+       <p:steps  id="pStep" styleClass="custom" widgetVar="stepVar" activeIndex="#{fileUploadController.activeStep}" >
+	              <p:menuitem value="Téléversement" url="#"/>	              
+	              <p:menuitem value="Traitement des données" url="#"/>
+                  <p:menuitem value="Enregistrement" url="#"/>
+                  <p:menuitem value="Génération PDF" url="#"/>
+	   </p:steps>
+	   
+	   </h:panelGroup>
+	    
+	            
+	  <p:outputPanel id="divBoxspX"  style="display: #{fileUploadController.isALCFile() ? 'block' : 'none'}">
+	     <div class="box box-warning" id="divBoxsp2"  > 
+	     
+	     <!-- <p:progressBar id="pfValidationProgress" rendered="#{fileUploadController.validating}"    value="#{fileUploadController.progress1}" labelTemplate="{value}% - #{aLCService.currentStatus}" style="height: 30px;" ajax="false"/>  -->
+         <!-- <div class="row" style="margin-top:10px;">     -->
+        <!--  <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">
+            Processing: #{aLCService.currentStatus}
+        </p> -->
+        
+        
+	        <div id="statusAlert" style="margin-bottom: 15px; text-align: center;">
+	            <strong>
+	                <i class="fa fa-cog fa-spin"></i> 
+	               <span id="statusText" style=" background-color: #002f5c; color: #e1cd5e; padding: 4px 8px; border-radius: 4px;">
+	               #{aLCService.currentStatus} 
+	               </span>
+	            </strong>
+	        </div>
+        
+         
+             <div class="progress">
+                <div id="sp2" class="progress-bar bg-info progress-bar-striped active " role="progressbar"  style="width: #{fileUploadController.progress2}%"  aria-valuemin="0" aria-valuemax="100">0 % #{adm['fileupload.progress']}
+                     #{fileUploadController.progress2}% - #{aLCService.currentStatus}
+                </div>
+             </div>
+         </div> 
+      </p:outputPanel>
+            
+ <div class="box box-info" id="divBoxD">
+
+    <div class="box-header with-border">
+	
+			    <h5 style="margin-top:0;text-align: center;">Rapport : <span class="badge bg-green" id="rspan"> </span></h5>
+			    <p:panelGrid columns="2" style="width:100%" contentStyleClass="ui-fluid" id="pan">
+			        <f:facet name="header">
+			            
+			        </f:facet>
+			
+					<p:outputLabel value="Rapport selectionné: "/>
+				
+					<h:outputText class="fileBack" id="dialogRapport" value="#{fileUploadController.fuzzyFileSelected.filesname}"/>
+					
+					<p:outputLabel value="Rapport : "/>
+				    <p:outputPanel id="outPanel2"   >
+					    <p:inputText class="fileBack" id="dialogRapportNew" value="#{fileUploadController.newFileName}" widgetVar="newF" readonly="true"/>
+					</p:outputPanel>
+				
+                    <p:outputPanel id="outPanel"  rendered="#{fileUploadController.fuzzyFileSelected.defProvNone == 'o'}" >
+					   
+			            <p:outputLabel value="ce rapport sera marqué comme:  #{fileUploadController.definitive}: " id="defProvText" />
+			        </p:outputPanel>
+			    
+			        <p:outputPanel id="outPanel1" rendered="#{fileUploadController.fuzzyFileSelected.defProvNone == 'o'}">
+				        <p:selectBooleanButton value="#{fileUploadController.defProv}" offLabel="Non" onLabel="Oui" style="width:8rem" id="boolB3" 
+				                              widgetVar="bool"   title="Cliquez ici pour modifier" onIcon="pi pi-check" offIcon="pi pi-times" >
+				       
+				                   <p:ajax update="msgs, defProvText, dialogRapportNew" listener="#{fileUploadController.addMessage}"/>           
+				        </p:selectBooleanButton>
+				        <p:outputLabel style="color:red;" value="Ce statut est admis de façon transitoire et n'est toléré qu'une (01) fois pour chaque date d'arrêté " />
+			        </p:outputPanel>
+                        			        
+			    </p:panelGrid>
+			   
+        
+     </div> 
+
+  </div> 
+
+<div class="box box-info" id="divBoxD1">
+
+    <div class="box-header with-border">
+            
+            <p:panel  >  <!--  remove style="height:200px;"  29/05/22 -->
+            
+                     <sec:authorize  access="hasAnyRole('UPLOAD')">
+                             <p:fileUpload  global="false" id="fileUpId1"
+											listener="#{fileUploadController.upload}"
+											mode="advanced"
+			                                  widgetVar="myFileUploader1"
+			                                  dragDropSupport="true" auto="false"
+												onAdd="myOnAddHandler(this,file,callback)"  
+			                                  onstart="playDemo(); PF('myPoll').start();  "
+			                                  multiple="false" update="gr pdfDownloadPanel"
+												
+												
+			                                  allowTypes="#{fileUploadController.allowType}"
+			                                  accept="#{fileUploadController.accept}"
+			                                  label="#{adm['fileupload.label']}"
+			                                  cancelLabel="#{adm['fileupload.cancelabel']}"
+			                                  uploadLabel="#{adm['fileupload.uploader']}"
+			
+			                                  fileLimitMessage="vous avez depasser le nbre"
+			                                  sequential="true"
+			                                  
+			                                  sizeLimit="#{fileUploadController.sizeLimit}"
+			                                  invalidSizeMessage="The length of the file is not allowed"
+			                                  oncomplete="hideBar(); PF('myPoll').stop(); handleUploadComplete(args);" 
+			                                  onerror="errorr()"                 
+			                                  oncancel="canceled(this);"  
+			
+			                                  />
+			                </sec:authorize>            
+                       			                                  
+            </p:panel>
+          </div>
+          </div> 
+          
+          <div class="row" id="divProcessing" style="display:none">
+            <p:staticMessage severity="warn" summary="WARN" detail="Votre fichier est en cour de traitement" style="width: 100%"/>
+        </div>
+         
+      </h:form>
+   </p:dialog>
+            
+     <h:form id="asyncProcessingForm" prependId="false">
+         <!-- Add the remote command -->
+         <p:remoteCommand name="processFileAsync"  actionListener="#{fileUploadController.processUploadedFileAsync}"  onstart="hideBar(); PF('myPoll').start();" update="gr pdfDownloadPanelFsWrapper pdfDownloadPanel " oncomplete="safeAfterAsyncProcessing();" 
+                          onerror=" handleRemoteCommandError();" async="true" 
+                          />    
+     </h:form>
+   <p:spacer height="10"/>
+   <div style="display:none;">
+			<h:form id="fer1"  prependId="false">
+			
+			<p:panel header="Export PDF and Excel">
+			<p:signature style="width:400px;height:200px" widgetVar="sig" base64Value="#{fileUploadController.sig}" required="false" guideline="false" rendered="false"/>
+			<div style="margin:20px 0">
+			       
+			        <p:commandButton value="Effacer" icon="pi pi-times" type="button" onclick="PF('sig').clear()"/>
+			    </div>
+			<h:commandLink actionListener="#{fileUploadController.createPDF}" id="pdf">
+			    <p:graphicImage value="/resources/images/pdf.png" />
+			</h:commandLink>
+			</p:panel>
+			</h:form>          
+ </div>   
+    
+
+    
+    
+                                                              <!-- Begin  Success upload    -->
+      
+      
+      <div class="box box-success" id="divBoxSuccess10" style="display:none;">
+
+            <div class="box-header with-border">
+                         
+
+                       <p:fieldset id="fUp10" legend="File Uploaded" >
+                            
+                            
+                            <p:inputTextarea value="#{fileUploadController.handleFile}" autoResize="true" id="inp" cols="137" rows="888">
+                                                
+                                                </p:inputTextarea>
+                      </p:fieldset>
+                      
+            </div>
+      </div>                          
+     
+     
+                          
+      
+      <p:spacer height="10"/>
+      <div style="display:none;">
+			<h:form id="ferS"  prependId="false">
+			<p:panel header="Export PDF">
+			
+			<p:signature style="width:300px;height:150px" widgetVar="sigSuccess" base64Value="#{fileUploadController.sig}" required="false" guideline="false"/>
+			<div style="margin:20px 0">
+			       
+			        <p:commandButton value="Effacer" icon="pi pi-times" type="button" onclick="PF('sigsigSuccess').clear()"/>
+			    </div>
+			<h:commandLink actionListener="#{fileUploadController.createPDFsuccess}" id="pdfS" >
+			    <p:graphicImage value="/resources/images/pdf.png" />
+			</h:commandLink>
+			</p:panel>
+			</h:form>                 
+     </div>
+     
+     <div style="display:none;">
+			<h:form id="ferALC"  prependId="false">
+			<p:panel header="Export PDF">
+					
+			<h:commandLink actionListener="#{fileUploadController.generatePdfFromDeclaration}" id="pdfALC" >
+			    <p:graphicImage value="/resources/images/pdf.png" />
+			</h:commandLink>
+			
+			
+			</p:panel>
+			</h:form>                 
+     </div> 
+     
+     <div style="display:none;">
+			<h:form id="ferALCError"  prependId="false">
+			<p:panel header="Export PDF">
+				<h:commandLink actionListener="#{fileUploadController.generatePdfErrorsDeclaration}" id="pdfALCEr" >
+			    <p:graphicImage value="/resources/images/pdf.png" />
+			</h:commandLink>	
+			
+			</p:panel>
+			</h:form>                 
+     </div>     
+     <!-- ALU -->
+     <div style="display:none;">
+			<h:form id="ferALU"  prependId="false">
+			<p:panel header="Export PDF">
+				<h:commandLink actionListener="#{fileUploadController.downloadALUPDF}" id="pdfALU" >
+			    <p:graphicImage value="/resources/images/pdf.png" />
+			</h:commandLink>	
+			
+			</p:panel>
+			</h:form>                 
+     </div>  
+     
+     <div style="display:none;">
+			<h:form id="ferREM"  prependId="false">
+			<p:panel header="Export PDF">
+				<p:commandLink actionListener="#{fileUploadController.generatePdfAndSendEmailRembALC}" id="pdfRALC"
+				update="gr downloadPanelREM" >
+			    
+			</p:commandLink>	
+			
+			</p:panel>
+			</h:form>                 
+     </div> 
+     <p:outputPanel id="downloadPanelREM">
+	    <h:form rendered="#{fileUploadController.pdfREMgenerated}">
+	        <div class="ralc-download-container">
+	            
+	            <div class="ralc-message-section">
+	                <i class="pi pi-check-circle ralc-success-icon"></i>
+	                <div>
+	                    <h3 class="ralc-text-title">Traitement terminé avec succès !</h3>
+	                    <p class="ralc-text-subtitle">Le rapport de remboursement a été généré et l'e-mail a été envoyé .</p>
+	                </div>
+	            </div>
+	            
+	            <div class="ralc-action-section">
+	                <p:commandButton value="Télécharger le Rapport PDF" 
+	                                 ajax="false" 
+	                                 icon="pi pi-file-pdf" 
+	                                 styleClass="ui-button-success ralc-btn-download">
+	                    <p:fileDownload value="#{fileUploadController.yourPdfStream}" />
+	                </p:commandButton>
+	            </div>
+	            
+	        </div>
+	     </h:form>
+</p:outputPanel> 
+     
+     <h:inputHidden id="generatePdfMode" value="#{fileUploadController.generatePdfMode}" />
+     
+     <h:inputHidden id="sendBase64" value="#{fileUploadController.alc_sendBase64}" />
+     <h:inputHidden id="alcGenPdfAuto" value="#{fileUploadController.alc_pdf_after}" />
+     <h:inputHidden id="base64Size" value="#{fileUploadController.base64Size}" />
+     
+   
+              
+     <h:panelGroup id="pdfDownloadPanelFsWrapper">
+     <p:outputPanel id="pdfDownloadPanelFs"     style="#{fileUploadController.pdfFsVisible ? 'display:block;' : 'display:none;'}">
+			    <h:form id="pdfFormALCDfs" prependId="false">
+			        <p:panel id="pdfPanelFs" header="Télécharger PDF généré ">
+			            
+			            <p:commandButton id="pdfALCfs"
+			                             value="Télécharger PDF ALC (FS)"
+			                             
+			                             icon="pi pi-download"
+			                             actionListener="#{fileUploadController.downloadGeneratedDeclarationPdf}"
+			                             ajax="false" />
+			
+			            <p:commandButton id="pdfALCErrfs"
+			                             value="Télécharger PDF IRRÉGULARITÉS (FS)"
+			                            
+			                             icon="pi pi-exclamation-triangle"
+			                             actionListener="#{fileUploadController.downloadGeneratedErrorsPdf}"
+			                             ajax="false" 
+			                             rendered="#{fileUploadController.generatePdfMode eq 'TWO'}"/>
+			        </p:panel>
+			    </h:form>
+			</p:outputPanel>
+       </h:panelGroup>                         
+            <p:outputPanel id="pdfDownloadPanel" >
+			    <h:form id="pdfFormALCD" prependId="false">
+			        <p:panel id="pdfPanel" header="Générer PDF" rendered="#{fileUploadController.generatePdfMode eq 'ONE' or fileUploadController.generatePdfMode eq 'TWO'}" >
+			            
+			            <!-- Always show "normal" PDF -->
+			            <p:commandButton value="Générer PDF ALC"  id="pdfALCg"
+			                             icon="pi pi-file-pdf"
+			                             actionListener="#{fileUploadController.generatePdfFromDeclaration}" ajax="false" />
+			
+			            <!-- Show extra PDF only if mode = TWO -->
+			            <p:commandButton value="Générer PDF  IRRÉGULARITÉS" id="pdfALCgErr"
+			                             icon="pi pi-times-circle"
+			                             actionListener="#{fileUploadController.generatePdfErrorsDeclaration}"
+			                             ajax="false"
+			                             rendered="#{fileUploadController.generatePdfMode eq 'TWO'}" />
+			
+			        </p:panel>
+			    </h:form>
+			</p:outputPanel>
+            
+         
+
+			
+            
+                                                              <!-- End Success upload      -->
+     
+
+ 
+    <p:dialog id="matchConfirmDialog" widgetVar="matchConfirmDialog" scrollable="true"
+    
+              header="Confirmer les correspondances" modal="true"
+              resizable="false" draggable="true" closable="false"
+              width="1000px" appendTo="@(body)">
+    <h:panelGroup  styleClass="warn-summary">
+    ⚠️ #{fileUploadController.unconfirmedNewCount} bénéficiaire(s) n'ont pas de correspondance.
+   
+    Ils seront ignorés sauf si vous les confirmez.
+</h:panelGroup>          
+              
+    <h:form id="matchDialogForm"  >
+        <ui:repeat value="#{fileUploadController.resultBenef}" var="result" varStatus="status">
+            <p:panel header="Bénéficiaire #{status.index + 1} - #{result.xmlBeneficiaire.nomBeneficiaire}" id="xmlPanel"
+                     toggleable="true" collapsed="false" style="margin-bottom: 1em">
+
+                <div class="ui-g">
+                    <!-- XML Data -->
+                    <div class="ui-g-6">
+                        <h3>🗂️ Données XML</h3>
+                        <div>
+                          <h:outputText value="🆕 Nouveau" rendered="#{result.newBeneficiaire}"   styleClass="ui-badge ui-widget"
+                                  style="background-color: #28a745; color: white; padding: 4px 8px; border-radius: 6px; font-weight: bold;" />
+                        </div>
+                        <h:panelGroup rendered="#{result.newBeneficiaire}">
+			                <p:selectBooleanCheckbox value="#{result.userConfirmedNew}" itemLabel="Je confirme que ce bénéficiaire est nouveau" >
+			                   <p:ajax listener="#{fileUploadController.onCheckboxToggle}" update="@(.warn-summary)" />
+			                   </p:selectBooleanCheckbox>
+			            </h:panelGroup>
+                        <div><b>NIN:</b>
+						    <h:outputText value="#{result.xmlBeneficiaire.ninBeneficiaire}" styleClass="#{fileUploadController.isFieldForbidden(result,'ninBeneficiaire') ? 'forbidden-field' : ''}" />
+						    <h:outputText value=" 🚫 Non modifiable" rendered="#{fileUploadController.isFieldForbidden(result,'ninBeneficiaire')}"  style="color:#d9534f; font-weight:bold; margin-left:5px;" />     
+                        </div>
+                        <div>
+						    <b>Date octroi:</b>
+						    <h:outputText value="#{fileUploadController.formatDate(result.xmlBeneficiaire.dateOctroiChange)}" 
+                                          styleClass="#{fileUploadController.isFieldForbidden(result,'dateOctroiChange') ? 'forbidden-field' : ''}" />
+					       <h:outputText value=" 🚫 Non modifiable"  rendered="#{fileUploadController.isFieldForbidden(result,'dateOctroiChange')}"  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+						</div>
+                        <div>
+    <b>Nom:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.nomBeneficiaire}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'nomBeneficiaire') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'nomBeneficiaire')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Prénom:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.prenomBeneficiaire}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'prenomBeneficiaire') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'prenomBeneficiaire')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>N° Passeport:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.numeroPassport}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'numeroPassport') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'numeroPassport')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Date naissance:</b>
+    <h:outputText value="#{fileUploadController.formatDate(result.xmlBeneficiaire.dateNaissanceBeneficiaire)}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'dateNaissanceBeneficiaire') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'dateNaissanceBeneficiaire')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Code moyen transport:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.codeMoyenTransport}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'codeMoyenTransport') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'codeMoyenTransport')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Moyen transport:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.moyenTransport}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'moyenTransport') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'moyenTransport')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Code Poste Frontalier:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.codePostFrontalier}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'codePostFrontalier') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'codePostFrontalier')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Poste Frontalier:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.designationPosteFrontalier}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'designationPosteFrontalier') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'designationPosteFrontalier')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Date Allez:</b>
+    <h:outputText value="#{fileUploadController.formatDate(result.xmlBeneficiaire.dateAllez)}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'dateAllez') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'dateAllez')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Date Retour:</b>
+    <h:outputText value="#{fileUploadController.formatDate(result.xmlBeneficiaire.dateRetour)}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'dateRetour') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'dateRetour')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Code Pays:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.codePaysVisiter}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'codePaysVisiter') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'codePaysVisiter')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Pays Visité:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.designationPays}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'designationPays') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'designationPays')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Monnaie:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.monnaie}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'monnaie') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'monnaie')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Montant:</b>
+    <h:outputText value="#{fileUploadController.formatCurrency(result.xmlBeneficiaire.montant, result.xmlBeneficiaire.monnaie)}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'montant') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'montant')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>ContreValeur:</b>
+    <h:outputText value="#{fileUploadController.formatCurrency(result.xmlBeneficiaire.contreValeur, 'DZD')}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'contreValeur') ? 'forbidden-field' : ''}" />
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'contreValeur')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<div>
+    <b>Cours:</b>
+    <h:outputText value="#{result.xmlBeneficiaire.cours}"
+                  styleClass="#{fileUploadController.isFieldForbidden(result,'cours') ? 'forbidden-field' : ''}">
+        <f:convertNumber type="number" maxFractionDigits="2" minFractionDigits="2" />
+    </h:outputText>
+    <h:outputText value=" 🚫 Non modifiable"
+                  rendered="#{fileUploadController.isFieldForbidden(result,'cours')}"
+                  style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+</div>
+
+<!-- Tuteur -->
+<h:panelGroup rendered="#{not empty result.xmlBeneficiaire.tuteur}">
+    <div>
+        <b>NIN Tuteur:</b>
+        <h:outputText value="#{result.xmlBeneficiaire.tuteur.ninTuteur}"
+                      styleClass="#{fileUploadController.isFieldForbidden(result,'ninTuteur') ? 'forbidden-field' : ''}" />
+        <h:outputText value=" 🚫 Non modifiable"
+                      rendered="#{fileUploadController.isFieldForbidden(result,'ninTuteur')}"
+                      style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+    </div>
+    <div>
+        <b>Nom Tuteur:</b>
+        <h:outputText value="#{result.xmlBeneficiaire.tuteur.nomTuteur}"
+                      styleClass="#{fileUploadController.isFieldForbidden(result,'nomTuteur') ? 'forbidden-field' : ''}" />
+        <h:outputText value=" 🚫 Non modifiable"
+                      rendered="#{fileUploadController.isFieldForbidden(result,'nomTuteur')}"
+                      style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+    </div>
+    <div>
+        <b>Prénom Tuteur:</b>
+        <h:outputText value="#{result.xmlBeneficiaire.tuteur.prenomTuteur}"
+                      styleClass="#{fileUploadController.isFieldForbidden(result,'prenomTuteur') ? 'forbidden-field' : ''}" />
+        <h:outputText value=" 🚫 Non modifiable"
+                      rendered="#{fileUploadController.isFieldForbidden(result,'prenomTuteur')}"
+                      style="color:#d9534f; font-weight:bold; margin-left:5px;" />
+    </div>
+</h:panelGroup>
+						<h:panelGroup rendered="#{empty result.xmlBeneficiaire.tuteur}">
+						    <div class="missing-field"><b>Tuteur manquant dans le XML</b></div>
+						</h:panelGroup>
+                       
+                        
+                        <!-- Add more fields as needed -->
+                    </div>
+
+                    <!-- DB Matches with radio selection -->
+                    <div class="ui-g-6">
+                        <h3>🔍 Correspondances trouvées</h3>
+                        <div>
+						            <b>Selection:</b>
+						            <h:outputText value="#{result.matchSummary}" style="font-style: italic;" />
+						</div>
+                        <p:selectOneRadio id="selectMatch#{status.index}" disabled="#{empty result.dbMatches}" onchange="console.log('Selected ID:', this.value)"
+                                          layout="pageDirection"
+                                          value="#{result.selectedMatchB}"  converter="beneficiaireConverter" >
+                            <f:selectItems value="#{result.dbMatches}" var="match" 
+                                           itemLabel="#{match.nomBeneficiaire} #{match.prenomBeneficiaire} - #{match.ninBeneficiaire}"
+                                           itemValue="#{match}" />
+                                           <!-- Add ajax to ensure values are immediately processed -->
+                       
+                        </p:selectOneRadio>
+
+                       
+                        <h:panelGroup rendered="#{result.dbMatches.size() == 1}">
+						    <p:badge value="Auto-sélectionné" severity="info" style="margin-left: 10px" />
+						</h:panelGroup>
+						<h:panelGroup rendered="#{empty result.dbMatches}">
+						    <!-- <p:message severity="warn" summary="Aucune correspondance trouvée pour ce bénéficiaire." /> -->
+						</h:panelGroup>
+						
+
+                        <ui:repeat value="#{result.dbMatches}" var="match" varStatus="i">
+                            <p:panel style="margin-top: 1em" >
+	                            <div>
+						            <b>Raison:</b>
+						            <h:outputText value="#{result.reasons[i.index]}" style="font-style: italic;" />
+						        </div>				        
+       
+                                <div><b>NIN:</b> 
+                                    <h:outputText value="#{match.ninBeneficiaire}" styleClass="#{match.ninBeneficiaire eq result.xmlBeneficiaire.ninBeneficiaire ? 'match-ok' : 'match-ko'}"/>
+                                </div>
+                                 <div>
+								    <b>Date octroi:</b>
+								    <h:outputText value="#{fileUploadController.formatDate(match.dateOctroiChange)}" styleClass="#{fileUploadController.datesEqual(match.dateOctroiChange, result.xmlBeneficiaire.dateOctroiChange) ? 'match-ok' : 'match-ko'}" />
+								</div>
+                                <div><b>Nom:</b> 
+                                    <h:outputText value="#{match.nomBeneficiaire}"  styleClass="#{match.nomBeneficiaire eq result.xmlBeneficiaire.nomBeneficiaire ? 'match-ok' : 'match-ko'}"/>
+                                </div>
+                                <div><b>Prénom:</b> 
+                                    <h:outputText value="#{match.prenomBeneficiaire}" styleClass="#{match.prenomBeneficiaire eq result.xmlBeneficiaire.prenomBeneficiaire ? 'match-ok' : 'match-ko'}"/>
+                                </div>
+                                <div><b>N° Passeport:</b> 
+                                    <h:outputText value="#{match.numeroPassport}" styleClass="#{match.numeroPassport eq result.xmlBeneficiaire.numeroPassport ? 'match-ok' : 'match-ko'}"/>
+                                </div>
+                                <div><b>Date Naissance:</b> 
+                                  <h:outputText  value="#{fileUploadController.formatDate(match.dateNaissanceBeneficiaire)}" styleClass="#{fileUploadController.datesEqual(match.dateNaissanceBeneficiaire, result.xmlBeneficiaire.dateNaissanceBeneficiaire) ? 'match-ok' : 'match-ko'}" />                                  
+                                </div>
+                                <div><b>Code moyen transport:</b> 
+                                     <h:outputText  value="#{match.codeMoyenTransport}" styleClass="#{match.codeMoyenTransport eq result.xmlBeneficiaire.codeMoyenTransport ? 'match-ok' : 'match-ko'}" />
+                                </div>
+		                        <div><b>Moyen transport:</b> 
+		                             <h:outputText  value="#{match.moyenTransport}" styleClass="#{match.moyenTransport eq result.xmlBeneficiaire.moyenTransport ? 'match-ok' : 'match-ko'}" />
+		                        </div>
+		                        <div><b>Code Poste Frontalier:</b> 
+		                             <h:outputText  value="#{match.codePostFrontalier}" styleClass="#{match.codePostFrontalier eq result.xmlBeneficiaire.codePostFrontalier ? 'match-ok' : 'match-ko'}" />
+		                        </div>
+		                        <div><b>Poste Frontalier:</b> 
+		                            <h:outputText  value="#{match.designationPosteFrontalier}" styleClass="#{match.designationPosteFrontalier eq result.xmlBeneficiaire.designationPosteFrontalier ? 'match-ok' : 'match-ko'}" />
+		                        </div>
+		                        <div><b>Date Allez:</b> 
+		                             <h:outputText  value="#{fileUploadController.formatDate(match.dateAllez)}" styleClass="#{fileUploadController.datesEqual(match.dateAllez, result.xmlBeneficiaire.dateAllez) ? 'match-ok' : 'match-ko'}" />  
+		                        </div>
+		                        <div><b>Date Retour:</b> 
+		                                <h:outputText  value="#{fileUploadController.formatDate(match.dateRetour)}" styleClass="#{fileUploadController.datesEqual(match.dateRetour, result.xmlBeneficiaire.dateRetour) ? 'match-ok' : 'match-ko'}" />  
+		                        </div>
+		                        <div><b>Code Pays:</b>
+		                            <h:outputText  value="#{match.codePaysVisiter}" styleClass="#{match.codePaysVisiter eq result.xmlBeneficiaire.codePaysVisiter ? 'match-ok' : 'match-ko'}" />
+		                        </div>
+		                        <div><b>Pays Visité:</b>
+		                            <h:outputText  value="#{match.designationPays}" styleClass="#{match.designationPays eq result.xmlBeneficiaire.designationPays ? 'match-ok' : 'match-ko'}" />
+		                        </div>
+		                        <div><b>Monnaie:</b>
+		                             <h:outputText  value="#{match.monnaie}" styleClass="#{match.monnaie eq result.xmlBeneficiaire.monnaie ? 'match-ok' : 'match-ko'}" />
+		                        </div>                                
+                                <div><b>Montant:</b> 
+                                   
+                                   <h:outputText value="#{fileUploadController.formatCurrency(match.montant, match.monnaie)}"  styleClass="#{fileUploadController.amountsEqual(match.montant, result.xmlBeneficiaire.montant) ? 'match-ok' : 'match-ko'}"/>
+								</div>
+                               <div><b>contreValeur:</b> 
+		                           
+		                           <h:outputText value="#{fileUploadController.formatCurrency(match.contreValeur, 'DZD')}" styleClass="#{fileUploadController.amountsEqual(match.contreValeur, result.xmlBeneficiaire.contreValeur) ? 'match-ok' : 'match-ko'}"/>
+		                        </div>
+		                        <div><b>cours:</b> 
+		                            <h:outputText value="#{match.cours}" styleClass="#{fileUploadController.amountsEqual(match.cours, result.xmlBeneficiaire.cours) ? 'match-ok' : 'match-ko'}">
+									    <f:convertNumber type="number" maxFractionDigits="2" minFractionDigits="2" />
+									</h:outputText>
+		                           
+		                        </div>                                
+                                <!-- Tuteur info -->
+								<h:panelGroup rendered="#{not empty match.tuteur}">
+								    <div>
+								        <b>NIN Tuteur:</b>
+								        <h:outputText value="#{match.tuteur.ninTuteur}" styleClass="#{match.tuteur.ninTuteur eq result.xmlBeneficiaire.tuteur.ninTuteur ? 'match-ok' : 'match-ko'}" />
+								    </div>
+								    <div>
+								        <b>Nom Tuteur:</b>
+								        <h:outputText value="#{match.tuteur.nomTuteur}" styleClass="#{match.tuteur.nomTuteur eq result.xmlBeneficiaire.tuteur.nomTuteur ? 'match-ok' : 'match-ko'}" />
+								    </div>
+								    <div>
+								        <b>Prénom Tuteur:</b>
+								        <h:outputText value="#{match.tuteur.prenomTuteur}" styleClass="#{match.tuteur.prenomTuteur eq result.xmlBeneficiaire.tuteur.prenomTuteur ? 'match-ok' : 'match-ko'}" />
+								    </div>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{empty match.tuteur}">
+								    <div class="missing-field"><b>Tuteur manquant</b></div>
+								</h:panelGroup>
+                            </p:panel>
+                        </ui:repeat>
+                    </div>
+                </div>
+                <!-- Validation messages for this beneficiary -->
+				<ui:fragment rendered="#{fileUploadController.validationResult.resultsByBenef[result] ne null}">
+				    <h:panelGroup styleClass="warn-summary">
+				        <ui:repeat value="#{fileUploadController.validationResult.resultsByBenef[result].violationMessages}" var="msg">
+				            <div style="color: #d9534f; margin-bottom: 0.5em;">⚠ #{msg}</div>
+				        </ui:repeat>
+				    </h:panelGroup>
+				
+				    <!-- Upload justification document if required -->
+				    <h:panelGroup rendered="#{not empty fileUploadController.validationResult.resultsByBenef[result].fieldsRequiringDocs}">
+				        <h:outputText value="Veuillez joindre un justificatif pour ce bénéficiaire :" 
+				                      style="display:block; margin: 1em 0; font-weight: bold;" />
+				                       <h:form id="uploadFileFormDoc" prependId="false" enctype="multipart/form-data"> 
+				        <p:fileUpload mode="advanced"
+				                      auto="false"
+				                      dragDropSupport="true"
+				                      allowTypes="/(\.|\/)(pdf|png)$/"
+				                      sizeLimit="5242880"
+				                      fileLimit="5"
+				                      uploadLabel="Téléverser"
+				                      cancelLabel="Annuler"
+				                      chooseLabel="Choisir le fichier"
+				                      listener="#{fileUploadController.handleSinglePdfUpload}"
+				                      update="gr"
+				                      oncomplete="hideBar(); completeError()" 
+										                                  onerror="errorr()"  >
+						             <f:attribute name="benef" value="#{result}" />
+				       </p:fileUpload>
+				       <h:outputText value="Fichier sélectionné : #{result.justificatifOriginalName} (→ #{result.justificatifRenamed})"
+				              rendered="#{not empty result.justificatifOriginalName}" 
+				              style="font-style: italic; display:block; margin-top:0.5em;" />
+				        </h:form>
+				    </h:panelGroup>
+				</ui:fragment>
+                
+            </p:panel>
+        </ui:repeat>
+
+       <!-- disabled="#{!fileUploadController.allNewBeneficiairesConfirmed()}"  removed  11/6/25 -->
+            <p:commandButton value="Confirmer" action="#{fileUploadController.applySelectedMatches}"
+                             process="@form" update="@form msgs" icon="pi pi-check" 
+                             styleClass="centered-button btn-green1"                          
+                             oncomplete="PF('matchConfirmDialog').hide(); PF('myFileUploader1').uploadButton.click();" />
+       
+    </h:form>  
+    </p:dialog>
+
+
+<!-- <p:messages autoUpdate="true"/> -->
+
+
+
+
+<p:dialog id="mismatchDialog" widgetVar="mismatchDialog" modal="true"  header="Incohérences détectées"    closable="false" resizable="true" >
+  <h:form id="continueForm">
+    <h:outputText style="display:block; margin-bottom:1em;"
+                  value="⚠ Attention : Des incohérences ont été détectées entre les données de la base et le fichier XML fourni. 
+                         Veuillez vérifier les détails ci-dessous et, si nécessaire, fournir le document justificatif unique." />
+
+    <!-- List of mismatch messages -->
+    <ui:repeat value="#{fileUploadController.mismatchMessages}" var="msg">
+        <div style="color: #d9534f; margin-bottom: 0.5em;">#{msg}</div>
+    </ui:repeat>
+
+   
+    <!-- Continue button -->
+    
+    <p:commandButton value="Continuer"
+                     process="@this"
+                     styleClass="btn-blue1"
+                     action="#{fileUploadController.confirmMismatchContinue}" />
+     </h:form>
+</p:dialog>
+
+
+      
+
+<script type="text/javascript">
+/* $(document).ajaxError(function (e, xhr, options) {
+    alert('ajax error ! veuillez actualiser la page');
+	if (xhr.status == 901) {
+        window.location.href = 'login';
+    }
+}); */
+
+document.addEventListener('click', function (e) {
+  var li = e.target.closest('#tabViewId > .ui-tabs-nav > li');
+  if (li) li.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+});
+document.addEventListener('wheel', function (e) {
+  var nav = e.target.closest('#tabViewId > .ui-tabs-nav');
+  if (nav &amp;&amp; Math.abs(e.deltaY) > Math.abs(e.deltaX)) { nav.scrollLeft += e.deltaY; e.preventDefault(); }
+}, {passive:false});
+
+const MSG_READY = "#{adm['upload.status.ready']}";
+console.log('reday : '+MSG_READY);
+
+var monthNew; 
+var fileSize = 0; // added 10/4/25
+
+//─── Guard contre la double exécution de afterAsyncProcessing ───
+var _afterAsyncProcessingDone = false;  // added 21/04/26 
+
+function start() {
+	alert('start');
+}
+
+function canceled(FileUpload){
+	alert('FileUpload Canceled');
+}
+
+function doWork(){
+	//alert('do work');
+	$('#divBoxD').hide();
+	$('#divBoxD1').hide();
+	$('#divProcessing').show();
+	 const listItems = document.querySelectorAll('ul li');
+	    listItems.forEach(item => {
+	      item.classList.toggle('ui-state-highlight');
+	      item.classList.toggle('ui-state-disabled');
+	    });
+
+	
+}
+
+
+          $(document).ready(function () {
+               //alert("f: "+$('#pb1').val());
+               //$('#pb1').val();
+               //var color = localStorage.getItem("layout.skin");
+      //         alert('color: '+color);
+               //var resu=color.substring(5, color.length+1);
+        //       alert('resu: '+resu);
+         //      $('.ui-datepicker-header.ui-widget-header.ui-helper-clearfix.ui-corner-all').css('background-color',resu);
+               //var col1 = sessionStorage.; 
+ 
+              
+               
+               var jump;
+               
+              // var ta=PrimeFaces.widget.TabView.getActiveIndex();
+              
+                                              // ******alert('ta: '+PrimeFaces.widgets.tabV.getActiveIndex());
+               
+                                              
+               var r1=$('.ui-state-active a').text();
+           	                               //alert('r1: '+r1);
+           	                               
+	               /* if(r1=='BP'){
+	           		$('#divG').css('display','block');
+	           	   } */
+           	
+           	$('#in').val(r1);
+        	$('#pid').val(r1);
+        	
+        	$('#pid1').val(r1);
+
+        /*
+              $('#disney').loadgo({
+                     'opacity':   1,
+                     'image'  : '#{resource["images/IMG/logo_empty_n.png"]}',
+                     
+
+
+
+                   });
+              
+              */
+               //$("#disney").loadgo('loop', 10);
+             //  alert('g');
+               /* $("#disney").load(function() {
+                     $('#disney').loadgo();
+                           }).each(function() {
+                     if(this.complete) $(this).load();
+                   }); */
+                   
+//$('.ui-monthpicker').css('display','none');
+
+          });
+
+	
+	
+ function showDivBoxUpload(){
+            	 //alert('show div up');
+            	 document.getElementById('divBoxUpload').style.display = 'block';
+             } 
+         
+         
+         function generatePdf(){
+        	 //alert('gen:: ');
+        	 //rCreatePDF();
+         }
+         
+  
+         
+         function can(){
+                   // ******alert('can: ');
+                   //console.log(UploadFile);
+
+             };
+
+             function lo(){
+
+                   //alert('finish');
+                   $("#Mnotif").append('<li>File Uploaded with Success</li>');
+
+                   var notif=$('#notif').text();
+                   //alert('notif: '+notif);
+                   notif++;
+                   //alert('new notif: '+notif)
+                   $('#notif').text(notif);
+
+                   var hnotif=$('#hnotif').text();
+                   hnotif++;
+                   $('#hnotif').text(hnotif);
+             };
+
+   function  myOnAddHandler(FileUpload,file,processedFile) {
+           //alert('ty: ');
+           
+          span1=$('#progLang').val();
+          $('#sp2').text('0 % '+span1);
+          $('#sp2').width(4+'%') ;
+          fileSize=file.size;
+       // Check if the file is larger than 5GB
+         
+var batman = document.getElementById('disney');
+           batman.src = '#{resource["images/IMG/logo_full.png"]}';
+           batman.onload = function () {
+             Loadgo.init(batman, {
+               'opacity': 1,
+               'image': '#{resource["images/IMG/logo_empty.png"]}',
+               'direction': 'lr'
+             });
+           };
+          // console.log(file);processedFileFunc
+         //  var obj = JSON.parse( file );
+        // var $this = file;
+        var  jump;
+        //var jump;
+          
+      //  alert( file.size);
+
+       // alert(   $('#prog').val());
+
+            if($('#prog').val()=='' ){
+                  jump=file.size;
+            }else{
+                  jump=parseInt(file.size) +parseInt ($('#prog').val());
+            }
+
+
+
+
+
+                  // jump1=jump1+parseInt(file.size);
+                  
+                  // alert('jump1 not 0 : '+jump);
+
+
+        //        jump=jump1;
+
+                  //jump=jump+jump1;
+
+
+          //jump=file.size/6144;
+        //   jump=jump1/6144;
+            //alert('jump: '+jump);
+            
+          // primefaces 8 alert('add: '+PrimeFaces.widgets.myFileUploader1.uploadedFileCount);
+          
+           
+          // prime 7 alert('add: '+PrimeFaces.widgets.myFileUploader.files.length);
+           //alert('file nbr: '+prmyFileUploader.files.length)
+           //processedFile.call(FileUpload, file);
+
+ /* removed 20/02/24
+ 
+           var reader = new FileReader(); 
+  reader.onload = function(readerEvt) { 
+      var binaryString = readerEvt.target.result;
+      //console.log(btoa(binaryString));
+       //console.log(binaryString);
+      //console.log(readerEvt.target.result);
+      //alert('resu: '+readerEvt.target.result);
+      alert('reader');
+      CheckName([{name:'filenameCheck',value:file.name}, {name:'result', value: binaryString},{name:'type', value:file.type }]);  //btoa(binaryString)}]);
+  };
+ // reader.readAsDataURL(file);
+  
+ //****reader.readAsBinaryString(file);
+  
+ //reader.readAsText(file);
+  reader.readAsArrayBuffer(file);  // change 2/9/21  car pdf sup 4 MB ne fonctionne pas 'readAsBinaryString'
+  
+
+  //CheckName([{name:'filenameCheck',value:file.name}, {name:'result', value:readerEvt.target.result}]);           
+ 
+  */
+  
+  
+
+  //alert('file code: ' + $('#fileCode').val());
+  
+ // if ($('#fileCode').val() === 'ALC'|| $('#fileCode').val() === 'ALU') {  // added  9/4/25
+	 console.log("Taille du fichier (octets) : " + file.size);
+    console.log("Taille du fichier (Ko) : " + (file.size / 1024).toFixed(2) + " Ko");
+    const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    console.log("Taille du fichier (Mo) : " +fileSizeMB  + " Mo");
+
+    const fileCode = $('#fileCode').val();
+    const isALC = fileCode === 'ALC';
+    const isALCOrALU = ['ALC', 'ALU'].includes(fileCode);
+    const sendBase64 = document.getElementById('sendBase64').value;
+    
+    if (isALC) {
+        // Show steps and prepare for progress tracking
+       // Reset complet ALC avant le nouvel upload
+    resetAlcUploadUI();
+        // removed 12/05/26 $('#pStep').show();
+        $('#stepsWrapper').show();
+         
+        console.log("ALC file selected - steps will be shown");
+    } else {
+        // Hide steps for non-ALC files
+        // removed 12/05/26 $('#pStep').hide();
+        $('#stepsWrapper').hide();    // cache le wrapper → poll ne peut plus le ressortir
+        $('#divBoxspX').hide();
+        //$('#stepsWrapper').hide();
+        console.log("Non-ALC file selected - no steps needed");
+    }
+    
+    const MAX_BASE64_SIZE = parseInt(document.getElementById('base64Size').value);
+    console.log('MAX base: '+MAX_BASE64_SIZE);
+console.log('base 64 size: '+ MAX_BASE64_SIZE);
+    if (isALCOrALU &amp;&amp; file.size &lt;= MAX_BASE64_SIZE &amp;&amp; sendBase64 === 'o') {  // 1 Mo = 1024 * 1024 = 1048576 , mais maintenant c'est base64Size =	512000
+        console.log("Envoi en Base64 autorisé pour code : " + fileCode + ", taille acceptable (" + fileSizeMB + " Mo)");
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+            try {
+                const base64Content = reader.result.split(',')[1];  // Base64 only
+                console.log("Base64 généré, taille (caractères) : " + base64Content.length);
+
+                CheckName([
+                    { name: 'filenameCheck', value: file.name },
+                    { name: 'result', value: base64Content },
+                    { name: 'type', value: file.type },
+                    { name: 'lastM', value: file.lastModified }
+                ]);
+            } catch (err) {
+                console.error("Erreur lors de la lecture Base64 :", err);
+            }
+        };
+
+        reader.onerror = function () {
+            console.error("Erreur de lecture du fichier en Base64");
+            CheckName([
+                { name: 'filenameCheck', value: file.name },
+                { name: 'result', value: '' },
+                { name: 'type', value: file.type },
+                { name: 'lastM', value: file.lastModified }
+            ]);
+        };
+
+        reader.readAsDataURL(file);  // Lire fichier → base64
+    } else {
+        if (!isALCOrALU) {
+            console.log("Code fichier non concerné par vérification pré-upload : " + fileCode);
+        } else {
+            console.warn("Fichier trop volumineux (" + fileSizeMB + " Mo), envoi en Base64 ignoré");
+        }
+
+        CheckName([
+            { name: 'filenameCheck', value: file.name },
+            { name: 'result', value: '' },
+            { name: 'type', value: file.type },
+            { name: 'lastM', value: file.lastModified }
+        ]);
+    }
+
+
+  
+  // removed 13/4/25  for base64Content is outside the scopCheckName([{name:'filenameCheck',value:file.name}, {name:'result', value: base64Content},{name:'type', value:file.type},{name:'lastM', value: file.lastModified}]);       
+  //CheckName([{name:'filenameCheck',value:file.name}, {name:'result', value: 1},{name:'type', value:file.type},{name:'lastM', value: file.lastModified}]); 
+  window.getLayoutAreSelectedResult= function(xhr, status, args) {
+        	    var  returnedValue = args.ret;
+        	      console.log(returnedValue);
+        	   //alert('retur: '+returnedValue);
+        	     
+        	      //alert('retur: '+returnedValue);
+        	      var ret=$('#che').val();
+        	      
+        	     // alert('ret: '+ret);
+        	      //alert('ret 1 : '+JSON. stringify(ret));
+
+        	     
+
+        	      if(returnedValue == 'n'){
+        	    	//alert('ds false');
+        	    	  processedFile.call(this,file);
+        	    	  //alert('type: '+file.type);
+        	    	
+        	    	  //  $('#rspan').text(PrimeFaces.widgets.myFileUploader1.files.length);
+        	    
+        	    	  
+        	    	   
+        	    	 //  ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left ui-fileupload-cancel
+        	      }else if(returnedValue === undefined){
+        	    	  //alert('returned undefined');
+        	    	  console.log("From File Upload Front, getLayoutAreSelectedResult returned value is undefined");
+        	    	 
+        	    	  //window.location.href = '#{request.contextPath}/expired.xhtml';
+        	    	  //alert('returned undefined getLayoutAreSelectedResult');
+        	      }
+        	   }
+           
+           // change 15/6/21   processedFile.call(this,file);
+           
+           
+           
+           //var jump=file.size/4096;
+//alert('after');
+                                               //var jump=file.size/6144;
+           //$('#prog').val(file.size);
+           $('#prog').val(parseInt(jump));
+           //alert('add: '+PrimeFaces.widgets.myFileUploader1.fileId); alert('length: '+PrimeFaces.widgets.myFileUploader1.files.length);
+           
+           
+           
+           // alert( $this.size);
+           /* $this.cfg.onAdd.call($this, file, function(processedFile) {
+               file = processedFile;
+               data.files[0] = processedFile;
+               this.addFileToRow(file, data);
+            });  */
+
+// removed 11/12/21  $('#divBoxSuccess').css('display', 'none');
+
+    /* var c=file.size;
+    return c; */
+    
+    //ui-fileupload-cancel ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only
+    
+    
+
+ };
+   
+ 
+
+ function fileToBase64(file) {
+	    return new Promise((resolve, reject) => {
+	        const reader = new FileReader();
+	        reader.readAsDataURL(file);
+	        reader.onload = () => resolve(reader.result.split(',')[1]); // Extract Base64 content
+	        reader.onerror = reject;
+	    });
+	}
+ 
+ function popupConfirm() {
+       //alert('n');
+           /* var overwrite = confirm('Warning: This will overwrite the existing
+file - Do you confirm this?');
+       if (overwrite) remoteCommandOverwrite([{name: 'overwrite', value:
+'true'}]); */
+     }
+   
+   
+   function playDemo () {
+		  var image = document.getElementById('disney');
+
+		  var p = 0;
+		  Loadgo.resetprogress(image);
+
+		  //alert('pro : '+$('#pro').val());
+		//  alert('prog : '+$('#prog').val());  // taille du fichier
+		  
+		 var p1=parseInt( $('#prog').val() / 43304080); //6144);
+		  
+		 // alert(' val: '+$('#progLang').val());  // text progress
+		   
+		 // alert('p1 : '+p1);  // division
+		     var p = 0;
+		     var span1;
+
+		     span1=$('#progLang').val();
+
+		  
+		 // window.setTimeout(function () {
+		    interval = window.setInterval(function (){
+		      if (Loadgo.getprogress(image) === 100) {
+		        window.clearInterval(interval);
+		        $('#sp1').text('100 % '+span1);
+		        return;
+		      }
+		      
+		      var widthPx1 = $(".ui-progressbar-value").css("width");
+		     // console.log("child px:", widthPx);
+		      var widthPx = parseInt(widthPx1, 10); // Convert string to number
+
+		      var parentWidthPx1 = $(".ui-fileupload-content .ui-progressbar").css("width");
+		      var parentWidthPx = parseInt(parentWidthPx1, 10); // Convert string to number
+		     
+		      //console.log("parent px:", parentWidthPx);
+		      
+		         
+
+		     // console.log("division: ", (widthPx / parentWidthPx));
+		   // Calculate the width percentage
+		   var widthPercentage = (widthPx / parentWidthPx) * 100;
+		   var integerWidth = Math.round(widthPercentage);
+
+		   // Log the width percentage to the console
+		   
+		  // console.log("Width percentage:", widthPercentage + "%");
+		 
+		 //  console.log("Width rounded:", integerWidth + "%");
+		   
+				//alert('prime: '+widthPercentage);
+				
+				$(".ui-progressbar-value").text(integerWidth+"%");
+
+		      
+		      var prog = p * 10;
+		      Loadgo.setprogress(image, widthPercentage);    //prog);
+		      //$('#sp2').text('100 % '+span1);
+		     
+		      		      
+				
+		 //     alert('p : '+p +'  /  prog: '+prog); 
+		  //    alert('prog interval: '+$('#prog').val()+'  /  SP2:  '+$('#sp2').val());
+		      // alert('prog val: '+$('#sp2').val());
+		  //     alert('p1 : '+p1);
+		 
+		  // $('#sp2').text(prog+' % '+span1);  rem 22/02/
+		  //    $('#sp2').width(prog+'%') ;  rem 22/02/24
+		      p++;
+		    //}/
+		  }, p1)
+		}
+
+
+         var cocacolaInterval;
+    function mainDemo () {
+      //$('#picture').show();
+                      //  alert("Hi, " + localStorage.getItem("layout.skin"));
+                      // ********************  alert('start:'+PrimeFaces.widgets.myFileUploader.files.length);
+//      alert('start: '+$('#pro').val());
+      var p1=parseInt( $('#prog').val() / 6144);
+   //   alert(' val: '+$('#progLang').val());
+   //   alert(' text 2: '+$('#progLang').text());
+
+      //alert('p1:'+p1);
+         var p = 0;
+         var span1;
+
+         span1=$('#progLang').val();
+
+      $('#disney').loadgo('resetprogress');   // reset progress to start again
+      cocacolaInterval = window.setInterval(function (){
+        if ($('#disney').loadgo('getprogress') == 100) {
+          // When progress completes, we have to clear the interval
+          window.clearInterval(cocacolaInterval);
+
+          $('#sp').text('100 % '+span1);
+          $('#sp1').text('100 % '+span1);
+
+        }
+        else {
+          //var prog = p*10;
+       //   alert('p else: '+p);
+          var prog = p*10;
+     //     alert("prog: "+prog);
+     
+     var pro=$("[id$='premot']").val();  // added 27/05/21
+     //alert('pro : '+pro);
+          $('#disney').loadgo('setprogress', prog);
+
+                   //alert('1 1: '+span1);
+          $('#sp').text(prog+' % '+span1);
+
+
+
+
+          $('#sp1').text(prog+' % '+span1);
+          $('#sp1').width(prog+'%') ;
+
+          p++;
+
+        }
+      }, p1);
+
+    };
+    
+
+var mybutton = document.getElementById("myBtn");
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+}
+
+// When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+
+function handleError(xhr, status, error) {
+	//alert('handle error xhr : '+xhr.status);
+    //alert('handle error stat: '+status);
+    console.log("xhr + stat: "+xhr.status+" "+status)
+	if(xhr.status==403){
+		//alert('stat 403');
+    	window.location.href = '#{request.contextPath}/expired.xhtml';
+    	 //window.location.reload();
+	}
+	
+}
+
+function errorr() {  // added 10/4/25
+	let message = "Une erreur s'est produite lors du téléversement du fichier.";
+	let fileSizeMB = (fileSize / (1024 * 1024)).toFixed(2) + ' MB';
+	console.log('errorr(): '+message);
+	PF('growlWV').renderMessage({
+        summary: '', // no title
+        detail: "Veuillez vérifier si l’email de confirmation a été reçu.<br/>" +
+                "Téléchargez les PDF manuellement ci-dessous.s'il existe ou contacter votre interlocuteur",
+        severity: 'warn'
+    });
+
+    // Show FS download panel
+    document.getElementById('pdfDownloadPanelFs').style.display = 'block';
+	//console.warn("Upload Ajax response considered as error. Retrying PDF generation...");
+    
+	// removed 8/9/25 afterUpload(); // fallback to same logic
+	
+	//console.log('filesize: ' + fileSize + ' bytes (' + fileSizeMB + ')');
+
+	/* if (navigator.userAgent.includes('Firefox')) {
+	    message += '\nRéessayez avec un autre navigateur (ex: Chrome, Edge, Safari) pour ce fichier de taille : ' + fileSizeMB + '. Sinon, contactez votre interlocuteur.';
+	} else if (navigator.userAgent.includes('Chrome')) {
+	    message += '\nRéessayez avec un autre navigateur (ex: Firefox, Edge, Safari) pour ce fichier de taille : ' + fileSizeMB + '. Sinon, contactez votre interlocuteur.';
+	} else if (navigator.userAgent.includes('Edge')) {
+	    message += '\nRéessayez avec un autre navigateur (ex: Firefox, Chrome, Safari) pour ce fichier de taille : ' + fileSizeMB + '. Sinon, contactez votre interlocuteur.';
+	} else if (navigator.userAgent.includes('Safari')) {
+	    message += '\nRéessayez avec un autre navigateur (ex: Firefox, Chrome, Edge) pour ce fichier de taille : ' + fileSizeMB + '. Sinon, contactez votre interlocuteur.';
+	} else {
+	    message += '\nNavigateur non identifié. Réessayez avec un autre navigateur pour ce fichier de taille : ' + fileSizeMB + '. Sinon, contactez votre interlocuteur.';
+	} */
+
+	    //alert(message);
+
+	    // Show the error message
+	    /* PrimeFaces.widgets.widget_msgs.renderMessage({
+	        severity: 'fatal',
+	        summary: 'Upload Failed',
+	        detail: message
+	    }); */
+ // Show growl message with instructions only
+    
+}
+
+
+function handleUploadComplete(args){
+	console.log('handle complete');
+	//hideBar();
+	forceHideAdminStatusDialog();
+	// removed 22/04/26 console.log('args: '+args);
+	//  STOP si blocage serveur
+    if (typeof args !== "undefined" &amp;&amp; args.blockUpload) {
+        console.log("Upload bloqué côté serveur (hash existant)");
+        
+        PF('myPoll').stop();
+     //removed 22/04/26    hideBar();
+
+        // Optionnel mais recommandé : cacher boutons PDF
+        $('#pdfDownloadPanelFs').hide();
+        $('#pdfDownloadPanel').hide();
+
+        return;
+    }
+	const fileCode = $('#fileCode').val();
+    const isALC = fileCode === 'ALC';
+  
+    if (isALC) {
+        
+    	// ─── Reset du guard à chaque nouveau upload ALC ───
+        _afterAsyncProcessingDone = false;    	
+    	// Hide upload dialog elements for ALC files
+        // removed 26/04/26 PF('myPoll').start();
+        console.log('handle complete ALC hide all not needed and poll stoped');
+        //$('#divBoxD').hide();
+        $('#divBoxD1').hide();        
+        // Show processing indicator for ALC files
+        //showProcessingIndicator();
+        
+        // Start async processing after short delay
+        setTimeout(function() {
+            processFileAsync();
+        }, 1000);
+    } else {
+        // Non-ALC files - close dialog immediately
+        //PF('myPoll').stop();
+        // removed 12/05/26 $('#pStep').hide();
+        $('#stepsWrapper').hide();    // added 12/05/26 cache le wrapper → poll ne peut plus le ressortir
+        PF('uploadFileWidget').hide();
+        console.log("Non-ALC file selected - no async processing needed");
+        
+    }
+}
+
+
+function forceHideAdminStatusDialog() {
+    // PrimeFaces way
+  if (typeof PF !== 'undefined' &amp;&amp; PF('statusDialog')) {
+       console.log('PF status dialog will be Hidden');
+    	PF('statusDialog').hide();
+    	return;  // added 22/04/26
+    }
+    // Fallback: manipulate DOM
+    const dlg = document.getElementById('adminStatusDialog');
+    if (dlg) {
+        console.log('FallBack JS Status Dialog to display NONE');
+    	dlg.style.display = 'none';
+        dlg.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function showProgressBar() {
+	forceHideAdminStatusDialog();
+	$('#divBoxspX').show();
+    console.log("show progress divBoxspX divbowsp2");
+    // Reset logo progress
+    var image = document.getElementById('disney');
+    if (image &amp;&amp; typeof Loadgo !== 'undefined') {
+        Loadgo.resetprogress(image);
+        console.log("show progress reset disney");
+    }
+}
+
+function hideProgressBar() {
+    $('#divBoxspX').hide();
+    console.log("HIDE progress divBoxspX divbowsp2");
+}
+
+
+function updateValidationProgressBar(percentage, status, activeStep) {
+	forceHideAdminStatusDialog();
+	
+	// Update HTML progress bar
+    $('#sp2').css('width', percentage + '%');
+   // removed 27/04/26  $('#sp2').text(percentage + '% - ' + status);
+    $('#sp2').text(percentage + '% ');
+    console.log("Update sp2 css width");
+   // $(".ui-progressbar-value").css("width", percentage + "%");
+   // $(".ui-progressbar-value").text(percentage + "%");
+    // Update alert text here:
+   /*  $('#statusAlert strong').contents().filter(function() {
+        return this.nodeType === 3; // text node
+    }).first().replaceWith(' ' + status); */
+    $('#statusText').text(status);
+    // Update logo progress
+    var image = document.getElementById('disney');
+    if (image &amp;&amp; typeof Loadgo !== 'undefined') {
+        Loadgo.setprogress(image, percentage);
+        console.log("update disney");
+    }
+    console.log('activeStep JS updateValidationProgressBar :', activeStep);
+    // removed 22/04/26 console.log('PF stepVar updateValidationProgressBar:', PF('stepVar'));
+    // Sync PrimeFaces Steps component if activeStep is provided
+    /* if (typeof activeStep !== 'undefined' &amp;&amp; PF('stepVar')) {
+        PF('stepVar').select(activeStep);
+        console.log('Steps updated to: ' + activeStep);
+    } */
+}
+
+
+
+//─── Guard contre la double exécution de afterAsyncProcessing ───
+// let _afterAsyncProcessingDone = false;
+
+function safeAfterAsyncProcessing() {
+	forceHideAdminStatusDialog();
+	// removed 27/04/26 console.log('in safe After Async Processing');
+    // removed 27/04/26 console.log('_afterAsyncProcessingDone : '+_afterAsyncProcessingDone);
+	if (_afterAsyncProcessingDone) {
+        console.log('safeAfterAsyncProcessing: déjà exécuté, ignoré');
+       // removed 27/04/26  PF('myPoll').stop();
+        return;
+    }
+    _afterAsyncProcessingDone = true;
+ // removed 27/04/26    console.log('_afterAsyncProcessingDone mis a true : '+_afterAsyncProcessingDone);
+ // Le poll continue — il appellera showPdfReadyPrompt quand PDF prêt
+    
+    console.log('safeAfterAsyncProcessing: server done, poll tracks PDF');
+    
+     // removed 22/04/26 PF('myPoll').stop(); // ← AJOUTER : arrêt systématique à la fin du remoteCommand
+  // remove 26/04/26  PF('myPoll').stop();  // added 26/04/26 
+  // removed 27/04/26   afterAsyncProcessing();
+}
+
+function showPdfReadyPrompt(pdfMode, decStatus, errStatus, mailStatus) {
+    PF('myPoll').stop();
+    console.log("showPdfReadyPrompt mode=" + pdfMode
+                + " dec=" + decStatus
+                + " err=" + errStatus
+                + " mail=" + mailStatus);
+
+    // ─── Fallback JS visibilité panel ───────────────────────────────
+    var fs = document.getElementById('pdfDownloadPanelFs');
+    if (decStatus === 'DONE' &amp;&amp; fs &amp;&amp; fs.style.display === 'none') {
+        fs.style.display = 'block';
+    }
+    if (decStatus === 'ERROR') {
+        var panel = document.getElementById('pdfDownloadPanel');
+        if (panel) { panel.style.display = 'block'; }
+    }
+
+    // ─── Construire le detail Growl ─────────────────────────────────
+    var lines = [];
+
+    if (decStatus === 'DONE') {
+        lines.push("✅ PDF Déclaration généré avec succès.");
+    } else if (decStatus === 'ERROR' || decStatus === 'SKIP') {
+        lines.push("⚠️ PDF Déclaration :  — utilisez 'Générer PDF ALC'.");
+    }
+
+    if (pdfMode === 'TWO') {
+        if (errStatus === 'DONE') {
+            lines.push("✅ PDF Irrégularités généré avec succès.");
+        } else if (errStatus === 'ERROR' ) {
+            lines.push("⚠️ PDF Irrégularités :  — utilisez 'Générer PDF IRRÉGULARITÉS'.");
+        }
+    }
+
+    if (mailStatus === 'DONE') {
+        lines.push("✅ Notification email envoyée.");
+    } else if (mailStatus === 'ERROR') {
+        lines.push("⚠️ Email : échec d'envoi.");
+    } else if (mailStatus === 'PENDING' || mailStatus === 'NONE') {
+        lines.push("📧 Email en cours d'envoi...");
+    }
+
+    var detail   = lines.join('<br/>');
+    var severity = (decStatus === 'ERROR' || errStatus === 'ERROR') ? 'warn' : 'info';
+
+    // ─── Growl sticky (ne disparaît pas seul) ──────────────────────
+   
+    if (typeof PF !== 'undefined' &amp;&amp; PF('growlWV')) {
+        PF('growlWV').renderMessage({
+            summary  : 'Traitement terminé',
+            detail   : detail,
+            severity : severity,
+            sticky   : true       // reste affiché jusqu'au clic utilisateur
+        });
+    }
+
+    // ─── Auto-fermeture du dialog après 12 secondes ─────────────────
+    // Laisse le temps à l'utilisateur de lire le Growl et télécharger
+    // Si l'utilisateur a déjà cliqué sur un bouton PDF, le dialog se ferme
+    setTimeout(function() {
+        if (typeof PF !== 'undefined' &amp;&amp; PF('uploadFileWidget')    		&amp;&amp; PF('uploadFileWidget').isVisible()) {
+            console.log("showPdfReadyPrompt: auto-fermeture dialog après 12s");
+            PF('uploadFileWidget').hide();
+        }
+     // Réafficher le fileUpload pour tous les types — prêt pour le prochain upload
+        $('#divBoxD1').show();
+        console.log("divBoxD1 réaffiché après fin de traitement");
+     // 3. Scroll vers les panels PDF (après fermeture dialog + animation ~300ms)
+        setTimeout(function() {
+            var target = null;
+            if (decStatus === 'DONE') {
+                target = document.getElementById('pdfDownloadPanelFsWrapper');
+            }
+            if (!target) {
+                target = document.getElementById('pdfDownloadPanel');
+            }
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                console.log("scrollIntoView vers panel PDF");
+            }
+        }, 350); // délai après fermeture du dialog PrimeFaces
+     // Reset pour permettre un re-upload immédiat
+       // resetAlcUploadUI();
+    }, 10000);
+}
+
+
+function resetAlcUploadUI() {
+    console.log("resetAlcUploadUI: reset complet pour re-upload ALC");
+ // 1. Reset p:steps DOM directement (PF10 = ul > li avec classes)    
+    var steps = document.querySelectorAll('#pStep .ui-steps-item');
+    steps.forEach(function(step, i) {
+        step.classList.remove('ui-state-highlight', 'ui-state-disabled');
+        if (i === 0) {
+            step.classList.add('ui-state-highlight');
+        } else {
+            step.classList.add('ui-state-disabled');
+        }
+    });
+    // 1. Réafficher le composant fileUpload
+    // deja fais dans  showPdfReadyPrompt $('#divBoxD1').show();
+    // non utiliser $('#divProcessing').hide();
+      /* $('#sp2').css('width', 0 + '%');
+      $('#sp2').text(0 + '% '); */
+     
+      // 2. Cacher les panels PDF
+    $('#pdfDownloadPanelFsWrapper').hide();
+    $('#pdfDownloadPanel').hide();
+    
+    // 3. Reset barre de progression
+    // 2. Barre de progression : uniquement ALC en a une
+    $('#divBoxspX').show();
+    $('#sp2').css('width', '0%').text('0%');
+    $('#statusText').text(MSG_READY);
+    // removed 06/07/26 $('#statusText').text('En attente ...');
+    var image = document.getElementById('disney');
+    if (image &amp;&amp; typeof Loadgo !== 'undefined') {
+        Loadgo.setprogress(image, 0);
+       // removed 12/05/26  Loadgo.resetprogress(image);
+    }    
+    // 4. Reset guard async
+    _afterAsyncProcessingDone = false;
+    
+    
+    // 5. Reset p:steps côté serveur via ajax
+    // Reset p:steps via AJAX serveur (seule façon fiable en PF10)
+    // Reset serveur via remoteCommand — fiable, pas de click() simulé
+    //resetStepsRemote();
+    
+   // document.getElementById('btnResetSteps').click();
+   // resetStepsServer();
+}
+
+// Appel AJAX vers le controller pour reset activeStep = 0
+function resetStepsServer() {
+    // remplacer 'formSteps:btnResetSteps' par ton vrai composant
+    if (typeof PrimeFaces !== 'undefined') {
+        PrimeFaces.ab({
+            source: 'formSteps:btnResetSteps',
+            event: 'click',
+            execute: '@none',
+            update: 'pStep msgs pdfDownloadPanel pdfDownloadPanelFsWrapper'
+        });
+    }
+}
+
+function handleRemoteCommandError() {
+    console.error('handleRemoteCommandError: erreur réseau ou serveur');
+    // Ne pas arrêter le poll — il continue à surveiller le traitement
+    // (cas VPN timeout : le serveur traite, le client a perdu la connexion)
+    if (typeof PF !== 'undefined' &amp;&amp; PF('growlWV')) {
+        PF('growlWV').renderMessage({
+            summary: 'Connexion interrompue',
+            detail: 'La connexion a été interrompue. Le traitement continue '
+                  + 'en arrière-plan. Patientez — le résultat s\'affichera '
+                  + 'automatiquement. Si rien ne s\'affiche dans 5 minutes, '
+                  + 'consultez l\'historique des téléversements.',
+            severity: 'warn'
+        });
+    }
+    // Le poll tourne encore — safeAfterAsyncProcessing n'est pas appelé
+    // Phase 2 prendra le relais quand le traitement sera fini
+}
+
+function afterAsyncProcessing() {
+    // Hide processing indicator
+   // hideProcessingIndicator();
+    console.log("after AsyncProcessing Started");
+    console.log('_afterAsyncProcessingDone : '+_afterAsyncProcessingDone);
+    forceHideAdminStatusDialog();
+ // --- Reset progress bar values ---
+    /* $('#sp2').css('width', '0%');
+    $('#sp2').text('0% - Waiting');   removed 22/04/26 */
+    
+
+    // --- Reset status text ---
+   // removed 22/04/26  $('#statusText').text('En attente...');
+    $('#statusText').text('...');
+    // --- Reset PrimeFaces Steps component ---
+    // Reset to step 0 ne sera jamais fired 
+    if (PF('stepVar')) {
+        // removed 26/04/26 console.log('Step var exist move to 0');
+        
+    // removed 22/04/26 	PF('stepVar').select(0);
+    }
+    // Close the upload dialog
+  // removed 22/04/26   PF('uploadFileWidget').hide();
+    console.log("after Async Processing after close dialog and before  render PDF Generated");
+    
+ // Rend visible le panel téléchargement PDF added 21/04/26 
+    var fs = document.getElementById('pdfDownloadPanelFs');
+ 
+    if (fs) {
+    	console.log('yes fs')
+    	fs.style.display = 'block';
+    	
+    	document.getElementById('pdfDownloadPanelFs').style.display = 'block'; // added 22/04/26 
+    }
+    
+ // Growl info pour guider l'utilisateur — pas de click automatique
+    /* if (typeof PF !== 'undefined' &amp;&amp; PF('growlWV')) {
+        PF('growlWV').renderMessage({
+            summary: 'Traitement terminé',
+            detail: 'Cliquez sur les boutons ci-dessous pour télécharger vos PDF.',
+            severity: 'info'
+        });
+    } */
+ 
+    // Call any final cleanup
+ // removed 22/04/26    const alcGenPdfAuto = document.getElementById('alcGenPdfAuto').value;
+  // removed 22/04/26  if (alcGenPdfAuto === 'o') {
+    	// removed 22/04/26 console.log('alcGenPdfAuto is YES but removed , no call to afterUpload because it is removed');
+    	// removed 21/04/26 afterUpload();
+  // removed 22/04/26   }
+    //afterUpload();
+   // removed 21/04/26  document.getElementById('pdfDownloadPanelFs').style.display = 'block';
+}
+
+
+
+
+// Ask the server (via a hidden input or callback param) which mode was set
+
+function afterUpload() {
+    console.log("=== afterUpload() started ===");
+    forceHideAdminStatusDialog();
+    // DÉLAI pour permettre à l'UI de se mettre à jour après l'upload
+    setTimeout(function() {
+        try {
+            var modeInput = document.getElementById('generatePdfMode');
+            console.log("generatePdfMode element:", modeInput);
+            
+            if (!modeInput) {
+                console.error("generatePdfMode input not found!");
+                // FALLBACK: essayer de récupérer depuis une variable globale ou cookie
+                console.log("Attempting fallback PDF generation...");
+                triggerDefaultPdfGeneration();
+                return;
+            }
+            
+            var mode = modeInput.value;
+            console.log("PDF Generation mode retrieved:", mode);
+            if (mode === "TWO" || mode === "ONE") {
+                // One clear message
+                PF('growlWV').renderMessage({
+                    summary: 'Génération de PDF',
+                    detail: 'Vos rapports PDF vont être générés automatiquement…',
+                    severity: 'info'
+                });
+            }
+            
+            // Vérification si le mode est vide/null/undefined
+            if (!mode || mode === "" || mode === "undefined" || mode === "null") {
+                console.warn("PDF mode is empty or undefined, attempting fallback...");
+                triggerDefaultPdfGeneration();
+                return;
+            }
+            
+            if (mode === "TWO") {
+                console.log("Processing TWO mode - generating 2 PDFs");
+                
+                var btn1 = document.getElementById('pdfALCEr');
+                var btn2 = document.getElementById('pdfALC');
+                
+                if (!btn1 || !btn2) {
+                    console.error("PDF buttons not found! btn1:", btn1, "btn2:", btn2);
+                    return;
+                }            
+               
+                console.log("Clicking first PDF button (Errors)...");
+                btn1.click();
+                
+                setTimeout(function() {
+                	
+                	console.log("Clicking second PDF button (Declaration)...");
+                    btn2.click();
+                }, 15000); // Augmenté à 5 secondes
+                
+            } else if (mode === "ONE") {
+                console.log("Processing ONE mode - generating 1 PDF");
+                
+                var btn = document.getElementById('pdfALC');
+                if (!btn) {
+                    console.error("PDF button not found!");
+                    return;
+                }
+               
+                console.log("Clicking PDF button...");
+                btn.click();
+                
+            } else {
+                console.log("No PDF generation for mode:", mode);
+            }
+            
+        } catch (error) {
+            console.error("Error in afterUpload():", error);
+            // En cas d'erreur, essayer quand même de générer un PDF par défaut
+           // triggerDefaultPdfGeneration();
+        }
+        
+    }, 5000); // Délai de 5 secondes pour laisser l'UI se mettre à jour
+    
+    console.log("=== afterUpload() finished (async processing continues) ===");
+}
+
+// Fonction fallback en cas de problème
+function triggerDefaultPdfGeneration() {
+    console.log("Triggering default PDF generation as fallback...");
+    
+    var btn = document.getElementById('pdfALC');
+    if (btn) {
+        console.log("Default PDF button found, clicking...");
+        btn.click();
+    } else {
+        console.error("Even default PDF button not found!");
+    }
+}
+
+
+function befShow(input){
+	alert('before');
+	//alert('input'+input.month);
+	var Highlight = SelectedDates[date];
+            if (Highlight) {
+                return [true, "red1", Highlight];
+            }
+            else {
+                return [true, '', ''];
+            }
+	
+	//return [(input.selectedMonth = 11 ), 'red2']
+}
+
+</script>
+
+
+
+    </ui:define>
+
+
+     <ui:define name="footer">
+          <a target="_blank"
+           href="https://www.bank-of-algeria.dz/">
+           Belattar - Banque d'Algérie - © 2021-2022
+        </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i></i>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

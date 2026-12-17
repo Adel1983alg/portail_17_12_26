@@ -1,0 +1,776 @@
+@charset "UTF-8";
+
+/* =============================================
+   skinNew.css — AdminFaces Glassmorphism
+   Banque d'Algérie — v2.0 — 06/04/26
+   Fix: wrapper height, logo align, sidebar 260px,
+        sidebar-toggle mini, sidebar-form top,
+        deconnexion align
+   ============================================= */
+
+/* ---- CSS Variables ---- */
+:root {
+  --ba-blue: #002f5c;
+  --ba-blue-rgb: 0, 47, 92;
+  --ba-gold: #E1CD5E;
+  --ba-gold-warm: #BC9E6E;
+  --ba-gold-light: #FFF6E8;
+  --glass-blur: blur(20px) saturate(1.5);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 4px 30px rgba(0, 47, 92, 0.12);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --header-h: 71px;   /* hauteur unique du header — modifier ici suffit */
+  --sidebar-w: 260px; /* largeur sidebar élargie */
+  --sidebar-mini-w: 50px;
+}
+
+/* =================================================================
+   OPTION A — cadre FIXE, scroll INTERNE dans content-wrapper
+   Avantage: l'app reste dans un rectangle sur toutes les pages
+   Pour activer: garder ce bloc, commenter le bloc OPTION B
+   ================================================================= */
+/*
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.skin-blue .wrapper {
+  position: fixed !important;
+  inset: 16px 20px 16px 16px;
+  margin: 0 !important;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4),
+              inset 0 0 15px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.skin-blue .content-wrapper {
+  overflow-y: auto !important;
+  height: calc(100% - var(--header-h)) !important;
+  min-height: 0 !important;
+}
+*/
+
+/* =================================================================
+   OPTION B — cadre s'ADAPTE au contenu, scroll sur la PAGE (ACTIF)
+   Avantage: les pages courtes ne laissent pas de vide en bas
+   ================================================================= */
+
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  background:
+    radial-gradient(ellipse 110% 70% at 18% 28%,
+      #4a7fa0 0%, #2d5f80 28%, #133a5c 60%, #071528 100%) fixed !important;
+  /* overflow reste auto → scroll sur page */
+}
+
+.skin-blue .wrapper {
+  position: relative !important;
+  margin: 40px 40px 40px 40px; /*16px 20px 16px 16px; removed 07/04/26 */
+  /* calc(100vh - 32px) = 100vh - marge haut(16) - marge bas(16) */
+  /* Ainsi le wrapper fait AU MOINS la hauteur visible, et grandit si besoin */
+  min-height: calc(100vh - 32px);
+  height: auto !important;
+  border-radius: 26px;
+  /* background: rgba(255, 255, 255, 0.07) !important; removed 07/04/26 */ 
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4),
+              inset 0 0 15px rgba(255, 255, 255, 0.05);
+  /* PAS de overflow: hidden — tuerait le scroll */
+  /* PAS de backdrop-filter — crée un stacking context qui piège les dialogs */
+}
+
+/* Pseudo-élément pour le flou: z-index:-1 = derrière tout, pointer-events:none = aucun clic intercepté */
+.skin-blue .wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(25px) saturate(180%) contrast(1.1);
+  -webkit-backdrop-filter: blur(25px) saturate(180%) contrast(1.1);
+  border-radius: 26px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+}
+
+.content-wrapper {
+  background: linear-gradient(160deg,
+    #f6f6f9 0%,
+    #e8e4de 40%,
+    #d4c9b8 70%,
+    #033a35 100%) !important;
+  min-height: calc(100vh - 32px) !important;
+  height: auto !important;
+}
+
+/* Transparence des éléments internes (le fond vient du body) */
+.skin-blue .main-header,
+.skin-blue .content-wrapper,
+.skin-blue .main-footer {
+  background-color: transparent !important;
+}
+
+/* S'assurer que les overlays PrimeFaces passent au-dessus de tout */
+.ui-widget-overlay {
+  z-index: 1000 !important;
+}
+.ui-dialog {
+  z-index: 1001 !important;
+}
+
+/* =================================================================
+   SIDEBAR — LARGEUR 260px
+   AdminFaces définit 230px dans theme.css.xhtml — on surcharge ici
+   ================================================================= */
+
+.skin-blue .main-sidebar,
+.main-sidebar {
+  width: var(--sidebar-w) !important;
+  /* FIX Q4: padding-top aligné sur la hauteur réelle du logo */
+  padding-top: var(--header-h) !important; /* était 50px par défaut */
+}
+
+/* =================================================================
+   LOGO — FIX Q2 + Q3
+   Aligner width=260px ET height=61px avec la navbar
+   ================================================================= */
+
+.skin-blue .main-header .logo {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.85),
+    rgba(255, 246, 232, 0.75)) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ba-blue);
+  border-bottom: none;
+  border-right: 1px solid rgba(225, 205, 94, 0.3);
+  /* FIX: width ET height doivent correspondre à --sidebar-w et --header-h */
+  width: var(--sidebar-w) !important;  /* 260px */
+  height: var(--header-h) !important;  /* 61px */
+  line-height: var(--header-h) !important; /* centrage vertical du texte */
+}
+
+/* Logo image dans le logo-lg : ajuster la taille */
+.skin-blue .main-header .logo .logo-lg img {
+  height: 45px !important;
+  width: auto !important;
+  vertical-align: middle;
+}
+
+/* =================================================================
+   NAVBAR — FIX Q3
+   margin-left doit valoir sidebar-w, min-height doit valoir header-h
+   ================================================================= */
+
+.skin-blue .main-header .navbar {
+  background: linear-gradient(135deg, rgba(160, 128, 80, 0.75) 0%, rgba(210, 185, 140, 0.70) 50%, rgba(160, 128, 80, 0.75) 100%) !important;
+  /* linear-gradient(135deg, rgba(188, 158, 110, 0.8) 0%, rgba(255, 246, 232, 0.7) 50%, rgba(188, 158, 110, 0.8) 100%) !important; removed 07/04/26 */
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(225, 205, 94, 0.25);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  /* FIX: décaler la navbar de la largeur de la sidebar */
+  margin-left: var(--sidebar-w) !important; /* 260px */
+  min-height: var(--header-h) !important;   /* 61px — aligne avec le logo */
+}
+
+.skin-blue .main-header .navbar .nav > li > a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 4px 2px;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover {
+  background: rgba(0, 47, 92, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.12);
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: var(--ba-blue);
+  border-radius: 12px;
+  margin: 4px;
+  transition: all 0.3s ease;
+  /* FIX Q2: centrage vertical dans le header de 61px */
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  color: var(--ba-gold);
+  background: var(--ba-blue);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4);
+}
+
+/* =================================================================
+   SIDEBAR COLLAPSED — FIX Q2 (comportement sidebar-toggle)
+   Quand on clique sidebar-toggle sur sidebar-mini: rétréci à 50px
+   Le logo-mini s'affiche, logo-lg se cache — comportement AdminFaces natif
+   ================================================================= */
+
+/* État sidebar-mini normal (non collapsé) : sidebar à 260px déjà défini */
+body.skin-blue.sidebar-mini .main-sidebar {
+  width: var(--sidebar-w) !important;
+}
+
+/* État sidebar-mini COLLAPSÉ: la sidebar rétrécit */
+body.skin-blue.sidebar-mini.sidebar-collapse .main-sidebar {
+  width: var(--sidebar-mini-w) !important;
+  overflow-x: hidden;
+}
+
+/* La navbar et le content-wrapper suivent */
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .navbar {
+  margin-left: var(--sidebar-mini-w) !important;
+}
+body.skin-blue.sidebar-mini.sidebar-collapse .content-wrapper,
+body.skin-blue.sidebar-mini.sidebar-collapse .main-footer {
+  margin-left: var(--sidebar-mini-w) !important;
+}
+
+/* Le logo rétrécit aussi */
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .logo {
+  width: var(--sidebar-mini-w) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Cache le texte du menu en mode mini-collapse, garde les icônes */
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span:not(.pull-right),
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li.header {
+  display: none !important;
+}
+
+/* =================================================================
+   CONTENT-WRAPPER ET FOOTER — décalage sidebar 260px
+   ================================================================= */
+
+.skin-blue .content-wrapper,
+.skin-blue .main-footer {
+  margin-left: var(--sidebar-w) !important;
+}
+
+/* =================================================================
+   SIDEBAR — STYLES GLASSMORPHISM
+   ================================================================= */
+
+.skin-blue .main-sidebar {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.8) 0%,
+    rgba(255, 246, 232, 0.7) 50%,
+    rgba(188, 158, 110, 0.8) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(225, 205, 94, 0.25);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+}
+
+.skin-blue .sidebar a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 1px 4px;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  border-left: 3px solid transparent;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  overflow: hidden;
+}
+
+.skin-blue .sidebar-menu > li > a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.skin-blue .sidebar-menu > li > a > .fa-angle-left {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.skin-blue .sidebar-menu > li:hover > a {
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.85),
+    rgba(20, 73, 120, 0.8)) !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-left-color: var(--ba-gold);
+  transform: translateX(2px);
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+  border-left-color: var(--ba-gold) !important;
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.92),
+    rgba(20, 73, 120, 0.88)) !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 15px rgba(225, 205, 94, 0.1);
+}
+
+.skin-blue .sidebar-menu > li.menu-open > a {
+  color: var(--ba-gold);
+  background: linear-gradient(135deg,
+    rgba(0, 47, 92, 0.88),
+    rgba(20, 73, 120, 0.82)) !important;
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.25);
+}
+
+/* Sous-menus — fond plus foncé que sidebar */
+.skin-blue .sidebar-menu > li > .treeview-menu {
+  background: linear-gradient(135deg,
+    rgba(160, 128, 80, 0.75) 0%,
+    rgba(210, 185, 140, 0.70) 50%,
+    rgba(160, 128, 80, 0.75) 100%) !important;
+  border-left: 3px solid rgba(0, 47, 92, 0.25);
+  border-radius: 0 0 12px 12px;
+  padding: 4px 0;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+  color: var(--ba-gold) !important;
+  background: rgba(0, 47, 92, 0.8) !important;
+  border-left: 3px solid var(--ba-gold);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.2);
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: #002f5c !important;
+  font-weight: 600;
+  padding: 8px 16px 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+  background: rgba(0, 47, 92, 0.12) !important;
+  transform: translateX(4px);
+}
+
+.skin-blue .sidebar-menu > li.header {
+  color: var(--ba-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* =================================================================
+   FIX Q5 — DÉCONNEXION : alignement du texte
+   Cause: h:form dans <ul> cassait le flux du <li>
+   Solution CSS: forcer display:flex sur le lien de logout
+   (côté XHTML: utiliser <a href="...logout"> direct sans h:form)
+   ================================================================= */
+
+/* Cible le lien de déconnexion dans le treeview-menu */
+.menu-deconnexion .treeview-menu li a,
+.skin-blue .sidebar-menu .treeview-menu li a[href*="logout"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+/* Si le h:form est encore là, le neutraliser visuellement */
+.skin-blue .sidebar-menu .treeview-menu h\:form,
+.skin-blue .sidebar-menu .treeview-menu form {
+  display: contents; /* le form ne crée plus de boîte layout */
+}
+
+/* =================================================================
+   SIDEBAR FORM (barre de recherche) — FIX Q4
+   padding-top de .main-sidebar est maintenant 61px (var --header-h)
+   donc la barre de recherche descend automatiquement.
+   Si nécessaire, un ajustement manuel:
+   ================================================================= */
+
+.skin-blue .sidebar-form {
+  margin-top: 4px; /* petit espace après le logo */
+}
+
+.skin-blue .sidebar-form input[type="text"] {
+  box-shadow: none;
+  background-color: rgba(0, 47, 92, 0.08);
+  border: 1px solid rgba(0, 47, 92, 0.1);
+  border-radius: 12px;
+  height: 36px;
+  transition: all 0.3s ease;
+  color: var(--ba-blue);
+}
+
+.skin-blue .sidebar-form input[type="text"]:focus {
+  background-color: rgba(0, 47, 92, 0.12);
+  border-color: rgba(225, 205, 94, 0.4);
+  box-shadow: 0 0 15px rgba(225, 205, 94, 0.15),
+    inset 0 0 5px rgba(0, 47, 92, 0.05);
+}
+
+.skin-blue .sidebar-form .btn {
+  box-shadow: none;
+  background-color: var(--ba-blue);
+  color: var(--ba-gold);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.skin-blue .sidebar-form .btn:hover {
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.4);
+}
+
+/* =================================================================
+   SCROLLBAR sidebar
+   ================================================================= */
+
+.main-sidebar::-webkit-scrollbar { width: 4px; }
+.main-sidebar::-webkit-scrollbar-track { background: transparent; }
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 47, 92, 0.15);
+  border-radius: 4px;
+}
+.main-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 47, 92, 0.3);
+}
+
+/* =================================================================
+   USER HEADER — GLASS
+   ================================================================= */
+
+.skin-blue .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(188, 158, 110, 0.85) 0%,
+    rgba(255, 246, 232, 0.7) 100%) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =================================================================
+   DROPDOWN MENUS — GLASS
+   ================================================================= */
+
+.dropdown-menu {
+  background: rgba(0, 47, 92, 0.92) !important;
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(225, 205, 94, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0, 47, 92, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 8px !important;
+  margin-top: 8px !important;
+  animation: glassDropIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes glassDropIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)     scale(1); }
+}
+
+.dropdown-menu > li > a {
+  color: var(--ba-gold) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  transition: all 0.3s ease !important;
+  margin: 2px 0;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: rgba(225, 205, 94, 0.15) !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(225, 205, 94, 0.2);
+  transform: translateX(4px);
+}
+
+body.skin-blue ul.nav.navbar-nav ul.dropdown-menu li.active a {
+  border-left: 3px solid var(--ba-gold);
+  color: #fff !important;
+  font-weight: bold;
+  background: rgba(225, 205, 94, 0.12) !important;
+  border-radius: 10px;
+}
+
+.skin-blue a.dropdown-toggle {
+  background: none !important;
+}
+
+/* =================================================================
+   LAYOUT MENU BUTTONS (Disposition / fr)
+   ================================================================= */
+
+#layout-menu_button,
+#layout-menu1_button {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 47, 92, 0.15);
+  color: var(--ba-blue);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.08);
+  border-radius: 0 5rem;
+  transition: all 0.3s ease;
+}
+
+#layout-menu_button:hover,
+#layout-menu1_button:hover {
+  background: var(--ba-blue);
+  color: var(--ba-gold);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4),
+    0 0 15px rgba(225, 205, 94, 0.15);
+}
+
+/* =================================================================
+   BOX / CARD — GLASS
+   ================================================================= */
+
+.box {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-left: 5px solid var(--ba-gold-warm) !important;
+  border-top: none;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 25px rgba(0, 47, 92, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 47, 92, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(188, 158, 110, 0.1) !important;
+}
+
+.box.box-info { border-left-color: var(--ba-gold-warm) !important; }
+.box .box-header { border-radius: 16px 16px 0 0; }
+
+/* =================================================================
+   PrimeFaces MENU ITEMS
+   ================================================================= */
+
+li.ui-menuitem > a.ui-menuitem-link {
+  margin-left: 8px;
+  color: var(--ba-gold);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+li.ui-menuitem a.ui-menuitem-link:hover {
+  background: rgba(225, 205, 94, 0.15) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(225, 205, 94, 0.2);
+  transform: translateX(3px);
+}
+
+/* =================================================================
+   BUTTONS
+   ================================================================= */
+
+.btngreen {
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  border: none;
+  color: var(--ba-gold) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 47, 92, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btngreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 47, 92, 0.4), 0 0 15px rgba(225, 205, 94, 0.2);
+}
+
+.btn-success {
+  color: #000 !important;
+  background: linear-gradient(135deg, #A9E26F, #C8F46B) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(169, 226, 111, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(169, 226, 111, 0.4);
+}
+
+.btn-danger {
+  color: #010101 !important;
+  background: linear-gradient(135deg, #144978, #5CC0F9) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(20, 73, 120, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(20, 73, 120, 0.4);
+}
+
+/* =================================================================
+   BADGES / MISC
+   ================================================================= */
+
+.fileBack {
+  display: inline-block;
+  min-width: 10px;
+  padding: 3px 7px;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  color: var(--ba-gold) !important;
+  border: none !important;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 47, 92, 0.2);
+}
+
+.bg-down {
+  background: linear-gradient(135deg, var(--ba-gold), #BC9E6E) !important;
+  color: var(--ba-blue) !important;
+  border-radius: 10px;
+}
+
+/* =================================================================
+   PrimeFaces DataTable
+   ================================================================= */
+
+.ui-datatable .ui-datatable-header {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 12px 12px 0 0;
+}
+
+.ui-datatable .ui-datatable-data tr {
+  transition: all 0.3s ease;
+}
+
+.ui-datatable .ui-datatable-data tr:hover {
+  background: rgba(0, 47, 92, 0.04) !important;
+}
+
+.ui-datatable .ui-datatable-data tr.ui-state-highlight {
+  background: rgba(0, 47, 92, 0.1) !important;
+  color: var(--ba-blue) !important;
+}
+
+/* =================================================================
+   PrimeFaces Panel
+   ================================================================= */
+
+.ui-panel {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.06);
+}
+
+.ui-panel .ui-panel-titlebar {
+  background: rgba(0, 47, 92, 0.06) !important;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid rgba(0, 47, 92, 0.08);
+}
+
+/* =================================================================
+   SKIN RED — GLASS
+   ================================================================= */
+
+.skin-red .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(255, 0, 0, 0.8),
+    rgba(66, 43, 43, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-red a.dropdown-toggle { background: none !important; }
+.skin-red .main-header .logo {
+  color: #fff;
+  border-bottom: 0 solid transparent;
+  background: linear-gradient(135deg,
+    rgba(255, 0, 0, 0.85),
+    rgba(66, 43, 43, 0.9)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-red .sidebar-menu .treeview-menu > li.active > a { color: #eb5555d4; }
+.skin-red .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(255, 0, 0, 0.8), rgba(66, 43, 43, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+/* =================================================================
+   SKIN PURPLE — GLASS
+   ================================================================= */
+
+.skin-purple .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(126, 52, 215, 0.8),
+    rgba(189, 168, 168, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-purple a.dropdown-toggle { background: none !important; }
+.skin-purple .main-header .logo {
+  color: #fff;
+  border-bottom: 0 solid transparent;
+  background: linear-gradient(135deg,
+    rgba(126, 52, 215, 0.85),
+    rgba(189, 168, 168, 0.9)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-purple .sidebar-menu .treeview-menu > li.active > a { color: #d23ee0; }
+.skin-purple .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(126, 52, 215, 0.8), rgba(189, 168, 168, 0.85)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+/* =================================================================
+   DIALOG TRANSPARENT (adminStatusDialog)
+   ================================================================= */
+
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#adminStatusDialog .ui-dialog-content {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+#adminStatusDialog .ui-widget-content {
+  background: transparent !important;
+}
+
+/* =================================================================
+   TRANSITIONS GLOBALES
+   ================================================================= */
+
+.skin-blue .main-sidebar,
+.skin-blue .main-header .navbar,
+.skin-blue .main-header .logo,
+.dropdown-menu,
+.box {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

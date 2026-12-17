@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:sec="http://www.springframework.org/security/tags">
+<ui:define name="head">
+<style>
+/* .skin-red .sidebar-menu .treeview-menu > li.active > a, .skin-red .sidebar-menu .treeview-menu > li > a:hover {
+    color: red !important;
+    } */
+span#linkUP{
+  color:#FF1177 !important;
+  
+}
+span#linkUP:hover{
+  -webkit-animation: neon1 1.5s ease-in-out infinite alternate;
+  -moz-animation: neon1 1.5s ease-in-out infinite alternate;
+  animation: neon1 1.5s ease-in-out infinite alternate; 
+} 
+
+/*glow for webkit*/
+@-webkit-keyframes neon1 {
+  from {
+    text-shadow: 0 0 10px #fff,
+               0 0 20px  #fff,
+               0 0 30px  #fff,
+               0 0 40px  #FF1177,
+               0 0 70px  #FF1177,
+               0 0 80px  #FF1177,
+               0 0 100px #FF1177,
+               0 0 150px #FF1177;
+  }
+  to {
+    text-shadow: 0 0 5px #fff,
+               0 0 10px #fff,
+               0 0 15px #fff,
+               0 0 20px #FF1177,
+               0 0 35px #FF1177,
+               0 0 40px #FF1177,
+               0 0 50px #FF1177,
+               0 0 75px #FF1177;
+  }
+}
+
+/*glow for mozilla*/
+@-moz-keyframes neon1 {
+  from {
+    text-shadow: 0 0 10px #fff,
+               0 0 20px  #fff,
+               0 0 30px  #fff,
+               0 0 40px  #FF1177,
+               0 0 70px  #FF1177,
+               0 0 80px  #FF1177,
+               0 0 100px #FF1177,
+               0 0 150px #FF1177;
+  }
+  to {
+    text-shadow: 0 0 5px #fff,
+               0 0 10px #fff,
+               0 0 15px #fff,
+               0 0 20px #FF1177,
+               0 0 35px #FF1177,
+               0 0 40px #FF1177,
+               0 0 50px #FF1177,
+               0 0 75px #FF1177;
+  }
+}
+
+/*glow*/
+@keyframes neon1 {
+  from {
+    text-shadow: 0 0 10px #fff,
+               0 0 20px  #fff,
+               0 0 30px  #fff,
+               0 0 40px  #FF1177,
+               0 0 70px  #FF1177,
+               0 0 80px  #FF1177,
+               0 0 100px #FF1177,
+               0 0 150px #FF1177;
+  }
+  to {
+    text-shadow: 0 0 5px #fff,
+               0 0 10px #fff,
+               0 0 15px #fff,
+               0 0 20px #FF1177,
+               0 0 35px #FF1177,
+               0 0 40px #FF1177,
+               0 0 50px #FF1177,
+               0 0 75px #FF1177;
+  }
+}
+
+.nav-icon-svg {
+    /* Taille idéale pour le menu */
+    width: 18px !important;
+    height: 18px !important;
+    
+    /* Alignement parfait avec le texte */
+    vertical-align: middle;
+    margin-right: 10px;
+    
+    /* Utilise la couleur du texte parent (bleu foncé ou blanc au survol) */
+    fill: currentColor; 
+    display: inline-block;
+}
+</style>
+
+
+
+</ui:define>
+	<ul class="sidebar-menu tree" data-widget="tree">
+		<sec:fullyAuthenticated> <!-- added 15/03/26  -->
+		<li><p:link outcome="/index" onclick="clearBreadCrumbs()">
+				<span>🏠</span>
+				<span style="font-weight:bold">#{adm['menu.home']}</span>
+			</p:link></li>
+		</sec:fullyAuthenticated>	
+		<!-- <li class="header">#{adm['menu.file']}</li> -->
+		
+		<sec:authorize access="hasAnyRole('BIGBOSS')" >
+		   <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.referentiel']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkO" outcome="/admin/listOrganisme" >
+							<span id="sfileUP" style="font-weight:bold">Référentiel Organisme</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>	
+					<li><p:link id="linkUP3" outcome="/admin/listUsers" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.users']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>
+					<li><p:link id="linkF" outcome="/admin/listFiles" >
+							<span id="sfileUP" style="font-weight:bold">Référentiel Fichiers</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>
+					<li><p:link id="linkS" outcome="/admin/listSecteur" >
+							<span id="sfileUP" style="font-weight:bold">Référentiel Secteurs</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>
+					<li><p:link id="linkD" outcome="/admin/listDirection" >
+							<span id="sfileUP" style="font-weight:bold">Référentiel Directions</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>
+				
+				
+		            <li><p:link outcome="/admin/History_Stat">
+							<span id="sfileUserB2" style="font-weight:bold">History Upload</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+		    
+													
+					<li><p:link id="linkUPen" outcome="/admin/listEnvois" >
+							<span id="sfileUP" style="font-weight:bold">List Envoi</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>
+					
+					<li><p:link id="linkUPSystem" outcome="/admin/downLoadFile" >
+							<span id="sfileUPSystem" style="font-weight:bold">Upload To System</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>		
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Corriger les Complements</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+					
+				</ul>
+			</li>
+			
+			
+			<!--      begin    -->
+			
+			<li class="treeview"><a href="#"><i
+					class="fa-solid fa-power-off"></i> <span style="font-weight:bold">Historique</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				
+		            <li><p:link outcome="/admin/historique_1.xhtml">
+							<span id="sfileUserB1" style="font-weight:bold">Historique Telechargement</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+		       </ul>
+		</li>
+		<li class="treeview"><a href="#"><i class="fa fa-power-off"></i> <span style="font-weight:bold">Table Parametre</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+			
+		            <li><p:link outcome="/admin/parametre">
+							<span id="sfileUserB1" style="font-weight:bold">Table Parametre</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+		       </ul>
+		</li>
+		
+		 <li class="treeview"><a href="#"><i class="fa fa-power-off"></i> <span style="font-weight:bold">Fichier Telecharger</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+			
+		          <li><p:link outcome="/admin/downloadindex">
+							<span id="sfileUserB1" style="font-weight:bold">Table Download</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+		       </ul>
+		</li>
+		
+		
+		
+		
+		<li class="treeview"><a href="#"><i class="fa fa-power-off"></i> <span style="font-weight:bold">Mail</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+			
+		            <li><p:link outcome="/admin/Mail">
+							<span id="sfileUserB1" style="font-weight:bold">Creation Mail</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+					<li><p:link outcome="/admin/MailUser">
+							<span id="sfileUserB1" style="font-weight:bold">Creation Mail Utilisateurs</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+					
+				<li><p:link outcome="/admin/MailOrganisme">
+							<span id="sfileUserB1" style="font-weight:bold">Creation Mail Organismes</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>	
+					
+				<li><p:link outcome="/admin/MailFile">
+							<span id="sfileUserB1" style="font-weight:bold">Creation Mail Fichier</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>	
+					
+						
+					
+		       </ul>
+		</li>
+			
+			
+			<!--   END -->
+		
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('ADMIN', 'USER')">
+			<li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>Files</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link outcome="/user/car-list">
+							<span>List</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link></li>
+					<li><p:link outcome="/user/car-form">
+							<span>New</span>
+							<i class="fa fa-plus-circle pull-right"></i>
+						</p:link></li>
+					<li><p:link id="linkUP" outcome="/user/fileUpload" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.file.upload']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>
+						
+						<li><p:link id="linkUP1" outcome="/user/calendrier" >
+							<span id="sfileUP" style="font-weight:bold">Calendar</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+						
+						<li><p:link id="linkUP4" outcome="/user/timeLine" >
+							<span id="sfileUP" style="font-weight:bold">Time Line</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+						
+						<li><p:link id="linkUP2" outcome="/user/fileUploadDashBord" >
+							<span id="sfileUP" style="font-weight:bold">DashBord</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>
+						
+						<!-- <li><p:link id="linkUP3" outcome="/user/fileUploadTabView" >
+							<span id="sfileUP" style="font-weight:bold">TabView</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	 -->
+						
+						<li><p:link outcome="/user/history">
+							<span>List Files</span>
+							<i class="fa fa-th-list pull-right"></i>
+						    </p:link>
+					    </li>			
+						
+				</ul></li>
+				
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('COMPLEMENT')">
+			<li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>Add Complement</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link outcome="/user/complement">
+							<span>Specifier les Complements </span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li>
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Editer Complement</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+				</ul>
+		   </li>
+		</sec:authorize  >
+		
+		<sec:authorize access="hasAnyRole('UPLOAD','EDITCOMPLEMENT','CONSULT')" >
+		   <li class="treeview">
+		     <a href="#">
+		     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#002f5c" viewBox="0 0 256 256"><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Z"></path></svg>
+		                  
+		     <span style="font-weight:bold">#{adm['menu.file']}</span> <span class="pull-right">▾</span> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkUP3" outcome="/user/fileUploadTabView" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.file.up']}</span>
+							<span >📤</span>
+						</p:link></li>	
+					
+					 <li><p:link id="linkDown" outcome="/user/downloadFiles">
+							
+							<span id="sfileDown" style="font-weight:bold">#{adm['menu.download']}</span>
+							<i class="fa fa-download pull-right"></i>
+							<small class="label pull-right bg-down">#{sessionMB.nbrFileToDown}</small>
+							
+						</p:link>
+					</li> 
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('EDITCOMPLEMENT')" >
+		   <li class="treeview" style="display:none"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>Correct Complements</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					
+					
+					<li><p:link outcome="/user/editComplement">
+							<span>Corriger les Formules</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('CONSULTDGE', 'CONSULTDGIG','UPLOAD','EDITCOMPLEMENT','CONSULTBP','MANAGER_BANK','VALIDER_FILES','CONSULTFILES','METIER')">
+		         <li class="treeview"><a href="#"><i
+					class="fa fa-archive"></i> <span style="font-weight:bold">#{adm['menu.statistiques']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				    <li><p:link id="linkUP1" outcome="/user/agenda4all" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.uploaded']}</span>
+							<i class="fa fa-calendar pull-right"></i>
+						</p:link></li>	
+						
+						<!-- <li><p:link id="linkUPg" outcome="/user/graph" >
+							<span id="sfileUP" style="font-weight:bold">graph</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	 -->
+				</ul>
+				
+				</li>
+		
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('CONSULT_MANAGER,CONSULTBP')">
+		         <li class="treeview"><a href="#"><i
+					class="fa fa-bars"></i> <span>#{adm['menu.statistiques']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				    
+						
+						<li><p:link id="linkUPg" outcome="/user/graph" >
+							<span id="sfileUP" style="font-weight:bold">graph</span>
+							<i class="fa fa-bar-chart pull-right"></i>
+						</p:link></li>	
+						
+						<li><p:link id="linkUPt" outcome="/user/timeLine" >
+							<span id="sfileUP" style="font-weight:bold">Chronologie</span>
+							<i class="fa fa-line-chart pull-right"></i>
+						</p:link></li>	
+						
+						
+				</ul>
+				
+				</li>
+		
+		
+		</sec:authorize>
+		
+		
+		
+		<sec:authorize access="hasAnyRole('ADD_BP')">
+		         <li class="treeview"><a href="#"><i
+					class="fa fa-balance-scale"></i> <span style="font-weight:bold">#{adm['menu.transaction']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				    <li><p:link id="linkUPTB" outcome="/user/transactionBanque" >
+							<span id="sfileUPTB" style="font-weight:bold">#{adm['menu.transaction.span']}</span>
+							<i class="fa fa-university pull-right"></i>
+						</p:link></li>	
+						
+						<!-- <li><p:link id="linkUPg" outcome="/user/graph" >
+							<span id="sfileUP" style="font-weight:bold">graph</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	 -->
+				</ul>
+				
+				</li>
+		
+		
+		</sec:authorize>
+		
+		<sec:fullyAuthenticated>
+		<li class="treeview"><a href="#"><i
+					class="fa fa-comments-o"></i> <span style="font-weight:bold">#{adm['menu.avis.span']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				
+				
+		        <ul class="treeview-menu">
+				    <li><p:link id="linkUPTBc" outcome="/user/avis" >
+							<span id="sfileUPTBc" style="font-weight:bold">#{adm['menu.avis.span1']}</span>
+							<i class="fa fa-tags pull-right"></i>
+						</p:link></li>	
+						
+				</ul>
+		     
+		</li>
+		</sec:fullyAuthenticated>
+		
+		
+		<sec:authorize access="hasAnyRole('BANK_MANAGER')" >
+		   <li class="treeview" ><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>#{adm['menu.referentiel']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					
+					
+					<li><p:link outcome="/bank/bankManager">
+							<span id="sfileUserB" style="font-weight:bold">#{adm['menu.users']}</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		
+		
+		<sec:authorize access="hasAnyRole('belattar')" >
+		<li class="treeview"><a href="#"><i
+					class="fa fa-power-off"></i> <span style="font-weight:bold">Uploads</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				
+		          <li><p:link id="linkUHist2" outcome="/user/History_Stat" >
+							<span id="sfileUPHist2" style="font-weight:bold">History Uploads</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>	
+					<li><p:link id="linkDownFileSystem" outcome="/user/downLoadFile" >
+							<span id="sfileUPDystem" style="font-weight:bold">Upload To System</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>	
+		       </ul>
+		</li>
+		</sec:authorize>
+		
+		<li class="treeview"><a href="#"><i
+					class="fa-solid fa-power-off"></i> <span style="font-weight:bold">#{adm['menu.deconection']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+				
+		<h:form prependId="false">
+				    <li>
+					    <p:link href="#{request.contextPath}/logout">
+							
+							<span  style="font-weight:bold; color:#fff;">#{adm['menu.deconect']}</span>
+							<i class="fa fa-sign-out pull-right" style="color:#fff;"></i>
+						</p:link>
+					</li>
+					</h:form>
+		       </ul>
+		</li>
+		
+		<!-- Déconnexion — texte aligné correctement -->
+				<li class="treeview menu-deconnexion">
+				  <a href="#">
+				    <i class="fa fa-power-off" style="color:#D61919;"></i>
+				    <span style="font-weight:bold">#{adm['menu.deconection']}</span>
+				    <i class="fa fa-angle-left pull-right"></i>
+				  </a>
+				  <ul class="treeview-menu">
+				    <li>
+				      <a href="#{request.contextPath}/logout" class="logout-link">
+				        <i class="fa fa-sign-out" style="color:#D61919; margin-right:8px;"></i>
+				        <span style="font-weight:bold; color:#002f5c;">#{adm['menu.deconect']}</span>
+				      </a>
+				    </li>
+				  </ul>
+				</li>
+		
+		
+		
+		
+	
+		
+		
+		
+	</ul>
+
+</ui:composition>

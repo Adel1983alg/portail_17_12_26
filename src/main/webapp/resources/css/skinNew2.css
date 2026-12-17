@@ -1,0 +1,74 @@
+@charset "UTF-8";
+
+.skin-blue .main-header .navbar {
+    /*background-color: #3c8dbc;*/
+    background: linear-gradient(to bottom,#2d00ff,#033a35);
+}
+
+.skin-blue a.dropdown-toggle {
+    /*background-color: #3c8dbc !important;*/
+    background: linear-gradient(to bottom,#2d00ff,#033a35);
+}
+
+.skin-blue .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 0 solid #da0b0b00;
+    background: linear-gradient(to bottom,#2d00ff,#033a35);
+}
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+    color: #2d00ff; /*blue*/  /*#953b9d purple*/
+}
+.skin-blue .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom,#2d00ff,#033a35);
+}
+
+
+.skin-red .main-header .navbar {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom, #f00, #422b2b);
+}
+.skin-red a.dropdown-toggle {
+    /*background-color: #3c8dbc !important;*/
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+
+.skin-red .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 0 solid #da0b0b00;
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+.skin-red .sidebar-menu .treeview-menu > li.active > a {
+    color: #eb5555d4; /*red*/  /*#953b9d purple*/
+}
+.skin-red .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+
+
+/*purple*/
+.skin-purple .main-header .navbar {
+    /*background-color: #605ca8;*/
+    background: linear-gradient(to bottom, #7e34d7, #bda8a8);
+}
+.skin-purple a.dropdown-toggle {
+    /*background-color: #3c8dbc !important;*/
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}
+
+.skin-purple .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 0 solid #da0b0b00;
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}
+.skin-purple .sidebar-menu .treeview-menu > li.active > a {
+    color: #d23ee0;  /*#953b9d purple*/
+}
+.skin-purple .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}

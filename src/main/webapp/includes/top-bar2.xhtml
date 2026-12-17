@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f = "http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:sec="http://www.springframework.org/security/tags">
+
+<ui:define name="metadata">
+<f:view locale="#{sessionMB.loca}"></f:view>
+
+</ui:define>
+<ui:define name="head">
+    <style type="text/css">
+       
+        
+        #layout-menu_menu {
+            z-index: 9997 !important;
+            width: 100% !important;
+        }
+
+        #layout-menu_menu span.ui-menuitem-text {
+            margin-left: 2px;
+        }
+        
+        .heightWrraper {
+          min-height: 1011.92px !important;
+        }
+        
+       .span1 {
+  font-size: inherit;
+  font-weight: bold;
+  font-style: italic;
+  color: #fff;
+  
+  border: 0.2rem solid #fff;
+  border-radius: 10rem;
+  width:100%;
+  animation: flicker 5s infinite alternate;     
+}
+
+
+
+/* Animate neon flicker */
+@keyframes flicker {
+    
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      
+        text-shadow:
+            -0.2rem -0.2rem 1rem #fff,
+            0.2rem 0.2rem 1rem #fff,
+            0 0 2rem var(--neon-text-color),
+            0 0 4rem var(--neon-text-color),
+            0 0 6rem var(--neon-text-color),
+            0 0 8rem var(--neon-text-color),
+            0 0 10rem var(--neon-text-color);
+        
+        box-shadow:
+            0 0 .5rem #fff,
+            inset 0 0 .5rem #fff,
+            0 0 2rem var(--neon-border-color),
+            inset 0 0 2rem var(--neon-border-color),
+            0 0 4rem var(--neon-border-color),
+            inset 0 0 4rem var(--neon-border-color);        
+    }
+    
+    20%, 24%, 55% {        
+        text-shadow: none;
+        box-shadow: none;
+    }    
+}
+     
+    
+     
+       
+  
+  @-webkit-keyframes pulse {
+ 0% {
+ -webkit-transform: scale(1, 1);
+}
+ 50% {
+ -webkit-transform: scale(1.1, 1.1);
+}
+ 100% {
+ -webkit-transform: scale(1, 1);
+};
+}
+
+@keyframes pulse {
+ 0% {
+ transform: scale(1, 1);
+}
+ 50% {
+ transform: scale(1.1, 1.1);
+}
+ 100% {
+transform: scale(1, 1);
+};
+}
+
+/* #im {
+	background: red;
+	width: 100px;
+	height: 100px;
+	-webkit-animation: pulse 1s linear infinite;
+	animation: pulse 1s linear infinite;
+} */
+    
+    /* .ui-outputpanel.ui-widget.spanNotif{
+            color: white;
+             width: 50px ;
+             position:relative;
+  height: 50px; 
+  background-color: red ;
+  border-radius:50%;
+    animation-name: example ;
+  animation-duration: 12s ;  
+}
+
+
+@keyframes example {
+  0%   {background-color:red; left:0px; top:0px;}
+  25%  {background-color:yellow; left:20px; top:0px;}
+  50%  {background-color:blue; left:20px; top:20px;}
+  75%  {background-color:green; left:0px; top:20px;}
+  100% {background-color:red; left:0px; top:0px;}
+}     */
+    </style>
+    </ui:define>
+    
+    <ui:define name="head-end">
+    
+    </ui:define>
+    
+    
+    <ul class="nav navbar-nav">
+             <h:form  styleClass="nav navbar-nav" >
+        <li class="header align-center">
+          
+          
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="alg32.png" />
+	            <f:param name="local" value="ar" />
+          </h:commandLink>
+           
+        </li>
+        
+        <li class="header align-center">
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="fr32.png" />
+	            <f:param name="local" value="fr" />
+          </h:commandLink>
+           
+        </li>
+        
+        
+        <li class="header align-center">
+          <h:commandLink action="#{admini18n.localChanged}">
+	            <p:graphicImage library="images" name="en32.png" />
+	            <f:param name="local" value="en" />
+          </h:commandLink>
+           
+        </li>
+        
+        
+        </h:form>
+      
+      
+      <!--                                   Mail And Notification                                    -->
+      
+          <li class="dropdown messages-menu hidden-xs">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+            <!-- <i class="fa fa-envelope-o"></i> -->    
+                <h:graphicImage library="images" name="mail23232.png" />
+                <span class="label label-warning">4</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li class="header align-center">You have 4 messages</li>
+                <li>
+                    <ul class="menu">
+                        <li>
+                            
+                            <a href="#">
+                               
+                               <div class="pull-left">
+                                 <img class="img-circle" alt="adel" src="images/banq/ba_f.png"  />
+                               </div>
+                               
+                               <h4>
+                                  Admin Message
+                                  
+                                  <small>
+                                    <I class="fa fa-clock-o">
+                                       
+                                    </I>
+                                    
+                                    5min
+                                  </small>
+                               
+                               </h4>
+                               
+                               <p> Notification about to do</p>
+                                  
+                            </a>
+                            
+                            
+                        </li>
+                        <li>
+                            Message 2
+                        </li>
+                        <li>
+                            Message 3
+                        </li>
+                        <li>
+                            Message 4
+                        </li>
+                    </ul>
+                </li>
+                <li class="footer"><a href="#">See all messages</a></li>
+            </ul>
+        </li>
+        
+        <li class="dropdown notifications-menu">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+               <!-- <i class="fa fa-bell-o"></i> --> 
+               <h:graphicImage library="images" name="notif43232.png" id="im"/>
+            <!--  <span id="snot" >#{notifPoll.nbrNotif}</span> -->
+               
+                
+            </a>
+            <ul class="dropdown-menu">
+                <li class="header align-center">You have 2 notifications.</li>
+                <li>
+                    <!-- inner menu: contains the actual data -->
+                    <ul class="menu">
+                        <li>
+                            <a href="#">
+                              <div class="pull-left">
+                                 <p:graphicImage style="border-radius: 50%" value="/resources/images/banq/ba_S35.png" alt="User sent notif"/>
+                              </div>
+                              <h4>
+                                Name of Organisme
+                                <small>
+                                   <i class="fa fa-clock-o"></i>
+                                   5 mins
+                                </small>
+                              </h4>
+                              <p>Notif of File to Complete</p>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                              <div class="pull-left">
+                                 <p:graphicImage style="border-radius: 50%" value="/resources/images/banq/ba_S35.png" alt="User sent notif"/>
+                              </div>
+                              <h4>
+                                Name of Organisme
+                                <small>
+                                   <i class="fa fa-clock-o"></i>
+                                   15 mins
+                                </small>
+                              </h4>
+                              <p>Notif of File to Re-Complete</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="footer"><a href="#">See all notifications</a></li>
+            </ul>
+        </li>
+    
+      <!--                                   END  Mail And Notification                                  -->
+    
+        <li><h:form prependId="false">
+            <p:menuButton value="#{adm['topbar.value']}" style="margin:10px 10px 0 0 "
+                          id="layout-menu" menuStyleClass="btngreen">
+                <p:menuitem value="#{adm['topbar.menu.left']}"
+                            disabled="#{layoutMB.leftMenuTemplate}"
+                            onclick="toggleTemplate();return false" ajax="false"
+                            icon="fa fa-list-ul"/>
+                <p:menuitem value="#{adm['topbar.menu.top']}"
+                            disabled="#{not layoutMB.leftMenuTemplate}"
+                            onclick="toggleTemplate();return false" ajax="false"
+                            icon="fa fa-credit-card"/>
+            </p:menuButton>
+        </h:form></li>
+        <li class="dropdown user user-menu"><a href="#"
+                                               class="dropdown-toggle" data-toggle="dropdown">  
+                                               <p:graphicImage style="border-radius: 50%"
+                                     value="/resources/images/banq/#{sessionMB.image_small}.png"/>
+                                               <span class="hidden-xs">
+                                               
+                                               <p:avatar label="#{sessionMB.userDirection}" shape="circle"
+                                               size="xlarge" style="background-color:#000; color: #ffffff
+                                               font-family: initial;font-style: italic;font-size: 12px;" />
+                                            
+                                               
+                                               </span>
+        </a>
+           <sec:fullyAuthenticated>
+             <ul class="dropdown-menu" style="width: 310px">
+                <li class="user-header">
+                    <div class="hidden-xs">
+                        <p:graphicImage style="border-radius: 50%"
+                                     value="/resources/images/banq/#{sessionMB.image_large}.png"/>
+                    </div>
+                    <p>
+                        #{sessionMB.currentUser}
+                       <small>#{sessionMB.userDirection}</small>
+                    </p>
+                </li>
+                <li class="user-footer"><h:form prependId="false">
+                    <div class="pull-left">
+                        <p:link  styleClass="btn btn-success" outcome="/user/changeUserPassword" 
+                                       value="#{adm['topbar.change.pass']}">
+                                       <f:param name="id" value="#{sessionMB.currentUser}" />
+                                       </p:link>
+                    </div>
+                    <div class="pull-right">
+                       <h:form prependId="false">
+	                        <p:link href="#{request.contextPath}/logout"  title="#{adm['menu.deconect']}" 
+	                        styleClass="btn btn-danger" value="#{adm['menu.deconection']}">
+	                            <!-- <i class="fa fa-sign-out fa-2x"></i> -->
+	                        </p:link>
+                      </h:form>
+                    </div>
+                </h:form></li>
+            </ul>
+            </sec:fullyAuthenticated>
+        </li>
+
+        <li><a id="layout-setup" href="#"
+               class="#{adminConfig.controlSidebar.showOnMobile ? '':'hidden-sm hidden-xs'}"
+               data-toggle="control-sidebar" onclick="" ><i class="fa fa-gears"></i></a></li>
+
+    </ul>
+
+<script>
+function changeContentHeight(){
+     alert('clik');
+	/* hidden and visible are used for primefaces 8 but not for 7 */
+	 var x= $('.ui-overflow-hidden').css('overflow');
+	alert('x:'+x);
+	/* if(x=='hidden'){
+		$('.ui-overflow-hidden').css('overflow','visible');
+	}else{
+		$('.ui-overflow-hidden').css('overflow','hidden');
+	}  */
+	
+	var x1= $('div.wrapper').css('overflow');
+	alert('x1: '+x1);
+	if(x1=='hidden'){
+		$('div.wrapper').css('overflow','visible');
+	}else{
+		$('div.wrapper').css('overflow','hidden');
+	}
+	
+	//alert('x1: '+x1);
+	
+	//$('div.wrapper').css('overflow','visible');
+	
+	var $elem = $("#content");
+	//var h=$elem[0].style.getProperty('min-height');
+	var h=$('#content').css('min-height');
+	alert('h: '+h);
+	
+	if(h=='550px'){
+		alert('chna');
+		$elem[0].style.setProperty('min-height', '1011.92px', 'important'); 
+		$('.content').css('min-height','250px');
+	}else{
+		alert('rechag');
+		$elem[0].style.setProperty('min-height', '550px', 'important'); 
+		$('.content').css('min-height','auto');
+	}
+	
+	
+	//$('#content').css('min-height','1011.92px !important;');
+	//$('#content').css({ 'min-height': '1011.92px !important' });
+	//$('.content-wrapper').addClass('heightWrraper');
+	//$('#content').style('min-height', '1011.92px', 'important');
+	//$('.content-wrapper').style.removeProperty('min-height');
+}
+
+function handleComplete(xhr, status, args) {
+    //alert('handle : '+args.summary);
+    var x=args.summary;
+    //alert('x: '+x);
+    var y="#"+x;
+   // alert('y: '+y);
+    
+    //$("#snotif1").addClass('spanNotif1');
+    //document.getElementById('snotif1').classList.remove();
+   // $("#snotif1").css({"color": "blue", "background-color": "yellow", "font-size": "200%","animation-name":"example","animation-duration":"600s"});
+    
+    //document.getElementById('snotif1').classList.add('spanNotif1');
+} 
+</script>
+</ui:composition>

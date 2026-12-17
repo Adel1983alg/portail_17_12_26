@@ -1,0 +1,113 @@
+@charset "UTF-8";
+
+
+
+/* .content-header > .breadcrumb{
+	font-size: 12px;
+}
+.breadcrumb > .active {
+    color: #D61919;
+}
+
+.breadcrumb > li + li::before{
+	color: #002f5c;
+} */
+
+/* .btnsuccess{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    74857143;
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #03ffe1, #4e7805)!important;
+            } */
+            
+            .btnAdd{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+            
+             .btnAddSave{
+            display: block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:20%;
+margin-left:20%;
+border-radius:50%;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+            
+             .btnEdit{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #ff6203, #935c06)!important;
+            }
+            
+            .btnDelete{
+            display: inline-block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:2rem;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+       background-image: linear-gradient(to bottom, #f00, #5b0808)!important;
+            }
+
+/* .btn-success {
+    color: #fff !important;
+    background-color: #00a65a !important;
+    border-color: #008d4c !important;
+    background: linear-gradient(to bottom, #03ffe1, #4e7805)!important;
+        background-color: rgba(0, 0, 0, 0);
+}  */
+
+/* .btn-danger {
+    color: #fff !important;
+    background-color: #dd4b39 !important;
+    border-color: #d73925 !important;
+    background: linear-gradient(to bottom,#f00, #422b2b)!important;
+        background-color: rgba(0, 0, 0, 0) ;
+}
+   */         

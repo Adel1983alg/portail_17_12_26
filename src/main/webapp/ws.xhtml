@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+       <f:facet name="last">
+        
+       
+        
+        <h:outputStylesheet name="css/main.css"/>
+          
+          
+       </f:facet>
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+        </style>
+    </ui:define>
+
+    <ui:define name="description">
+        
+    </ui:define>
+
+    <ui:define name="body">
+   
+<p:inputText id="us999" value="#{sessionMB.currentUser}" style="display:none;"/>
+<p:inputText id="orgID999" value="#{sessionMB.org_abreviation}" style="display:none;"/>
+        
+    <div id="usernamepage">
+        <div class="username-page-container">
+           
+            <form id="usernameForm" name="usernameForm">
+                
+                <div class="form-group">
+                    <button type="submit" class="accent username-submit" onclick="connect()">Start Chatting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="chatpage" class="hidden">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Banque d'Algérie forum</h2>
+            </div>
+            <div id="connecting">
+                Connecting...
+            </div>
+                  
+            <div id="messageArea1">
+                        
+            </div>
+            
+            <form id="messageForm" name="messageForm" >
+                <div class="form-group">
+                    <div class="input-group clearfix">
+                        <input type="text" id="message" placeholder="Type a message..." autocomplete="off" class="form-control"/>
+                        <button type="submit" class="primary" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            
+  
+  
+
+<script src="webjars/sockjs-client/1.5.1/sockjs.min.js" type="text/javascript"></script>
+<script src="webjars/stomp-websocket/2.3.4/stomp.min.js" type="text/javascript"></script>
+ <h:outputScript name="js/main.js"></h:outputScript>
+        
+    </ui:define>
+
+</ui:composition>

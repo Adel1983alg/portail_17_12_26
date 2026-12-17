@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">  
+<html xmlns="http://www.w3.org/1999/xhtml"  
+xmlns:h="http://xmlns.jcp.org/jsf/html" 
+ xmlns:p="http://primefaces.org/ui" 
+xmlns:f="http://xmlns.jcp.org/jsf/core">  
+<h:head>  
+<title>Creation Fichier Download</title>  
+<h:outputStylesheet name="/css/bootstrap.min.css"/>
+<style>
+.p2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size:13px;
+}
+
+.p1{
+  font-family: "Times New Roman", Times, serif;
+  font-size:16px;
+}
+
+
+</style>  
+</h:head>  
+<h:body style="background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(239,248,250,1) 76%, rgba(197,237,247,1) 100%);" >
+<div style="width:900px;height:900px;box-shadow: 20px 20px 20px grey;  border: 3px solid black;margin-left:auto;margin-right:auto;margin-top:50px;border-radius:25px;padding:80px;background-color:#ffffff">
+<h:form id="form" class="form-horizontal">  
+<!-- <div class="form-group">  
+<div class="col-sm-3"></div>  
+<div  style="box-shadow: 5px 5px 5px grey;margin-top:-80px;height :70px;width:900px;margin-left:-70px;margin-right:auto; font-size:24px;background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);;border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;color: #000000;padding-left: 20px;padding-bottom: 1px;padding-top: 1px;border-bottom: #000000 solid 1px">
+               <center class="p1" style="padding-top:20px;color:#ffffff;font-weight: 900">MODIFICATION FICHIER DOWNLOAD</center></div>   
+</div>  
+<hr style="padding-top:50px;width:50%"/> 
+<div class="form-group" >  
+<h:outputLabel for="username" class="p2 control-label col-sm-4">ID FICHIER</h:outputLabel>  
+<div class="col-sm-4">  
+    <h:inputText id="name-id" value="#{download.d.ID_FILE_DOWNLOAD}" class="form-control"   
+validatorMessage="ID FICHIER is required"  readonly="true" style="box-shadow: 5px 10px 10px grey;font-size:16px;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired />  
+</h:inputText>  
+</div>  
+</div>
+<div class="form-group" style="padding-top:20px">  
+<h:outputLabel for="username" class="p2 control-label col-sm-4">DESCRIPTION</h:outputLabel>  
+<div class="col-sm-4">  
+    <h:inputText id="name-ilab" value="#{download.d.DESCRIPTION_FILE_DOWNLOAD}" class="form-control"   
+validatorMessage="DESCRIPTION FICHIER is required" style="box-shadow: 5px 10px 10px grey;font-size:16px;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired />  
+</h:inputText>  
+</div>  
+</div>
+<div class="form-group" style="padding-top:20px">  
+<h:outputLabel for="username" class="p2 control-label col-sm-4">LABEL FICHIER</h:outputLabel>  
+<div class="col-sm-4">  
+    <h:inputText id="name2-id" value="#{download.d.LABEL_FILE_DOWNLOAD}" class=" form-control"   
+validatorMessage="LABEL FICHIER is required" style="font-size:16px;box-shadow: 5px 10px 10px grey;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired />  
+</h:inputText>  
+</div>  
+</div>
+<div class="form-group" style="padding-top:20px">  
+<h:outputLabel for="email" class="p2 control-label col-sm-4">NAME FICHIER</h:outputLabel>  
+<div class="col-sm-4">  
+    <h:inputText id="email-id" value="#{download.d.NAME_FILE_DOWNLOAD}" class="form-control"   
+validatorMessage="NAME FICHIER is required" style="box-shadow: 5px 10px 10px grey;font-size:16px;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired/>  
+</h:inputText>  
+</div>  
+</div>  
+<div class="form-group" style="padding-top:20px">  
+<h:outputLabel for="password" class="p2 control-label col-sm-4">CHEMIN FICHIER</h:outputLabel>  
+<div class="col-sm-4">  
+    <h:inputText id="password-id" value="#{download.d.PATH_FILE_DOWNLOAD}" class="form-control"   
+validatorMessage="CHEMIN FICHIER required" style="box-shadow: 5px 10px 10px grey;font-size:16px;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired/>  
+</h:inputText>  
+</div>  
+</div>
+
+<div class="form-group" style="padding-top:20px">  
+<h:outputLabel for="password" class="p2 control-label col-sm-4">TYPE FICHIER</h:outputLabel>  
+<div class="col-sm-4">  
+    
+    
+    <h:inputText id="passwossrd2-id" value="#{download.d.TYPE_FILE_DOWNLOAD}" class="form-control"   
+validatorMessage="Password is required" style="box-shadow: 5px 10px 10px grey;font-size:16px;border-radius:25px;width:350px;border:1px solid #2db3d0">  
+<f:validateRequired/>  
+</h:inputText>  
+</div>  
+</div>
+
+
+
+ 
+<div class=" p2 form-group" style="padding-top:20px">  
+<h:outputLabel for="Etat Fichier" class="p1 control-label col-sm-4">Etat Fichier</h:outputLabel>  
+<div class="col-sm-4">  
+<h:selectOneRadio value="#{download.d.STATUS_FILE_DOWNLOAD}" validatorMessage=" STATUS_FILE_DOWNLOAD is required" style="box-shadow: 5px 10px 10px grey;border-radius:25px;width:350px">  
+<f:selectItem itemValue="ACTIVER" itemLabel="ACTIVER &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  " />  
+<f:selectItem itemValue="DESACTIVER" itemLabel="DESACTIVER" />  
+<f:validateRequired/>  
+</h:selectOneRadio>  
+</div>  
+</div> 
+
+
+
+
+<div class=" p2 form-group" style="padding-top:20px">  
+<h:outputLabel for="Etat Fichier" class="p1 control-label col-sm-4">Etat Fichier</h:outputLabel>  
+<div class="col-sm-4"> 
+
+
+ <h:selectOneMenu id="hard-dropdown" value="#{download.d.CODE_NATURE_DOCUMENT}" style="box-shadow: 5px 10px 10px grey;font-size:15px;border-radius:25px;width:350px;border:1px solid #2db3d0; height:35px;padding-left:20px;background: linear-gradient(0deg, rgba(135,234,255,1) 0%, rgba(252,255,255,1) 25%, rgba(255,255,255,1) 40%, rgba(250,254,255,1) 45%, rgba(245,253,255,1) 49%, rgba(238,252,255,1) 55%, rgba(234,251,255,1) 60%, rgba(229,250,255,1) 75%, rgba(153,237,255,1) 100%);">
+  
+    <f:selectItems value="#{download.d.get_Nature_Document()}"></f:selectItems>
+   </h:selectOneMenu>
+ </div>  
+</div> 
+ 
+
+
+
+
+<div class="form-group" style="margin-top:150px"> 
+<div class="col-sm-2"></div>  
+<div class="col-sm-4">  
+<center><h:commandButton value="Update"  action="#{downloadinject.update2(download.d)}" class="p1 btn"  style="width: 200px;box-shadow: 5px 10px 10px grey;height:40px;border-radius:25px;font-size:15px;font-weight:900;margin-left:150px;border: 1px solid black;  background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%)"></h:commandButton></center>  
+</div>  
+</div>  
+ 
+
+
+
+
+
+ 
+ <div style="margin-top:-200px" class="form-group"> 
+   <h:form>
+       
+           <h3 style="width:50%;margin-left:150px;margin-right:auto;font-family: Times New Roman;font-weight:700;font-size:16px">Telecharger Fichier :</h3>         
+           <p:fileUpload listener="#{downloadinject.upload}" style="box-shadow: 5px 10px 10px grey;width:60%;margin-left:auto;margin-right:auto" mode="advanced" dragDropSupport="true"
+           update="messages" sizeLimit="1000000" fileLimit="3" allowTypes="/(\.|\/)(pdf|xls|xls|xlsx|xlsm|docx|xml)$/" />
+ 
+    <p:growl id="messages" showDetail="true" />
+    <h3 class="p2"  style="width:50%;margin-left:auto;margin-right:auto">Maximum size: 1 MB</h3>
+    </h:form>
+    </div> 
+    
+    
+ 
+ 
+  -->
+
+</h:form>
+</div>   
+</h:body> 
+  
+</html>  

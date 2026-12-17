@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions">
+    <h:head>
+        <title>Complement bordereau</title>
+        
+        <style type="text/css">
+          .red{
+background-color: red;
+color:white;
+font-size: 1.5em;
+border-radius: 20%;
+}
+
+.green{
+background-color: green;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+
+.purple{
+background-color: purple;
+color:white;
+font-size: 1.5em;
+border-radius: 50%;
+}
+
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-check{
+/* background-image: url("#{resource['images/table/chek.png']}"); */
+display: table-row-group;
+}
+
+.ui-datatable .ui-row-editing .ui-row-editor .ui-row-editor-close{
+/* background-image: url("#{resource['images/table/cancel.png']}"); */
+display: table-row-group;
+}
+        
+        </style>
+    </h:head>
+    <h:body>
+        <div class="box box-danger">
+
+            <div class="box-header with-border">
+                          <!-- <p:poll id="poll"
+                        interval="2"
+                        update="availableCarsField"/> -->
+
+                                                <p:fieldset id="fUp" legend="Bordereau Info" >
+
+<h:form id="f" prependId="false">
+
+
+<div class="card">
+    <h5>Vertical</h5>
+    <div >
+
+        <ui:repeat value="#{bordInfoShow.liBinfo}" var="bi">
+                 
+                 <p:panelGrid id="eventDetails" columns="2" layout="grid" styleClass="ui-fluid" >
+                        
+                      
+
+                        <p:outputLabel for="type" value="Type:"/>
+                        <p:inputText id="type" value="#{bi.typedeclaration}" required="true" readonly="true"/>
+                         
+                         
+                        <p:outputLabel for="title" value="Date recept:"/>
+                        <p:inputText id="title" value="#{bi.dateReception}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="nbr" value="Nbr Formule:"/>
+                       <p:inputText id="nbr" value="#{bi.nbrFormules}" required="true" readonly="true"/>
+
+                        
+                        <p:outputLabel for="mnt" value="Mnt Globale :"/>
+                        <p:inputText id="mnt" value="#{bi.montantglobal}" required="true" readonly="true"/>
+                        
+                       <p:outputLabel for="mon" value="Monnaie: " />
+                        <p:inputText  value="#{bi.monnaie}" widgetVar="color" id="mon" />
+                        
+                        <p:outputLabel for="cours" value="Cours :"/>
+                        <p:inputText id="cours" value="#{bi.cours}" required="true" readonly="true"/>
+                        
+                        <p:outputLabel for="contre" value="Contre Val :"/>
+                        <p:inputText id="contre" value="#{bi.contrevaleur}" required="true" readonly="true"/>
+                        
+                        <p:outputLabel for="sens" value="Sens flux :"/>
+                        <p:inputText id="sens" value="#{bi.sensflux}" required="true" readonly="true"/>
+
+                    </p:panelGrid>
+                 
+                 <p:divider layout="vertical" />  
+        </ui:repeat>
+    </div>
+</div>
+
+</h:form>
+</p:fieldset>
+</div>
+</div>
+	
+
+    </h:body>
+</html>

@@ -1,0 +1,65 @@
+@charset "UTF-8";
+
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose {
+    color: #fff0;
+    background: #fff0;
+    padding: 3px;
+    border: none;
+    
+    cursor: none;
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose:hover, div.ui-fileupload .ui-fileupload-buttonbar span.ui-fileupload-choose.ui-state-hover {
+    color: #fff0;
+    background: #fff0 !important;
+    padding: 3px;
+    border: none;
+}
+
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload {
+    color: #fff0;
+    background: #fff0;
+    background-image: none;
+    border: none;
+    
+    cursor: none; 
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload:hover, div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-upload.ui-state-hover {
+    color: #fff0;
+    background: #fff0 !important;
+    background-image: none;
+    border: none;
+   
+    cursor: none; 
+}
+
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel {
+    color: #fff0;
+    background: #fff0;
+    background-image: none;
+    border: none;
+}
+
+div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel:hover, div.ui-fileupload .ui-fileupload-buttonbar button.ui-fileupload-cancel.ui-state-hover {
+    color: #fff0;
+    background: #fff0 !important;
+    background-image: none;
+    border: none;
+}
+
+
+.ui-button.ui-state-disabled {
+    cursor: none !important;
+    pointer-events: none !important;
+}
+
+
+.ui-fileupload-buttonbar {
+    padding: .0em .0em;
+    background:#fff0 !important;
+    height: 0px;
+    visibility: hidden;
+}

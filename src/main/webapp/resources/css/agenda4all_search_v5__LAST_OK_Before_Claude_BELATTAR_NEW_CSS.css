@@ -1,0 +1,86 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════
+   agenda4all_search_v5.css — pastilles : résultats de recherche (premium)
+   À charger APRÈS agenda4all_premium_v4.css.
+   Avant de l'ajouter, SUPPRIME de agenda4all_premium_v4.css tout bloc
+   « résultats dans le calendrier » / « Recherche — rendu PREMIUM (v3) »
+   (.ba-dim, .ba-hit, @keyframes agHit / agHitGlow / agShine / agSpin / agGlow / agRipple,
+    @property --ag-spin) : ce fichier les remplace.
+
+   Principe « spotlight » :
+   · non trouvées  → calmes : fondu, désaturées, légèrement réduites
+   · trouvées      → soulevées, cadre blanc + ambre, halo qui suit la forme de la pastille,
+                     reflet lumineux (une seule fois) et pastille-étincelle qui « respire »
+   · courante ◀ ▶  → plus grande, halo pulsé
+   Aucune animation sur box-shadow ni transform de la pastille (leurs règles de base sont
+   en !important et gagneraient) : le halo passe par filter, l'étincelle par un pseudo-élément.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root { --hit-amber: #F2B705; --hit-amber-deep: #B98400; --hit-ink: #06122c; }
+
+/* le titre garde ses points de suspension, même quand la pastille déborde (badge) */
+body .ba-ag .fc .fc-event .fc-event-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── non trouvées ── */
+body .ba-ag .fc .fc-event.ba-dim {
+  opacity: .24; filter: grayscale(.75) saturate(.45); transform: scale(.97);
+  animation: none !important;
+  transition: opacity .45s var(--ag-ease), filter .45s var(--ag-ease), transform .45s var(--ag-ease) !important;
+}
+body .ba-ag .fc .fc-event.ba-dim:hover { opacity: .65; filter: none; }
+
+/* ── trouvées ── */
+body .ba-ag .fc .fc-event.ba-hit {
+  position: relative; z-index: 6; overflow: visible !important;
+  transform: translateY(-2px) scale(1.045);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,255,255,.55),
+    0 0 0 2px #fff,
+    0 0 0 4.5px var(--hit-amber),
+    0 14px 24px -10px rgba(6,18,44,.65) !important;
+  filter: saturate(1.12) brightness(1.04) drop-shadow(0 0 7px rgba(242,183,5,.55));
+  animation: baLift .55s cubic-bezier(.34,1.56,.64,1) both !important;
+}
+@keyframes baLift { from { opacity: .45; transform: translateY(5px) scale(.95); } }
+
+/* reflet lumineux : traverse la pastille une seule fois */
+body .ba-ag .fc .fc-event.ba-hit::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(110deg, transparent 36%, rgba(255,255,255,.60) 50%, transparent 64%) no-repeat;
+  background-size: 260% 100%; background-position: 170% 0;
+  animation: baSweep 1.15s .2s ease-out 1 both;
+}
+@keyframes baSweep { to { background-position: -70% 0; } }
+
+/* étincelle ambre qui « respire », visible sur tous les fonds et tous les skins */
+body .ba-ag .fc .fc-event.ba-hit::after {
+  content: ""; position: absolute; top: -7px; right: -6px; width: 15px; height: 15px; border-radius: 50%; pointer-events: none; z-index: 7;
+  background: radial-gradient(circle at 34% 30%, #fff8cf 0%, var(--hit-amber) 55%, var(--hit-amber-deep) 100%);
+  box-shadow: 0 0 0 2px #fff, 0 5px 9px rgba(6,18,44,.55);
+  animation: baPing 1.9s ease-out infinite;
+}
+@keyframes baPing {
+  0%   { box-shadow: 0 0 0 2px #fff, 0 5px 9px rgba(6,18,44,.55), 0 0 0 2px rgba(242,183,5,.75); }
+  75%,100% { box-shadow: 0 0 0 2px #fff, 0 5px 9px rgba(6,18,44,.55), 0 0 0 12px rgba(242,183,5,0); }
+}
+
+/* ── pastille courante (◀ ▶ / Entrée) ── */
+body .ba-ag .fc .fc-event.ba-hit.is-focus {
+  z-index: 9; transform: translateY(-3px) scale(1.09);
+  animation: baLift .5s cubic-bezier(.34,1.56,.64,1) both, baGlow 1.7s ease-in-out .5s infinite !important;
+}
+@keyframes baGlow {
+  0%, 100% { filter: saturate(1.15) brightness(1.04) drop-shadow(0 0 6px rgba(242,183,5,.60)) drop-shadow(0 6px 10px rgba(6,18,44,.40)); }
+  50%      { filter: saturate(1.28) brightness(1.08) drop-shadow(0 0 17px rgba(242,183,5,1)) drop-shadow(0 8px 14px rgba(6,18,44,.50)); }
+}
+body .ba-ag .fc .fc-event.ba-hit.is-focus::after { animation-duration: 1.1s; }
+
+/* le survol natif remonte déjà la pastille : on évite le double effet */
+body .ba-ag .fc .fc-event.ba-hit:hover { transform: translateY(-3px) scale(1.07) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body .ba-ag .fc .fc-event.ba-hit,
+  body .ba-ag .fc .fc-event.ba-hit::before,
+  body .ba-ag .fc .fc-event.ba-hit::after,
+  body .ba-ag .fc .fc-event.ba-hit.is-focus { animation: none !important; }
+}

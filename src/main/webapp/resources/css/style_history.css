@@ -1,0 +1,12 @@
+.table-header
+{
+  margin-bottom: 35px;
+ 
+}
+
+.ui-widget-header {
+    color: #333 !important;
+     border: 1px solid #808080;
+background: linear-gradient( rgb(64, 128, 128), #c3c3c3);}
+
+   

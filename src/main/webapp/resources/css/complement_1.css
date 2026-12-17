@@ -1,0 +1,339 @@
+.purple {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: purple!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.purple::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #1594dd!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+.red {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: red!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.red::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #1594dd!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.redorange {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: red!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.redorange::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #edcb0c!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.orangeblue {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #1594dd!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangeblue::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #edcb0c!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.orangebluered {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: red!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangebluered::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #edcb0c!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangebluered::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #1594dd!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+.orange{
+background-color: #f39c12!important;
+color: #fff!important;
+border-radius: 50%!important;
+}
+
+.p-datepicker .ui-calendar{
+display: inline-block;
+}
+
+.purple1{
+background-color: purple!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 20%!important;
+}
+
+.blue{
+background-color: #1594dd !important;
+color:white !important;
+/*font-size: 1.5em;*/
+border-radius: 50% !important;
+}
+
+  .red1{
+background-color: red!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 20%!important;
+}
+
+.green1{
+background-color: green;
+color:white;
+/*font-size: 1.5em;*/
+border-radius: 20%;
+}
+
+.white{
+background-color: #ffffff!important;
+color:#000000!important;
+font-size: 1.5em!important;
+border-radius: 50%;
+}
+
+.my-legend{
+	box-shadow:  0 5px 10px rgba(0,0,0,0.8);
+}
+
+.my-legend .legend-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 90%;
+    color: white;
+    background-color: #3c8dbc;
+    height: 45px;
+    text-shadow: 0 5px 10px rgba(14, 15, 15, 0.8);
+    }
+  .my-legend .legend-scale ul {
+    margin: 0;
+    margin-bottom: 5px;
+    padding: 0;
+    float: left;
+    list-style: none;
+    height: auto;
+	background-color: white!important;
+	font-size: 1em!important;
+	width:100%;
+    }
+  .my-legend .legend-scale ul li {
+    font-size: 80%;
+    list-style: none;
+    margin-left: 0;
+    line-height: 18px;
+    margin-bottom: 2px;
+    }
+  .my-legend ul.legend-labels li span {
+    display: block;
+    float: left;
+    height: 16px;
+    width: 30px;
+    margin-right: 5px;
+    margin-left: 0;
+    /* border: 1px solid #999; */
+    }
+  .my-legend .legend-source {
+    font-size: 70%;
+    color: #999;
+    clear: both;
+    }
+  .my-legend a {
+    color: #777;
+    }
+   
+   body .monthpicker  .ui-datepicker-calendar{
+   display: none;
+   }
+    
+   .monthpicker .ui-datepicker-calendar {
+   display: none !important;
+}
+   .monthpicker .ui-datepicker-month {
+   display: none !important;
+}
+  .monthpicker .ui-datepicker-prev{
+   display: none !important;
+}
+  .monthpicker .ui-datepicker-next{
+   display: none !important;
+}
+
+div.ui-growl{
+	width: auto;
+	left: 5%;
+}
+
+/* .content-header > .breadcrumb{
+	font-size: 20px;
+}
+.breadcrumb > .active {
+    color: #f00;
+}
+
+.breadcrumb > li + li::before{
+	color: #130ce7;
+}
+ */
+#myBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+#myBtn:hover {
+  background-color: #0000ff;
+}
+
+body div.ui-inputswitch.ui-inputswitch-checked{
+background-color: #f00;
+border-color: #c64f4f;
+}
+
+
+body div.ui-inputswitch.ui-inputswitch-checked .ui-inputswitch-handle{
+background-color: #f70707;
+border-color: #b91616;
+color: #fff;
+} 
+
+.gr .ui-datepicker .ui-datepicker-header  {
+background: #00a65a!important;
+}
+
+body .ui-datepicker .ui-datepicker-header .ui-datepicker-month .ui-datepicker-year .red{
+background: #dd4b39!important;
+}
+
+body .ui-datepicker .ui-datepicker-header .ui-datepicker-month .ui-datepicker-year .blue{
+background: #3a89b7!important;
+}
+
+body .ui-datepicker .ui-datepicker-header .ui-datepicker-month  .ui-datepicker-year.pu{
+background: #605ca8!important;
+}
+
+body .ui-datepicker .ui-datepicker-header .ui-datepicker-month  .ui-datepicker-year.ye{
+background: #f39c12!important;
+}
+
+body .ui-datepicker .ui-datepicker-header .ui-datepicker-month .ui-datepicker-year .wh{
+background: #ffffff!important;
+color: black!important;
+}

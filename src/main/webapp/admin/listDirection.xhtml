@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:o="http://omnifaces.org/ui"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+       <f:facet name="last">
+          <!-- <h:outputStylesheet name="css/breadCrump.Button.css"/>
+          <h:outputStylesheet name="css/input.material.css"/> -->
+         <!--  <h:outputScript name="js/password.css.js"/> -->
+          
+       </f:facet>
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+        </style>
+    </ui:define>
+
+    <ui:define name="description">
+        #{adm['transaction.title']}
+    </ui:define>
+
+    <ui:define name="body">
+    <adm:breadcrumb title="#{adm['transaction.bread.title']}" link="Transaction.ba"/>
+    
+    <p:spacer height="25"/>
+       <f:facet name="last">
+          
+       </f:facet>
+    
+       <p:growl id="msgs" showDetail="true" keepAlive="5600" />
+        
+       
+        
+        <h:form id="fTR">
+        
+        
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <p:toolbar >
+                      <p:toolbarGroup >
+                    <div id="main-buttons" class="hidden-sm hidden-xs">
+                                     
+                    <p:commandLink value="#{adm['transaction.view.button']}" update="@(.ui-dialog)" styleClass="btnsuccess"
+                                         disabled="#{empty directionForm.selectedTransaction }"
+                                         oncomplete="PF('selectedUsers').show()"  >
+                                         <i class="fa fa-search pull-left"/>
+                                         <f:setPropertyActionListener target="#{directionForm.selectedTransaction}" value="#{directionForm.selectedTransaction}"/>
+                                         </p:commandLink>
+                       <p:spacer width="10"/>                  
+                                         <p:commandLink value="#{directionForm.buttonName}" update="manage-product-content, btnN" styleClass="#{directionForm.className}"
+                                         actionListener="#{directionForm.openNew}" id="btnN"
+                                         oncomplete="PF('dlgLogin').show()" >
+                                         <i class="#{directionForm.iClass}"/>
+                                         <f:setPropertyActionListener target="#{directionForm.selectedTransaction}" value="#{directionForm.selectedTransaction}"/>
+                                         <p:resetInput target="manage-product-content"/>
+                                         
+                                         </p:commandLink>
+                                         
+                                     
+                        <p:spacer width="10"/>
+                        <p:commandLink value="#{adm['transaction.delete.button']}" styleClass=" btnDelete"
+                                         action="#{directionForm.delete}"
+                                         disabled="#{directionForm.canEdit=='n' or directionForm.selectedTransaction==null}"
+                                         process="@this" update="@form"
+                        >
+                            <p:confirm header="Confirmation" message="Are you sure?" icon="ui-icon-danger"/>
+                        <i class="fa fa-trash pull-left"/>
+                        </p:commandLink>
+                        
+                        
+                    
+                    </div>
+</p:toolbarGroup>
+</p:toolbar>
+                    
+
+                    <p:separator/>
+                    <p:dataTable widgetVar="carsTable" var="c" value="#{directionForm.transaBanques}" rows="10" id="table" 
+                                 rowKey="#{c.iddirection}" lazy="true" paginator="true" 
+                                 filteredValue="#{directionForm.filteredValue}" emptyMessage="Aucun Enregistrements Trouvés"
+                                 paginatorPosition="bottom" selection="#{directionForm.selectedTransaction}"
+                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[ {startRecord} to {endRecord} of {totalRecords} ]"
+                                 rowsPerPageTemplate="10,15,20,30" tableStyle="table-layout:auto;"
+                            >
+
+                        <p:ajax event="rowSelectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselectCheckbox" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowSelect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        <p:ajax event="rowUnselect" update="@(.ui-button, .ui-confirm-dialog)"/>
+                        
+                        <p:ajax event="rowSelectRadio" update="@(.ui-button, .ui-confirm-dialog, .ui-dialog, .ui-commandlink)" 
+                        listener="#{directionForm.select}"/>
+                        
+                        <p:column selectionMode="single" width="5%" styleClass="align-center"/>
+
+                        
+                        <p:column headerText="Code Direction" filterBy="#{c.iddirection}" sortBy="#{c.iddirection}"
+                                  filterMatchMode="contains" rendered="true" >
+                            
+                             <p:link value="#{c.iddirection}"  >
+                                <f:param name="id" value="#{c.iddirection}"/>
+                            </p:link>
+
+                        </p:column>
+                        
+                        
+                                                                     
+                        <p:column headerText="Nom Direction" sortBy="#{c.directionname}" filterBy="#{c.directionname}" >
+                            
+                            
+                              <h:outputText value="#{c.directionname}"/>
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Organisme" sortBy="#{c.idOrganisme}" filterBy="#{c.idOrganisme}" styleClass="centeredColumnContent" 
+                                  >
+                            <f:facet name="filter">
+                                
+                            </f:facet>
+                           
+                           <p:graphicImage value="/resources/images/banq/#{c.idOrganisme.image_small}.png"  alt="#{c.idOrganisme.organismename}" style="display: block; margin: 0px auto;"/>
+                        </p:column>
+                        
+                                              
+                        
+                    </p:dataTable>
+                </div>
+            </div>
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" styleClass="box-danger box-solid">
+                <p:commandButton value="Yes" type="button" styleClass="btn-material btn-primary ui-confirmdialog-yes"
+                                 icon="fa fa-check"/>
+                <p:commandButton value="No" type="button" styleClass="btn-material btn-danger ui-confirmdialog-no"
+                                 icon="fa fa-close"/>
+            </p:confirmDialog>
+        </h:form>
+
+
+
+        
+
+
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="750px" showHeader="true"
+                  modal="true" styleClass="card card-login" id="dlg" closeOnEscape="true" closable="true" fitViewport="true" maximizable="true"
+                  minimizable="true"
+                   >
+         
+     <p:outputPanel id="manage-product-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty directionForm.selectedTransaction}">
+            <h:form prependId="false" id="fdlgLogin">
+            
+            
+                
+             <div class="card-header card-header-primary text-center" > 
+                <h2> #{directionForm.buttonName}</h2>
+             </div>
+             
+             
+             <div class="card-body">    
+                <div class="row">
+	              <div class="col-lg-6 col-6" >
+	                <div class="form-group">
+	                 <span class="ui-float-label">
+	                 <p:inputText value="#{directionForm.selectedTransaction.iddirection}" id="ID"  
+	                              readonly="false" disabled="false" required="true" >
+	                 
+	               <f:ajax event="valueChange" render="ID, msgs" listener="#{directionForm.changeID}" execute="ID, msgs"></f:ajax>
+	                 </p:inputText>
+	                 <p:outputLabel for="@previous" value="Code Direction"/>
+	                 </span>
+	                   <h:panelGroup>        <p:message for="ID" showDetail="true" />   </h:panelGroup>  
+	                </div>
+	              </div>
+	              <div class="col-lg-6 col-6">      
+	                 <div class="form-group">
+	                 
+	                 <span class="ui-float-label">
+	                 <p:inputText value="#{directionForm.selectedTransaction.directionname}" id="fileNameID" required="true" 
+	                              requiredMessage="le nom est requis" >
+	                 
+	                 <f:ajax event="change" render="fileNameID, msgs" listener="#{directionForm.changeName}" execute="fileNameID, msgs"></f:ajax>
+	                 </p:inputText>
+	                 <p:outputLabel for="@previous" value="Nom Direction"/>
+	                 </span>
+	                  <h:panelGroup>        <p:message for="fileNameID" showDetail="true" />   </h:panelGroup>  
+	                </div>
+	              </div>
+                 </div>
+                 
+                 <div class="row">
+                     <div class="col-lg-12 col-12" >
+		                <div class="form-group">
+			               <p:selectOneMenu id="inptOrganisme" value="#{directionForm.selectedTransaction.idOrganisme}"  panelStyle="width:32%" converter="entityConverter"
+					                      converterMessage="failed"   var="t" style="width:100%" filter="true" label="select org"
+					                   styleClass="form-control" filterMatchMode="startsWith"  disabled="#{not directionForm.edit}">
+					            <f:selectItem   itemLabel="#{directionForm.selectedTransaction.idOrganisme.organismename}" itemValue="#{directionForm.selectedTransaction.idOrganisme}" />
+					            
+					            <f:selectItems  value="#{directionForm.organismeList}" var="org" itemLabel="#{org.organismename}" itemValue="#{org}" />
+					             
+					              
+					           
+					           
+					            <p:column style="width:10%">
+					                <f:facet name="header">
+					                   <h:outputText value="Logo"/>
+					                </f:facet>
+					                <h:graphicImage name="/images/banq/#{t.image_small}.png" alt="vide" styleClass="ui-theme" />
+					            </p:column>
+					 
+					            <p:column>
+					               <f:facet name="header">
+					                   <h:outputText value="Name"/>
+					                </f:facet>
+					                <h:outputText value="#{t.organismename}" />
+					            </p:column>
+					             
+					            <f:facet name="footer">
+					               <p:separator />
+					               <h:outputText value="#{directionForm.organismeList.size()} Organismes" style="font-weight:bold;"/>
+					            </f:facet>
+					        </p:selectOneMenu>
+	                  <h:panelGroup>        <p:message for="inptOrganisme" showDetail="true" />   </h:panelGroup>  
+		                </div>
+		              </div>
+		              
+                 </div>
+                 
+              
+                 
+               
+              </div>
+              
+              <div class="card-footer">
+              
+              
+                <p:separator/>
+                
+                
+                
+                <p:commandLink id="addButton" value="Save" styleClass="btnAddSave" process="@form" update="manage-product-content, fTR:table, msgs"
+                                               actionListener="#{directionForm.save}" 
+                                             
+                                 oncomplete="handleLoginRequest(xhr, status, args)"/>
+               
+              </div>
+              
+            </h:form>
+            </p:outputPanel>
+            </p:outputPanel>
+            <p:ajax event="close" listener="#{directionForm.handleClose}"  />
+        </p:dialog>
+
+
+
+
+        
+        
+       
+
+ <script type="text/javascript">
+            function handleLoginRequest(xhr, status, args) {
+                if (args.validationFailed || !args.loggedIn) {
+                    PF('dlgLogin').jq.effect("shake", {times: 5}, 100);
+                } 
+            }
+                 </script>
+
+        
+    </ui:define>
+
+</ui:composition>

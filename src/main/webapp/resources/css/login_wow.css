@@ -1,0 +1,430 @@
+/* ════════════════════════════════════════════════════════════════════════
+   login_wow.css — couche premium ADDITIVE (login_wow.xhtml uniquement)
+   Tout est scopé sous html.wow-on : aucun style existant n'est remplacé.
+   Palette : uniquement les tokens du thème (--r-225-205-94, --r-4-8-18…).
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Barre de progression de lecture ─────────────────────────────────── */
+html.wow-on #wow-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2147482000;
+  pointer-events: none;
+  background: rgba(var(--r-4-8-18), .18);
+  mix-blend-mode: screen;
+}
+html.wow-on #wow-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--wow-sp, 0));
+  background: linear-gradient(90deg,
+      rgba(var(--r-225-205-94), .10) 0%,
+      rgba(var(--r-225-205-94), .75) 45%,
+      var(--c-e1cd5e) 72%,
+      rgba(255, 255, 255, .95) 100%);
+  box-shadow:
+    0 0 10px rgba(var(--r-225-205-94), .80),
+    0 0 26px rgba(var(--r-225-205-94), .40);
+  transition: transform .14s linear;
+}
+html.wow-on #wow-progress::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--wow-sp, 0) * 100%);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fffbe6, var(--c-e1cd5e) 55%, var(--c-a8851f));
+  box-shadow:
+    0 0 10px rgba(var(--r-225-205-94), .95),
+    0 0 26px rgba(var(--r-225-205-94), .55);
+  opacity: .95;
+}
+html[dir="rtl"].wow-on #wow-progress > span { transform-origin: 100% 50%; }
+html[dir="rtl"].wow-on #wow-progress::after { left: auto; right: calc(var(--wow-sp, 0) * 100%); margin-left: 0; margin-right: -3.5px; }
+
+/* ── 2. Scène héro : halo ambiant + profondeur ──────────────────────────── */
+html.wow-on .hero-visual {
+  position: relative;
+  --wow-px: 0;
+  --wow-py: 0;
+}
+html.wow-on .hero-visual .net-wrap { z-index: 1; }
+/* le SVG doit rester au-dessus du socle et du blueprint, malgré la 3D */
+html.wow-on .net-wrap > .net-svg { z-index: 2; }
+
+html.wow-on .hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -10% -8%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(58% 54% at 52% 47%, rgba(var(--r-225-205-94), .17), transparent 68%),
+    radial-gradient(46% 40% at 82% 16%, rgba(var(--r-120-190-255), .10), transparent 72%),
+    radial-gradient(42% 40% at 14% 88%, rgba(var(--r-90-169-255), .08), transparent 72%);
+  filter: blur(26px);
+  opacity: .95;
+  transform: translate3d(calc(var(--wow-px) * -12px), calc(var(--wow-py) * -10px), 0);
+  transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+}
+html.wow-on .hero-visual::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 1%;
+  height: 18%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .62), rgba(0, 0, 0, .18) 48%, transparent 74%);
+  filter: blur(22px);
+  transform: translate3d(calc(var(--wow-px) * 8px), calc(var(--wow-py) * 6px), 0);
+  transition: transform 1s cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ── 3. Fond « plan technique » crème derrière le diagramme ─────────────── */
+html.wow-on .wow-blueprint-wrap {
+  position: absolute;
+  inset: -3%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 30px;
+  opacity: .72;
+  /* +3px : au-dessus du fond du .net-wrap (z=0) mais derrière le SVG (z=46+) */
+  transform: translate3d(calc(var(--wow-px) * -7px), calc(var(--wow-py) * -5px), 3px) scale(1.015);
+  transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity .8s ease;
+  -webkit-mask-image: radial-gradient(72% 72% at 50% 48%, #000 34%, transparent 88%);
+  mask-image: radial-gradient(72% 72% at 50% 48%, #000 34%, transparent 88%);
+}
+html.wow-on .wow-blueprint-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html.wow-on .wow-bp-faint {
+  fill: none;
+  stroke: rgba(var(--r-225-205-94), .10);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+html.wow-on .wow-bp-line {
+  fill: none;
+  stroke: rgba(var(--r-225-205-94), .34);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+html.wow-on .wow-bp-tick {
+  fill: none;
+  stroke: rgba(var(--r-225-205-94), .42);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+html.wow-on .wow-bp-dots { fill: rgba(var(--r-225-205-94), .52); }
+html.wow-on .wow-bp-orbit {
+  transform-box: view-box;
+  transform-origin: 400px 224px;
+  animation: wowBpSpin 120s linear infinite;
+  stroke-dasharray: 2 7;
+}
+@keyframes wowBpSpin { to { transform: rotate(360deg); } }
+
+/* ── 4. Dalle / socle 3D sous le diagramme ──────────────────────────────── */
+html.wow-on .wow-dais {
+  position: absolute;
+  left: 8%;
+  top: 28%;
+  width: 84%;
+  height: 76%; /* déborde sous la plaque : le socle devient réellement visible */
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 40px;
+  transform-style: preserve-3d;
+  /* +6px : devant le fond du .net-wrap, derrière le SVG et les pastilles */
+  transform: translateZ(6px) rotate(-1.6deg);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, .14), transparent 46%),
+    radial-gradient(84% 88% at 50% 108%, rgba(var(--r-225-205-94), .16), transparent 66%),
+    linear-gradient(165deg, rgba(var(--r-26-48-90), .78), rgba(var(--r-4-8-18), .92));
+  border: 1px solid rgba(var(--r-225-205-94), .30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    inset 0 -40px 70px rgba(0, 0, 0, .62),
+    0 46px 80px -30px rgba(0, 0, 0, .98),
+    0 0 74px -22px rgba(var(--r-225-205-94), .58);
+}
+html.wow-on .wow-dais::before {
+  content: '';
+  position: absolute;
+  inset: 5% 2% -13% 2%;
+  z-index: -1;
+  border-radius: 40px;
+  /* épaisseur du socle : face avant sombre, liseré doré en bas */
+  background:
+    linear-gradient(180deg, rgba(var(--r-22-42-72), 1), rgba(var(--r-2-6-14), 1)),
+    linear-gradient(0deg, rgba(var(--r-225-205-94), .45), transparent 14%);
+  background-blend-mode: normal, screen;
+  box-shadow:
+    0 38px 76px rgba(0, 0, 0, .82),
+    inset 0 -2px 0 rgba(var(--r-225-205-94), .22);
+  transform: translateZ(-9px);
+}
+html.wow-on .wow-dais::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 16%, rgba(255, 255, 255, .17) 42%, transparent 64%),
+    linear-gradient(0deg, rgba(var(--r-225-205-94), .34), transparent 9%),
+    radial-gradient(90% 60% at 50% 0%, rgba(var(--r-225-205-94), .17), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, #000, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000, #000 68%, transparent 100%);
+}
+
+/* ── 5. Nœuds : verre / glaise, reflets, halos de cœur ──────────────────── */
+html.wow-on .wow-shine {
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(148deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, .06) 26%, transparent 46%),
+    radial-gradient(80% 60% at 18% 0%, rgba(255, 255, 255, .14), transparent 62%);
+  opacity: .85;
+}
+html.wow-on .wow-shine::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
+  opacity: .55;
+}
+html.wow-on .net-wrap .net-core { isolation: isolate; }
+html.wow-on .wow-core-halo {
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle,
+      rgba(var(--r-225-205-94), .62) 0%,
+      rgba(var(--r-225-205-94), .20) 42%,
+      transparent 70%);
+  filter: blur(2px);
+  animation: wowCoreBreathe 4.6s ease-in-out infinite;
+}
+html.wow-on .net-wrap .net-core svg { position: relative; z-index: 1; }
+@keyframes wowCoreBreathe {
+  0%, 100% { opacity: .55; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+html.wow-on .net-wrap .net-b1::after,
+html.wow-on .net-wrap .net-b2::after,
+html.wow-on .net-wrap .net-b3::after {
+  filter: drop-shadow(0 0 7px rgba(var(--r-120-190-255), .55));
+}
+html.wow-on .net-wrap .net-pkt .pk-g,
+html.wow-on .net-wrap .net-pkt .pk-b {
+  filter: drop-shadow(0 0 4px rgba(var(--r-170-210-255), .85));
+}
+
+/* ── 6. Anneaux du hub « Secure » ───────────────────────────────────────── */
+html.wow-on .wow-hub-orbit {
+  position: absolute;
+  left: 63%;
+  top: 48.61%;
+  width: 216px;
+  height: 216px;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(78px);
+  transform-style: preserve-3d;
+  opacity: .75;
+}
+html.wow-on .wow-hub-orbit i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--r-225-205-94), .30);
+  animation: wowOrbitSpin 34s linear infinite;
+}
+html.wow-on .wow-hub-orbit i:nth-child(1) { inset: 0; }
+html.wow-on .wow-hub-orbit i:nth-child(2) {
+  inset: 15%;
+  border-style: solid;
+  border-color: rgba(var(--r-225-205-94), .16);
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+html.wow-on .wow-hub-orbit i:nth-child(3) {
+  inset: 30%;
+  border-color: rgba(var(--r-225-205-94), .22);
+  animation-duration: 19s;
+}
+@keyframes wowOrbitSpin { to { transform: rotate(360deg); } }
+
+/* ── 7. Étincelles flottantes ───────────────────────────────────────────── */
+html.wow-on .wow-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+html.wow-on .wow-sparks i {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf0, var(--c-e1cd5e) 58%, var(--c-a8851f));
+  box-shadow:
+    0 0 8px rgba(var(--r-225-205-94), .85),
+    0 0 20px rgba(var(--r-225-205-94), .42);
+  opacity: 0;
+  animation: wowSpark var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes wowSpark {
+  0%, 100% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.6); }
+  18% { opacity: .85; }
+  50% { opacity: .55; transform: translate3d(6px, -16px, 0) scale(1); }
+  82% { opacity: .25; }
+}
+
+/* ── 8. Titres de section : halo, écho, ligne de révélation ─────────────── */
+html.wow-on .wow-tt {
+  position: relative;
+  isolation: isolate;
+}
+html.wow-on .wow-tt::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 124%;
+  height: 2.1em;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(calc(.72 + var(--wt, 1) * .34));
+  background: radial-gradient(closest-side,
+      rgba(var(--r-225-205-94), calc(.24 - var(--wt, 1) * .20)) 0%,
+      rgba(var(--r-225-205-94), calc(.10 - var(--wt, 1) * .08)) 46%,
+      transparent 74%);
+  filter: blur(10px);
+  opacity: calc(1 - var(--wt, 1) * .55);
+  transition: opacity .35s linear, transform .35s linear;
+}
+html.wow-on .wow-tt::after {
+  content: attr(data-wow-echo);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: none;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--r-225-205-94), calc(.055 + (1 - var(--wt, 1)) * .30));
+  transform: translate(-50%, -50%) scale(calc(1.03 + (1 - var(--wt, 1)) * .28));
+  opacity: calc(.09 + (1 - var(--wt, 1)) * .68);
+  filter: blur(calc((1 - var(--wt, 1)) * 8px));
+  transition: opacity .3s linear, transform .45s cubic-bezier(.16, 1, .3, 1), filter .45s ease;
+}
+html.wow-on .wow-tt-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -.42em;
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--r-225-205-94), .85) 50%, transparent);
+  box-shadow: 0 0 10px rgba(var(--r-225-205-94), .55);
+  transform: scaleX(var(--wt, 1));
+  transform-origin: 50% 50%;
+  opacity: calc(.10 + var(--wt, 1) * .36);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .4s linear;
+}
+/* thème clair : écho et halo encre/navy sur fond crème */
+html.theme-light.wow-on .wow-tt::after {
+  -webkit-text-stroke-color: rgba(var(--r-15-38-66), calc(.05 + (1 - var(--wt, 1)) * .24));
+}
+html.theme-light.wow-on .wow-tt::before {
+  background: radial-gradient(closest-side,
+      rgba(var(--r-22-68-112), calc(.20 - var(--wt, 1) * .16)) 0%,
+      transparent 72%);
+}
+html.theme-light.wow-on .wow-tt-line {
+  background: linear-gradient(90deg, transparent, rgba(var(--r-22-68-112), .8) 50%, transparent);
+  box-shadow: 0 0 10px rgba(var(--r-22-68-112), .35);
+}
+
+/* ── 9. Scène hors écran : on met en pause NOS animations ───────────────── */
+html.wow-on .wow-offscreen .wow-bp-orbit,
+html.wow-on .wow-offscreen .wow-sparks i,
+html.wow-on .wow-offscreen .wow-core-halo,
+html.wow-on .wow-offscreen .wow-hub-orbit i {
+  animation-play-state: paused !important;
+}
+
+/* ── 10. Mode allégé / mouvement réduit ─────────────────────────────────── */
+html.wow-lite .wow-sparks { display: none !important; }
+html.wow-lite .wow-bp-orbit,
+html.wow-lite .wow-core-halo,
+html.wow-lite .wow-hub-orbit i,
+html.wow-lite .wow-sparks i { animation: none !important; }
+html.wow-lite .wow-blueprint-wrap { transform: translate3d(0, 0, 2px); opacity: .52; }
+html.wow-lite .wow-dais { transform: translateZ(4px) rotate(-1.6deg); }
+html.wow-lite .wow-tt::after {
+  opacity: .08;
+  filter: none;
+  transform: translate(-50%, -50%) scale(1.04);
+}
+html.wow-lite .wow-tt::before { display: none; }
+html.wow-lite .wow-tt-line { opacity: .32; transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.wow-on .wow-bp-orbit,
+  html.wow-on .wow-core-halo,
+  html.wow-on .wow-hub-orbit i,
+  html.wow-on .wow-sparks i { animation: none !important; }
+  html.wow-on .wow-sparks { display: none !important; }
+  html.wow-on .wow-blueprint-wrap { transform: translate3d(0, 0, 2px) !important; }
+  html.wow-on .hero-visual::before,
+  html.wow-on .hero-visual::after { transform: none !important; }
+}
+
+/* ── 11. Petits écrans : la scène héro est déjà masquée, on allège ──────── */
+@media (max-width: 900px) {
+  html.wow-on .hero-visual::before,
+  html.wow-on .hero-visual::after { display: none; }
+  html.wow-on .wow-tt::after { display: none; }
+}

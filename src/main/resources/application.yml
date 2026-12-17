@@ -1,0 +1,63 @@
+chat:  enabled: falsesecurity:  captcha:    max-tries: 3  logging:    #config: //172.21.38.84/PortailBA/CONFIG/INI/logback-spring.xml  #path: //172.21.38.84/PortailBA/Logs  config: d://PortailBA//CONFIG//INI//logback-spring.xml  path: d://PortailBA//Logs  #file: ${logging.path}/log.log  #config: d://PortailConfig//logback-spring.xml  #path: d://PortailLog  level:    # Pour Hibernate (SQL brut)    org.hibernate.SQL: ERROR    # ERROR en prod stable, WARN si investigation, in dev it was DEBUG    # Pour voir les valeurs des paramètres (?)    #org.hibernate.orm.jdbc.bind: TRACE removed for prod     # Pour JdbcTemplate (si utilisé)    #org.springframework.jdbc.core.JdbcTemplate: DEBUG removed for prod    # all down added 19/04/26 org.hibernate.SQL: WARN            # ERROR en prod stable, WARN si investigation    org.hibernate.type: ERROR # was WARN    com.zaxxer.hikari: INFO            # INFO pour voir les événements pool    com.zaxxer.hikari.pool: WARN       # WARN pour éviter le bruit    dz.ba.portail: INFO   
+management:  endpoints:    web:      exposure:        include: health, metrics, info,env,loggers      base-path: /mgmt  endpoint:    health:      show-details: always #when_authorized #always    metrics:      enabled: true    metrics:    enable:      hikaricp: true      
+scheduler:  #rtgs-delay-ms: "0 0 13 * * *"  #21600000  #  60000 (60 seconds)  VS 21600000 (6 hours in milliseconds) vs 3600000          # Every 1 hour  #rtgs-initial-delay-ms: 150000  rtgs-cron: "0 0 14 * * *"  expiring-beneficiaires-cron: "0 30 3 * * *" 
+  
+jsf:
+  adminfaces:
+    disable-filter: false
+    
+spring:
+  mail:    host: rhost.bank-of-algeria.dz #172.29.205.97 #rhostfrontend.bank-of-algeria.dz #rhost.bank-of-algeria.dz    port: 25    test-connection: true    properties:      mail.smtp.auth: false      mail.smtp.connectiontimeout: 15000   # used 10s, max 5000  (5s) to establish TCP connection      mail.smtp.timeout: 20000             # used 10s, max 5000  (5s) to wait for SMTP server response      mail.smtp.writetimeout: 20000        # used 10s, max 5000  (5s) to write data to the socket      #mail.debug: true     
+   
+    
+  datasource:
+            
+  #----   Local   
+    #url: jdbc:mysql://localhost:3306/portail
+    #username: root
+    #password: root123
+  # ----   DEV OK portail schema
+    #url: jdbc:oracle:thin:@172.21.38.83:1521:GOV    #username: portail
+    #password: portail
+  # ----   DEV Portail Test
+    #url: jdbc:oracle:thin:@172.21.38.83:1521:GOV
+    #username: portail_app
+    #password: portailapp1403
+  # ----   test bank
+    #url: jdbc:oracle:thin:@172.16.22.36:1521:EXTDB
+    #username: portail_app
+    #password: portailapp1403
+  # ----   test POSTGRES
+    #url: jdbc:postgresql://172.21.12.41:5432/portailba  
+    #username: portail
+    #password: portail
+  # ----   TEST OK oracle EXPRESS 18c 
+    url: jdbc:oracle:thin:@//172.16.25.133:1521/xepdb1  
+    username: portail_app
+    password: portailapp1403 # ----   Production    #url: jdbc:oracle:thin:@//baseportail:1521/xepdb1      #username: portail_app    #password: portailappprod1403
+    #name: portaile  
+    schema-username: portail
+    hikari:
+      schema: portail      pool-name: PortailBA-Pool 
+      auto-commit: true      registerMbeans: true      maximum-pool-size: 30  # Montez à 25 au lieu de 10 # 250 users / 15 = ~17 reqs/conn max  ,  Oracle recommande ≤20 pour OLTP      minimum-idle: 5                    # ← AJOUTER : garder 5 connexions minimum      idle-timeout: 300000               # ← CHANGER : 5 min au lieu de 30s , etais 30000  , prod 600000      max-lifetime: 1200000              # ← AJOUTER : 20 min max de vie d'une connexion # 30 min → rotation des connexions,  normalement  1800000      connection-timeout: 10000          # ← AJOUTER : timeout pour obtenir une connexion, ete 30000 mais c'est beaucoup'      leak-detection-threshold: 50000     # Vous dira dans les logs quelle méthode vole une connexion , # ← CHANGER : 10s au lieu de 2s (2s trop agressif)  CRITIQUE : détecte les connexions,  jamais rendues après 60s → log WARN,  Valeur = 0 en prod stable, 60000 pendant investigation      connection-test-query: SELECT 1 FROM DUAL   # ← AJOUTER : validation Oracle      validation-timeout: 5000           # ← AJOUTER : timeout de la validation      allowPoolSuspension: true      data-source-properties:            oracle.net.CONNECT_TIMEOUT: 5000      # ✅ LA LIGNE QUI MANQUE — ping les connexions idle toutes les 2 min      #keepalive-time: 120000 #              
+  jpa:    open-in-view: false   # ← si présente, elle crée des risques                           # CRITIQUE ← ne pas omettre                            # Sans cela : chaque requête HTTP maintient                            # une connexion Hibernate ouverte jusqu'à la                            # fin de la réponse HTTP. Avec JSF et ses                            # cycles de vie complexes, cela peut bloquer                            # des connexions pendant des secondes.                            # false = la connexion est rendue au pool                            # dès la fin de la méthode @Transactional.
+    show-sql: false        # true uniquement en développement
+    hibernate:
+      ddl-auto: none      
+
+    properties:
+      hibernate:        default_schema: portail        jdbc:          batch_size: 50        order_inserts: true        order_updates: true        batch_versioned_data: true             dialect: org.hibernate.dialect.Oracle12cDialect        
+    #    dialect: org.hibernate.dialect.MySQL55Dialect
+    #    dialect: org.hibernate.dialect.PostgreSQL95Dialect        default_batch_fetch_size: 32  # réduit le N+1 sur les LAZY    
+  servlet:
+    multipart:
+      max-file-size:  5000MB
+      max-request-size: 5000MB    #session:    #  persistent: false  #  Tomcat ne sérialise plus les sessions sur disque        
+server:  servlet:    context-parameters:
+      joinfaces.faces.FACELETS_BUFFER_SIZE: 1048576  compression:                     # le HTML fait ~260 Ko : la compression est le gain n°1 côté réseau    enabled: true    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,image/svg+xml    min-response-size: 1024  
+    #use-forward-headers: true      
+
+  
+  
+    
+       

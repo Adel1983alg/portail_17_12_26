@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:adm="http://github.com/adminfaces">
+
+<f:view locale="#{param['local'] != null ? param['local'] : 'fr_FR'}">
+    <f:event type="preRenderView" listener="#{locali18n.preRenderView}" />
+    <h:head>
+        <title>#{adm['login.title']}</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <h:outputScript library="js" name="admintemplate.js"/>
+
+        <style>
+/* ═══════════════════════════════════════════════════
+   PORTAIL BA — LOGIN GLASSMORPHISM PREMIUM
+   Couleurs organisme : #002f5c  |  #e1cd5e
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --gold:      #e1cd5e;
+  --gold-dim:  rgba(225,205,94,0.25);
+  --gold-glow: rgba(225,205,94,0.45);
+  --blue-deep: #002f5c;
+  --blue-dark: #000f22;
+  --orange:    #fb923c;
+}
+
+/* ── RESET BODY ── */
+body, body.login-page {
+  margin:0;padding:0;
+  height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Segoe UI',system-ui,sans-serif;
+  background:#020810 !important;
+  animation:fadePage 1s ease;
+}
+@keyframes fadePage{from{opacity:0}to{opacity:1}}
+
+/* ── FOND PHOTOGRAPHIQUE PARALLAX ── */
+.bg-layer {
+  position:fixed;inset:0;z-index:0;
+  background:url("#{resource['images:vila7_1.jpg']}") no-repeat center center;
+  background-size:cover;
+  transform:scale(1.08);    /* marge pour le parallax */
+  will-change:transform;
+  transition:transform 0.08s linear;
+}
+.bg-overlay {
+  position:fixed;inset:0;z-index:1;
+  background: rgba(0, 0, 0, 0.46);/* linear-gradient(135deg,rgba(0,8,25,0.85) 0%, rgba(0,20,55,0.65) 45%, rgba(0,5,18,0.80) 100%);*/
+  backdrop-filter: blur(4px);
+  pointer-events:none;
+}
+
+/* ── ORBES DE LUMIÈRE ── */
+.orb {
+  position:fixed;border-radius:50%;
+  filter:blur(100px);opacity:0.2;
+  pointer-events:none;z-index:2;
+  will-change:transform;
+}
+.orb1 { width:550px;height:550px;background:#1d4ed8;top:-180px;left:-180px; animation:o1 14s ease-in-out infinite; }
+.orb2 { width:450px;height:450px;background:#0891b2;bottom:-130px;right:-130px; animation:o2 17s ease-in-out infinite; }
+.orb3 { width:320px;height:320px;background:var(--gold);top:35%;left:58%;opacity:0.1; animation:o3 20s ease-in-out infinite; }
+@keyframes o1{0%,100%{transform:translate(0,0)}50%{transform:translate(45px,32px)}}
+@keyframes o2{0%,100%{transform:translate(0,0)}50%{transform:translate(-38px,-48px)}}
+@keyframes o3{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-28px)}}
+
+/* ── SÉLECTEUR LANGUE (haut droite) ── */
+.lang-bar {
+  position:fixed;top:20px;right:20px;z-index:200;
+  display:flex;gap:5px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:50px;padding:5px 8px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+.lang-btn {
+  padding:5px 14px;border-radius:50px;border:none;
+  background:transparent;cursor:pointer;
+  font-size:12px;font-weight:500;
+  color:rgba(255,255,255,0.45);transition:all 0.2s;
+}
+.lang-btn:hover,.lang-btn.active {
+  background:var(--gold-dim);color:var(--gold);
+  border:1px solid rgba(225,205,94,0.3);
+}
+
+/* ══════════════════════════════
+   CARTE UNIQUE — GLASSMORPHISME
+   ══════════════════════════════ */
+.login-card {
+  position:relative;z-index:10;
+  width:100%;max-width:430px;
+  margin:16px;
+  padding:70px 38px 40px;          /* haut élevé pour l'avatar qui déborde */
+
+  /* ════════════════════════════════════════════════════════════
+     ★ GLASSMORPHISME — ZONE DE PERSONNALISATION ★
+     Décommentez l'un des 4 présets, ou ajustez librement :
+
+     PRESET A — Blanc subtil (neutre, actuel)
+       rgba(255,255,255,0.09) → rgba(255,255,255,0.04) → rgba(255,255,255,0.07)
+       backdrop-filter:blur(28px) saturate(180%)
+
+     PRESET B — Teinte bleue banque
+       rgba(0,20,60,0.35)  → rgba(0,10,35,0.20)  → rgba(0,15,50,0.30)
+       backdrop-filter:blur(24px) saturate(140%)
+
+     PRESET C — Teinte or subtil
+       rgba(225,205,94,0.08) → rgba(225,205,94,0.03) → rgba(225,205,94,0.06)
+       backdrop-filter:blur(30px) saturate(200%)
+
+     PRESET D — Bleu nuit profond (opaque/premium)
+       rgba(0,10,30,0.55)  → rgba(0,5,20,0.40)  → rgba(0,8,25,0.50)
+       backdrop-filter:blur(20px) saturate(120%)
+     ════════════════════════════════════════════════════════════ */
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.09) 0%,    /* ← modifier pour changer l'effet glass */
+    rgba(255,255,255,0.04) 50%,
+    rgba(255,255,255,0.07) 100%
+  );
+  backdrop-filter:blur(28px) saturate(180%);   /* ← blur = intensité du verre */
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+
+  /* 1. CADRE ADÉQUAT (Bordures renforcées pour délimiter le verre fin) */
+  border:1px solid rgba(255,255,255,0.15);  /* Bordure de base */
+  border-top:1px solid rgba(255,255,255,0.50);  /* ete 0.25 et maintenant 0.50 pour le PRESET D Biseau lumineux en haut bord supérieur plus lumineux */
+  border-bottom: 1px solid rgba(225, 205, 94, 0.35);            /* Reflet OR en bas */
+  border-radius:28px;
+  
+  /* 2. GLOW + OMBRES (Décolle la carte de l'image de fond) */
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.70),                            /* Ombre noire profonde (contraste) */
+    0 0 50px rgba(225, 205, 94, 0.12),                          /* Glow doré tout autour */
+    0 0 0 1px rgba(255, 255, 255, 0.10) inset,                  /* Ligne interne de renforcement */
+    0 1px 0 rgba(255, 255, 255, 0.30) inset;                    /* Reflet de vitre interne (haut) */
+  
+  /* removed pour utiliser PRESET D
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 1px 0 rgba(255,255,255,0.15) inset; */
+
+  /* PAS de perspective ici — appliquée par le JS directement */
+  will-change:transform;
+  opacity:0;                               /* départ invisible — JS retire à animEnd */
+  transition:transform 0.09s linear, box-shadow 0.25s ease;
+  animation:cardFadeIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+/* Séparer l'animation : OPACITÉ + TRANSLATION seulement, SANS transform final persistant.
+   Le JS peut ensuite écrire card.style.transform librement. */
+@keyframes cardFadeIn {
+  0%   { opacity:0; transform:perspective(1100px) translateY(60px) scale(0.94); }
+  100% { opacity:1; transform:perspective(1100px) translateY(0)     scale(1); }
+}
+
+/* ── AVATAR DÉBORDANT (position:absolute au-dessus de la carte) ── */
+.avatar-wrap {
+  position:absolute;
+  top:-58px;
+  left:50%;transform:translateX(-50%);
+  width:116px;height:116px;
+  border-radius:50%;
+  /* Anneau gradient or / bleu */
+  background:linear-gradient(135deg, var(--gold), #0891b2, var(--blue-deep));
+  padding:3px;
+  box-shadow:0 0 40px var(--gold-glow);
+  animation:avatarGlow 3s ease-in-out infinite;
+  z-index:20;
+}
+@keyframes avatarGlow {
+  0%,100%{ box-shadow:0 0 20px var(--gold-dim),0 0 0 0 rgba(225,205,94,0.1); }
+  50%    { box-shadow:0 0 55px var(--gold-glow),0 0 0 14px rgba(225,205,94,0); }
+}
+.avatar-inner {
+  width:100%;height:100%;border-radius:50%;
+  background:#0a1628;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.avatar-inner img { width:100%;height:100%;object-fit:cover; }
+
+/* ── TITRE ── */
+.card-title { text-align:center;margin-bottom:26px; }
+.title-main {
+  font-size:18px;font-weight:700;letter-spacing:0.4px;
+  background:linear-gradient(90deg,var(--gold),#fff,var(--gold));
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 5s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% center}}
+.title-sub {
+  font-size:11px;letter-spacing:2.5px;
+  color:rgba(255,255,255,0.42);margin-top:5px;text-transform:uppercase;
+}
+
+/* ── ALERTES GLASSMORPHISM ── */
+.alert {
+  border-radius:12px;padding:11px 15px;
+  font-size:13px;margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  animation:alertIn 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes alertIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.alert-danger {
+  background:linear-gradient(135deg,rgba(220,38,38,0.30) 0%,rgba(110,0,0,0.18) 100%);
+  border:1px solid rgba(239,68,68,0.42);color:#fca5a5;
+}
+.alert-success {
+  background:linear-gradient(135deg,rgba(22,163,74,0.28) 0%,rgba(5,55,25,0.18) 100%);
+  border:1px solid rgba(34,197,94,0.38);color:#86efac;
+}
+.alert-warning {
+  background:linear-gradient(135deg,rgba(234,179,8,0.26) 0%,rgba(110,75,0,0.18) 100%);
+  border:1px solid rgba(234,179,8,0.38);color:#fde68a;
+}
+.alert-orange {
+  background:linear-gradient(135deg,rgba(251,146,60,0.28) 0%,rgba(120,50,0,0.18) 100%);
+  border:1px solid rgba(251,146,60,0.42);color:#fed7aa;
+}
+
+/* ── GROUPES D'INPUT ── */
+.input-group {
+  position:relative;margin-bottom:18px;width:100%;
+}
+.input-group i.fa {
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:14px;z-index:5;pointer-events:none;
+}
+
+/* PrimeFaces password wrapper — pleine largeur (force display:block contre ui-widget) */
+.login-card .ui-password {
+  width:100% !important;
+  display:block !important;
+  /* PAS de position:relative ici — l’ancre est .input-group (le parent) */
+}
+
+/* PrimeFaces inputText / password */
+.ui-inputfield.my-input,
+.login-card .ui-password .my-input {
+  width:100% !important;
+  height:50px !important;
+  background:rgba(255,255,255,0.06) !important;
+  border:1px solid rgba(255,255,255,0.13) !important;
+  border-radius:14px !important;
+  padding-left:46px !important;
+  padding-right:14px !important;
+  color:#fff !important;
+  font-size:14px;
+  outline:none !important;
+  transition:border-color 0.3s, background 0.3s, box-shadow 0.3s !important;
+  box-sizing:border-box !important;
+}
+.ui-inputfield.my-input:hover {
+  border-color:rgba(255,255,255,0.22) !important;
+}
+/* FOCUS — glow doré (la carte zoome, pas l'input) */
+.ui-inputfield.my-input:focus,
+.ui-inputfield.ui-state-focus.my-input {
+  border-color:var(--gold) !important;
+  background:rgba(225,205,94,0.07) !important;
+  box-shadow:
+    0 0 0 3px rgba(225,205,94,0.18),
+    0 0 22px rgba(225,205,94,0.12) !important;
+}
+.ui-inputfield.my-input::placeholder { color:rgba(255,255,255,0.28) !important; }
+
+/* CAPS ON : input en orange */
+.ui-inputfield.my-input.caps-on {
+  border-color:var(--orange) !important;
+  color:var(--orange) !important;
+  box-shadow:
+    0 0 0 3px rgba(251,146,60,0.18),
+    0 0 20px rgba(251,146,60,0.10) !important;
+}
+.ui-inputfield.my-input.caps-on::placeholder {
+  color:rgba(251,146,60,0.45) !important;
+}
+
+/* Password — masquer panel PrimeFaces */
+.login-card .ui-password-panel { display:none !important; }
+
+/* Input captcha sans icône à gauche */
+.captcha-input.my-input {
+  padding-left:15px !important;
+}
+
+/* CAPS WIDE — réserve la droite pour le badge CAPS (géré via classList JS)
+   !important nécessaire pour passer au-dessus de la règle mère */
+.my-input.caps-wide {
+  padding-right:108px !important;
+}
+
+/* ── CAPS LOCK BADGE ── */
+.caps-warning {
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  display:none;           /* affiché via JS en flex */
+  align-items:center;gap:5px;
+  color:var(--orange);
+  font-size:10px;font-weight:700;letter-spacing:0.5px;
+  pointer-events:none;z-index:6;
+  white-space:nowrap;
+  background:rgba(251,146,60,0.12);
+  border:1px solid rgba(251,146,60,0.30);
+  border-radius:6px;
+  padding:3px 8px;
+}
+.caps-warning i.fa { font-size:11px; }
+
+/* Groupe password — espace droite pour ŒIL */
+.pass-group .ui-inputfield.my-input,
+.pass-group .ui-password .my-input {
+  padding-right:44px !important;
+}
+/* Badge CAPS dans pass-group : collé à droite puisque l'œil est dans le p:password */
+.pass-group .caps-warning {
+  right:35px;
+}
+/* Pas de style spécial pour username-caps-active (géré entier via JS inline) */
+
+/* ── BOUTON ŒIL — ancre = .input-group (position:relative) ── */
+/* ── BOUTON ŒIL (directement dans p:password) ── */
+#passEye {
+  position:absolute;
+  left: auto !important;           /* Annule le "left: 16px;" */
+  right: 12px !important;          /* Force a droite */
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,255,255,0.5);
+  cursor:pointer;
+  pointer-events: auto !important; /* Autorise le clic ! */
+  z-index:10;
+  transition:color 0.2s;
+}
+#passEye:hover {
+  color:var(--gold);
+}
+
+/* ── CAPTCHA ── */
+.captcha-section { margin-bottom:20px; }
+.captcha-row1 {
+  display:flex;gap:10px;align-items:stretch;margin-bottom:10px;
+}
+.captcha-img-box {
+  flex:1;min-height:50px;border-radius:14px;
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:4px;
+}
+.captcha-img-box img { height:42px;width:auto;border-radius:10px; }
+
+.refresh-btn {
+  width:50px;flex-shrink:0;border-radius:14px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;text-decoration:none;
+  transition:all 0.25s;
+}
+.refresh-btn:hover {
+  background:var(--gold-dim);
+  border-color:rgba(225,205,94,0.35);
+}
+.refresh-btn img { width:24px;height:24px;transition:transform 0.5s ease; }
+.refresh-btn:hover img { transform:rotate(180deg); }
+
+.captcha-label {
+  font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.45);margin-bottom:8px;display:block;
+}
+
+/* ── FIX #4 — BOUTON CONNEXION STYLE TESLA ──
+   Repos : bleu nuit profond | Hover : gradient or → bleu banque
+──────────────────────────────────────── */
+.login-btn-modern,
+.login-btn-modern.ui-button {
+  width:100% !important;height:52px !important;
+  margin-top:6px;
+  /* — ÉTAT REPOS — bleu nuit très sombre */
+  background:linear-gradient(135deg,#000c1e 0%,#001530 55%,#000a18 100%) !important;
+  background-size:200% auto !important;
+  border:1px solid rgba(255,255,255,0.10) !important;
+  border-radius:40px !important;
+  cursor:pointer;
+  font-size:13px !important;font-weight:700 !important;
+  letter-spacing:1.8px !important;text-transform:uppercase;
+  color:rgba(255,255,255,0.82) !important;
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 6px 30px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 1px 0 rgba(255,255,255,0.10) inset !important;
+  transition:all 0.40s cubic-bezier(0.16,1,0.3,1) !important;
+}
+/* Gloss supérieur (reflet haut) */
+.login-btn-modern::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:45%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.10),transparent);
+  border-radius:40px 40px 0 0;pointer-events:none;
+}
+/* Sweep lumineux au hover */
+.login-btn-modern::after {
+  content:'';position:absolute;top:0;left:-110%;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent);
+  transform:skewX(-20deg);transition:left 0.6s ease;pointer-events:none;
+}
+.login-btn-modern:hover::after { left:130%; }
+.login-btn-modern:hover,
+.login-btn-modern.ui-button:hover {
+  /* — HOVER — gradient or → bleu banque */
+  background:linear-gradient(135deg,var(--gold) 0%,#b89820 40%,var(--blue-deep) 100%) !important;
+  color:#fff !important;
+  border-color:rgba(225,205,94,0.30) !important;
+  transform:translateY(-3px) !important;
+  box-shadow:
+    0 0 38px rgba(225,205,94,0.50),
+    0 0 70px rgba(0,47,92,0.25),
+    0 10px 35px rgba(0,0,0,0.45) !important;
+}
+.login-btn-modern:active {
+  transform:translateY(2px) !important;
+  background:linear-gradient(135deg,#c4a830 0%,#001030 100%) !important;
+}
+
+/* ── LANGUE EN BAS ── */
+.lang-bottom {
+  display:flex;justify-content:center;gap:18px;
+  margin-top:22px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.lang-link {
+  color:rgba(255,255,255,0.38);font-size:12px;cursor:pointer;
+  text-decoration:none;padding:3px 10px;border-radius:6px;
+  transition:all 0.2s;
+}
+.lang-link:hover { color:#fff;background:rgba(255,255,255,0.07); }
+.lang-link.active { color:var(--gold); }
+
+/* ── LOADER / SPINNER ── */
+#loader.load-bar { display:none; }
+.load-bar { position:fixed;top:0;left:0;width:100%;height:4px;z-index:9999;
+  background:linear-gradient(90deg,var(--gold),#0891b2,var(--gold));
+  background-size:200% 100%;animation:loading 1.2s linear infinite; }
+@keyframes loading{to{background-position:-200% 0}}
+
+/* ── DIALOG STATUS LOADING ── */
+#adminStatusDialog.ui-dialog,
+#adminStatusDialog .ui-dialog-content,
+#adminStatusDialog .ui-widget-content {
+  background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;
+}
+
+/* ╭─────────────────────────────────────────╮
+           │  V1 SPLIT-SCREEN LAYOUT                 │
+           ╰─────────────────────────────────────────╯ */
+        .split-wrap {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            padding: 60px 60px;
+            box-sizing: border-box;
+        }
+
+        .split-left {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            justify-content: center;
+            max-width: 600px;
+        }
+
+        .split-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            color: #fff;
+            font-size: 42px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .hero-title .accent {
+            background: linear-gradient(90deg, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .glass-block {
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .stat-row .glass-block { text-align: center; }
+
+        .stat-v {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-l {
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            margin-top: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .status-row .glass-block {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .status-row .glass-block.s-ok  { border-left: 3px solid #22c55e; }
+        .status-row .glass-block.s-pen { border-left: 3px solid #fb923c; }
+        .status-row .glass-block.s-rej { border-left: 3px solid #ef4444; }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .status-row .s-ok  .status-dot { background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+        .status-row .s-pen .status-dot { background: #fb923c; box-shadow: 0 0 12px #fb923c; }
+        .status-row .s-rej .status-dot { background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+
+  /* ╭─────────────────────────────────────────╮
+           │  RESPONSIVE                             │
+           ╰─────────────────────────────────────────╯ */
+        @media (max-width: 1100px) {
+            .split-wrap {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+                gap: 32px;
+            }
+            .split-left { max-width: none; }
+            .split-right { order: -1; margin-bottom: 20px; }
+            .login-card { width: 100%; max-width: 400px; }
+            .hero-title { font-size: 32px; }
+            .stat-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 520px) {
+            .hero-title { font-size: 26px; }
+            .stat-row { grid-template-columns: 1fr 1fr; }
+            .status-row { flex-direction: column; }
+            .login-card { padding: 28px 22px 22px; width: 100%; }
+        }
+
+</style>
+    </h:head>
+
+    <h:body styleClass="hold-transition login-page">
+
+        <!-- FOND PHOTOGRAPHIQUE -->
+        <div class="bg-layer" id="bgLayer"></div>
+        <div class="bg-overlay"></div>
+
+        <!-- ORBES DE LUMIÈRE (pour le parallax) -->
+        <div class="orb orb1" id="orb1"></div>
+        <div class="orb orb2" id="orb2"></div>
+        <div class="orb orb3" id="orb3"></div>
+
+        <!-- LANGUE haut droite -->
+        <div class="lang-bar">
+            <h:link value="FR" styleClass="lang-btn active"><f:param name="local" value="fr"/></h:link>
+            <h:link value="EN" styleClass="lang-btn"><f:param name="local" value="en"/></h:link>
+            <h:link value="ع" styleClass="lang-btn"><f:param name="local" value="ar"/></h:link>
+        </div>
+
+        
+       <div class="split-wrap"> 
+        <!-- ────────────── GAUCHE : Landing content ────────────── -->
+        <div class="split-left">
+
+            <div>
+                <div class="hero-eyebrow">Banque d'Algérie · Portail Interbancaire</div>
+                <h1 class="hero-title">Vos dépôts bancaires,<br/><span class="accent">centralisés &amp; tracés.</span></h1>
+                <p class="hero-sub">Plateforme sécurisée d'échange de fichiers réglementaires entre banques affiliées.
+                    Téléversement, validation et traçabilité — en temps réel.</p>
+            </div>
+
+            <div class="stat-row">
+                <div class="glass-block"><div class="stat-v count-up" data-target="#{loginStatsMB.banksConnected}">0</div><div class="stat-l">Banques connectées</div></div>
+                <div class="glass-block"><div class="stat-v count-up" data-target="#{loginStatsMB.filesThisMonth}">0</div><div class="stat-l">Fichiers ce mois</div></div>
+                <div class="glass-block"><div class="stat-v count-up" style="color: #4CAF50;" data-target="#{loginStatsMB.filesValidated}">0</div><div class="stat-l" style="color: #4CAF50;">Traités / Validés</div></div>
+                <div class="glass-block"><div class="stat-v count-up" style="color: #F44336;" data-target="#{loginStatsMB.filesRejected}">0</div><div class="stat-l" style="color: #F44336;">Rejetés</div></div>
+            </div>
+
+            <div>
+                <h3 class="section-title">Statuts des dépôts</h3>
+                <div class="status-row">
+                    <div class="glass-block s-ok">
+                        <span class="status-dot"></span><strong style="color:#fff">Traité</strong>
+                        <div style="color:rgba(255,255,255,0.55);font-size:11px;margin-top:6px;">Fichier accepté et intégré.</div>
+                    </div>
+                    <div class="glass-block s-pen">
+                        <span class="status-dot"></span><strong style="color:#fff">En cours</strong>
+                        <div style="color:rgba(255,255,255,0.55);font-size:11px;margin-top:6px;">Traitement asynchrone en file.</div>
+                    </div>
+                    <div class="glass-block s-rej">
+                        <span class="status-dot"></span><strong style="color:#fff">Rejeté</strong>
+                        <div style="color:rgba(255,255,255,0.55);font-size:11px;margin-top:6px;">Erreur de format ou règle métier.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        
+         <!--  ────────────── DROITE : Login card ────────────── -->
+        <div class="split-right">
+	        <!-- ═══════════════════════════
+	             CARTE UNIQUE — GLASSMORPHISME
+	             ═══════════════════════════ -->
+	        <div class="login-card" id="loginCard">
+	
+	            <!-- Avatar débordant au sommet de la carte -->
+	            <div class="avatar-wrap">
+	                <div class="avatar-inner">
+	                    <h:graphicImage library="images" name="IMG/t0.png" styleClass="avatar"
+	                                    style="width:100%;height:100%;object-fit:cover;"/>
+	                </div>
+	            </div>
+	
+	            <!-- Titre -->
+	            <div class="card-title">
+	                <div class="title-main">Portail Interbancaire</div>
+	                <div class="title-sub">Banque d'Algérie</div>
+	            </div>
+	
+	            <!-- Alertes PrimeFaces/JSF -->
+	           <!--   removed 15/04/26  <h:panelGroup rendered="#{param.authfailed eq 'true'}">
+	                <div class="alert alert-danger">
+	                    <span>⚠</span> #{adm['login.auth.failed']}
+	                </div>
+	            </h:panelGroup> -->
+	            <h:panelGroup rendered="#{param.expired eq 'true'}">
+	                <div class="alert alert-orange">
+	                    <span>⌛</span> Votre session a expiré. Veuillez vous reconnecter.
+	                </div>
+	            </h:panelGroup>
+	            <h:panelGroup rendered="#{param.logout eq 'success'}">
+	                <div class="alert alert-success">
+	                    <span>✓</span> #{adm['logout.success']}
+	                </div>
+	            </h:panelGroup>
+	            <c:if test="${not empty SPRING_SECURITY_LAST_EXCEPTION}">
+	                <div class="alert alert-warning">
+	                    <span>⚠</span> <!-- ${sessionScope["SPRING_SECURITY_LAST_EXCEPTION"].message} -->
+	                    #{adm[sessionScope['SPRING_SECURITY_LAST_EXCEPTION'].message]}
+	                </div>
+	            </c:if>
+	            <h:panelGroup rendered="#{param.nbrSession eq 'true'}">
+	                <div class="alert alert-danger">
+	                    <span>⛔</span> Session déjà active sur un autre navigateur.
+	                </div>
+	            </h:panelGroup>
+	
+	            <!-- FORMULAIRE -->
+	            <h:form id="loginForm" prependId="false">
+	
+	                <!-- Identifiant -->
+	                <div class="input-group">
+	                    <i class="fa fa-user"></i>
+	                    <p:inputText id="username" required="true"
+	                                 styleClass="my-input"
+	                                 placeholder="#{adm['login.placeholde.usernamer']}"
+	                                 autocomplete="off"/>
+	                    
+	                    <span id="textu" class="caps-warning">CAPS LOCK</span>
+	                </div>
+	
+	                <!-- Mot de passe + œil toggle -->
+	                <div class="input-group pass-group">
+	                    <i class="fa fa-lock"></i>
+	                    <p:password id="password" required="true" weakLabel="#{adm['login.password.weak']}"   goodLabel="#{adm['login.password.good']}"  strongLabel="#{adm['login.password.strong']}" promptLabel=""
+	                                styleClass="my-input"
+	                                placeholder="#{adm['login.placehold.passworder']}"
+	                                feedback="false">
+	                        <i class="fa fa-eye" id="passEye" onclick="togglePwd()"></i>
+	                        <p:keyFilter preventPaste="true"/>
+	                    </p:password>
+	                    
+	                    <span id="text" class="caps-warning" style="display:none">CAPS LOCK</span>
+	                </div>
+	
+	                <!-- CAPTCHA -->
+	                <div class="captcha-section">
+	                    <label class="captcha-label">#{adm['login.placehold.captchaLabel']}</label>
+	                    <div class="captcha-row1">
+	                        <div class="captcha-img-box">
+	                            <img id="im" src="#{request.contextPath}/captchas" alt="captcha"/>
+	                        </div>
+	                        <h:commandLink id="ref" styleClass="refresh-btn"
+	                                       onclick="document.getElementById('im').src='#{request.contextPath}/captchas?'+Math.random();return false;">
+	                            <h:graphicImage library="images" name="ref_cyam.png"/>
+	                        </h:commandLink>
+	                    </div>
+	                    <div class="input-group">
+	                        <p:inputText id="j_captcha" required="true" 
+	                                     styleClass="my-input captcha-input"
+	                                     placeholder="#{adm['login.captcha']}"
+	                                     autocomplete="off"/>
+	                        <span id="textc" class="caps-warning">#{adm['login.caps']}</span>
+	                    </div>
+	                </div>
+	
+	                <!-- Bouton connexion -->
+	                <p:commandButton id="submit"
+	                                 value="#{adm['login.sign']}"
+	                                 styleClass="login-btn-modern"
+	                                 ajax="false"
+	                                 onclick="showBar()"/>
+	
+	                <!-- Locale cachée -->
+	                <input name="loc" id="idloc" value="#{locali18n.lo}" type="hidden"/>
+	            </h:form>
+	
+	            <!-- Langue bas -->
+	            <div class="lang-bottom">
+	                <h:link value="Français" styleClass="lang-link active"><f:param name="local" value="fr"/></h:link>
+	                <h:link value="English"  styleClass="lang-link"><f:param name="local" value="en"/></h:link>
+	                <h:link value="عربية"    styleClass="lang-link"><f:param name="local" value="ar"/></h:link>
+	            </div>
+	        </div>
+
+        </div>
+       
+       </div>
+       
+        <!-- Loader barre -->
+        <div id="loader" class="load-bar" style="display:none">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+
+        <!-- Dialog spinner AdminFaces -->
+        <p:dialog id="adminStatusDialog" modal="true" widgetVar="statusDialog"
+                  draggable="false" closable="false" resizable="false"
+                  responsive="true" showHeader="false" appendTo="@(body)"
+                  styleClass="transparent-dialog">
+            <p:graphicImage library="images" name="#{adminConfig.loadingImage}"/>
+        </p:dialog>
+
+        <h:outputScript target="body">
+        //<![CDATA[
+        
+        (function () {
+            var card = document.getElementById('loginCard');
+            var bg   = document.getElementById('bgLayer');
+            var o1   = document.getElementById('orb1');
+            var o2   = document.getElementById('orb2');
+            var o3   = document.getElementById('orb3');
+            if (!card || !bg) return;
+            var mouseX = window.innerWidth / 2;
+            var mouseY = window.innerHeight / 2;
+            var isFocused = false;
+            var tiltReady = false;
+            function enableTilt() {
+                if (tiltReady) return;
+                card.style.animation = 'none';
+                card.style.opacity   = '1';
+                tiltReady = true;
+                computeAndApply();
+            }
+            card.addEventListener('animationend', enableTilt, { once: true });
+            setTimeout(function () { enableTilt(); }, 1050);
+            function computeAndApply() {
+                if (!tiltReady) return;
+                var r  = card.getBoundingClientRect();
+                var cx = r.left + r.width  / 2;
+                var cy = r.top  + r.height / 2;
+                var tx = (mouseX - cx) / (r.width  / 2);
+                var ty = (mouseY - cy) / (r.height / 2);
+                tx = Math.max(-1.5, Math.min(1.5, tx));
+                ty = Math.max(-1.5, Math.min(1.5, ty));
+                var sc = isFocused ? 1.020 : 1;
+                card.style.transform = 'perspective(1100px) rotateY(' + (tx * 10) + 'deg) rotateX(' + (-ty * 8) + 'deg) scale(' + sc + ')';
+                var wx = (mouseX - window.innerWidth / 2) / (window.innerWidth / 2);
+                var wy = (mouseY - window.innerHeight / 2) / (window.innerHeight / 2);
+                card.style.boxShadow = (wx * -28) + 'px ' + (wy * -28) + 'px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05) inset, ' + (wx * 12) + 'px ' + (wy * 12) + 'px 40px rgba(225,205,94,0.06)';
+            }
+            function resetCard() {
+                var sc = isFocused ? 1.020 : 1;
+                card.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg) scale(' + sc + ')';
+                card.style.boxShadow = '0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 40px rgba(225,205,94,0)';
+            }
+            document.addEventListener('mousemove', function (e) {
+                var dx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+                var dy = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+                bg.style.transform = 'scale(1.08) translate(' + (dx * -14) + 'px,' + (dy * -11) + 'px)';
+                if (o1) o1.style.transform = 'translate(' + (dx * 28) + 'px,' + (dy * 22) + 'px)';
+                if (o2) o2.style.transform = 'translate(' + (dx * -22) + 'px,' + (dy * -28) + 'px)';
+                if (o3) o3.style.transform = 'translate(' + (dx * 16) + 'px,' + (dy * -16) + 'px)';
+            });
+
+            /* TILT only applied when hovering over the card */
+            card.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX; 
+                mouseY = e.clientY;
+                computeAndApply();
+            });
+
+            card.addEventListener('mouseleave', function () {
+                mouseX = window.innerWidth / 2; mouseY = window.innerHeight / 2;
+                resetCard();
+                bg.style.transform = 'scale(1.08) translate(0,0)';
+                if (o1) o1.style.transform = 'translate(0,0)';
+                if (o2) o2.style.transform = 'translate(0,0)';
+                if (o3) o3.style.transform = 'translate(0,0)';
+            });
+            document.querySelectorAll('.my-input').forEach(function (inp) {
+                inp.addEventListener('focus', function () { isFocused = true; if (tiltReady) computeAndApply(); else resetCard(); });
+                inp.addEventListener('blur', function () { isFocused = false; if (tiltReady) computeAndApply(); else resetCard(); });
+            });
+                                    
+            var CAPS_PAIRS = [['username', 'textu', true], ['password', 'text', false], ['j_captcha', 'textc', true]];
+            CAPS_PAIRS.forEach(function (pair) {
+                var el   = document.getElementById(pair[0]);
+                var warn = document.getElementById(pair[1]);
+                var dyn  = pair[2];  /* true = réserver place pour badge via .caps-wide */
+                if (!el || !warn) return;
+                function updateCaps(e) {
+                    var caps = e.getModifierState && e.getModifierState('CapsLock');
+                    warn.style.display = caps ? 'flex' : 'none';
+                    el.classList.toggle('caps-on',   !!caps);
+                    /* Utilise classList (pas inline style) pour que !important CSS s'applique */
+                    if (dyn) el.classList.toggle('caps-wide', !!caps);
+                }
+                el.addEventListener('keyup',   updateCaps);
+                el.addEventListener('keydown', updateCaps);
+            });
+            
+              // Animation des compteurs dynamiques (0 à X)
+            const counters = document.querySelectorAll('.count-up');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                if (target <= 0) {
+                    counter.innerText = "0";
+                    return;
+                }
+                const duration = 2000; // 2 secondes
+                const increment = target / (duration / 16); 
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        // Utilisation du format local pour avoir des espaces sur les milliers
+                        counter.innerText = Math.ceil(current).toLocaleString('fr-FR');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target.toLocaleString('fr-FR');
+                    }
+                };
+                updateCounter();
+            });
+
+        }());
+
+        /* ── TOGGLE VISIBILITÉ MOT DE PASSE (global, hors IIFE) ── */
+        function togglePwd() {
+            var inp  = document.getElementById('password');
+            var icon = document.getElementById('passEye');
+            if (!inp || !icon) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fa fa-eye-slash pwd-eye-icon';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fa fa-eye pwd-eye-icon';
+            }
+        }
+
+        /* ── LOADER ── */
+        function showBar() {
+            var loader = document.getElementById('loader');
+            if (loader) loader.style.display = 'block';
+        }
+        
+        //]]>
+        </h:outputScript>
+
+    </h:body>
+</f:view>
+</html>

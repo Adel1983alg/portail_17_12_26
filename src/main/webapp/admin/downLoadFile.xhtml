@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="#{layoutMB.template}">
+<ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+      
+           
+        <style type="text/css">
+            .ui-float-label label {
+    top: -0.75rem !important;
+    font-size: 1.2rem !important;
+}
+            
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+                   
+                    .ui-selectbooleanbutton.ui-button.ui-state-default {
+ background: #E1CD5E;
+border: 1px solid #002f5c;
+font-weight: normal;
+color: #002f5c;
+border-radius: 3px;
+-moz-border-radius: 3px;
+-webkit-border-radius: 3px;
+ 
+ }
+ 
+ .ui-selectbooleanbutton.ui-button.ui-state-active {
+ background: #A9E26F;
+border: 1px solid #4a913b;
+color: #002f5c;
+ 
+ }
+        </style>
+    </ui:define>
+    <ui:define name="body">
+      <p:growl id="msgs" showDetail="true"  sticky="true"/>
+        <h:form id="downloadForm">
+
+            
+
+            <p:toolbar>
+                <p:toolbarGroup>
+                    <p:commandButton value="Nouveau fichier" icon="pi pi-plus"
+                                     actionListener="#{downloadFileForm.openNew}"
+                                     update="manage-file-content"
+                                     oncomplete="PF('manageFileDialog').show()" />
+                </p:toolbarGroup>
+            </p:toolbar>
+
+            <p:dataTable id="downloadTable" value="#{downloadFileForm.downloadFiles}"
+                         var="f" paginator="true" rows="10"
+                         selection="#{downloadFileForm.selectedFile}" selectionMode="single"
+                         rowKey="#{f.idFileDownload}">
+
+                <p:column headerText="Nom">
+                    <h:outputText value="#{f.nameFileDownload}" />
+                </p:column>
+
+                <p:column headerText="Libellé">
+                    <h:outputText value="#{f.labelFileDownload}" />
+                </p:column>
+
+                <p:column headerText="Type">
+                    <h:outputText value="#{downloadFileForm.getMediaLabel(f.typeFileDownload)}" />
+                </p:column>
+
+                <p:column headerText="Statut">
+                    <h:outputText value="#{f.statusFileDownload}" />
+                </p:column>
+
+                <p:column headerText="Nature">
+                    <h:outputText value="#{f.natureDocument != null ? f.natureDocument.libNatureDocument : ''}" />
+                </p:column>
+
+                <p:column headerText="Actions" style="width:160px;text-align:center">
+                    <p:commandButton icon="pi pi-pencil" update="manage-file-content"
+                                     oncomplete="PF('manageFileDialog').show()"
+                                     process="@this"
+                                     actionListener="#{downloadFileForm.setNewFile(f)}"
+                                     title="Modifier" />
+                    
+                    <!--  Toggle Active/Inactive -->
+                    <p:commandButton value="#{f.statusFileDownload eq 'ACTIVER' ? 'Désactiver' : 'Activer'}"
+                                     icon="#{f.statusFileDownload eq 'ACTIVER' ? 'pi pi-ban' : 'pi pi-check'}"
+                                     styleClass="ui-button-rounded #{f.statusFileDownload eq 'ACTIVER' ? 'ui-button-warning' : 'ui-button-success'}"
+                                     actionListener="#{downloadFileForm.toggleStatus(f)}"
+                                     update="downloadTable msgs"
+                                     title="Changer le statut" >
+                                     <p:confirm type="popup"
+									               header="Confirmation"
+									               message="Voulez-vous vraiment #{f.statusFileDownload eq 'ACTIVER' ? 'désactiver' : 'activer'} ce fichier ?"
+									               icon="pi pi-exclamation-triangle"/>
+               
+               </p:commandButton>
+                </p:column>
+
+            </p:dataTable>
+            
+            <p:confirmPopup global="true" showEffect="fade" hideEffect="fade">
+			    <p:commandButton value="Oui" type="button" styleClass="ui-confirmdialog-yes ui-button-success" icon="pi pi-check"/>
+			    <p:commandButton value="Non" type="button" styleClass="ui-confirmdialog-no ui-button-danger" icon="pi pi-times"/>
+			</p:confirmPopup>
+            
+        </h:form>
+
+        <p:dialog header="Gérer le fichier"
+          widgetVar="manageFileDialog"
+          resizable="true"
+          draggable="true"
+          appendTo="@(body)"
+          responsive="true"
+          width="830px"
+          modal="true"
+          showHeader="true"
+          closable="true"
+          closeOnEscape="true"
+          fitViewport="true"
+          maximizable="true"
+          minimizable="true"
+          styleClass="card card-login"
+          id="dialogs">
+
+    <p:outputPanel id="manage-file-content" class="ui-fluid">
+        <p:outputPanel rendered="#{not empty downloadFileForm.newFile}">
+            <h:form id="fileDialogForm" enctype="multipart/form-data" prependId="false">
+                
+                <!-- Card header -->
+               <!--  <div class="card-header card-header-primary text-center">
+                    <h2>Gérer le fichier</h2>
+                </div> -->
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <div class="row">
+                        <!-- Libellé -->
+                        <div class="col-lg-6 col-6">
+                            <div class="form-group">
+                                <span class="ui-float-label">
+                                    <p:inputText id="label"
+                                                 value="#{downloadFileForm.newFile.labelFileDownload}"
+                                                 required="true"
+                                                 requiredMessage="Le libellé est requis."
+                                                 style="width:100%;" />
+                                    <p:outputLabel for="@previous" value="Libellé"/>
+                                </span>
+                                <p:message for="label" showDetail="true" />
+                            </div>
+                        </div>
+
+                        <!-- Type de fichier -->
+                        <div class="col-lg-6 col-6">
+                            <div class="form-group">
+                                <span class="ui-float-label">
+                                    <p:selectOneMenu id="type" required="true"
+                                                     value="#{downloadFileForm.newFile.typeFileDownload}"
+                                                     style="width:100%">
+                                        <f:selectItem itemLabel=" " itemValue="" noSelectionOption="true" /> <!-- empty placeholder -->
+                                        <f:selectItems value="#{downloadFileForm.mediaTypes}"
+                                                       var="t"
+                                                       itemLabel="#{t.mediaTypeLabel}"
+                                                       itemValue="#{t.mediaType}" />
+                                    </p:selectOneMenu>
+                                   <p:outputLabel for="@previous" value="Type de fichier"/>
+                                </span>
+                                <p:message for="type" showDetail="true" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Description -->
+                        <div class="col-lg-12 col-12">
+                            <div class="form-group">
+                                <span class="ui-float-label">
+                                    <p:inputTextarea id="desc" required="false"
+                                                     value="#{downloadFileForm.newFile.descriptionFileDownload}"
+                                                     autoResize="true"
+                                                     rows="3"
+                                                     style="width:100%;" />
+                                    <p:outputLabel for="@previous" value="Description"/>
+                                </span>
+                                <p:message for="desc" showDetail="true" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Nature Document -->
+                        <div class="col-lg-6 col-6">
+                            <div class="form-group">
+                               <span class="ui-float-label"> 
+                                   <p:selectOneMenu id="nature" required="true"
+								                 value="#{downloadFileForm.newFile.natureDocument}"
+								                 converter="omnifaces.SelectItemsConverter"
+								                 style="width:100%">
+								    <f:selectItem itemLabel=" " itemValue="" noSelectionOption="true" /> <!-- empty placeholder -->
+								    <f:selectItems value="#{downloadFileForm.natureDocuments}"
+								                   var="n"
+								                   itemLabel="#{n.libNatureDocument}"
+								                   itemValue="#{n}" />
+								</p:selectOneMenu>
+                                <p:outputLabel for="@previous" value="Le Secteur"/>
+                                </span>   
+                                
+                                <p:message for="nature" showDetail="true" />
+                            </div>
+                        </div>
+
+                        <!-- Upload -->
+                        <div class="col-lg-6 col-6">
+                            <div class="form-group">
+                                
+                                    <p:fileUpload id="upload" label="Selection du fichier"  required="false"
+                                                  value="#{downloadFileForm.uploadedFile}"
+                                                  mode="simple"
+                                                  skinSimple="true"
+                                                  style="width:100%" />
+                                    
+                                
+                                <p:message for="upload" showDetail="true" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="text-center" style="margin-top:20px;">
+                        <p:commandButton value="Enregistrer"
+                                         icon="pi pi-check"
+                                         actionListener="#{downloadFileForm.saveFile}"
+                                         update="downloadForm:downloadTable msgs"
+                                        oncomplete="if (!args.validationFailed &amp;&amp; !args.keepDialogOpen) PF('manageFileDialog').hide();"
+                                         styleClass="ui-button-success"
+                                         style="margin-right:10px;" />
+
+                        <p:commandButton value="Annuler"
+                                         icon="pi pi-times"
+                                         onclick="PF('manageFileDialog').hide(); return false;"
+                                         styleClass="ui-button-secondary" />
+                    </div>
+                   
+
+                </div>
+            </h:form>
+        </p:outputPanel>
+    </p:outputPanel>
+</p:dialog>
+        
+    </ui:define>
+</ui:composition>

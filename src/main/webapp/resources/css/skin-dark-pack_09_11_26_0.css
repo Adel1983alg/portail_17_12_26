@@ -1,0 +1,234 @@
+@charset "UTF-8";
+/* ════════════════════════════════════════════════════════════════════════════
+   skin-dark-pack.css — contraste, matières et composants des thèmes SOMBRES
+   (navy-gold, luxury) + correctifs communs aux 3 thèmes (flèche du flyout, titres
+   longs, menu profil, boutons). À charger APRÈS skin-themes.css (tout en dernier).
+   Matières : argile sombre (surface) · tuile or/champagne à glyphe encre (icônes)
+              dôme sombre à glyphe or (état actif) · plaque or à texte encre (titres)
+   ════════════════════════════════════════════════════════════════════════════ */
+body.skin-taupe {
+  --d-bg: var(--cx-clay); --d-card: var(--cx-clay); --d-acc: var(--cx-gold-btn); --d-edge: var(--cx-gold-edge);
+  --d-ink: var(--cx-navy); --d-text: var(--cx-navy); --d-arrow: #fbf3e2; --d-glyph: var(--cx-gold); --d-dome: var(--cx-dome);
+  --d-sh: rgba(110,84,44,.32); --d-font: Georgia,"Palatino Linotype","Book Antiqua",Palatino,"Times New Roman",serif;
+}
+body.skin-navy-gold {
+  --d-bg: linear-gradient(150deg,#1f4a84 0%,#12325f 52%,#0a2142 100%);
+  --d-bg2: linear-gradient(150deg,#275795,#163a6c);
+  --d-card: linear-gradient(160deg,#17396b,#091d3d);
+  --d-well: linear-gradient(180deg,#06152e,#0d2a52);
+  --d-acc: linear-gradient(180deg,#fff6bf 0%,#f0dc72 38%,#E1CD5E 62%,#b8962c 100%);
+  --d-edge: #7a6217; --d-ink: #08204a; --d-text: #f6ecc4; --d-text2: rgba(246,236,196,.78); --d-glyph: #f0dc72;
+  --d-dome: radial-gradient(130% 150% at 22% 0%,#5aa0ec,#1f62a8 38%,#0b2a55);
+  --d-ring: rgba(240,220,114,.55); --d-arrow: #17396b; --d-sh: rgba(2,10,30,.62); --d-hi: rgba(170,205,255,.24);
+  --d-groove: linear-gradient(90deg,#b8962c,#f0dc72); --d-font: Georgia,"Palatino Linotype","Book Antiqua",Palatino,"Times New Roman",serif;
+}
+body.skin-luxury {
+  --d-bg: linear-gradient(150deg,#26222c 0%,#16131b 50%,#0a090d 100%);
+  --d-bg2: linear-gradient(150deg,#322d39,#1b1822);
+  --d-card: linear-gradient(160deg,#211e27,#09080c);
+  --d-well: linear-gradient(180deg,#040307,#15121b);
+  --d-acc: linear-gradient(180deg,#fff2de 0%,#fee1b5 28%,#f7d4a5 52%,#f4c188 76%,#b77b4c 100%);
+  --d-edge: #7a4f2c; --d-ink: #1a1007; --d-text: #f1e0c8; --d-text2: rgba(241,224,200,.76); --d-glyph: #f7d4a5;
+  --d-dome: radial-gradient(130% 150% at 22% 0%,#6a5f72,#2d2834 40%,#0b090f);
+  --d-ring: rgba(247,212,165,.55); --d-arrow: #211e27; --d-sh: rgba(0,0,0,.7); --d-hi: rgba(255,236,210,.16);
+  --d-groove: linear-gradient(90deg,#b77b4c,#f7d4a5); --d-font: Georgia,"Palatino Linotype","Book Antiqua",Palatino,"Times New Roman",serif;
+  --cx-brown: #1a1007;
+}
+
+/* ═══ A. COMMUN AUX 3 THÈMES ═══════════════════════════════════════════════════ */
+/* A1. titres de menu longs : jamais tronqués (retour à la ligne propre, ligne qui grandit) */
+body:not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li > a,
+body:not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li > a { height: auto !important; min-height: 44px; align-items: center !important; }
+body:not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li > a > span:not(.sb-icon):not(.label):not(.pull-right),
+body:not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li > a > span:not(.sb-icon):not(.label) {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  line-height: 1.18 !important; padding: 5px 0 !important; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; hyphens: auto;
+  font-size: clamp(12.5px, .86vw, 14.5px);
+}
+/* A2. Georgia partout, jamais en gras, dans l'enveloppe */
+body.skin-taupe, body.skin-navy-gold, body.skin-luxury { --cx-font: var(--d-font); }
+:is(body.skin-taupe,body.skin-navy-gold,body.skin-luxury) :is(.sidebar-menu,.main-header .navbar,.skin-switcher-dropdown,.ug-menu,.breadcrumb) :is(a,span,small,strong,b,label,.sw-item-name,.sw-label) { font-family: var(--d-font) !important; font-weight: 400 !important; }
+/* A3. flèche du flyout : vraie pointe (plus de losange), collée à la carte */
+body.sidebar-collapse:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li:hover::before {
+  content: "" !important; position: absolute !important; left: calc(100% + 11px) !important; top: 13px !important;
+  width: 13px !important; height: 22px !important; border-radius: 0 !important; transform: none !important;
+  background: var(--d-arrow) !important; box-shadow: none !important;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%); filter: drop-shadow(-3px 0 3px rgba(0,0,0,.28)); z-index: 10001 !important;
+}
+/* A4. menu profil : le nom/direction s'adapte à la longueur */
+:is(body.skin-taupe,body.skin-navy-gold,body.skin-luxury) .main-header .navbar .ug-head { min-width: 0; }
+:is(body.skin-taupe,body.skin-navy-gold,body.skin-luxury) .main-header .navbar .ug-head-txt { min-width: 0 !important; flex: 1 1 0; }
+:is(body.skin-taupe,body.skin-navy-gold,body.skin-luxury) .main-header .navbar .ug-head-txt strong {
+  display: block !important; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.2 !important; font-size: clamp(13px, 1.05vw, 16px) !important; text-overflow: clip !important; overflow: visible !important;
+}
+:is(body.skin-taupe,body.skin-navy-gold,body.skin-luxury) .main-header .navbar .ug-head-txt small {
+  display: inline-block !important; max-width: 100% !important; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25 !important;
+  padding: 4px 12px !important; border-radius: 14px !important; font-size: clamp(10.5px, .8vw, 12px) !important;
+}
+/* A5. boutons du menu profil : argile extrudée douce (plus d'arête 3D) */
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn.ug-btn {
+  border: 0 !important; border-radius: 18px !important; height: 48px !important; font-family: var(--d-font) !important; font-style: italic !important; font-weight: 400 !important; letter-spacing: .01em;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease !important;
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn-change.ug-btn {
+  background: radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.55), transparent 55%), var(--d-acc) !important; color: var(--d-ink) !important;
+  box-shadow: 9px 11px 20px var(--d-sh), -5px -5px 12px rgba(255,255,255,.14), inset 2px 2px 4px rgba(255,255,255,.75), inset -3px -4px 8px rgba(0,0,0,.20) !important; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn-logout.ug-btn {
+  background: radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.4), transparent 55%), linear-gradient(160deg,#f0827a,#c9372f 62%,#a42a24) !important; color: #fff !important;
+  box-shadow: 9px 11px 20px var(--d-sh), -5px -5px 12px rgba(255,255,255,.12), inset 2px 2px 4px rgba(255,255,255,.5), inset -3px -4px 8px rgba(80,10,6,.35) !important; text-shadow: 0 1px 1px rgba(80,10,6,.5);
+}
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn.ug-btn:hover { transform: translateY(-2px) !important; filter: brightness(1.06); }
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn.ug-btn:active { transform: translateY(1px) scale(.985) !important; filter: none;
+  box-shadow: inset 4px 5px 10px rgba(0,0,0,.38), inset -3px -3px 8px rgba(255,255,255,.14) !important; }
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-btn.ug-btn::before { filter: none; }
+/* A6. bouton de bord de la sidebar : toujours entier, au-dessus de tout */
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-sidebar > .sh-edge-toggle.sh-edge-toggle { z-index: 1300 !important; clip-path: none !important; border-radius: 50% !important; overflow: visible !important; }
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury) .main-sidebar { overflow: visible !important; }
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury) .main-sidebar > .sidebar { max-height: calc(100vh - 150px); overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; border-radius: 0 0 26px 26px; }
+body.sidebar-collapse:is(.skin-taupe,.skin-navy-gold,.skin-luxury) .main-sidebar > .sidebar { overflow: visible; max-height: none; }
+/* A7. synchro de la coche du sélecteur : uniquement le thème actif */
+body:is(.skin-taupe,.skin-navy-gold,.skin-luxury) .skin-switcher-dropdown .sw-item::after { opacity: 0 !important; transform: scale(.4) !important; }
+body.skin-taupe .skin-switcher-dropdown .sw-item:has(.sw-swatch-taupe)::after,
+body.skin-navy-gold .skin-switcher-dropdown .sw-item:has(.sw-swatch-navy-gold)::after,
+body.skin-luxury .skin-switcher-dropdown .sw-item:has(.sw-swatch-luxury)::after { opacity: 1 !important; transform: scale(1) !important; }
+
+/* ═══ B. THÈMES SOMBRES : îles, tuiles, états ═════════════════════════════════ */
+/* B1. îles : argile sombre, reflet haut, rim lumineux, ombre profonde */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar.navbar,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-sidebar.main-sidebar,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-sidebar::before {
+  background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 34%), var(--d-bg) !important;
+  box-shadow: 12px 16px 32px var(--d-sh), -5px -5px 16px rgba(255,255,255,.05), inset 1.5px 1.5px 0 var(--d-hi), inset -3px -5px 12px rgba(0,0,0,.40) !important;
+}
+/* B2. tuiles d'icônes : bouton or/champagne bombé, glyphe encre (contraste fort sur fond sombre) */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon {
+  background: radial-gradient(circle at 30% 18%, rgba(255,255,255,.85), transparent 46%), var(--d-acc) !important;
+  box-shadow: 0 3px 0 var(--d-edge), 0 8px 12px rgba(0,0,0,.5), inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -4px 6px rgba(0,0,0,.22) !important;
+  border-radius: 14px !important; color: var(--d-ink) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon svg,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon svg * { color: var(--d-ink) !important; stroke: var(--d-ink) !important; filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li > a,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li > a.ui-link { color: var(--d-text) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li > a { color: var(--d-text2) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li > a:hover,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li > a:hover {
+  background: radial-gradient(130px circle at var(--mx,28%) var(--my,50%), rgba(255,255,255,.14), transparent 68%), var(--d-bg2) !important;
+  box-shadow: 5px 7px 14px var(--d-sh), inset 1px 1px 0 var(--d-hi) !important; color: var(--d-text) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.menu-open:not(.active) > a { background: var(--d-well) !important; box-shadow: inset 4px 5px 10px rgba(0,0,0,.6), inset -2px -2px 6px var(--d-hi) !important; }
+/* B3. ACTIF : ligne or/champagne (texte encre) — la tuile devient un dôme sombre à glyphe or */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a.ui-link,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a:hover,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a {
+  background: var(--d-acc) !important; color: var(--d-ink) !important;
+  box-shadow: 7px 9px 16px var(--d-sh), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -6px 10px rgba(0,0,0,.18) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  -webkit-text-fill-color: var(--d-ink) !important; color: var(--d-ink) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu li.active > a .sb-icon {
+  background: var(--d-dome) !important;
+  box-shadow: 0 0 0 2px var(--d-ring), inset 0 2.5px 3px rgba(255,255,255,.55), inset 0 -8px 12px rgba(0,0,0,.5), 4px 6px 10px rgba(0,0,0,.45) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu li.active > a .sb-icon svg,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu li.active > a .sb-icon svg * { color: var(--d-glyph) !important; stroke: var(--d-glyph) !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)) !important; }
+/* rail réduit : l'actif = la tuile seule (dôme à glyphe or) */
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a,
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a:hover { background: transparent !important; box-shadow: none !important; }
+/* B4. sous-menu : rainure et nœuds en or */
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu::before { background: var(--d-well) !important; box-shadow: inset 1.5px 1.5px 3px rgba(0,0,0,.8), 0 1px 0 var(--d-hi) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li::before { background: var(--d-well) !important; box-shadow: inset 1px 1px 2px rgba(0,0,0,.8), 0 1px 0 var(--d-hi) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li::after { background: radial-gradient(circle at 34% 28%, #fff, #8a8f9c 75%) !important; box-shadow: 0 2px 3px rgba(0,0,0,.6) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li:hover::before,
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active::before { background: var(--d-groove) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li:hover::after,
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active::after { background: var(--d-acc) !important; box-shadow: 0 2px 4px rgba(0,0,0,.6), 0 0 0 3px var(--d-ring) !important; }
+/* badges : pastille or, texte encre */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu .label.pull-right,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu small.label { background: var(--d-acc) !important; color: var(--d-ink) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5); box-shadow: inset 0 1.5px 1px rgba(255,255,255,.8), inset 0 -2px 3px rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.4) !important; }
+/* déconnexion : coussin rouge, glyphe clair */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon.sb-icon-danger { background: radial-gradient(circle at 30% 18%, rgba(255,255,255,.6), transparent 46%), linear-gradient(160deg,#f0827a,#b3302a) !important; box-shadow: 0 3px 0 #6e1712, 0 8px 12px rgba(0,0,0,.5), inset 0 1.5px 0 rgba(255,255,255,.6) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon.sb-icon-danger svg,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .sb-icon.sb-icon-danger svg * { color: #fff !important; stroke: #fff !important; }
+/* B5. flyout du rail : carte sombre, titre = plaque or à TEXTE ENCRE (lisible) */
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu {
+  background: var(--d-card) !important; box-shadow: 14px 18px 36px var(--d-sh), inset 1.5px 1.5px 0 var(--d-hi), inset -3px -5px 12px rgba(0,0,0,.4) !important;
+}
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li:hover > a > span:not(.sb-icon):not(.label):not(.pull-right) {
+  background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.6), transparent 55%), var(--d-acc) !important;
+  color: var(--d-ink) !important; -webkit-text-fill-color: var(--d-ink) !important; font-weight: 400 !important; font-style: italic !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55) !important; box-shadow: inset 0 2px 1px rgba(255,255,255,.8), inset 0 -4px 6px rgba(0,0,0,.2), 0 8px 14px -4px rgba(0,0,0,.55) !important;
+}
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a { color: var(--d-text) !important; font-weight: 400 !important; }
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a:hover { background: var(--d-bg2) !important; }
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a { background: var(--d-acc) !important; color: var(--d-ink) !important; }
+/* B6. top-bar : marque (plaque or/encre), coussins, bouton de bord */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) #lab2.sh-brand #lab5 { color: var(--d-ink) !important; -webkit-text-fill-color: var(--d-ink) !important; text-shadow: 0 1px 0 rgba(255,255,255,.55) !important; font-weight: 400 !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) #lab2.sh-brand { background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.55), transparent 55%), var(--d-acc) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar a.sh-act.sh-act,
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar a#layout-setup.sh-act { background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 45%), var(--d-bg2) !important; color: var(--d-text) !important; box-shadow: 7px 9px 16px var(--d-sh), -3px -3px 9px rgba(255,255,255,.06), inset 1px 1px 0 var(--d-hi), inset -2px -3px 6px rgba(0,0,0,.35) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar a.sh-act.sh-act svg, body:is(.skin-navy-gold,.skin-luxury) .main-header .navbar a.sh-act i { color: var(--d-glyph) !important; stroke: var(--d-glyph) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-sidebar > .sh-edge-toggle.sh-edge-toggle { background: var(--d-acc) !important; color: var(--d-ink) !important; box-shadow: 0 4px 0 var(--d-edge), 0 10px 16px rgba(0,0,0,.5), inset 0 2px 1px rgba(255,255,255,.85) !important; }
+/* B7. sélecteur de thème & menu profil : textes lisibles sur fond sombre */
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .skin-switcher-dropdown .sw-label { color: var(--d-text) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .skin-switcher-dropdown .sw-item-name { color: var(--d-text) !important; font-weight: 400 !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .skin-switcher-dropdown .sw-item-desc { color: var(--d-text2) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .skin-switcher-dropdown .sw-item { background: linear-gradient(180deg, rgba(255,255,255,.07), transparent 45%), var(--d-bg2) !important; box-shadow: 6px 8px 14px var(--d-sh), inset 1px 1px 0 var(--d-hi) !important; }
+body.skin-navy-gold:not(#sh):not(#cx) .skin-switcher-dropdown .sw-item:has(.sw-swatch-navy-gold),
+body.skin-luxury:not(#sh):not(#cx) .skin-switcher-dropdown .sw-item:has(.sw-swatch-luxury) { background: var(--d-acc) !important; box-shadow: 0 0 0 2px var(--d-ring), 6px 9px 16px var(--d-sh), inset 0 2px 1px rgba(255,255,255,.8) !important; }
+body.skin-navy-gold .skin-switcher-dropdown .sw-item:has(.sw-swatch-navy-gold) :is(.sw-item-name,.sw-item-desc),
+body.skin-luxury .skin-switcher-dropdown .sw-item:has(.sw-swatch-luxury) :is(.sw-item-name,.sw-item-desc) { color: var(--d-ink) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-menu > li.ug-head .ug-head-txt strong { color: var(--d-text) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .main-header .navbar .ug-head-txt small { color: var(--d-ink) !important; font-weight: 400 !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important; }
+
+/* ═══ C. PAGES : texte clair sur fond sombre, dialog d'upload premium ═════════ */
+body:is(.skin-navy-gold,.skin-luxury) .content-wrapper { color: var(--d-text); }
+body:is(.skin-navy-gold,.skin-luxury) .content-header > h1, body:is(.skin-navy-gold,.skin-luxury) .content-header > h1 small { color: var(--d-text) !important; font-family: var(--d-font) !important; font-weight: 400 !important; }
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog.ui-dialog {
+  background: radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.10), transparent 55%), var(--d-card) !important;
+  box-shadow: 0 70px 130px -40px rgba(0,0,0,.9), 0 30px 60px -30px rgba(0,0,0,.7), inset 1.5px 1.5px 0 var(--d-hi) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-dialog-content, body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-dialog-content :is(span,p,label,div,td,strong,b,small) { color: var(--d-text); }
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-dialog-title { color: var(--d-ink) !important; background: var(--d-acc); padding: 7px 18px; border-radius: 14px; font-weight: 400 !important; letter-spacing: .14em !important; box-shadow: inset 0 2px 1px rgba(255,255,255,.8), 0 5px 9px rgba(0,0,0,.4); }
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-dialog-title::before { background: var(--d-ink) !important; }
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-fileupload-buttonbar .ui-button { font-family: var(--d-font) !important; font-weight: 400 !important; }
+body:is(.skin-navy-gold,.skin-luxury) #uploadNcstFileDialog .ui-fileupload-content { background: rgba(0,0,0,.28) !important; border: 1.5px dashed var(--d-ring) !important; border-radius: 22px !important; box-shadow: inset 4px 5px 12px rgba(0,0,0,.5) !important; }
+
+/* ═══ D. reflet de verre (comme .ba-stat) sur les cartes — uniquement si le pseudo-élément est libre ═══ */
+/* .bh-card : ::before et ::after déjà utilisés -> ignoré */
+/* .bh-hero : ::before et ::after déjà utilisés -> ignoré */
+.bh-bar::before { content:""; position:absolute; left:8px; right:8px; top:2px; height:38%; border-radius:inherit; background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0)); pointer-events:none; z-index:0; }
+/* .ba-org-card : ::before et ::after déjà utilisés -> ignoré */
+.fu-search-panel::before { content:""; position:absolute; left:8px; right:8px; top:2px; height:38%; border-radius:inherit; background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0)); pointer-events:none; z-index:0; }
+/* .fu-sectors > * : ::before et ::after déjà utilisés -> ignoré */
+/* .box : ::before et ::after déjà utilisés -> ignoré */
+
+/* ═══ E. pastilles du sélecteur de thème ═══ */
+.sw-swatch-taupe      { background: linear-gradient(145deg,#fffaf0,#e4d3b0 55%,#BC9E6E) !important; }
+.sw-swatch-navy-gold  { background: linear-gradient(145deg,#4a92e0,#123663 55%,#E1CD5E) !important; }
+.sw-swatch-luxury     { background: linear-gradient(145deg,#FEE1B5,#F4C188 40%,#2a2430 62%,#0d0c12) !important; }
+
+/* ═══ F. flyout du rail : tuiles des lignes (or/encre) et ligne active (dôme/glyphe) ═══ */
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a .sb-icon,
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a:hover .sb-icon {
+  background: radial-gradient(circle at 30% 18%, rgba(255,255,255,.85), transparent 46%), var(--d-acc) !important;
+  box-shadow: 0 2px 0 var(--d-edge), 0 5px 8px rgba(0,0,0,.45), inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -3px 5px rgba(0,0,0,.22) !important;
+}
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a .sb-icon svg,
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li > a .sb-icon svg * { color: var(--d-ink) !important; stroke: var(--d-ink) !important; }
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a .sb-icon { background: var(--d-dome) !important; box-shadow: 0 0 0 2px var(--d-ring), inset 0 2.5px 3px rgba(255,255,255,.55), inset 0 -7px 10px rgba(0,0,0,.5) !important; }
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a .sb-icon svg,
+body.sidebar-collapse:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.treeview:hover > .treeview-menu > li.active > a .sb-icon svg * { color: var(--d-glyph) !important; stroke: var(--d-glyph) !important; }
+
+/* ═══ G. sous-menu actif (hors rail) + reflet de l'actif plus net ═══ */
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a {
+  background: var(--d-acc) !important; color: var(--d-ink) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important;
+  box-shadow: 6px 8px 14px var(--d-sh), inset 0 2px 1px rgba(255,255,255,.8), inset 0 -5px 8px rgba(0,0,0,.18) !important;
+}
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon { background: var(--d-dome) !important; box-shadow: 0 0 0 2px var(--d-ring), inset 0 2px 3px rgba(255,255,255,.55), inset 0 -6px 9px rgba(0,0,0,.5) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon svg,
+body:is(.skin-navy-gold,.skin-luxury):not(.sidebar-collapse):not(#sh):not(#cx) .sidebar-menu.sidebar-menu .treeview-menu > li.active > a .sb-icon svg * { color: var(--d-glyph) !important; stroke: var(--d-glyph) !important; }
+body:is(.skin-navy-gold,.skin-luxury):not(#sh):not(#cx) .sidebar-menu.sidebar-menu > li.active > a::before { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)) !important; mix-blend-mode: soft-light; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+			       
+
+<head> 
+                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  
+                <link rel="stylesheet" type="text/css" href="bootstrap.min.css"/>
+      
+                <link rel="stylesheet" type="text/css" href="datatables.min.css"/>
+                 <link rel="stylesheet" type="text/css" href="css/datatables.css"/>
+                        <link rel="stylesheet" type="text/css" href="css/style.css"/>
+         
+                       
+            
+      
+    
+       
+            
+</head>
+
+ <body class="container">
+<div class="main content row">
+  <div class="header">
+    <h1 class="page-header"><strong><center>Historique de Televersement</center></strong></h1>
+  </div>
+  <div class="table-header row col-md-12">
+    <div class="input-group input-daterange col-md-6 col-lg-6 col-sm-12">
+      <input type="text" class="form-control" id="startdate"></input>
+      <div class="input-group-addon">to</div>
+      <input type="text" class="form-control" id="enddate"></input>
+    </div>
+    <div class="col-md-6 col-lg-6 col-sm-12 actions" id="actions">
+    
+    </div>
+  </div>
+  
+  <table id="mytable" class="display" cellspacing="0" width="100%">
+    <thead style="background-color:  #c0c0c0">
+    <tr>
+      <th>id</th>
+      <th>Nom Banque</th>
+      <th>Fichier</th>
+      <th>Code Fichier</th>
+      <th>Date Debut</th>
+      <th>Nbre Tele</th>
+    </tr>
+    </thead>
+    <tfoot>
+    <tr>
+     <th>id</th>
+      <th>Nom Banque</th>
+      <th>Fichier</th>
+      <th>Code Fichier</th>
+      <th>Date Debut</th>
+      <th>Nbre Tele</th>
+    </tr>
+    </tfoot>
+   
+  </table>
+</div>
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="datatables.min.js"></script>
+<script type="text/javascript" src="bootstrap.min.js"></script>
+                
+ <script type="text/javascript" src="j.js"></script>
+       
+
+
+
+
+ 
+
+</body>
+</html>
+	
+	
+	

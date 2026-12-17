@@ -1,0 +1,230 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════
+   fileUploadTabView_clay.css — cartes secteur « clay + skeuomorphe »
+   + suggestions de recherche (navy dégradé, pastilles lumineuses)
+   À charger APRÈS fileUploadTabView_carousel.css. Supprimer ce fichier = retour à la v6.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Carte secteur : argile gonflée ─────────────────────────── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  border-radius: 32px !important;
+  background:
+    radial-gradient(rgba(80,50,15,.045) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(120% 85% at 12% 0%, rgba(255,255,255,.98), rgba(255,255,255,0) 56%),
+    radial-gradient(95% 95% at 100% 100%, rgba(var(--acc), .22), rgba(var(--acc), 0) 66%),
+    linear-gradient(145deg, #fffdf9, #f1ebe0) !important;
+  box-shadow:
+    inset 8px 9px 16px rgba(255,255,255,.96),
+    inset -9px -13px 22px rgba(var(--acc), .22),
+    15px 22px 36px -12px rgba(var(--acc), .42),
+    -8px -8px 18px rgba(255,255,255,.80),
+    0 3px 6px rgba(70,45,10,.08) !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  opacity: .94; filter: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a { padding: 22px 20px !important; gap: 18px; }
+
+/* arête lumineuse (haut-gauche) / ombrée (bas-droite) */
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  padding: 2px;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,255,255,0) 42%, rgba(var(--acc), .30) 100%) !important;
+}
+
+/* survol / appui */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  background-size: 7px 7px, auto, auto, auto !important;
+  opacity: 1;
+  box-shadow:
+    inset 8px 9px 16px rgba(255,255,255,.98),
+    inset -9px -13px 22px rgba(var(--acc), .26),
+    20px 34px 48px -14px rgba(var(--acc), .55),
+    -8px -8px 20px rgba(255,255,255,.9),
+    0 4px 8px rgba(70,45,10,.08) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):active {
+  --s: .975; --ty: 3px; --tz: 0px;
+  box-shadow:
+    inset 11px 13px 24px rgba(var(--acc), .30),
+    inset -8px -8px 16px rgba(255,255,255,.92),
+    0 5px 10px rgba(70,45,10,.10) !important;
+}
+
+/* ── 2. Orbe d'icône : dôme de verre + lunette ─────────────────── */
+#tabViewId .sec-ico {
+  flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255,255,255,.75) 0 12%, rgba(255,255,255,0) 36%),
+    radial-gradient(circle at 70% 84%, rgba(0,0,0,.24), rgba(0,0,0,0) 56%),
+    linear-gradient(145deg, rgba(var(--acc), 1), rgba(var(--acc), .70));
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.7),
+    inset 0 -7px 11px rgba(0,0,0,.22),
+    0 0 0 5px rgba(255,255,255,.80),
+    0 0 0 6px rgba(var(--acc), .18),
+    0 18px 24px -6px rgba(var(--acc), .62),
+    6px 11px 16px -4px rgba(0,0,0,.16);
+}
+#tabViewId .sec-ico::after {
+  inset: auto; top: 6%; left: 15%; right: auto; bottom: auto; width: 58%; height: 38%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,.80), rgba(255,255,255,0));
+}
+#tabViewId .sec-ico::before {
+  top: 17px; right: 17px; bottom: 17px; left: 17px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.38)) drop-shadow(0 -1px 0 rgba(255,255,255,.35));
+}
+#tabViewId .ui-tabs-nav > li:hover .sec-ico { transform: rotate(-5deg) scale(1.08); }
+
+/* ── 3. Textes gravés ──────────────────────────────────────────── */
+#tabViewId .sec-t { font-size: 16px; font-weight: 800; text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(0,0,0,.06); }
+#tabViewId .sec-s {
+  padding: 4px 12px 4px 10px; color: rgb(var(--acc));
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(var(--acc), .14));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 4px rgba(var(--acc), .20), 0 4px 8px -3px rgba(var(--acc), .40);
+}
+
+/* compteur : fenêtre gravée */
+#tabViewId .sec-count {
+  min-width: 78px; padding: 12px 12px 10px; border-radius: 24px;
+  background: linear-gradient(160deg, rgba(var(--acc), .10), rgba(var(--acc), .03)), #f6f1e8;
+  box-shadow: inset 4px 5px 10px rgba(var(--acc), .28), inset -4px -5px 9px rgba(255,255,255,.96), 0 1px 0 rgba(255,255,255,.9);
+}
+#tabViewId .sec-n { font-size: 28px; filter: drop-shadow(0 1px 0 rgba(255,255,255,.95)); }
+#tabViewId .sec-l { color: #7b8aa0; text-shadow: 0 1px 0 rgba(255,255,255,.9); }
+
+/* ── 4. Carte active : argile navy brillante + orbe en or brossé ─ */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+  --s: 1.04; --ty: -12px; --tz: 70px;
+  opacity: 1;
+  background:
+    radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    radial-gradient(120% 80% at 14% 0%, rgba(255,255,255,.36), rgba(255,255,255,0) 52%),
+    radial-gradient(90% 120% at 100% 0%, rgba(225,205,94,.32), rgba(225,205,94,0) 55%),
+    radial-gradient(100% 90% at 0% 100%, rgba(0,6,20,.72), rgba(0,6,20,0) 62%),
+    linear-gradient(150deg, #2a64a8 0%, var(--fx-p) 46%, #051a38 100%) !important;
+  box-shadow:
+    inset 8px 9px 18px rgba(255,255,255,.28),
+    inset -11px -15px 28px rgba(0,8,26,.68),
+    0 56px 64px -32px rgba(3,14,36,.88),
+    0 28px 44px -16px rgba(var(--acc), .50),
+    0 0 64px -10px rgba(var(--acc), .45) !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after {
+  background: linear-gradient(145deg, rgba(255,255,255,.60), rgba(255,255,255,0) 42%, rgba(0,0,0,.40) 100%) !important;
+}
+#tabViewId li.ui-state-active .sec-t { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.50), 0 0 20px rgba(255,255,255,.14); }
+#tabViewId li.ui-state-active .sec-ico {
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255,255,255,.90) 0 10%, rgba(255,255,255,0) 32%),
+    conic-gradient(from 200deg, #fff3b0, #E1CD5E 18%, #b8993a 36%, #f6e9a0 52%, #8f7424 70%, #E1CD5E 86%, #fff3b0);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.95),
+    inset 0 -7px 11px rgba(110,80,10,.38),
+    0 0 0 5px rgba(255,255,255,.12),
+    0 0 0 6px rgba(225,205,94,.50),
+    0 0 34px rgba(225,205,94,.55),
+    0 20px 28px -8px rgba(0,0,0,.65);
+}
+#tabViewId li.ui-state-active .sec-ico::before { background: var(--fx-p); filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)); }
+#tabViewId li.ui-state-active .sec-s {
+  color: var(--fx-g);
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(225,205,94,.38), 0 6px 12px -4px rgba(0,0,0,.55);
+}
+#tabViewId li.ui-state-active .sec-count {
+  background: linear-gradient(160deg, rgba(0,8,26,.58), rgba(0,8,26,.30));
+  box-shadow: inset 4px 5px 11px rgba(0,0,0,.65), inset -2px -3px 6px rgba(255,255,255,.10), 0 1px 0 rgba(255,255,255,.16);
+}
+#tabViewId li.ui-state-active .sec-n { filter: drop-shadow(0 0 9px rgba(225,205,94,.65)); }
+#tabViewId li.ui-state-active .sec-l { color: rgba(255,255,255,.72); text-shadow: none; }
+
+/* ── 5. Suggestions de recherche : navy dégradé + pastilles lumineuses ── */
+.fu-sug .fu-sug-sec {
+  color: rgb(var(--acc)); background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(var(--acc), .14));
+  box-shadow: inset 0 1px 0 #fff, 0 4px 9px -3px rgba(var(--acc), .45);
+}
+.fu-sug.is-active {
+  color: #fff; transform: translateX(4px);
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 52%),
+    radial-gradient(90% 140% at 100% 0%, rgba(225,205,94,.32), rgba(225,205,94,0) 55%),
+    radial-gradient(80% 120% at 0% 100%, rgba(0,6,20,.62), rgba(0,6,20,0) 60%),
+    linear-gradient(135deg, #1d4f8a 0%, var(--fx-p) 48%, #051a38 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -12px 20px rgba(0,8,26,.45),
+    0 26px 38px -16px rgba(3,14,36,.88),
+    0 0 0 1px rgba(225,205,94,.28) !important;
+}
+.fu-sug.is-active .fu-sug-name { text-shadow: 0 -1px 0 rgba(0,0,0,.45); }
+.fu-sug.is-active mark {
+  color: #fff6bf; background: linear-gradient(transparent 58%, rgba(225,205,94,.55) 58%); text-shadow: 0 0 14px rgba(225,205,94,.60);
+}
+/* pastille secteur : verre clair + tuile néon à la couleur du secteur */
+.fu-sug.is-active .fu-sug-sec {
+  color: #fff; padding-right: 13px;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.40), inset 0 0 0 1px rgba(255,255,255,.18), 0 0 20px -2px rgba(var(--acc), .85);
+  text-shadow: 0 0 12px rgba(var(--acc), 1), 0 1px 2px rgba(0,0,0,.5);
+}
+.fu-sug.is-active .fu-sug-sec i {
+  background: linear-gradient(145deg, rgba(255,255,255,.60), rgba(255,255,255,0) 55%), rgb(var(--acc));
+  box-shadow: 0 0 14px rgba(var(--acc), 1), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.fu-sug.is-active .badge-echeancier { box-shadow: inset 0 0 0 1px rgba(255,255,255,.40), 0 0 16px -2px currentColor; filter: brightness(1.12) saturate(1.2); }
+.fu-sug.is-active .fu-sug-code {
+  color: var(--fx-g); background: rgba(225,205,94,.16); box-shadow: inset 0 0 0 1px rgba(225,205,94,.42), 0 0 14px -3px rgba(225,205,94,.6);
+}
+.fu-sug.is-active .ftype-icon { box-shadow: 0 0 0 2px rgba(255,255,255,.25), 0 14px 22px -8px rgba(0,0,0,.6); }
+.fu-sug.is-active .fu-sug-go { background: var(--fx-g); filter: drop-shadow(0 0 8px rgba(225,205,94,.8)); }
+
+/* ── 6. Petits écrans ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li { border-radius: 26px !important; }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li > a { padding: 16px 14px !important; gap: 13px; }
+  #tabViewId .sec-ico { flex-basis: 52px; width: 52px; height: 52px; }
+  #tabViewId .sec-ico::before { top: 14px; right: 14px; bottom: 14px; left: 14px; }
+  #tabViewId .sec-count { min-width: 62px; padding: 9px 9px 8px; }
+  #tabViewId .sec-n { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { #tabViewId li, #tabViewId .sec-ico { transition: none !important; } }
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. Correctifs : titres longs, pastille de fréquence, gravure réelle
+   ═══════════════════════════════════════════════════════════════════ */
+#tabViewId.ui-tabs > .ui-tabs-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 370px)); }
+
+/* la carte devient une grille : [orbe] [texte qui rétrécit] [compteur] -> plus aucun chevauchement */
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 15px;
+}
+#tabViewId .sec-txt { min-width: 0; }
+#tabViewId .sec-count { min-width: 70px; padding: 11px 10px 9px; }
+#tabViewId .sec-n { font-size: 26px; }
+
+/* titre : coupe à l'espace, casse un mot trop long, 3 lignes max */
+#tabViewId .sec-t {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  overflow-wrap: anywhere; line-height: 1.22; letter-spacing: .012em;
+  padding: 1px 3px 4px 1px; margin: -1px -3px -4px -1px;
+}
+
+/* pastille de fréquence : jamais tronquée, passe à la ligne si besoin */
+#tabViewId .sec-s {
+  display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%;
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+  border-radius: 14px; padding: 5px 12px 5px 10px; font-size: 10px; letter-spacing: .035em; line-height: 1.3;
+}
+#tabViewId .sec-s::before { margin-top: .3em; }
+#tabViewId .sec-s:empty { display: none; }
+
+/* gravure réelle (filtre SVG : ombre intérieure haut-gauche + arête lumineuse bas-droite) */
+#tabViewId .sec-t { color: #2b3a55; text-shadow: none; filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='e' x='-6%25' y='-25%25' width='112%25' height='160%25' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceAlpha' dx='.7' dy='1.5' result='ho'/%3E%3CfeGaussianBlur in='ho' stdDeviation='.45' result='hb'/%3E%3CfeFlood flood-color='%23ffffff' flood-opacity='1'/%3E%3CfeComposite in2='hb' operator='in' result='hl'/%3E%3CfeOffset in='SourceAlpha' dx='1.2' dy='1.7' result='io'/%3E%3CfeGaussianBlur in='io' stdDeviation='.85' result='ib'/%3E%3CfeComposite in='SourceAlpha' in2='ib' operator='out' result='im'/%3E%3CfeFlood flood-color='%230b1a33' flood-opacity='.62'/%3E%3CfeComposite in2='im' operator='in' result='is'/%3E%3CfeMerge%3E%3CfeMergeNode in='hl'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='is'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#e"); }
+#tabViewId li.ui-state-active .sec-t { color: #fff; text-shadow: none; filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='d' x='-6%25' y='-25%25' width='112%25' height='160%25' color-interpolation-filters='sRGB'%3E%3CfeOffset in='SourceAlpha' dx='.7' dy='1.5' result='ho'/%3E%3CfeGaussianBlur in='ho' stdDeviation='.45' result='hb'/%3E%3CfeFlood flood-color='%23ffffff' flood-opacity='.40'/%3E%3CfeComposite in2='hb' operator='in' result='hl'/%3E%3CfeOffset in='SourceAlpha' dx='1.2' dy='1.7' result='io'/%3E%3CfeGaussianBlur in='io' stdDeviation='.85' result='ib'/%3E%3CfeComposite in='SourceAlpha' in2='ib' operator='out' result='im'/%3E%3CfeFlood flood-color='%2300081a' flood-opacity='.55'/%3E%3CfeComposite in2='im' operator='in' result='is'/%3E%3CfeMerge%3E%3CfeMergeNode in='hl'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='is'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#d"); }
+#tabViewId .sec-l { text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -1px 0 rgba(0,0,0,.10); }
+
+@media (max-width: 380px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li > a { grid-template-columns: auto minmax(0, 1fr); }
+  #tabViewId .sec-count { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 10px; margin-top: 10px; }
+  #tabViewId .sec-l { margin-top: 0; }
+}

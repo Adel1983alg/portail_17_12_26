@@ -1,0 +1,858 @@
+@charset "UTF-8";
+
+/* =============================================
+   skinNew_floating.css — AdminFaces "Island UI"
+   Banque d'Algérie — v3.0 — 07/04/26
+   Chaque composant flotte comme une île séparée
+   Logo | Navbar | Sidebar | Content-wrapper
+   ============================================= */
+
+/* ---- Variables globales ---- */
+:root {
+  --ba-blue:        #002f5c;
+  --ba-gold:        #E1CD5E;
+  --ba-gold-warm:   #BC9E6E;
+  --ba-gold-light:  #FFF6E8;
+  --glass-blur:     blur(18px) saturate(1.4);
+  /* Ombre multi-couches : une portée longue (30px) et une ombre de contact (2px) */
+  --glass-shadow:    0 20px 50px rgba(0, 0, 0, 0.3), 0 2px 10px rgba(0, 0, 0, 0.2);  /* removed 08/04/26 ,   0 8px 32px rgba(0, 47, 92, 0.18); */
+  
+  /* On renforce aussi l'éclat interne pour l'effet verre */
+  --glass-inset:    inset 0 1px 1px rgba(255, 255, 255, 0.5);  /* removed 08/04/26  ,   inset 0 1px 0 rgba(255, 255, 255, 0.35); */
+  
+  --header-h:       61px;
+  --sidebar-w:      260px;
+  --sidebar-mini-w: 52px;
+  --gap:            20px;       /* 12 px to 20 px espace entre les îles */
+  --radius:         20px;       /* 18 px to 20 px arrondi de chaque île */
+}
+
+/* =================================================================
+   FOND GLOBAL — le "ocean" derrière les îles
+   ================================================================= */
+
+body.skin-blue,
+body.skin-blue.sidebar-mini,
+body.skin-blue.sidebar-collapse {
+  background:  /* radial-gradient(ellipse 120% 80% at 15% 25%,   #4a7fa0 0%, #2d5f80 25%, #133a5c 58%, #071528 100%) fixed !important; removed 08/04/26 */
+  
+  /*   radial-gradient(circle at 20% 30%, rgba(0, 47, 92, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(188, 158, 110, 0.15) 0%, transparent 40%),
+    linear-gradient(135deg, #050a14 0%, #001529 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;  removed 2 ; 08/04/26 */
+  radial-gradient(circle at 50% 50%, #0a192f 0%, #020c1b 100%) fixed !important;
+  background-color: #020c1b !important;
+  /* overflow reste auto pour que la page scroll si contenu long */
+}
+
+/* LE TRUC GÉNIAL : On ajoute un subtil grain de verre au fond */
+
+
+/* =================================================================
+   WRAPPER — invisible, juste un espace de respiration
+   PAS de background, PAS de border, PAS de backdrop-filter
+   Il laisse chaque île visible sur le fond
+   ================================================================= */
+
+.skin-blue .wrapper {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: var(--gap) !important;
+  min-height: 100vh;
+  height: auto !important;
+}
+
+.skin-blue .wrapper::before {
+  display: none !important; /* pas de pseudo-élément sur wrapper transparent */
+}
+
+/* =================================================================
+   MAIN-HEADER — conteneur du logo + navbar
+   Lui aussi transparent : chaque enfant est son propre île
+   ================================================================= */
+
+.skin-blue .main-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  /* height naturelle : calculée par les enfants */
+  position: relative;
+  z-index: 820;
+  /* Espace entre le header et le contenu en dessous */
+  margin-bottom: var(--gap);
+}
+
+/* =================================================================
+   ÎLE 1 — LOGO
+   Flotte en haut à gauche, arrondi, séparé de la navbar
+   ================================================================= */
+
+.skin-blue .main-header .logo {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.92) 0%,
+    rgba(255, 246, 232, 0.82) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  width: var(--sidebar-w) !important;
+  height: var(--header-h) !important;
+  line-height: var(--header-h) !important;
+  /* Espace à droite pour séparer du navbar */
+  margin-right: var(--gap);
+  /* Flotte légèrement */
+  float: left;
+  color: var(--ba-blue);
+  overflow: hidden;
+}
+
+.skin-blue .main-header .logo .logo-lg img {
+  height: 45px !important;
+  width: auto !important;
+  vertical-align: middle;
+}
+
+/* =================================================================
+   ÎLE 2 — NAVBAR
+   Flotte à droite du logo, arrondie, séparée
+   ================================================================= */
+
+.skin-blue .main-header .navbar {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.82) 0%,
+    rgba(255, 246, 232, 0.72) 50%,
+    rgba(188, 158, 110, 0.82) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  /* FIX HAUTEUR : fixe à exactement header-h — stoppe l'inflation par #lab2 */
+  height: var(--header-h) !important;
+  
+  /* La navbar commence après le logo + gap */
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  
+  /* Espace à droite pour ne pas toucher le bord du wrapper 
+  margin-right: 0;   Claude*/
+  
+  /* Gemini */
+  margin-right: var(--gap) !important; /* Ajout d'une marge à droite pour l'effet île */
+  
+  /* display flex pour centrer verticalement tous les éléments  les enfants*/
+  display: flex !important;
+  align-items: center !important;
+  /* Gemini */
+  justify-content: space-between !important; /* Pousse le titre à gauche et le menu à droite */
+    padding: 0 15px !important;
+    
+     overflow:  visible !important	; /* hidden;  removed  car le menu drop down de la top bar user pour ce deconnecter ne saffiche plus*/
+}
+
+/* #lab2 : centrage vertical dans la navbar hauteur fixe */
+#lab2 {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding-left: 12px;
+  
+  /* On retire le positionnement absolute qui cause le chevauchement  claude */
+    position: relative !important; 
+    left: auto !important;
+    top: auto !important;
+    
+    /* Effet Glassmorphism demandé Gimini */
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(10px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    border-radius: 12px !important;
+    padding: 5px 20px !important;
+    height: fit-content !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+    
+    /* Alignement vertical du texte */
+    display: flex;
+    align-items: center;
+    
+    margin-left: 15px !important;  /* Petit espace après le bouton toggle */
+  white-space: nowrap;           /* Évite que le titre ne revienne à la ligne */
+}
+
+#lab5 {
+  line-height: 1;
+  margin: 0;
+  
+  /* Gemini */
+  font-size: 1.4em !important;
+    color: var(--ba-blue) !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    white-space: nowrap; /* Évite que le titre ne passe sur deux lignes */
+}
+
+/* sidebar-toggle centré verticalement */
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: var(--ba-blue);
+  border-radius: 10px;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  transition: all 0.3s ease;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  color: var(--ba-gold);
+  background: var(--ba-blue);
+  box-shadow: 0 4px 20px rgba(0, 47, 92, 0.4);
+}
+
+.skin-blue .main-header .navbar .nav > li > a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 4px 2px;
+  display: flex;
+  align-items: center;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover {
+  background: rgba(0, 47, 92, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 47, 92, 0.12);
+}
+
+/* navbar-custom-menu aligné */
+.navbar-custom-menu,
+.navbar-custom-menu > .nav.navbar-nav {
+  display: flex !important;
+  align-items: center !important;
+  height: var(--header-h) !important;
+  
+  /* Gemini */
+  
+  display: flex !important;
+  margin-left: auto !important;  /* ca a marcher 47 % depuis console firefox mais auto *ca marche depui mon css*/
+  /* margin-right: auto !important;  removed 08/04/26 */ /* si ca ne marche pas enleve ca , mettre 15px ou 10px ca marche */
+  flex-direction: row !important;
+  
+  /* removed margin: 0 !important; Reset des marges par défaut */
+}
+
+.navbar-custom-menu {
+	float: right;
+flex: 1 !important;
+justify-content: flex-start;
+overflow: visible;
+display: flex;
+}
+
+/* =================================================================
+   ÎLE 3 — SIDEBAR
+   Flotte à gauche, arrondie, séparée du content
+   ================================================================= */
+
+.skin-blue .main-sidebar,
+.main-sidebar {
+  background: linear-gradient(160deg,
+    rgba(188, 158, 110, 0.88) 0%,
+    rgba(255, 246, 232, 0.78) 50%,
+    rgba(188, 158, 110, 0.85) 100%) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  border-radius: var(--radius) !important ;  /* removed 08/04/26 car la side bar en haut ete carre ,    0 0 var(--radius) var(--radius) !important; */ 
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  width: var(--sidebar-w) !important;
+  /* La sidebar part du bas du header (logo height + gap) */
+  top: calc(var(--header-h) + var(--gap) * 2) !important;
+  /* Espace à gauche et en bas pour flotter */
+  margin-left: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+  /* Hauteur calculée : écran - header - gaps */
+  height: calc(100vh - var(--header-h) - var(--gap) * 4) !important;
+  min-height: unset !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Padding top = espace interne depuis le haut de l'île */
+  padding-top: 8px !important;
+  /* Séparation des éléments de menu du bord */
+  position: fixed !important;
+  z-index: 810;
+}
+
+/* Arrondi côté haut plat (raccord avec le logo) */
+/* Si vous voulez arrondi complet : changer en var(--radius) var(--radius) var(--radius) var(--radius) */
+
+/* =================================================================
+   ÎLE 4 — CONTENT-WRAPPER
+   Flotte à droite de la sidebar, arrondie
+   ================================================================= */
+
+.skin-blue .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(246, 246, 249, 0.88) 0%,
+    rgba(232, 228, 222, 0.85) 40%,
+    rgba(212, 201, 184, 0.82) 70%,
+    rgba(3, 58, 53, 0.78) 100%) !important;
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 8px 40px rgba(0, 47, 92, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  /* Décalage : sidebar (260) + gap gauche (12) + gap interne (12) */
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  /* Espace en haut (header flotte au-dessus, pris en compte par AdminFaces
+     via padding-top du wrapper, mais on ajoute un peu) */
+  margin-top: var(--gap) !important;
+  margin-right: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+  min-height: calc(100vh - var(--header-h) - var(--gap) * 4) !important;
+  height: auto !important;
+  padding: 20px !important;
+}
+
+/* =================================================================
+   MAIN-FOOTER — petite île en bas
+   ================================================================= */
+
+.skin-blue .main-footer {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.7) 0%,
+    rgba(255, 246, 232, 0.65) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--glass-shadow);
+  margin-left: calc(var(--sidebar-w) + var(--gap) * 2) !important;
+  margin-right: var(--gap) !important;
+  margin-bottom: var(--gap) !important;
+}
+
+/* Rend transparents les fonds hérités qui casseraient l'effet */
+.skin-blue .main-header {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* =================================================================
+   SIDEBAR COLLAPSED (sidebar-toggle)
+   ================================================================= */
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-sidebar {
+  width: var(--sidebar-mini-w) !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .navbar {
+  margin-left: calc(var(--sidebar-mini-w) + var(--gap)) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .content-wrapper,
+body.skin-blue.sidebar-mini.sidebar-collapse .main-footer {
+  margin-left: calc(var(--sidebar-mini-w) + var(--gap) * 2) !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .main-header .logo {
+  width: var(--sidebar-mini-w) !important;
+  padding: 0 !important;
+}
+
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span:not(.pull-right),
+body.skin-blue.sidebar-mini.sidebar-collapse .sidebar-menu > li.header {
+  display: none !important;
+}
+
+/* =================================================================
+   MENU SIDEBAR — styles internes des îles
+   ================================================================= */
+
+.skin-blue .sidebar a {
+  color: var(--ba-blue);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  margin: 1px 6px;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  border-left: 3px solid transparent;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 2px 6px;
+}
+
+.skin-blue .sidebar-menu > li > a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.skin-blue .sidebar-menu > li > a > .fa-angle-left {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.skin-blue .sidebar-menu > li:hover > a {
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg, rgba(0,47,92,0.85), rgba(20,73,120,0.80)) !important;
+  box-shadow: 0 4px 20px rgba(0,47,92,0.20),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+  border-left-color: var(--ba-gold);
+  transform: translateX(2px);
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+  border-left-color: var(--ba-gold) !important;
+  color: var(--ba-gold) !important;
+  background: linear-gradient(135deg, rgba(0,47,92,0.92), rgba(20,73,120,0.88)) !important;
+  box-shadow: 0 4px 20px rgba(0,47,92,0.30),
+              inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.skin-blue .sidebar-menu > li.menu-open > a {
+  color: var(--ba-gold);
+  background: linear-gradient(135deg, rgba(0,47,92,0.88), rgba(20,73,120,0.82)) !important;
+  box-shadow: 0 4px 15px rgba(0,47,92,0.22);
+}
+
+/* Sous-menus */
+.skin-blue .sidebar-menu > li > .treeview-menu {
+  background: linear-gradient(135deg,
+    rgba(155, 122, 72, 0.72) 0%,
+    rgba(205, 178, 132, 0.68) 50%,
+    rgba(155, 122, 72, 0.72) 100%) !important;
+  border-left: 3px solid rgba(0,47,92,0.22);
+  border-radius: 0 0 10px 10px;
+  margin: 0 6px 4px 6px;
+  padding: 4px 0;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+  color: var(--ba-gold) !important;
+  background: rgba(0,47,92,0.80) !important;
+  border-left: 3px solid var(--ba-gold);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,47,92,0.20);
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: #002f5c !important;
+  font-weight: 600;
+  padding: 8px 14px 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+  background: rgba(0,47,92,0.12) !important;
+  transform: translateX(4px);
+}
+
+.skin-blue .sidebar-menu > li.header {
+  color: var(--ba-blue);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin: 8px 6px 2px;
+}
+
+/* Sidebar form de recherche */
+.skin-blue .sidebar-form {
+  margin: 6px 8px;
+}
+
+.skin-blue .sidebar-form input[type="text"] {
+  box-shadow: none;
+  background-color: rgba(0,47,92,0.08);
+  border: 1px solid rgba(0,47,92,0.12);
+  border-radius: 10px;
+  height: 34px;
+  transition: all 0.3s ease;
+  color: var(--ba-blue);
+}
+
+.skin-blue .sidebar-form input[type="text"]:focus {
+  background-color: rgba(0,47,92,0.12);
+  border-color: rgba(225,205,94,0.4);
+  box-shadow: 0 0 12px rgba(225,205,94,0.15);
+}
+
+.skin-blue .sidebar-form .btn {
+  box-shadow: none;
+  background-color: var(--ba-blue);
+  color: var(--ba-gold);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Scrollbar sidebar */
+.main-sidebar::-webkit-scrollbar { width: 4px; }
+.main-sidebar::-webkit-scrollbar-track { background: transparent; }
+.main-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0,47,92,0.18);
+  border-radius: 4px;
+}
+
+/* =================================================================
+   USER HEADER — dropdown
+   ================================================================= */
+
+.skin-blue .main-header li.user-header {
+  background: linear-gradient(180deg,
+    rgba(188,158,110,0.88) 0%,
+    rgba(255,246,232,0.75) 100%) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.20);
+}
+
+/* =================================================================
+   DROPDOWN MENUS
+   ================================================================= */
+
+.dropdown-menu {
+  background: rgba(0,47,92,0.93) !important;
+  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(225,205,94,0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0,47,92,0.38),
+              inset 0 1px 0 rgba(255,255,255,0.08);
+  padding: 8px !important;
+  margin-top: 8px !important;
+  animation: glassDropIn 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes glassDropIn {
+  from { opacity:0; transform:translateY(-10px) scale(0.96); }
+  to   { opacity:1; transform:translateY(0)     scale(1); }
+}
+
+.dropdown-menu > li > a {
+  color: var(--ba-gold) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  transition: all 0.3s ease !important;
+  margin: 2px 0;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: rgba(225,205,94,0.15) !important;
+  color: #fff !important;
+  transform: translateX(4px);
+}
+
+.skin-blue a.dropdown-toggle { background: none !important; }
+
+body.skin-blue ul.nav.navbar-nav ul.dropdown-menu li.active a {
+  border-left: 3px solid var(--ba-gold);
+  color: #fff !important;
+  font-weight: bold;
+  background: rgba(225,205,94,0.12) !important;
+  border-radius: 10px;
+}
+
+/* =================================================================
+   LAYOUT BUTTONS (Disposition / fr)
+   ================================================================= */
+
+#layout-menu_button,
+#layout-menu1_button {
+  background: rgba(255,255,255,0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,47,92,0.15);
+  color: var(--ba-blue);
+  box-shadow: 0 2px 10px rgba(0,47,92,0.08);
+  border-radius: 0 2rem;
+  transition: all 0.3s ease;
+}
+
+#layout-menu_button:hover,
+#layout-menu1_button:hover {
+  background: var(--ba-blue);
+  color: var(--ba-gold);
+  box-shadow: 0 4px 18px rgba(0,47,92,0.38);
+}
+
+/* =================================================================
+   BOX / CARD
+   ================================================================= */
+
+.box {
+  background: rgba(255,255,255,0.58) !important;
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(255,255,255,0.62) !important;
+  border-left: 5px solid var(--ba-gold-warm) !important;
+  border-top: none;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 24px rgba(0,47,92,0.07),
+              inset 0 1px 0 rgba(255,255,255,0.5) !important;
+  transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 38px rgba(0,47,92,0.12),
+              inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+
+.box.box-info { border-left-color: var(--ba-gold-warm) !important; }
+.box .box-header { border-radius: 14px 14px 0 0; }
+
+/* =================================================================
+   PrimeFaces MENU ITEMS
+   ================================================================= */
+
+li.ui-menuitem > a.ui-menuitem-link {
+  margin-left: 8px;
+  color: var(--ba-gold);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+li.ui-menuitem a.ui-menuitem-link:hover {
+  background: rgba(225,205,94,0.15) !important;
+  color: #fff !important;
+  transform: translateX(3px);
+}
+
+/* =================================================================
+   BUTTONS
+   ================================================================= */
+
+.btngreen {
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  border: none;
+  color: var(--ba-gold) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,47,92,0.28);
+  transition: all 0.3s ease;
+}
+.btngreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,47,92,0.38);
+}
+
+.btn-success {
+  color: #000 !important;
+  background: linear-gradient(135deg, #A9E26F, #C8F46B) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(169,226,111,0.28);
+  transition: all 0.3s ease;
+}
+
+.btn-danger {
+  color: #010101 !important;
+  background: linear-gradient(135deg, #144978, #5CC0F9) !important;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(20,73,120,0.28);
+  transition: all 0.3s ease;
+}
+
+/* =================================================================
+   MISC BADGES
+   ================================================================= */
+
+.fileBack {
+  display: inline-block;
+  padding: 3px 7px;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: linear-gradient(135deg, var(--ba-blue), #144978) !important;
+  color: var(--ba-gold) !important;
+  border: none !important;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,47,92,0.20);
+}
+
+.bg-down {
+  background: linear-gradient(135deg, var(--ba-gold), #BC9E6E) !important;
+  color: var(--ba-blue) !important;
+  border-radius: 10px;
+}
+
+/* =================================================================
+   DIALOG (PrimeFaces)
+   ================================================================= */
+
+.ui-widget-overlay { z-index: 1000 !important; }
+.ui-dialog         { z-index: 1001 !important; }
+
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#adminStatusDialog .ui-dialog-content { background: transparent !important; padding: 0 !important; }
+#adminStatusDialog .ui-widget-content { background: transparent !important; }
+
+/* =================================================================
+   PrimeFaces DataTable
+   ================================================================= */
+
+.ui-datatable .ui-datatable-header {
+  background: rgba(255,255,255,0.40) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 12px 12px 0 0;
+}
+.ui-datatable .ui-datatable-data tr { transition: all 0.3s ease; }
+.ui-datatable .ui-datatable-data tr:hover { background: rgba(0,47,92,0.04) !important; }
+.ui-datatable .ui-datatable-data tr.ui-state-highlight {
+  background: rgba(0,47,92,0.10) !important;
+  color: var(--ba-blue) !important;
+}
+
+/* =================================================================
+   PrimeFaces Panel
+   ================================================================= */
+
+.ui-panel {
+  background: rgba(255,255,255,0.52) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.50) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 18px rgba(0,47,92,0.06);
+}
+.ui-panel .ui-panel-titlebar {
+  background: rgba(0,47,92,0.06) !important;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid rgba(0,47,92,0.08);
+}
+
+/* =================================================================
+   TRANSITIONS GLOBALES
+   ================================================================= */
+
+.skin-blue .main-sidebar,
+.skin-blue .main-header .navbar,
+.skin-blue .main-header .logo,
+.dropdown-menu,
+.box {
+  transition: all 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+/* Garde l'image officielle nette et bien centrée dans le logo-mini */
+.main-header .logo .logo-mini img {
+    max-width: 42px !important;   /* Laisse un peu de marge par rapport aux 52px du conteneur */
+    max-height: 42px !important;  
+    width: auto !important;       /* Écrase le width:100% par défaut */
+    height: auto !important;
+    object-fit: contain;          /* Conserve les proportions exactes (61x61) */
+    vertical-align: middle;
+}
+
+.lang-bar {
+  /* position: fixed; ENLEVÉ pour que ça reste dans la navbar */
+  display: inline-flex; 
+  gap: 5px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px; 
+  padding: 5px 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  
+  /* Gemini */
+  top:20px;right:20px;z-index:200;
+  display:flex;gap:5px; 
+}
+
+.lang-btn {
+  padding:5px 14px;border-radius:50px;border:none;
+  background:transparent;cursor:pointer;
+  font-size:12px;font-weight:500;
+  color:rgba(255,255,255,0.45);transition:all 0.2s;
+}
+.lang-btn:hover,.lang-btn.active {
+  background:var(--ba-gold);color:var(--ba-blue);
+  border:1px solid rgba(225,205,94,0.3);
+}
+
+/* Style Glassmorphism pour le Breadcrumb */
+.content-header > .breadcrumb {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 8px !important; /* Plus doux que 2px */
+  padding: 8px 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+  
+  /* Positionnement */
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+/* Ajouter l'icône 🏠 devant le premier élément */
+.content-header > .breadcrumb > li > form > a::before {
+  content: "🏠 ";
+  margin-right: 5px;
+  font-size: 14px;
+}
+
+/* Ajustement de la couleur du texte et des liens */
+.content-header > .breadcrumb > li > a {
+  color: var(--ba-blue, #002f5c) !important;
+  font-weight: 500;
+}
+.content-header > .breadcrumb > .active {
+  color: #666 !important;
+}
+/* Remplacement de l'icône FontAwesome par l'icône Unicode 🏠 */
+.content-header > .breadcrumb > li > form > a > i.fa-home {
+    display: none !important; /* Cache l'ancienne icône */
+}
+
+/* =================================================================
+   SKIN RED / PURPLE — variantes (inchangées)
+   ================================================================= */
+
+.skin-red .main-header .navbar {
+  background: linear-gradient(135deg, rgba(255,0,0,0.82), rgba(66,43,43,0.88)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-red .main-header .logo {
+  background: linear-gradient(135deg, rgba(255,0,0,0.88), rgba(66,43,43,0.92)) !important;
+}
+.skin-red .main-header li.user-header {
+  background: linear-gradient(180deg, rgba(255,0,0,0.82), rgba(66,43,43,0.88)) !important;
+}
+
+.skin-purple .main-header .navbar {
+  background: linear-gradient(135deg, rgba(126,52,215,0.82), rgba(189,168,168,0.88)) !important;
+  backdrop-filter: var(--glass-blur);
+}
+.skin-purple .main-header .logo {
+  background: linear-gradient(135deg, rgba(126,52,215,0.88), rgba(189,168,168,0.92)) !important;
+}
+.skin-purple .main-header li.user-header {
+  background: linear-gradient(180deg, rgba(126,52,215,0.82), rgba(189,168,168,0.88)) !important;
+}

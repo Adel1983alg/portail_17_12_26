@@ -1,0 +1,938 @@
+@charset "UTF-8";
+
+/* ══════════════════════════════════════════════════════════════════
+   agenda4all_schedule.css — Modernisation p:schedule (FullCalendar)
+   Banque d'Algérie — v1.0 — 18/04/26
+   Charger depuis agenda4all.xhtml <f:facet name="last">
+   Soft, glassmorphism, per-skin via variables --sp-*
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Variables locales (fallback si skinNew pas chargé en premier) ── */
+:root {
+  --sch-blue:    #123663;
+  --sch-blue2:   #1c4d85;
+  --sch-gold:    #E1CD5E;
+  --sch-green:   #A9E26F;
+  --sch-red:     #D61919;
+  --sch-radius:  16px;
+  --sch-gap:     12px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §1 — LAYOUT PAGE : wrapper général, légende, sélecteur banque
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Sélecteur banque */
+#fOrg .form-group {
+  max-width:    500px;
+  margin:       0 0 14px 0;
+}
+
+#fOrg > .ui-outputlabel {
+  font-size:      11px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color:          var(--sp-text-muted, rgba(0,47,92,.55));
+  margin-bottom:  5px;
+  display:        block;
+}
+
+/* ── Légende couleurs — remplace div.box.box-solid ── */
+.ba-legend-bar {
+  display:         flex;
+  align-items:     center;
+  gap:             8px;
+  flex-wrap:       wrap;
+  padding:         10px 14px;
+  background:      var(--sp-island, linear-gradient(160deg,rgba(188,158,110,.82),rgba(255,246,232,.72),rgba(188,158,110,.80)));
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.40));
+  border-radius:   12px;
+  box-shadow:      0 4px 14px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.50);
+  margin-bottom:   var(--sch-gap);
+}
+
+.ba-legend-bar .ba-legend-title {
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color:          var(--sp-text-muted, rgba(0,47,92,.50));
+  margin-right:   6px;
+}
+
+.ba-legend-pill {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       5px 12px 5px 8px;
+  border-radius: 20px;
+  font-size:     11px;
+  font-weight:   600;
+  border:        1px solid rgba(255,255,255,.28);
+  box-shadow:    0 2px 6px rgba(0,0,0,.12);
+  cursor:        default;
+}
+
+.ba-legend-pill-dot {
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  box-shadow:    0 1px 3px rgba(0,0,0,.20);
+}
+
+.ba-legend-green  { background: linear-gradient(135deg,rgba(169,226,111,.28),rgba(169,226,111,.18)); color:#1a5200; }
+.ba-legend-blue   { background: linear-gradient(135deg,rgba(37,67,117,.28),rgba(37,67,117,.18));    color:#0a1e40; }
+.ba-legend-red    { background: linear-gradient(135deg,rgba(214,25,25,.20),rgba(214,25,25,.12));    color:#7a0000; }
+
+/* Skins sombres : adapter texte des légendes */
+body.skin-blue .ba-legend-green,
+body.skin-dark .ba-legend-green { color:rgba(169,226,111,.90); }
+body.skin-blue .ba-legend-blue,
+body.skin-dark .ba-legend-blue  { color:rgba(200,220,245,.88); }
+body.skin-blue .ba-legend-red,
+body.skin-dark .ba-legend-red   { color:rgba(255,140,140,.90); }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §2 — CONTENEUR SCHEDULE — île glassmorphism
+   ══════════════════════════════════════════════════════════════════ */
+
+/* La div.box.box-solid qui englobe le p:schedule */
+.ba-schedule-island,
+div.row > div.col-md-12 > div.box.box-solid {
+  background:      var(--sp-island, linear-gradient(160deg,rgba(188,158,110,.82),rgba(255,246,232,.72)));
+  backdrop-filter: blur(16px) saturate(1.30) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.30) !important;
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.40)) !important;
+  border-radius:   var(--sch-radius) !important;
+  box-shadow:      var(--glass-shadow, 0 12px 40px rgba(0,0,0,.18)),
+                   var(--glass-inset, inset 0 1px 0 rgba(255,255,255,.50)) !important;
+  overflow:        hidden;
+  padding:         0 !important;
+}
+
+div.row > div.col-md-12 > div.box.box-solid > div.box-header.with-border {
+  background:      var(--sp-island-nav, linear-gradient(135deg,rgba(188,158,110,.72),rgba(255,246,232,.62))) !important;
+  border-bottom:   1px solid var(--sp-island-border, rgba(255,255,255,.30)) !important;
+  padding:         12px 16px !important;
+  border-radius:   var(--sch-radius) var(--sch-radius) 0 0 !important;
+}
+
+/* ── Barre sélecteur d'année ── */
+.ba-year-bar {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  padding:     10px 16px 0;
+}
+
+.ba-year-bar .ui-outputlabel {
+  font-size:   12px;
+  font-weight: 600;
+  color:       var(--sp-text, #002f5c);
+}
+
+#yearSelector.ui-selectonemenu {
+  border-radius: 8px !important;
+  border:        1px solid var(--sp-island-border, rgba(188,158,110,.35)) !important;
+  background:    rgba(255,255,255,.55) !important;
+  color:         var(--sp-text, #002f5c) !important;
+  min-width:     110px !important;
+}
+
+/* inputText hidden targetDate — invisible mais sans hauteur nulle */
+#targetDate, #targetDate1 {
+  display:  none !important;
+  height:   0   !important;
+  padding:  0   !important;
+  margin:   0   !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §3 — FULLCALENDAR (p:schedule) — styles modernes
+   FullCalendar v5/v6 généré par PrimeFaces 10+
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Racine FullCalendar */
+.fc {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+  font-size:   13px !important;
+}
+
+/* ── Toolbar (boutons prev/next/today + titre mois) ── */
+.fc-header-toolbar,
+.fc .fc-header-toolbar {
+  padding:       12px 14px 8px !important;
+  margin-bottom: 0 !important;
+  flex-wrap:     wrap;
+  gap:           6px;
+}
+
+.fc .fc-toolbar-title {
+  font-size:   18px !important;
+  font-weight: 700 !important;
+  color:       var(--sp-text, #002f5c) !important;
+  letter-spacing: .02em;
+}
+
+/* Boutons prev/next/today */
+.fc .fc-button,
+.fc .fc-button-primary {
+  background:    linear-gradient(135deg,
+                   var(--sp-primary, #123663) 0%,
+                   color-mix(in srgb, var(--sp-primary, #123663) 70%, transparent) 100%) !important;
+  border:        1px solid rgba(255,255,255,.18) !important;
+  border-radius: 8px !important;
+  color:         var(--sp-accent, #E1CD5E) !important;
+  font-size:     12px !important;
+  font-weight:   600 !important;
+  padding:       5px 12px !important;
+  box-shadow:    0 2px 6px rgba(0,0,0,.14) !important;
+  transition:    all .18s ease !important;
+}
+
+.fc .fc-button:hover,
+.fc .fc-button-primary:hover {
+  filter:    brightness(1.18) !important;
+  transform: translateY(-1px) !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18) !important;
+}
+
+.fc .fc-button:active,
+.fc .fc-button-primary:active {
+  transform: translateY(1px) scale(.97) !important;
+  filter:    brightness(.92) !important;
+}
+
+.fc .fc-button-active,
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: linear-gradient(135deg, var(--sp-accent, #E1CD5E) 0%, #BC9E6E 100%) !important;
+  color:      var(--sp-primary, #002f5c) !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.14) !important;
+}
+
+/* Fallback pour FullCalendar v4 (PrimeFaces <= 8) */
+.fc-button.fc-state-default {
+  background:    linear-gradient(135deg, #123663, #1c4d85) !important;
+  border:        1px solid rgba(255,255,255,.18) !important;
+  border-radius: 8px !important;
+  color:         #E1CD5E !important;
+  font-weight:   600 !important;
+  text-shadow:   none !important;
+  box-shadow:    0 2px 6px rgba(0,0,0,.14) !important;
+}
+.fc-button.fc-state-active,
+.fc-button.fc-state-down {
+  background: linear-gradient(135deg, #E1CD5E, #BC9E6E) !important;
+  color:      #002f5c !important;
+}
+
+/* ── En-têtes jours de la semaine ── */
+.fc .fc-col-header-cell,
+.fc-day-header {
+  background:    var(--sp-menu-active-bg, linear-gradient(135deg,rgba(18,54,99,.85),rgba(28,77,133,.80))) !important;
+  color:         var(--sp-accent, #E1CD5E) !important;
+  font-size:     10px !important;
+  font-weight:   700 !important;
+  text-transform:uppercase !important;
+  letter-spacing:.07em !important;
+  padding:       8px 0 !important;
+  border:        none !important;
+}
+
+.fc .fc-col-header-cell a,
+.fc-day-header a {
+  color: var(--sp-accent, #E1CD5E) !important;
+  text-decoration: none !important;
+}
+
+/* ── Corps du calendrier ── */
+.fc-daygrid-body,
+.fc .fc-scrollgrid,
+.fc-view,
+.fc-view-harness {
+  background: transparent !important;
+  border:     none        !important;
+}
+
+.fc .fc-scrollgrid {
+  border:        1px solid var(--sp-island-border, rgba(188,158,110,.22)) !important;
+  border-radius: 0 0 12px 12px !important;
+  overflow:      hidden;
+}
+
+/* ── Cellules jours ── */
+.fc .fc-daygrid-day,
+.fc-day {
+  background:  transparent !important;
+  border-color:var(--sp-island-border, rgba(188,158,110,.15)) !important;
+  transition:  background .18s ease;
+}
+
+.fc .fc-daygrid-day:hover,
+.fc-day:hover {
+  background: rgba(255,255,255,.18) !important;
+}
+
+.fc .fc-day-today,
+.fc-day.fc-today {
+  background: rgba(225,205,94,.14) !important;
+  border-color:rgba(225,205,94,.30) !important;
+}
+
+.fc .fc-day-today .fc-daygrid-day-number,
+.fc-day.fc-today .fc-day-number {
+  background:    var(--sp-accent, #E1CD5E) !important;
+  color:         var(--sp-primary, #002f5c) !important;
+  border-radius: 50% !important;
+  width:         26px !important;
+  height:        26px !important;
+  display:       flex !important;
+  align-items:   center !important;
+  justify-content: center !important;
+  font-weight:   700 !important;
+  font-size:     12px !important;
+  margin:        2px !important;
+  box-shadow:    0 2px 6px rgba(225,205,94,.40) !important;
+}
+
+.fc .fc-daygrid-day-number,
+.fc-day-number {
+  font-size:  12px !important;
+  font-weight:500 !important;
+  color:      var(--sp-text, #002f5c) !important;
+  padding:    4px 6px !important;
+}
+
+/* ── Événements — couleurs métier (green/blue/red/orange) ── */
+.fc-event,
+.fc .fc-event,
+.fc-daygrid-event {
+  border:        none !important;
+  border-radius: 6px !important;
+  font-size:     11px !important;
+  font-weight:   600 !important;
+  padding:       2px 6px !important;
+  box-shadow:    0 2px 6px rgba(0,0,0,.18) !important;
+  cursor:        pointer !important;
+  transition:    transform .15s ease, box-shadow .15s ease !important;
+  overflow:      hidden !important;
+}
+
+.fc-event:hover,
+.fc .fc-event:hover {
+  transform:  translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.22) !important;
+}
+
+/* Classes métier existantes — gradients */
+.fc-event.green,
+.fc .fc-event.green {
+  background: linear-gradient(135deg, #c0ee88, #A9E26F) !important;
+  color:      #1a3a00 !important;
+}
+
+.fc-event.blue,
+.fc .fc-event.blue {
+  background: linear-gradient(135deg, #1a4a90, #254375) !important;
+  color:      #fff !important;
+}
+
+.fc-event.red,
+.fc .fc-event.red {
+  background: linear-gradient(135deg, #f03030, #D61919) !important;
+  color:      #fff !important;
+}
+
+.fc-event.orange,
+.fc .fc-event.orange {
+  background: linear-gradient(135deg, #f0d860, #E1CD5E) !important;
+  color:      #1a1a00 !important;
+}
+
+/* fc-content (FullCalendar v4) */
+.fc-event.green  .fc-content { background: transparent !important; color: #1a3a00 !important; }
+.fc-event.blue   .fc-content { background: transparent !important; color: #fff !important; }
+.fc-event.red    .fc-content { background: transparent !important; color: #fff !important; }
+.fc-event.orange .fc-content { background: transparent !important; color: #1a1a00 !important; }
+
+/* ── Séparateur "more" (+2 événements) ── */
+.fc .fc-daygrid-more-link {
+  font-size:   10px !important;
+  font-weight: 700 !important;
+  color:       var(--sp-accent, #E1CD5E) !important;
+  background:  rgba(0,0,0,.12) !important;
+  border-radius:4px !important;
+  padding:     1px 5px !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §4 — DIALOG DÉTAILS ÉVÉNEMENT — glassmorphism moderne
+   ══════════════════════════════════════════════════════════════════ */
+
+#eventDialog1.ui-dialog,
+.ui-dialog.box-solid {
+  background:      var(--sp-island, linear-gradient(160deg,rgba(255,246,232,.97),rgba(255,250,245,.99))) !important;
+  backdrop-filter: blur(24px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4) !important;
+  border:          1px solid var(--sp-island-border, rgba(188,158,110,.35)) !important;
+  border-radius:   18px !important;
+  box-shadow:      0 20px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.60) !important;
+  overflow:        hidden;
+}
+
+/* #eventDialog1 .ui-dialog-titlebar,  removed 21/04/26
+.ui-dialog.box-solid .ui-dialog-titlebar {
+  background:    linear-gradient(135deg, var(--sp-primary, #123663), var(--sp-blue2, #1c4d85)) !important;
+  border:        none !important;
+  border-radius: 17px 17px 0 0 !important;
+  padding:       14px 18px !important;
+} */
+
+#eventDialog1 .ui-dialog-titlebar .ui-dialog-title,
+.ui-dialog.box-solid .ui-dialog-title {
+  color:       var(--sp-accent, #E1CD5E) !important;
+  font-weight: 700 !important;
+  font-size:   15px !important;
+}
+
+#eventDialog1 .ui-dialog-titlebar .ui-dialog-titlebar-close,
+.ui-dialog.box-solid .ui-dialog-titlebar-close {
+  color:       rgba(225,205,94,.70) !important;
+  border:      none !important;
+  background:  transparent !important;
+  transition:  color .18s ease !important;
+}
+#eventDialog1 .ui-dialog-titlebar-close:hover { color: #E1CD5E !important; }
+
+/* Corps du dialog */
+#eventDialog1 .ui-dialog-content {
+  background:  transparent !important;
+  padding:     16px !important;
+}
+
+/* PanelGrid dans le dialog */
+#eventDialog1 .ui-panelgrid {
+  background:    rgba(255,255,255,.55) !important;
+  border:        1px solid var(--sp-island-border, rgba(188,158,110,.20)) !important;
+  border-radius: 10px !important;
+  overflow:      hidden;
+  margin-bottom: 10px !important;
+}
+
+#eventDialog1 .ui-panelgrid-cell {
+  padding:      8px 12px !important;
+  border-color: var(--sp-island-border, rgba(188,158,110,.14)) !important;
+}
+
+#eventDialog1 .ui-inputtext,
+#eventDialog1 .ui-inputtextarea {
+  border:        1px solid var(--sp-island-border, rgba(188,158,110,.28)) !important;
+  border-radius: 7px !important;
+  background:    rgba(255,255,255,.72) !important;
+  color:         var(--sp-text, #002f5c) !important;
+  font-size:     12px !important;
+  padding:       5px 9px !important;
+  
+}
+
+
+
+/* États couleur sur le dialog (box-info/box-success/box-danger via JS) */
+.ui-dialog.box-info    .ui-dialog-titlebar { 
+	background: linear-gradient(135deg, #123663, #1c4d85) !important; }
+.ui-dialog.box-success .ui-dialog-titlebar { background: linear-gradient(135deg, #3a7a00, #5aaa20) !important; }
+.ui-dialog.box-danger  .ui-dialog-titlebar { background: linear-gradient(135deg, #a01818, #c83030) !important; }
+
+
+
+/* ── Bouton Save ── */
+a.btnAdd,
+.btnAdd {
+  background:    linear-gradient(135deg, #123663, #1c4d85) !important;
+  color:         #E1CD5E !important;
+  border-radius: 10px !important;
+  padding:       8px 20px !important;
+  font-size:     13px !important;
+  font-weight:   600 !important;
+  height:        auto !important;
+  margin-right:  0 !important;
+  box-shadow:    0 3px 10px rgba(18,54,99,.30) !important;
+  transition:    all .18s ease !important;
+  display:       inline-flex !important;
+  align-items:   center !important;
+  text-decoration: none !important;
+}
+a.btnAdd:hover, .btnAdd:hover {
+  transform:  translateY(-1px) !important;
+  box-shadow: 0 5px 14px rgba(18,54,99,.35) !important;
+  color:      #E1CD5E !important;
+}
+
+
+
+/* Dividers de fin bordereaux */
+#eventDialog1 .ui-divider-horizontal { border-color: var(--sp-island-border, rgba(188,158,110,.25)) !important; }
+#eventDialog1 .btn-primary { background: linear-gradient(135deg, #123663, #1c4d85) !important; border: none !important; border-radius: 8px !important; }
+#eventDialog1 .btn-danger  { background: linear-gradient(135deg, #a01818, #c83030) !important; border: none !important; border-radius: 8px !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   PATCH C — agenda4all_dialog_fix.css
+   À ajouter dans agenda4all_schedule.css (§4 DIALOG)
+   Cibles : cercles état, textarea etatUpload, boutons téléchargement
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── C1. Masquer l'image PNG d'état dans le dialog ──
+   bi.image renvoie "b" (bleu), "g" (vert), "r" (rouge)
+   Le graphicImage génère <img src=".../b.png">, on le cache.
+   Dans agenda4all.xhtml remplacer la zone img1 par : (voir §C1-XHTML) */
+
+/* Cible toutes les images d'état du scheduler */
+#eventDetails img[src*="fileUpload/b.png"],
+#eventDetails img[src*="fileUpload/g.png"],
+#eventDetails img[src*="fileUpload/r.png"],
+#eventDetails1 img[src*="fileUpload/b.png"],
+#eventDetails1 img[src*="fileUpload/g.png"],
+#eventDetails1 img[src*="fileUpload/r.png"] {
+  display: none !important;
+}
+
+/* ── C1-XHTML : dans agenda4all.xhtml, remplacer :
+   <p:outputLabel for="img1" value="Etat: "/>
+   <p:graphicImage id="img1" value="/resources/images/fileUpload/#{bi.image}.png"
+                   onclick="change(this);"  />
+   PAR :
+   <p:outputLabel value="Etat: "/>
+   <span id="img1"
+         class="ba-state-circle ba-state-#{bi.image}"
+         onclick="changeFakeImg(this);"
+         title="Cliquer pour changer l'état"
+         data-img="#{bi.image}">
+   </span>
+   (le onclick appelle changeFakeImg qui recrée le comportement de change())
+   ── */
+
+/* Cercles lumineux — état fichier */
+.ba-state-circle {
+  display:         inline-flex;
+  width:           42px;
+  height:          42px;
+  border-radius:   50%;
+  align-items:     center;
+  justify-content: center;
+  cursor:          pointer;
+  flex-shrink:     0;
+  transition:      transform .18s ease, box-shadow .18s ease;
+  position:        relative;
+}
+.ba-state-circle:hover {
+  transform: scale(1.12);
+}
+.ba-state-circle::after {
+  content:      '';
+  position:     absolute;
+  inset:        -4px;
+  border-radius:50%;
+  opacity:      0;
+  transition:   opacity .18s ease;
+}
+.ba-state-circle:hover::after { opacity: 1; }
+
+/* BLEU — Téléversé */
+.ba-state-b {
+  background: radial-gradient(circle at 32% 28%,
+    #a0dcff 0%, #5CC0F9 25%, #254375 65%, #0a1e40 100%);
+  box-shadow:
+    0 3px 14px rgba(37,67,117,.50),
+    0 0 0 3px rgba(92,192,249,.22),
+    inset 0 1px 0 rgba(255,255,255,.40);
+}
+.ba-state-b::after {
+  box-shadow: 0 0 0 4px rgba(92,192,249,.18);
+}
+
+/* VERT — Validé */
+.ba-state-g {
+  background: radial-gradient(circle at 32% 28%,
+    #daffa0 0%, #c0ee88 25%, #A9E26F 60%, #3a7a00 100%);
+  box-shadow:
+    0 3px 14px rgba(169,226,111,.52),
+    0 0 0 3px rgba(169,226,111,.25),
+    inset 0 1px 0 rgba(255,255,255,.45);
+}
+.ba-state-g::after {
+  box-shadow: 0 0 0 4px rgba(169,226,111,.20);
+}
+
+/* ROUGE — Rejeté */
+.ba-state-r {
+  background: radial-gradient(circle at 32% 28%,
+    #ff9090 0%, #ff5555 25%, #D61919 60%, #7a0000 100%);
+  box-shadow:
+    0 3px 14px rgba(214,25,25,.52),
+    0 0 0 3px rgba(255,85,85,.22),
+    inset 0 1px 0 rgba(255,255,255,.38);
+}
+.ba-state-r::after {
+  box-shadow: 0 0 0 4px rgba(214,25,25,.18);
+}
+
+/* Icône SVG dans le cercle */
+.ba-state-circle::before {
+  font-size: 18px;
+  color:     #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.30);
+}
+.ba-state-b::before { content: "✓"; }
+.ba-state-g::before { content: "✓"; }
+.ba-state-r::before { content: "✕"; }
+
+/* ── C2. TEXTAREA etatUpload — dégradés selon l'état ── */
+
+#txt.ui-inputtextarea,
+.ui-inputtextarea#txt {
+  border-radius: 10px    !important;
+  border:        1px solid rgba(255,255,255,.35) !important;
+  font-size:     12px    !important;
+  transition:    background .30s ease, border-color .30s ease !important;
+  resize:        vertical !important;
+  width:         100%    !important;
+  padding:       8px 12px !important;
+}
+
+/* État BLEU (téléversé) */
+/* #txt.blue,
+#eventDetails .ui-inputtextarea.blue, .blue {
+  background:   radial-gradient(circle at 32% 28%,
+    #a0dcff 0%, #5CC0F9 25%, #254375 65%, #0a1e40 100%);
+  border-color: rgba(37,67,117,.35) !important;
+  color:        #002f5c !important;
+  box-shadow:   inset 0 1px 4px rgba(18,54,99,.10),
+                0 0 0 2px rgba(92,192,249,.18) !important;
+} */
+
+#eventDialog1 .ui-inputtextarea.blue {
+  background:   radial-gradient(circle at 32% 28%, #a0dcff 0%, #5CC0F9 25%, #254375 65%, #0a1e40 100%) !important;
+  border-color: rgba(74,145,59,.35) !important;
+  color:        #1a3a00 !important;
+  box-shadow:   inset 0 1px 4px rgba(58,122,0,.10),
+                0 0 0 2px rgba(169,226,111,.20) !important;
+}
+
+/* État VERT (validé) */
+/* #txt.green,
+#eventDetails .ui-inputtextarea.green {
+  background:   linear-gradient(160deg,
+    rgba(58,122,0,.12) 0%,
+    rgba(169,226,111,.08) 100%) !important;
+  border-color: rgba(74,145,59,.35) !important;
+  color:        #1a3a00 !important;
+  box-shadow:   inset 0 1px 4px rgba(58,122,0,.10),
+                0 0 0 2px rgba(169,226,111,.20) !important;
+} */
+
+#eventDialog1 .ui-inputtextarea.green {
+ background:   radial-gradient(circle at 32% 28%,#daffa0 0%, #c0ee88 25%, #A9E26F 60%, #3a7a00 100%) !important;
+  border-color: rgba(74,145,59,.35) !important;
+  color:        #1a3a00 !important;
+  box-shadow:   inset 0 1px 4px rgba(58,122,0,.10),
+                0 0 0 2px rgba(169,226,111,.20) !important;
+}
+
+/* État ROUGE (rejeté) */
+/* #txt.red,
+#eventDetails .ui-inputtextarea.red {
+  background:   linear-gradient(160deg,
+    rgba(160,24,24,.10) 0%,
+    rgba(255,85,85,.07) 100%) !important;
+  border-color: rgba(214,25,25,.35) !important;
+  color:        #4a0000 !important;
+  box-shadow:   inset 0 1px 4px rgba(160,24,24,.10),
+                0 0 0 2px rgba(255,85,85,.18) !important;
+} */
+#eventDialog1 .ui-inputtextarea.red {
+ background:   radial-gradient(circle at 32% 28%, #ff9090 0%, #ff5555 25%, #D61919 60%, #7a0000 100%) !important;
+  border-color: rgba(214,25,25,.35) !important;
+  color:        #4a0000 !important;
+  box-shadow:   inset 0 1px 4px rgba(160,24,24,.10),
+                0 0 0 2px rgba(255,85,85,.18) !important;
+}
+
+/* Pour skins sombres — texte lisible */
+body.skin-blue  #txt.blue,
+body.skin-dark  #txt.blue  { color: rgba(200,220,245,.88) !important; }
+body.skin-blue  #txt.green,
+body.skin-dark  #txt.green { color: rgba(169,226,111,.90) !important; }
+body.skin-blue  #txt.red,
+body.skin-dark  #txt.red   { color: rgba(255,130,130,.90) !important; }
+
+
+/* ── C3. BOUTON TÉLÉCHARGER CommandButton (p:commandButton Télécharger) ── */
+
+/* Le <p:commandButton value="Télécharger" icon="pi pi-download"> */
+
+/* REMPLACER tout le bloc §4 boutons download par : */
+
+/* p:commandButton avec styleClass="btn-download" */
+.btn-download.ui-button,
+.btn-download {
+  background: linear-gradient(135deg, #005a49 0%, #1d9e75 55%, #40C9A2 100%) !important;
+  color: #e0fff6 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 7px 16px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 3px 12px rgba(0,90,73,.30) !important;
+  cursor: pointer !important;
+  transition: all .18s ease !important;
+}
+.btn-download:hover { filter: brightness(1.15) !important; transform: translateY(-1px) !important; }
+
+
+#eventDialog1 .ui-button .pi-download::before { color: #e0fff6 !important; }
+
+
+/* ── C4. BOUTON TÉLÉCHARGER h:commandLink avec graphicImage (.png) ──
+   On remplace l'image PNG par un bouton SVG pur via CSS + generated content.
+   Dans agenda4all.xhtml, sur h:commandLink#down ajouter styleClass="ba-btn-download" */
+
+/* h:commandLink #down : on cible l'<a> généré */
+a[id$="down"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  background: linear-gradient(135deg, #042C53 0%, #123663 60%, #1c4d85 100%) !important;
+  color: #E1CD5E !important;
+  border: 1px solid rgba(225,205,94,.25) !important;
+  border-radius: 10px !important;
+  padding: 7px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 3px 10px rgba(18,54,99,.28) !important;
+  cursor: pointer !important;
+}
+a[id$="down"]:hover { filter: brightness(1.14) !important; transform: translateY(-1px) !important; }
+
+/* Cache les images PNG dans ces liens */
+a[id$="down"] img,
+a[id$="down"] .ui-image { display: none !important; }
+
+/* Texte télécharger visible après l'icône */
+a[id$="down"]::before {
+  content: '↓ Télécharger';
+}
+
+/* Label outputLabel avant le bouton */
+#showPanelID .ui-outputlabel { display: none !important; }
+
+
+/* ── C5. Panel relatedFiles — style cohérent ── */
+#relatedPanel.ui-panel,
+#relatedPanel {
+  background:    transparent !important;
+  border:        none        !important;
+  box-shadow:    none        !important;
+  margin-top:    10px        !important;
+  padding:       0           !important;
+}
+
+#relatedPanel .ui-outputlabel {
+  font-size:   11px !important;
+  font-weight: 700  !important;
+  color:       var(--sp-text-muted, rgba(0,47,92,.55)) !important;
+  text-transform: uppercase  !important;
+  letter-spacing: .06em     !important;
+  display:     block         !important;
+  margin-bottom: 6px         !important;
+}
+
+#relatedPanel a {
+  display:         inline-flex !important;
+  align-items:     center      !important;
+  gap:             6px         !important;
+  background:      rgba(255,255,255,.22) !important;
+  border:          1px solid var(--sp-island-border, rgba(255,255,255,.35)) !important;
+  border-radius:   8px         !important;
+  padding:         5px 12px    !important;
+  font-size:       12px        !important;
+  color:           var(--sp-text, #002f5c) !important;
+  text-decoration: none        !important;
+  margin-bottom:   5px         !important;
+  transition:      all .16s    !important;
+  box-shadow:      0 2px 6px rgba(0,0,0,.06) !important;
+}
+
+#relatedPanel a:hover {
+  background:   rgba(255,255,255,.38) !important;
+  border-color: rgba(225,205,94,.35)  !important;
+  transform:    translateX(2px)       !important;
+}
+
+#relatedPanel a img { width:16px !important; height:16px !important; }
+
+.ba-dl-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(255,255,255,.20) !important;
+  border: 1px solid rgba(255,255,255,.32) !important;
+  border-radius: 8px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  color: var(--sp-text, #002f5c) !important;
+  text-decoration: none !important;
+  margin-bottom: 5px !important;
+  transition: all .16s !important;
+}
+.ba-dl-link:hover { background: rgba(255,255,255,.35) !important; transform: translateX(2px) !important; }
+.ba-dl-link img { width: 16px !important; height: 16px !important; }
+/* ══════════════════════════════════════════════════════════════════
+   §5 — GROWL agenda4all
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Reprend les règles communes du skinNew_patch_v6 mais centrées */
+div.ui-growl {
+  width:     fit-content !important;
+  /* max-width: 380px       !important; */
+  min-width: 220px       !important;
+  left:      50%         !important;
+  transform: translateX(-50%) !important;
+  top:       16px        !important;
+  position:  fixed       !important;
+  z-index:   9999        !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §6 — SKIN ADAPTATIONS — schedule per-skin
+   ══════════════════════════════════════════════════════════════════ */
+
+/* skin-blue : en-têtes blancs */
+body.skin-blue .fc .fc-col-header-cell,
+body.skin-blue .fc-day-header {
+  background: linear-gradient(135deg, rgba(18,54,99,.85), rgba(200,220,245,.20)) !important;
+  color:      rgba(225,205,94,.90) !important;
+}
+body.skin-blue .fc .fc-daygrid-day-number,
+body.skin-blue .fc-day-number { color: rgba(200,220,245,.82) !important; }
+body.skin-blue .fc .fc-toolbar-title { color: rgba(200,220,245,.90) !important; }
+
+body.skin-dark .fc .fc-col-header-cell { background: linear-gradient(135deg,rgba(28,28,44,.90),rgba(52,52,72,.70)) !important; color: rgba(225,205,94,.88) !important; }
+body.skin-dark .fc .fc-daygrid-day-number { color: rgba(240,240,248,.75) !important; }
+body.skin-dark .fc .fc-toolbar-title { color: rgba(240,240,248,.88) !important; }
+
+body.skin-teal .fc .fc-col-header-cell { background: linear-gradient(135deg,rgba(0,90,73,.85),rgba(175,230,215,.25)) !important; color: rgba(224,255,246,.90) !important; }
+body.skin-teal .fc .fc-daygrid-day-number { color: #003d36 !important; }
+
+body.skin-purple .fc .fc-col-header-cell { background: linear-gradient(135deg,rgba(90,38,160,.85),rgba(210,180,255,.20)) !important; color: rgba(225,205,94,.88) !important; }
+body.skin-purple .fc .fc-daygrid-day-number { color: rgba(210,180,255,.80) !important; }
+
+body.skin-red .fc .fc-col-header-cell { background: linear-gradient(135deg,rgba(160,24,24,.85),rgba(255,180,170,.20)) !important; color: rgba(225,205,94,.88) !important; }
+body.skin-red .fc .fc-daygrid-day-number { color: rgba(255,210,205,.78) !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   §7 — BOUTON "Année" du monthpicker (ym1)
+   ══════════════════════════════════════════════════════════════════ */
+
+#ym1 {
+  display:     inline-flex;
+  align-items: center;
+  gap:         6px;
+  margin-bottom: 8px;
+}
+
+#ym1 input#ym {
+  border:        1px solid var(--sp-island-border, rgba(188,158,110,.35)) !important;
+  border-radius: 7px !important;
+  background:    rgba(255,255,255,.65) !important;
+  color:         var(--sp-text, #002f5c) !important;
+  font-size:     12px !important;
+  font-weight:   600 !important;
+  padding:       5px 9px !important;
+  width:         70px !important;
+  text-align:    center;
+  box-shadow:    inset 0 1px 3px rgba(0,0,0,.06);
+  transition:    border-color .18s, box-shadow .18s;
+}
+
+#ym1 input#ym:focus {
+  border-color: var(--sp-accent, #E1CD5E) !important;
+  box-shadow:   0 0 0 3px rgba(225,205,94,.18) !important;
+  outline:      none !important;
+}
+
+/* Bouton "Année" généré par jQuery datepicker */
+#ym1 button.ui-datepicker-trigger {
+  background:    linear-gradient(135deg,
+                   var(--sp-primary, #123663) 0%,
+                   var(--sp-blue2, #1c4d85) 100%) !important;
+  color:         var(--sp-accent, #E1CD5E) !important;
+  border:        1px solid rgba(255,255,255,.18) !important;
+  border-radius: 8px !important;
+  padding:       5px 12px !important;
+  font-size:     11px !important;
+  font-weight:   700 !important;
+  cursor:        pointer !important;
+  box-shadow:    0 2px 6px rgba(18,54,99,.25) !important;
+  transition:    all .18s ease !important;
+  letter-spacing:.04em !important;
+  line-height:   1.4 !important;
+}
+
+#ym1 button.ui-datepicker-trigger:hover {
+  transform:  translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(18,54,99,.32) !important;
+  filter:     brightness(1.12) !important;
+}
+
+#ym1 button.ui-datepicker-trigger:active {
+  transform: translateY(1px) scale(.97) !important;
+  filter:    brightness(.92) !important;
+}
+
+/* ── Skin-taupe : bouton Année en crème ── */
+body.skin-taupe #ym1 button.ui-datepicker-trigger {
+  background: linear-gradient(135deg,rgba(188,158,110,.88),rgba(255,246,232,.80)) !important;
+  color:      #123663 !important;
+  border:     1px solid rgba(188,158,110,.50) !important;
+}
+body.skin-dark   #ym1 button.ui-datepicker-trigger { background: linear-gradient(135deg,#1c1c28,#2c2c40) !important; }
+body.skin-teal   #ym1 button.ui-datepicker-trigger { background: linear-gradient(135deg,#005a49,#1d9e75) !important; color:#e0fff6 !important; }
+body.skin-purple #ym1 button.ui-datepicker-trigger { background: linear-gradient(135deg,#5a26a0,#7a3fcf) !important; }
+body.skin-red    #ym1 button.ui-datepicker-trigger { background: linear-gradient(135deg,#a01818,#c83030) !important; }
+
+
+
+/*  added 25/05/26 1. Force le titre à rester sur une seule ligne et ajoute des points de suspension si trop long */
+.fc-daygrid-block-event .fc-event-title,
+.fc-daygrid-dot-event .fc-event-title,
+.fc-event-title {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block;
+}
+
+/* 2. Effet au survol : Déploie temporairement la boîte par-dessus le calendrier sans casser la grille */
+.fc-event:hover {
+    z-index: 9999 !important;
+    overflow: visible !important;
+}
+
+.fc-event:hover .fc-event-title {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: break-all;
+    background: inherit; /* Conserve vos dégradés ou couleurs dynamiques (vert, bleu, rouge) */
+    position: relative;
+}

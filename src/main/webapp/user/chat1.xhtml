@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head">
+   
+         <!-- Automatic create breadCrumb and page title when param 'title' is provided. --> 
+       
+       
+           
+        <style type="text/css">
+            .ui-datatable .ui-datatable-header {
+                text-align: right !important;
+            }
+
+            
+            td.centeredColumnContent{
+              text-align: center;
+              
+           }
+           body .ui-datatable .ui-selection-column .ui-radiobutton{
+                   background-color: black;
+                   }
+                   body .ui-datatable .ui-selection-column .ui-radiobutton .ui-radiobutton-box{
+                   background-color: #d6d6fa;
+                   }
+        </style>
+    </ui:define>
+
+    <ui:define name="description">
+        #{adm['transaction.title']}
+    </ui:define>
+
+    <ui:define name="body">
+   
+<f:facet name="last">
+        
+         
+          
+          <h:outputStylesheet name="css/main.css"/>
+          
+          
+          
+       </f:facet>
+        
+  	<div>
+		 <button id = "disconnect" onclick = "disconnect()"> قطع الاتصال </button>
+		 <button id = "send" onclick = "doSend()"> إرسال رسالة </button>
+		 <button id = "reconnect" onclick = "reconnect()"> إعادة الاتصال </button>
+	</div>
+    <div>
+       <textarea id="message" style="width: 350px">Here is a message!</textarea>
+    </div>
+         <div> معلومات السجل: </div>
+	<p id="console" style="width:600px"></p>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+            
+    <script type="text/javascript">
+	var url = "127.0.0.1:8080/portailBA";
+	var websocket = null;
+	if ('WebSocket' in window) {
+		websocket = new WebSocket("ws://" + url + "/chat");
+	} else {
+		websocket = new SockJS("http://" + url + "/chat");
+	}
+	websocket.onopen = onOpen;
+	websocket.onmessage = onMessage;
+	websocket.onerror = onError;
+	websocket.onclose = onClose;
+ 
+	function onOpen(openEvent) {
+		document.getElementById("console").innerHTML = document.getElementById("console").innerHTML+ "OPEN<br/>";
+	}
+ 
+	function onMessage(event) {
+		document.getElementById("console").innerHTML = document.getElementById("console").innerHTML+ event.data+"<br/>";
+	}
+	function onError() {
+	}
+	function onClose() {
+		document.getElementById("console").innerHTML = document.getElementById("console").innerHTML+ "CLOSE<br/>";
+	}
+ 
+	function doSend() {
+		console.log(websocket.readyState);
+		if (websocket.readyState == SockJS.OPEN) {
+			var msg = document.getElementById("message").value;
+			websocket.send(msg);
+		} else {
+		
+		}
+	}
+	
+	
+	function disconnect(){
+		if (websocket != null) {
+			websocket.close();
+			websocket = null;
+        }
+	}
+	
+	function reconnect(){
+		alert(',k,');
+		if (websocket != null) {
+			websocket.close();
+			websocket = null;
+        }
+		if ('WebSocket' in window) {
+			alert('web');
+			websocket = new WebSocket("ws://" + url + "/chat");
+		} else {
+			alert('soc');
+			websocket = new SockJS("http://" + url + "/chat");
+		}
+		websocket.onopen = onOpen;
+		websocket.onmessage = onMessage;
+		websocket.onerror = onError;
+		websocket.onclose = onClose;
+	}
+ 
+
+
+ 
+
+ 
+                 </script>    
+
+ 
+
+        
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,190 @@
+@charset "UTF-8";
+
+.skin-blue .main-header .navbar {
+    /*background-color: #3c8dbc;*/
+    /*background: linear-gradient(to bottom,#E1cd5e ,#A4741F);*/
+    background:    linear-gradient(to left,#A4741F,#FFF7C8);
+}
+
+.skin-blue .sidebar-menu > li.header {
+    color: #e1cd5e;
+    /* background: #1a2226; */
+}
+
+.skin-blue .main-sidebar{
+	
+	background: linear-gradient(to right,#A4741F,#FFF7C8);       /*left,#002f5c,#A4741F);*/
+}
+.skin-blue .sidebar a {
+    color: #002f5c;
+}
+.skin-blue .sidebar-menu .treeview-menu > li.active > a {
+    color: #E1CD5E; /*blue*/  /*#953b9d purple*/
+    background: #002f5c;
+    border-left: 2px solid #e1cd5e;
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+    border-left-color: #E1CD5E;
+}
+
+.skin-blue .sidebar-form .btn {
+    box-shadow: none;
+    background-color: #002f5c;
+    color: #e1cd5e;
+}   
+
+.skin-blue .sidebar-menu > li:hover > a {
+	color: #fff;
+    background: #002f5c;
+}
+/* .skin-blue a.dropdown-toggle {
+    background-color: #3c8dbc !important;
+    background: linear-gradient(to bottom,#2d00ff,#033a35);
+} */
+.skin-blue a.dropdown-toggle {
+    background: none !important; /*linear-gradient(to bottom,#e1cd5e ,#A4741F) !important;*/
+    
+}
+
+#layout-menu_button, #layout-menu1_button{
+	background: none;
+	border: 1px solid #002f5c;
+	color: #002f5c;
+	box-shadow: 0 0 10px;
+}
+
+#layout-menu_button:hover, #layout-menu1_button:hover{
+	background-color: #002f5c;
+    color: white;	
+}
+
+.skin-blue .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 1px solid #e1cd5e;  /*0 solid #da0b0b00;*/
+    /*background: linear-gradient(to bottom,#e1cd5e ,#A4741F);*/
+    background: linear-gradient(to right,#A4741F,#FFF7C8);
+    height: 61px;
+    border-bottom: #13121200;
+}
+
+.skin-blue .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    /*background: linear-gradient(to bottom,#2d00ff,#033a35);*/
+    background:linear-gradient(to bottom,#E1cd5e ,#A4741F);
+}
+
+
+
+.skin-blue .main-header .navbar .sidebar-toggle {
+    color: #002f5c;
+}
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+    color: #fff;
+    background: rgba(0,0,0,0.1);
+}
+
+.btngreen{
+background-image: linear-gradient(to right,#3B7DB1,#E4DCCD) !important;
+/*linear-gradient(to bottom,#E1cd5e ,#A4741F) !important;*/
+/*linear-gradient(to top,#c9b08a,#fff);*/
+border: none;
+color: #002f5c;
+}
+li.ui-menuitem > a.ui-menuitem-link {
+    margin-left: 8px;
+    color: #0d0d0d;
+}
+
+.btn-success{
+	color: #000 !important;
+    background: linear-gradient(to bottom, #A9E26F , #C8F46B)!important;
+    border: none;
+	
+}
+.btn-danger{
+	color: #010101 !important;
+    background: linear-gradient(to bottom,#144978, #5CC0F9)!important;
+    border: none;
+}
+
+
+ .fileBack{
+display: inline-block;
+min-width: 10px;
+padding: 3px 7px;
+font-size: 12px;
+font-weight: bold;
+line-height: 1;
+
+text-align: center;
+white-space: nowrap;
+vertical-align: middle;
+background-color: #002f5c !important;
+color: #E1CD5E !important;
+border-radius: 10px;
+border: none !important;
+}
+
+.box.box-info {
+    border-left-color: #E1CD5E;
+}
+.box{
+	border-left: 5px solid #E1CD5E;
+	border-top: none;
+}
+
+.bg-down{
+	background-color: #e1cd5e !important;
+	color: #002f5c !important;
+}
+
+
+.skin-red .main-header .navbar {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom, #f00, #422b2b);
+}
+.skin-red a.dropdown-toggle {
+    /*background-color: #3c8dbc !important;*/
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+
+.skin-red .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 0 solid #da0b0b00;
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+.skin-red .sidebar-menu .treeview-menu > li.active > a {
+    color: #eb5555d4; /*red*/  /*#953b9d purple*/
+}
+.skin-red .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom,#f00, #422b2b);
+}
+
+
+/*purple*/
+.skin-purple .main-header .navbar {
+    /*background-color: #605ca8;*/
+    background: linear-gradient(to bottom, #7e34d7, #bda8a8);
+}
+.skin-purple a.dropdown-toggle {
+    /*background-color: #3c8dbc !important;*/
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}
+
+.skin-purple .main-header .logo {
+    /*background-color: #367fa9;*/
+    color: #fff;
+    border-bottom: 0 solid #da0b0b00;
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}
+.skin-purple .sidebar-menu .treeview-menu > li.active > a {
+    color: #d23ee0;  /*#953b9d purple*/
+}
+.skin-purple .main-header li.user-header {
+    /*background-color: #dd4b39;*/
+    background: linear-gradient(to bottom,#7e34d7, #bda8a8);
+}

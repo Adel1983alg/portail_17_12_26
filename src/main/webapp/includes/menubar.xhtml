@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<ui:define name="head">
+        
+        <h:outputStylesheet  name="css/portailBA.css" />
+        <h:outputStylesheet  name="css/skinNew.css" /> 
+        <style>
+        
+        
+        </style>
+    </ui:define>
+	<ul class="nav navbar-nav">
+		<sec:fullyAuthenticated>
+		<li><p:link outcome="/index" onclick="clearBreadCrumbs()">
+				<i class="fa fa-home"></i>
+				<span style="font-weight:bold">#{adm['menu.home']}</span>
+			</p:link></li>
+			</sec:fullyAuthenticated>
+			
+		
+		
+		<sec:authorize access="hasAnyRole('UPLOAD','CONSULT')" >
+		   <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.file']} <span class="caret"></span> <i
+					class="fa fa-file-text-o"></i>
+			</a>
+				<ul class="dropdown-menu" role="menu">
+					<li><p:link id="linkUP3" outcome="/user/fileUploadTabView" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.file.up']}</span>
+							<i class="fa fa-upload pull-right"></i>
+						</p:link></li>
+						
+					 <li><p:link id="linkDown" outcome="/user/downloadFiles">
+							<span id="sfileDown" style="font-weight:bold">#{adm['menu.download']}</span>
+							<i class="fa fa-download pull-right"></i>
+						</p:link>
+					</li> 	
+					
+				</ul>
+				
+			</li>
+		   	   
+		
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('ADMIN', 'USER','UPLOAD','EDITCOMPLEMENT','CONSULT')">
+		         
+		    <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.statistiques']} <span class="caret"></span> <i
+					class="fa fa-archive"></i>
+			       </a>
+				<ul class="dropdown-menu" role="menu">
+					<li><p:link id="linkUP1" outcome="/user/agenda4all" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.uploaded']}</span>
+							<i class="fa fa-calendar pull-right"></i>
+						</p:link></li>
+						
+						
+					
+				</ul>
+				
+			</li>
+		
+		
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('CONSULT_MANAGER,CONSULTBP')">
+		        <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.statistiques']} <span class="caret"></span> <i
+					class="fa fa-bars"></i>
+			       </a>
+				<ul class="dropdown-menu" role="menu">
+				    
+						
+						<li><p:link id="linkUPg" outcome="/user/graph" >
+							<span id="sfileUP" style="font-weight:bold">graph</span>
+							<i class="fa fa-bar-chart pull-right"></i>
+						</p:link></li>	
+						
+						<li><p:link id="linkUPt" outcome="/user/timeLine" >
+							<span id="sfileUP" style="font-weight:bold">Chronologie</span>
+							<i class="fa fa-line-chart pull-right"></i>
+						</p:link></li>	
+						
+						
+				</ul>
+				
+				</li>
+		
+		
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('EDITCOMPLEMENT')" >
+		   <li class="treeview" style="display:none"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span>Correct Complements</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					
+					
+					<li><p:link outcome="/user/editComplement">
+							<span>Corriger les Formules</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+			
+		<sec:authorize access="hasAnyRole('ADMIN', 'USER')">
+			<li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">Cars <span class="caret"></span> <i
+					class="fa fa-car"></i>
+			</a>
+				<ul class="dropdown-menu" role="menu">
+					<li><p:link outcome="/user/car-list">
+							<span>List</span>
+							<i class="fa fa-th-list"></i>
+						</p:link></li>
+					<li><p:link outcome="/user/car-form">
+							<span>New</span>
+							<i class="fa fa-plus-circle"></i>
+						</p:link></li>
+						
+					<li><p:link outcome="/user/fileUpload">
+							<span style="font-weight:bold">#{adm['menu.file.upload']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link></li>	
+				</ul></li>
+		</sec:authorize>
+		<sec:authorize access="hasRole('ADMIN')">
+			<li><p:link outcome="/admin/admin">
+					<span>Admin</span>
+					<i class="fa fa-user"></i>
+				</p:link></li>
+		</sec:authorize>
+		
+		
+		<sec:authorize access="hasAnyRole('BIGBOSS')" >
+		   <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.referentiel']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkUP3" outcome="/admin/listUsers" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.users']}</span>
+							<i class="fa fa-arrow-up pull-right"></i>
+						</p:link>
+					</li>	
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Corriger les Complements</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+		
+		<sec:authorize access="hasAnyRole('BANK_MANAGER')" >
+		   <li class="treeview"><a href="#"><i
+					class="fa fa-file-text-o"></i> <span style="font-weight:bold">#{adm['menu.referentiel']}</span> <i
+					class="fa fa-angle-left pull-right"></i> </a>
+				<ul class="treeview-menu">
+					<li><p:link id="linkUPUB" outcome="/user/users_bank" >
+							<span id="sfileUP" style="font-weight:bold">#{adm['menu.users']}</span>
+							<i class="fa fa-users pull-right"></i>
+						</p:link>
+					</li>	
+					
+					<!-- <li><p:link outcome="/user/editComplement">
+							<span>Corriger les Complements</span>
+							<i class="fa fa-th-list pull-right"></i>
+						</p:link>
+					</li> -->
+					
+				</ul>
+			</li>
+		
+		</sec:authorize>
+				
+		<sec:authorize access="hasAnyRole('ADD_BP')">
+		        <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.transaction']} <span class="caret"></span> <i
+					class="fa fa-balance-scale"></i>
+			       </a>
+				<ul class="dropdown-menu" role="menu">
+				     <li><p:link id="linkUPTB" outcome="/user/transactionBanque" >
+							<span id="sfileUPTB" style="font-weight:bold">#{adm['menu.transaction.span']}</span>
+							<i class="fa fa-university pull-right"></i>
+						</p:link></li>		
+											
+				</ul>
+				
+				</li>
+				
+		</sec:authorize>
+		
+		<sec:fullyAuthenticated>
+		    <li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.avis.span']} <span class="caret"></span> <i
+					class="fa fa-comments-o"></i>
+			       </a>
+				<ul class="dropdown-menu" role="menu">
+					<li>
+					    <p:link outcome="/user/avis">
+							
+							<span  style="font-weight:bold">#{adm['menu.avis.span1']}</span>
+							<i class="fa fa-tags pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+				
+			</li>
+		</sec:fullyAuthenticated>
+			
+		<li class="dropdown"><a href="#" class="dropdown-toggle"
+				data-toggle="dropdown">#{adm['menu.deconection']} <span class="caret"></span> <i
+					class="fa fa-power-off"></i>
+			       </a>
+				<ul class="dropdown-menu" role="menu">
+					<li>
+					    <p:link href="#{request.contextPath}/logout">
+							
+							<span  style="font-weight:bold">#{adm['menu.deconect']}</span>
+							<i class="fa fa-sign-out pull-right"></i>
+						</p:link>
+					</li>
+					
+				</ul>
+				
+			</li>
+				
+	</ul>
+
+</ui:composition>

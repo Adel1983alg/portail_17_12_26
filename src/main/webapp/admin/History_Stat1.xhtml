@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+          xmlns:p="http://primefaces.org/ui"
+          xmlns:f="http://xmlns.jcp.org/jsf/core"
+          xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:head >
+        <title>HISTORIQUE TELECHARGEMENT</title>
+        <style>
+    
+    .p1 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 900;
+}
+    
+    
+    
+ .btnFiltrer{
+ transition-duration: 0.2s;
+float:right !important;
+border-radius:25px !important;
+background-color:#61A6C8 !important;
+color:white !important;
+ 
+ 
+ 
+ }   
+
+ .btnFiltrer:hover {
+   box-shadow: -1px 2px 5px 1px  #1572f1;  
+}   
+    
+   .use:hover {box-shadow: -1px 2px 5px 1px  #1572f1; }
+   .typ:hover {box-shadow: -1px 2px 5px 1px  #1572f1; }
+   .dated:hover {box-shadow: -1px 2px 5px 1px  #1572f1; }
+   .datef:hover {box-shadow: -1px 2px 5px 1px  #1572f1; }
+    </style>
+    </h:head>
+    
+    <h:body >
+         <div style="background: radial-gradient(circle, rgba(2,145,16,1) 0%, rgba(16,178,230,1) 0%, rgba(169,226,238,1) 7%, rgba(197,235,239,1) 12%, rgba(225,244,240,1) 47%, rgba(255,255,255,1) 96%);">
+        <div  class="centrerTable" style="text-align: center;" >
+            <p:panel>
+                <div style="width:100%;height: 120px;background-color: #00124d "> 
+            <img src="resources/images/bankofalgeria.jpg" style="padding-left:2%; width:25%; height:90% " ></img>
+        
+               </div>
+                  <div style="text-align: center; width:100%; height: 90px !important; margin-top:0px;margin-bottom: 150px">
+                 <h3 class="p1" style="padding-top: 50px; font-size: 35px;">HISTORIQUE TELECHARGEMENT</h3><center><div style="height:8px;width:20%;background-color:#3C8DBC; border-radius: 25px;"></div></center>
+                 </div> 
+                
+
+               <div  style="height :50px;width:1080px;margin-left:auto;margin-right:auto; font-size:24px;background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;color: #000000;padding-left: 20px;padding-bottom: 1px;padding-top: 1px;border-bottom: #000000 solid 1px">
+               <center class="p1" style="color:#ffffff;font-weight: 900">Filtre</center></div>
+                <h:form>
+                    <p:panelGrid columns="6" style="text-align:center;margin-left:auto;margin-right:auto;width:890px ">
+
+                        <p:outputLabel  style="font-weight: bold; " value="Date Debut: " />  
+                        <p:outputLabel style="font-weight: bold; " value="Date Fin :  " /> 
+                        <p:outputLabel style="font-weight: bold;" value="Nom Banque   " />
+                        <p:outputLabel style="font-weight: bold;" value="Utilisateur  " />
+                         <p:outputLabel style="font-weight: bold;" value="New Nom Fichier  " />
+                        <p:outputLabel style="font-weight: bold;" value="Action:   " />
+                        <p:datePicker class="dated" style="font-weight: bold;"  view="date" value="#{historique.dateDebut}"  pattern="dd/MM/yyyy" yearNavigator="true" locale="fr" yearRange="2000:2030"/>
+                        <p:datePicker class="datef" style="font-weight: bold" view="date" value="#{historique.dateFin}"  pattern="dd/MM/yyyy" yearNavigator="true" locale="fr" yearRange="2000:2030"/>               
+                        <h:selectOneMenu value="#{historique.banque}" style="border-radius:25px;width:150px;border:1px solid #2db3d0; height:35px;padding-left:20px;background: linear-gradient(0deg, rgba(135,234,255,1) 0%, rgba(252,255,255,1) 25%, rgba(255,255,255,1) 40%, rgba(250,254,255,1) 45%, rgba(245,253,255,1) 49%, rgba(238,252,255,1) 55%, rgba(234,251,255,1) 60%, rgba(229,250,255,1) 75%, rgba(153,237,255,1) 100%);">
+  
+
+                        <f:selectItem itemLabel="Select Banque" itemValue="" noSelectionOption="true"/>
+                        <f:selectItems value="#{historique.get_banque_name()}" var="b" itemLabel="#{v}" itemValue="#{v}" style="background: linear-gradient(0deg, rgba(135,234,255,1) 0%, rgba(252,255,255,1) 25%, rgba(255,255,255,1) 40%, rgba(250,254,255,1) 45%, rgba(245,253,255,1) 49%, rgba(238,252,255,1) 55%, rgba(234,251,255,1) 60%, rgba(229,250,255,1) 75%, rgba(153,237,255,1) 100%);"></f:selectItems>
+                        </h:selectOneMenu>
+                     
+                        <p:inputText placeholder="user" value="#{historique.user1}" class="use" style="border-radius:25px;"/>
+                         <p:inputText placeholder="Type Fichier" value="#{historique.newfileName}" class="typ"  style="border-radius:25px;" />
+                        <p:commandButton value="Filtrer" class="btnFiltrer" action="#{historique.FiltredData(dateDebut, dateDebut)}" update="@form formDataTable"  /> 
+                         
+                     </p:panelGrid>
+                    <br/><br/>
+                    </h:form>
+                
+                <h:form id="formDataTable" >
+                    <p:growl id="msgs" showDetail="true" redisplay="false"/><!--message pour la suppression-->
+                   
+                   
+					                   
+					  <table style="float:right; width:15%;color:#ffffff;font-weight: 900;margin-right:200px; "> 
+					  <tr >
+					      <td style="background-color:#029110; height:20px;border-radius: 25px;" ></td>
+					      <td style="background-color: #fc8080 ;height:20px;border-radius: 25px;"></td>
+					    <td style="background-color: #307cb9; height:20px;border-radius: 25px; "></td>
+					  </tr>
+					  <tr><td>Charger</td><td>Rejter</td><td>Téléverser </td></tr>  </table> 
+                   
+                   
+                   
+                    <div  style="height :50px;width:1500px;margin-left:auto;margin-right:auto; font-size:24px;background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%);border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;color: #000000;padding-left: 20px;padding-bottom: 1px;padding-top: 1px;border-bottom: #000000 solid 1px">
+               <center class="p1" style="color:#ffffff;font-weight: 900;">Historique Details</center></div>
+                    <p:dataTable id="tableStateDT" var="etat" value="#{historique.histoList}" widgetVar="ChargementTable" multiViewState="true"
+                                 rows="50" paginator="true" class="table table-bordered" rowKey="#{etat.BANK}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {Exporters}"
+                                 currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} enregistrement"
+                                 rowsPerPageTemplate="10,15,25,50" style="width:1500px;margin-left:auto;margin-right:auto;" sortMode="multiple">
+
+                       
+
+                        <p:ajax event="rowSelect" listener="#{historique.setDelete(false)}" />
+               
+                        
+                        
+                        <p:column headerText="N° Banque"  sortBy="#{etat.BANK}" style="width:30px;font-weight: bold; " filterMatchMode="contains">
+                            <h:outputText value="#{etat.BANK}" />
+                        </p:column>
+                         
+                         <p:column headerText="Banque"  sortBy="#{etat.ORGANISMENAME}" style="width:100px; " filterMatchMode="contains">
+                            <h:outputText value="#{etat.ORGANISMENAME}" />
+                        </p:column>
+                        
+                        <p:column headerText="Utilisateur"  sortBy="#{etat.USERNAME}" filterMatchMode="contains" style="width:40px;">
+                            <h:outputText value="#{etat.USERNAME}"  />
+                            
+                        </p:column>
+                        
+                        <p:column headerText="New Nom Fichier" sortBy="#{etat.NEW_FILENAME}" style="width:100px" filterMatchMode="contains">
+                            <h:outputText value="#{etat.NEW_FILENAME}"   />
+                           
+                        </p:column>
+                        
+                        
+                        <!--  
+                        <p:column headerText="Type Fichier" sortBy="#{etat.FILETYPE}" style="width:40px" filterMatchMode="contains">
+                            <h:outputText value="#{etat.FILETYPE}"   />
+                           
+                        </p:column>
+                        
+                        -->
+                        
+                                 
+                                 
+                    
+                        <p:column headerText="Date Chargement" sortBy="#{etat.DATE_UPLOAD}" style="width:80px" filterMatchMode="contains">
+                            <h:outputText value="#{etat.DATE_UPLOAD}" >
+                                <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="GMT+01:00"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        
+                        <p:column headerText="Description"  sortBy="#{etat.DESCRIPTION}" style="width:80px;background-color:#{historique.couleurStatus(etat.ETAT_UPLOAD)}" filterMatchMode="contains">
+                            <h:outputText value="#{etat.DESCRIPTION}" >
+                                
+                            </h:outputText>
+                        </p:column>  
+                        
+                                              
+                        
+                        
+                        
+                        
+                        
+                         <p:column headerText="Service Erreur"  sortBy="#{etat.SERVICE_ERROR}" style="width:40px;background-color:#{historique.couleurService(etat.SERVICE_ERROR)} " filterMatchMode="contains">
+                            <h:outputText value="#{etat.SERVICE_ERROR}">
+                                
+                            </h:outputText>
+                        </p:column>  
+                        
+                         <p:column headerText="Service Desciption"  sortBy="#{etat.SERVICE_ERROR_DESCRIPTION}" style="width:80px;background-color:#{historique.couleurService(etat.SERVICE_ERROR)}" filterMatchMode="contains">
+                            <h:outputText value="#{etat.SERVICE_ERROR_DESCRIPTION}" >
+                                
+                            </h:outputText>
+                        </p:column>  
+                        
+                     
+                       
+
+                        
+           </p:dataTable>
+
+                </h:form>
+
+            </p:panel>
+        </div>
+      
+</div>
+    </h:body>
+      
+
+</html>
+

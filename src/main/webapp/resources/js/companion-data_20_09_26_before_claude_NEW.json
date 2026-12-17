@@ -1,0 +1,501 @@
+{
+  "name": "portail-ba-companion-kb",
+  "version": 4,
+  "description": "Dictionnaire externe du Companion Portail BA — chargé au démarrage par companion.js (fallback : KB embarquée dans le JS). Même schéma que la KB interne : id, kx (patterns regex en chaîne), a (reply|nav|dynamic|demo), r (réponse HTML), c (chips), rolesRequired.",
+  "kb": [
+
+    {
+      "id": "upload_flow",
+      "kx": [
+        "rapport mensuel.{0,30}téléverser",
+        "téléverser.{0,20}(rapport mensuel|mensuel)",
+        "choisir.{0,15}(le secteur|le rapport)",
+        "secteur.{0,15}rapport",
+        "dans quel secteur",
+        "quelle catégorie",
+        "quel onglet",
+        "onglet.{0,15}(choisir|sélectionner|cliquer)",
+        "comment choisir.{0,15}rapport",
+        "sélectionner.{0,10}le rapport",
+        "cliquer.{0,10}sur.{0,10}(le rapport|la ligne|le fichier dans la liste)",
+        "liste.{0,15}rapports"
+      ],
+      "a": "reply",
+      "r": "Sur la page <strong>Téléverser</strong>, le dépôt se fait en 4 gestes :<br><br><strong>① Choisissez le secteur &#8594; onglet</strong> à gauche (<em>Rapport mensuel</em>, <em>ALC</em>, <em>ALU</em>, <em>Balance Paiement</em>…). Chaque onglet est une catégorie de rapport.<br><strong>② Filtrez</strong> la liste avec le champ de recherche si elle est longue.<br><strong>③ Cliquez sur le rapport exact</strong> dans la liste (sa ligne se surligne).<br><strong>④ La fenêtre de dépôt s'ouvre automatiquement</strong> : le fichier en attente, la zone <em>glisser-déposer</em> et le bouton <em>Envoyer</em>.<br><br>👉 Vous pouvez aussi lancer la <strong>démo animée</strong> pour voir ce flux à l'écran.",
+      "c": ["Lancer la démo","Aller à la page Upload","Visite guidée Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "report_choice",
+      "kx": [
+        "quel rapport",
+        "rapport.{0,15}(choisir|utiliser|déposer)",
+        "forme.{0,15}rapport",
+        "rapport.(alc|alu|balance|mensuel)",
+        "différence.{0,15}(alc|alu)",
+        "mauvaise catégorie",
+        "mauvais.{0,10}(rapport|fichier|onglet)"
+      ],
+      "a": "reply",
+      "r": "Le <strong>bon rapport</strong> dépend de la déclaration à envoyer à la Banque d'Algérie :<br>• <strong>Rapport mensuel</strong> — la déclaration récurrente du mois (rubriques mensuelles).<br>• <strong>ALC</strong> — <em>Allocation touristique / Allocations Lucratives</em> ? Les rapports ALC gèrent les allocations en devises.<br>• <strong>ALU</strong> — rapport associé aux allocations ALU.<br>• <strong>Balance Paiement</strong> — document de suivi des paiements.<br><br>💡 La liste est déjà filtrée par le secteur choisi dans l'onglet de gauche : vous ne voyez que les rapports valides pour cette catégorie. Si un rapport n'apparaît pas, c'est qu'il appartient à un autre secteur.",
+      "c": ["Lancer la démo","Visite guidée Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "demo_upload",
+      "kx": [
+        "démo.{0,10}(upload|téléverser|déposer|dépôt)",
+        "demo.{0,10}(upload|depot)",
+        "montre( |-)?moi.{0,25}(téléverser|téléversement|upload|déposer|deposer)",
+        "rejouer.{0,10}démo",
+        "voir.{0,10}démo",
+        "à l'écran.{0,15}déposer",
+        "animation.{0,15}(dépôt|téléversement)",
+        "joue.{0,10}démo"
+      ],
+      "a": "demo",
+      "d": "upload",
+      "r": "▶ Démo animée du téléversement : secteur → rapport → fenêtre de dépôt → envoi.",
+      "c": [],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "canevas_guide",
+      "kx": [
+        "comment.{0,15}(remplir|canevas|le modèle)",
+        "remplir.{0,10}(canevas|modèle|gabarit)",
+        "canevas.{0,15}(remplir|utilisation|compléter)",
+        "où.{0,15}signer.{0,10}(canevas|modèle)",
+        "colonnes.{0,10}(du canevas|du modèle|csv|xlsx)",
+        "ne sais pas.{0,15}remplir"
+      ],
+      "a": "reply",
+      "r": "Le <strong>canevas</strong> est le modèle officiel Excel/CSV fourni par la Banque d'Algérie. Bonnes pratiques :<br>• Téléchargez d'abord le canevas vierge depuis <strong>Opérations fichiers &#8594; Télécharger</strong> (galerie des modèles).<br>• <strong>Ne modifiez jamais la structure</strong> (nom des colonnes, ordre, lignes d'en-tête) — elle doit correspondre exactement au contrôle.<br>• Renseignez uniquement les cellules de saisie ; respectez les formats (dates, montants en DZD/devises).<br>• Enregistrez au format attendu (souvent <code>.xlsx</code> ou <code>.csv</code>).<br>• Revenez ensuite sur la page <strong>Téléverser</strong> et choisissez le rapport correspondant au canevas rempli.<br><br>En cas de rejet : ouvrez le détail dans l'agenda, le <em>motif</em> signale la ligne/cellule en erreur.",
+      "c": ["Voir les modèles à télécharger","Lancer la démo","Aide"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "alc_detail",
+      "kx": [
+        "qu'est-ce qu'?un( all)?(e)? (alc)",
+        "à quoi.{0,10}(sert|correspond).{0,10}alc",
+        "rapport alc.{0,20}",
+        "fichier alc",
+        "alc.{0,15}(téléverser|déposer|champ|valider)",
+        "bénéficiaires.{0,10}alc",
+        "alc.{0,10}(erreur|règle|contrôle)"
+      ],
+      "a": "reply",
+      "r": "Les rapports <strong>ALC</strong> sont les déclarations d'allocations (touristiques / séjour) en devises. Particularités :<br>• La saisie se fait au niveau des <strong>bénéficiaires</strong> (NIN, dates, passeport, poste frontalier, montants…).<br>• Après envoi, le portail <strong>rapproche chaque bénéficiaire XML avec la base</strong> : les correspondances doivent être confirmées dans la fenêtre <em>« Confirmer les correspondances »</em> avant d'accepter le fichier.<br>• Certains champs sont <strong>non modifiables</strong> (signalés 🚫) — seul le contrôle des correspondances peut être confirmer.<br>• Pour ces fichiers, l'onglet <strong>Validation des données</strong> affiche la progression métier.<br><br>La génération du <strong>PDF ALC</strong> et éventuellement du <strong>PDF IRRÉGULARITÉS</strong> se fait après traitement.",
+      "c": ["Lancer la démo","Aller à la page Upload","Visite guidée Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "alu_info",
+      "kx": [
+        "rapport alu",
+        "alu.{0,15}(téléverser|déposer|déclaration)",
+        "à quoi.{0,10}(sert|correspond).{0,10}alu",
+        "fichier alu"
+      ],
+      "a": "reply",
+      "r": "Le rapport <strong>ALU</strong> est une déclaration d'allocations en devises liée aux transferts ALU. Comme pour l'ALC :<br>• Sélectionnez l'onglet ALU dans le secteur de gauche.<br>• Cliquez sur le rapport voulu dans la liste.<br>• Le <strong>PDF ALU</strong> est généré après traitement et téléchargeable depuis la fenêtre de dépôt ou l'agenda.",
+      "c": ["Lancer la démo","Aller à la page Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "validation_status",
+      "kx": [
+        "pastille.{0,10}(bleue|orange|jaune)",
+        "en.{0,10}(attente|traitement)",
+        "statut.{0,10}(fichier|dépôt|rapport)",
+        "état.{0,10}(dépôt|fichier)",
+        "pourquoi.{0,10}(rejeté|refusé)",
+        "fichier.{0,10}rejeté",
+        "motif.{0,10}rejet",
+        "erreur.{0,10}(validation|traitement)",
+        "contrôle.{0,10}échoué"
+      ],
+      "a": "reply",
+      "r": "L'état de votre dépôt se lit avec les <strong>pastilles de l'agenda</strong> :<br><span style=\"color:#4ade80\">●</span> <strong>Vert</strong> — Validé<br><span style=\"color:#60a5fa\">●</span> <strong>Bleu</strong> — Déposé / en attente de validation<br><span style=\"color:#fbbf24\">●</span> <strong>Jaune</strong> — En traitement<br><span style=\"color:#f87171\">●</span> <strong>Rouge</strong> — Rejeté (cliquez pour lire le motif)<br><br>Si votre fichier est <strong>rejeté</strong> : ouvrir la pastille rouge, lire le motif, corriger le canevas puis <strong>redéposer</strong> le même rapport corrigé. Vous pouvez corriger/remplacer depuis la page de téléversement.",
+      "c": ["Aller à l'agenda","Récupérer un PDF","Visite guidée Agenda"]
+    },
+
+    {
+      "id": "download_status",
+      "kx": [
+        "télécharger.{0,10}mon fichier",
+        "récupérer.{0,10}(fichier|rapport)",
+        "où.{0,10}télécharger.{0,10}(fichier|rapport|pdf)",
+        "fichiers disponibles",
+        "badge.{0,10}téléchargement",
+        "nbr?fichiers en attente"
+      ],
+      "a": "reply",
+      "r": "Pour <strong>télécharger vos fichiers / PDF</strong> :<br>• <strong>PDF d'une déclaration</strong> → agenda : cliquez la pastille du dépôt puis <em>Télécharger PDF</em> (ou bouton PDF dans la fenêtre de dépôt).<br>• <strong>Canevas/modèles vierges</strong> → menu <strong>Opérations fichiers &#8594; Télécharger</strong> (galerie des modèles officiels).<br>• <strong>Fichiers associés</strong> → bouton <em>Fichiers associés</em> dans le détail d'un dépôt.<br><br>Le <strong>badge rouge</strong> sur le menu Télécharger indique le nombre de fichiers prêts à être téléchargés.",
+      "c": ["Aller à l'agenda","Voir les modèles à télécharger"]
+    },
+
+    {
+      "id": "login_security",
+      "kx": [
+        "connexion sécurisée",
+        "session.{0,10}sécurisée",
+        "mot de passe.{0,10}(fort|sécurisé|oublié)",
+        "réinitialiser.{0,10}mot de passe",
+        "compte.{0,10}bloqué",
+        "verrouillé"
+      ],
+      "a": "reply",
+      "r": "Sécurité de session :<br>• Le portail <strong>expire la session</strong> après inactivité (un minuteur vous avertit).<br>• Le mot de passe doit contenir <strong>8 à 20 caractères</strong> avec au moins une lettre minuscule, une majuscule, un chiffre et un symbole (<code>@ # $ %</code>).<br>• Mot de passe oublié / compte bloqué → contactez l'administrateur : <a href=\"mailto:belattar@bank-of-algeria.dz\" style=\"color:var(--cp-gold)\">belattar@bank-of-algeria.dz</a>.<br>• Déconnectez-vous via le bouton rouge du menu ou le menu Profil.",
+      "c": ["Modifier mot de passe","Contacter l'admin"]
+    },
+
+    {
+      "id": "admin_override",
+      "kx": [
+        "superviser",
+        "surveiller.{0,10}(upload|mail)",
+        "threads",
+        "file d'attente",
+        "sessions.{0,10}actives",
+        "historique.{0,10}téléchargement",
+        "référentiel.{0,10}fichiers",
+        "param.{0,10}tools"
+      ],
+      "a": "reply",
+      "r": "Menus d'administration (profil <strong>BIGBOSS</strong>) :<br>• <strong>Référentiel</strong> — organismes, utilisateurs, fichiers, secteurs, directions.<br>• <strong>Historique</strong> — historique des téléchargements.<br>• <strong>Pool Metrics</strong> — surveillance des threads upload/mail et files d'attente (à vérifier en cas de lenteur).<br>• <strong>Param Tools</strong> — paramétrage technique.<br>• <strong>Utilisateurs actifs</strong> — sessions en cours.",
+      "c": ["Visite guidée Admin"],
+      "rolesRequired": ["BIGBOSS"]
+    },
+
+    {
+      "id": "email_notif",
+      "kx": [
+        "notification.{0,10}email",
+        "email de confirmation",
+        "suis-je.{0,10}prévenu",
+        "prévenu.{0,10}par email",
+        "mail de synthèse",
+        "accusé de réception"
+      ],
+      "a": "reply",
+      "r": "Le portail envoie des <strong>notifications par email</strong> aux étapes clés : réception du fichier, fin du traitement, rejet avec motif, génération du PDF. Vérifiez le dossier spam si vous n'avez rien reçu, et rapprochez l'email de la pastille d'état dans l'agenda.",
+      "c": ["Aller à l'agenda","OK, merci !"]
+    },
+
+    {
+      "id": "file_upload",
+      "kx": [
+        "upload",
+        "téléverser",
+        "uploader",
+        "déposer",
+        "envoyer.{0,10}fichier",
+        "fichier.{0,15}(envoyer|déposer)",
+        "rapport",
+        "mensuel",
+        "alc",
+        "alu",
+        "balance.{0,10}paiement",
+        "soumettre",
+        "nouveau.{0,10}dépôt",
+        "allocation touristique",
+        "touristique",
+        "comment.{0,15}déposer",
+        "catégorie.{0,10}rapport",
+        "onglet.{0,10}rapport",
+        "choisir.{0,10}rapport",
+        "quel rapport"
+      ],
+      "a": "reply",
+      "r": "Pour <strong>téléverser</strong> un rapport réglementaire rempli (formats : <code>.xlsx</code>, <code>.csv</code>, <code>.pdf</code> — Max 50 Mo) :<br>• Ouvrez le menu <strong>Opérations sur les fichiers &#8594; Téléverser</strong>.<br><strong>Étape 1 :</strong> Sélectionnez l'onglet de catégorie (<em>Rapport mensuel</em>, <em>ALC/ALU</em>, <em>Balance Paiement</em>).<br><strong>Étape 2 :</strong> Cliquez sur le rapport exact dans la liste (filtre de recherche dispo).<br><strong>Étape 3 :</strong> La fenêtre de dépôt s'ouvre : glissez-déposez votre fichier ou cliquez <em>Choisir</em>.<br><strong>Étape 4 :</strong> Cliquez sur <em>Envoyer</em>. Traitement <strong>asynchrone</strong> — vous serez notifié par email.<br><br>🎬 Je peux aussi lancer une <strong>démo animée</strong> pour visualiser le flux.",
+      "c": ["Lancer la démo","Aller à la page Upload","Visite guidée Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "file_download",
+      "kx": [
+        "télécharger",
+        "canevas",
+        "modèle",
+        "gabarit",
+        "vide",
+        "formulaire",
+        "download",
+        "téléchargement",
+        "maquette.{0,10}rapport",
+        "fichier.{0,10}modèle",
+        "récupérer.{0,10}modèle"
+      ],
+      "a": "reply",
+      "r": "Avant de téléverser une déclaration, récupérez les <strong>modèles officiels</strong> :<br>1. Menu <strong>Opérations sur les fichiers</strong><br>2. Sous-menu <strong>Télécharger</strong> (galerie des canevas vierges par catégorie)<br>3. Téléchargez le modèle correspondant à votre déclaration<br>4. Remplissez-le au niveau de votre banque puis revenez le <strong>téléverser</strong>.<br><br>Chaque modèle est présenté sur sa page avec un bouton <strong>Télécharger</strong> et son type (xlsx/csv/pdf).",
+      "c": ["Voir les modèles à télécharger","Visite guidée Téléchargement"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT","CONSULT"]
+    },
+
+    {
+      "id": "pdf_retrieve",
+      "kx": [
+        "pdf",
+        "récupérer.{0,10}pdf",
+        "télécharger.{0,10}pdf",
+        "pdf.{0,10}(manquant|perdu|non reçu)",
+        "pdf.{0,10}allocation",
+        "pas reçu.{0,10}pdf",
+        "pas.{0,10}pu.{0,10}télécharger"
+      ],
+      "a": "reply",
+      "r": "Si vous n'avez pas téléchargé le PDF lors du dépôt :<br>1. Ouvrez l'<strong>Agenda</strong><br>2. Naviguez au mois du dépôt concerné<br>3. Cliquez sur la pastille du rapport<br>4. Cliquez sur <em>Télécharger PDF</em> dans la fiche détail<br><br>Pour les rapports ALC, le PDF est aussi disponible dans la <strong>fenêtre de dépôt</strong> après traitement (bouton <em>Générer PDF ALC</em> / <em>PDF IRRÉGULARITÉS</em>).",
+      "c": ["Aller à l'agenda","Visite guidée Agenda"]
+    },
+
+    {
+      "id": "agenda_tracking",
+      "kx": [
+        "agenda",
+        "calendrier",
+        "suivi",
+        "pastille",
+        "couleur",
+        "état",
+        "statut",
+        "validé",
+        "rejeté",
+        "en attente",
+        "vert",
+        "bleu",
+        "rouge",
+        "jaune",
+        "historique.{0,10}dépôt",
+        "mes dépôts",
+        "voir.{0,10}dépôts",
+        "consulter.{0,10}dépôts",
+        "où en est",
+        "traitement",
+        "pending",
+        "erreur.{0,10}dépôt",
+        "fichier.{0,10}refusé",
+        "non accepté",
+        "invalid",
+        "redéposer",
+        "corriger.{0,10}dépôt",
+        "remplacer.{0,10}fichier",
+        "état.{0,10}dépôt"
+      ],
+      "a": "reply",
+      "r": "L'<strong>Agenda des dépôts</strong> est un calendrier mensuel interactif pour suivre vos fichiers téléversés. Couleurs des pastilles :<br><span style=\"color:#4ade80\">●</span> <strong>Vert</strong> : Validé ✅<br><span style=\"color:#60a5fa\">●</span> <strong>Bleu</strong> : Déposé / en attente de validation 🔵<br><span style=\"color:#f87171\">●</span> <strong>Rouge</strong> : Rejeté ❌<br><span style=\"color:#fbbf24\">●</span> <strong>Jaune</strong> : En traitement 🟡<br><br>En cliquant une pastille : détail du dépôt (montants, période, date), <strong>PDF de la déclaration</strong> et rapport associé.",
+      "c": ["Aller à l'agenda","Visite guidée Agenda","Filtrer par banque"]
+    },
+
+    {
+      "id": "file_validation",
+      "kx": [
+        "valider",
+        "validation",
+        "approuver",
+        "rejeter.{0,10}dépôt",
+        "motif.{0,10}rejet",
+        "traiter.{0,10}dépôt",
+        "décision.{0,10}dépôt"
+      ],
+      "a": "reply",
+      "r": "Avec le rôle <strong>Valideur</strong>, traitez les fichiers depuis l'Agenda (<em>/user/agenda4all</em>) :<br>1. <strong>Sélectionnez la banque/organisme</strong> via le filtre en haut de page.<br>2. Repérez les pastilles <span style=\"color:#60a5fa\">bleues</span> (dépôts en attente).<br>3. Cliquez la pastille pour ouvrir le volet de traitement.<br>4. <strong>valider</strong> ✅ ou <strong>rejeter avec motif</strong> ❌ (obligatoire).<br>5. Le dépôt change de couleur dans l'agenda (vert = validé, rouge = rejeté).",
+      "c": ["Aller à l'agenda","Visite guidée Validation"],
+      "rolesRequired": ["VALIDER_FILES"]
+    },
+
+    {
+      "id": "agenda_filter",
+      "kx": [
+        "filtrer",
+        "organisme",
+        "banque spécifique",
+        "chercher.{0,10}banque",
+        "liste.{0,10}organismes",
+        "choisir.{0,10}banque",
+        "sélectionner.{0,10}banque",
+        "filtrer.{0,10}banque"
+      ],
+      "a": "reply",
+      "r": "Le sélecteur de <strong>filtrage par organisme</strong> (haut des pages Agenda / Validation) change la vue du calendrier d'une banque à l'autre, selon les droits accordés à votre profil (<em>Valideur, Consultant, Métier…</em>).",
+      "c": ["Aller à l'agenda"],
+      "rolesRequired": ["VALIDER_FILES","CONSULT","METIER","CONSULTDGE","CONSULTDGIG","CONSULTFILES"]
+    },
+
+    {
+      "id": "theme_customization",
+      "kx": [
+        "thème",
+        "skin",
+        "palette",
+        "personnaliser",
+        "apparence",
+        "taupe",
+        "doré",
+        "néon",
+        "glass",
+        "sombre",
+        "dark",
+        "sauge",
+        "look",
+        "interface",
+        "mode nuit",
+        "changer.{0,10}couleur"
+      ],
+      "a": "reply",
+      "r": "Le portail propose <strong>7 thèmes</strong> accessibles depuis l'icône palette 🎨 de la barre supérieure :<br>• <strong>Taupe Doré</strong> — chaud et institutionnel <em>(recommandé)</em><br>• <strong>Néon Glass</strong> — électrique, moderne<br>• <strong>Bleu Marine</strong>, <strong>Sombre</strong>, <strong>Sauge</strong>, <strong>Violet</strong>, <strong>Rubis</strong><br><br>Votre choix est sauvegardé pour la session.",
+      "c": ["Ouvrir le sélecteur de thème","Visite guidée Thème"]
+    },
+
+    {
+      "id": "admin_tech",
+      "kx": [
+        "admin",
+        "administration",
+        "référentiel",
+        "pool",
+        "metrics",
+        "threads",
+        "lenteur",
+        "file d.?attente",
+        "utilisateurs actifs",
+        "session",
+        "diagnostic",
+        "bigboss",
+        "gestion utilisateurs",
+        "gestion organismes",
+        "performance",
+        "lent",
+        "saturation",
+        "surchargé"
+      ],
+      "a": "reply",
+      "r": "Pour les profils administrateurs (<strong>BIGBOSS</strong>) :<br>• <strong>Référentiel</strong> : organismes, utilisateurs, secteurs, directions, fichiers<br>• <strong>Pool Metrics</strong> : surveillance temps réel des threads upload/mail — <em>à vérifier en priorité en cas de lenteur !</em><br>• <strong>Utilisateurs actifs</strong> : sessions HTTP en cours pour le diagnostic",
+      "c": ["Visite guidée Admin"],
+      "rolesRequired": ["BIGBOSS"]
+    },
+
+    {
+      "id": "logout_security",
+      "kx": [
+        "déconnexion",
+        "quitter",
+        "déconnecter",
+        "logout",
+        "fermer.{0,10}session",
+        "sécurité",
+        "quitter.{0,10}poste",
+        "sortir",
+        "se déconnecter",
+        "exit",
+        "sign.?out",
+        "clôturer.{0,10}session",
+        "session expirée",
+        "timeout",
+        "inactivité",
+        "reconnexion"
+      ],
+      "a": "reply",
+      "r": "Pour fermer votre session en toute sécurité :<br>• Le <strong style=\"color:rgba(248,113,113,.95)\">bouton rouge Déconnexion</strong> en bas du menu latéral<br>• Le lien <strong>Déconnexion</strong> dans le menu Profil en haut à droite<br><br><strong>Rappel :</strong> déconnectez-vous toujours avant de quitter votre poste.",
+      "c": ["Accéder au profil"]
+    },
+
+    {
+      "id": "file_format",
+      "kx": [
+        "format.{0,10}fichier",
+        "format.{0,10}accepté",
+        "extension",
+        "xlsx",
+        "csv",
+        "excel",
+        "type.{0,10}fichier",
+        "taille.{0,10}maximale",
+        "50.{0,3}mo"
+      ],
+      "a": "reply",
+      "r": "Formats acceptés :<br>• <strong>.xlsx</strong> — Excel (recommandé)<br>• <strong>.csv</strong> — valeurs séparées par virgule<br>• <strong>.pdf</strong> — pour certains rapports<br>Max : <strong>50 Mo</strong>. Le fichier doit correspondre exactement au modèle officiel.",
+      "c": ["Voir les modèles à télécharger","Aller à la page Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT"]
+    },
+
+    {
+      "id": "general_error",
+      "kx": [
+        "erreur",
+        "bug",
+        "problème",
+        "ne fonctionne pas",
+        "bloqué",
+        "page blanche",
+        "chargement infini"
+      ],
+      "a": "reply",
+      "r": "En cas d'erreur :<br>1. <strong>Rafraîchissez</strong> la page (F5)<br>2. Videz le <strong>cache</strong> (Ctrl+Maj+Suppr)<br>3. Réessayez un autre <strong>navigateur</strong><br>4. Persistant ? Contactez l'administrateur avec une capture : <a href=\"mailto:belattar@bank-of-algeria.dz\" style=\"color:var(--cp-gold)\">belattar@bank-of-algeria.dz</a>",
+      "c": ["Contacter l'admin","OK, merci !"]
+    },
+
+    {
+      "id": "roles_permissions",
+      "kx": [
+        "rôle",
+        "permission",
+        "droit",
+        "accès",
+        "que puis-?je faire",
+        "mes droits",
+        "autorisé",
+        "autorisation",
+        "ai-je.{0,10}le droit",
+        "droits d'accès"
+      ],
+      "a": "dynamic",
+      "c": ["OK, merci !"]
+    },
+
+    {
+      "id": "help_general",
+      "kx": [
+        "^aide$",
+        "help",
+        "assistance",
+        "support",
+        "que faire",
+        "^comment$",
+        "besoin d.?aide",
+        "pas compris",
+        "^bonjour",
+        "^salut",
+        "^bonsoir",
+        "menu",
+        "navigation",
+        "sidebar",
+        "barre latérale",
+        "où trouver"
+      ],
+      "a": "reply",
+      "r": "Bonjour ! Je suis l'assistant du <strong>Portail Banque d'Algérie</strong>.<br>Je peux vous aider sur : dépôt/téléversement, modèles et canevas, PDF, agenda et suivi, validation, profil et mot de passe, thèmes, administration. Je peux aussi lancer des <strong>visites guidées</strong> et des <strong>démos animées</strong>.<br>Que souhaitez-vous faire ?",
+      "c": null
+    },
+
+    {
+      "id": "baseball_banque",
+      "kx": [
+        "balance.{0,10}paiement.{0,10}(déposer|téléverser|rapport)",
+        "menus balance"
+      ],
+      "a": "reply",
+      "r": "La <strong>Balance Paiement</strong> est déposée depuis le secteur <em>Balance Paiement</em> de la page Téléverser si votre profil le permet. Sélectionnez l'onglet Balance, cliquez le rapport, puis envoyez le fichier dans la fenêtre de dépôt.",
+      "c": ["Lancer la démo","Visite guidée Upload"],
+      "rolesRequired": ["UPLOAD","EDITCOMPLEMENT","ADD_BP"]
+    }
+  ]
+}

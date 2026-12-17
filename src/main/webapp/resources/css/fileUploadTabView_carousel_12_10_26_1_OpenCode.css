@@ -1,0 +1,709 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════════════
+   fileUploadTabView_carousel.css  —  v5 « Navy & Gold — Cards flottantes »
+   ---------------------------------------------------------------------------
+   Portée : .fu-sectors / #tabViewId / #advanced (listbox des rapports).
+   À charger EN DERNIER (après fileUploadTabView.css / _v2.css / _fixcss.css).
+
+   Ce fichier ne touche à AUCUN autre CSS (skinNew, starter, v2, fixcss…).
+   Il ne fait que surcharger, de façon ciblée (préfixe #tabViewId / #advanced),
+   le rendu de la page de téléversement.
+
+   Correctifs v5 (par rapport à v4) :
+   1. Carte ACTIVE : le navy reste navy au survol (verrouillage via #tabViewId
+      + !important) → plus de fond « blanc cassé » ni de texte illisible.
+   2. Titre sur 2 lignes (clamp) au lieu d'être tronqué ; badge compteur déplacé
+      en haut à DROITE de la carte (il ne comprime plus le nom du secteur).
+   3. Effet « flottant » premium : la carte survolée se soulève, la carte active
+      « sort » (zoom + élévation), les autres reculent légèrement.
+   4. #advanced : largeur maîtrisée (max ~1040px, centrée), style pro, responsive.
+
+   Langage visuel repris du landing « login_V5_NavyGold » :
+   navy profond + or (#e1cd5e) + verre clair + halos doux.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   0. TOKENS DE DESIGN
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --fu-navy:     #0b2545;
+  --fu-navy-2:   #103a68;
+  --fu-navy-3:   #1d4f8a;
+  --fu-navy-4:   #2560a0;
+  --fu-navy-900: #08203f;
+  --fu-ink:      #0a1a30;
+
+  --fu-gold:     #e1cd5e;
+  --fu-gold-2:   #f3df86;
+  --fu-gold-dim: rgba(225,205,94,.22);
+  --fu-gold-glow:rgba(225,205,94,.45);
+
+  --fu-surface:  #ffffff;
+  --fu-text:     #0f2747;
+  --fu-muted:    #7b8aa0;
+  --fu-line:     rgba(15,44,84,.09);
+
+  --fu-r-card:   20px;
+  --fu-r-panel:  26px;
+
+  --fu-shadow-card:  0 1px 2px rgba(9,28,56,.05), 0 12px 26px -14px rgba(9,28,56,.30);
+  --fu-shadow-float: 0 10px 20px -12px rgba(9,28,56,.28), 0 34px 60px -26px rgba(9,28,56,.50);
+  --fu-shadow-active:0 18px 30px -18px rgba(6,24,48,.75), 0 46px 80px -30px rgba(9,28,56,.70);
+
+  /* ── Icônes secteur (masques SVG, teintés par --acc) ── */
+  --i-globe:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18'/%3E%3C/svg%3E");
+  --i-bank:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18'/%3E%3C/svg%3E");
+  --i-stats:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-8M11 20V5M17 20v-5M3 21h18'/%3E%3C/svg%3E");
+  --i-coins:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6'/%3E%3C/svg%3E");
+  --i-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4'/%3E%3C/svg%3E");
+  --i-card:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E");
+  --i-grid:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1'/%3E%3Crect x='14' y='14' width='6' height='6' rx='1'/%3E%3C/svg%3E");
+  --i-upload:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18z'/%3E%3Cpath d='M12 15v-5M9.5 12.5L12 10l2.5 2.5'/%3E%3C/svg%3E");
+  --i-refund:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5'/%3E%3C/svg%3E");
+  --i-plane:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3L3 10.5l7 3 3 7L21 3zM10 13.5L21 3'/%3E%3C/svg%3E");
+  --i-clock:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+  --i-doccheck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 15l2 2 4-4'/%3E%3C/svg%3E");
+  --i-layers:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5-9-5z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3C/svg%3E");
+  --i-wallet:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpath d='M16 12h3M3 9h14'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   1. CADRES EXTERNES NEUTRALISÉS
+   ───────────────────────────────────────────────────────────────────────── */
+.content-wrapper .box.fu-sectors,
+.content-wrapper .box.fu-sectors > .box-body {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.content-wrapper .box.fu-sectors > .box-body { padding: 4px 0 0 !important; }
+.content-wrapper .box.fu-sectors > .box-header.with-border {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 2px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.fu-sectors .box-tools { margin-left: auto; }
+
+/* ── 2. Message d'aide ─────────────────────────────────────────── */
+.fu-sectors .fu-hint {
+  display: inline-flex; align-items: center; gap: 13px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(11,37,69,.06), rgba(225,205,94,.20));
+  border: 1px solid rgba(225,205,94,.30);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  color: var(--fu-navy);
+  font-size: 13px; line-height: 1.25;
+}
+.fu-sectors .fu-hint .fa {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, var(--fu-navy-2), var(--fu-navy));
+  color: var(--fu-gold); font-size: 14px;
+  box-shadow: 0 6px 14px -4px rgba(11,37,69,.6), inset 0 1px 0 rgba(255,255,255,.18);
+  animation: fuNudge 2.8s ease-in-out infinite;
+}
+.fu-sectors .fu-hint b { font-weight: 800; letter-spacing: .01em; }
+.fu-sectors .fu-hint small { display: block; color: #62708a; font-size: 11.5px; }
+@keyframes fuNudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   3. CONTENEUR : cartes au-dessus, rapports en dessous
+   ───────────────────────────────────────────────────────────────────────── */
+#tabViewId.ui-tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+#tabViewId.ui-tabs > .ui-tabs-nav {
+  order: 1;
+  position: relative;
+  float: none !important;
+  width: auto !important; min-width: 0 !important;
+  height: auto !important; min-height: 0 !important;   /* annule min-height:350px de _v2 */
+  margin: 0 !important;
+  padding: 36px 30px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  align-content: center;
+  gap: 22px 20px;
+  border-radius: var(--fu-r-panel) !important;
+  border: 1px solid rgba(15,44,84,.07) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 34px 70px -38px rgba(11,37,69,.50) !important;
+  background:
+    radial-gradient(120% 130% at 0% 0%,   rgba(225,205,94,.18), transparent 42%),
+    radial-gradient(130% 140% at 100% 0%, rgba(29,79,138,.13),  transparent 46%),
+    radial-gradient(140% 160% at 50% 150%,rgba(29,79,138,.10),  transparent 52%),
+    linear-gradient(180deg, #ffffff 0%, #f4f7fc 100%) !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+}
+/* trame de points très discrète = texture « premium » */
+#tabViewId.ui-tabs > .ui-tabs-nav::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(11,37,69,.055) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  opacity: .55;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   4. CARTE SECTEUR  (li = enveloppe/état, a = surface visible)
+   ───────────────────────────────────────────────────────────────────────── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  --acc: 15,44,84;
+  --ico: var(--i-grid);
+  flex: 1 1 300px;
+  min-width: 258px;
+  max-width: 360px;
+  float: none !important;
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  border-radius: var(--fu-r-card) !important;
+  overflow: visible !important;
+  cursor: pointer !important;
+  z-index: 1;
+  will-change: transform;
+  transition: transform .38s cubic-bezier(.2,.85,.2,1),
+              opacity .38s ease, filter .38s ease;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li * { cursor: pointer; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a { cursor: pointer !important; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li::before,
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after { content: none !important; display: none !important; }
+
+/* surface = le <a> (occupe toute la carte) — grille : [icône] [textes] */
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 108px;
+  padding: 18px 16px !important;
+  margin: 0 !important;
+  border-radius: var(--fu-r-card);
+  border: 1px solid var(--fu-line);
+  background: linear-gradient(158deg, #ffffff 0%, #f8fafd 100%);
+  box-shadow: var(--fu-shadow-card);
+  overflow: hidden;
+  text-decoration: none !important;
+  color: inherit !important;
+  outline: none;
+  isolation: isolate;
+  animation: fuCardIn .55s cubic-bezier(.2,.8,.2,1) both;
+  transition: box-shadow .38s ease, border-color .38s ease, background .38s ease;
+}
+/* liseré supérieur accent */
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, rgb(var(--acc)), rgba(var(--acc),.12));
+  opacity: .9;
+  transition: opacity .3s ease, background .3s ease;
+}
+/* reflet qui balaie au survol — UNIQUEMENT sur les cartes non actives
+   (sur la carte active, un reflet clair « lavait » le navy) */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active) > a::after {
+  content: "";
+  position: absolute; top: -20%; left: -70%;
+  width: 45%; height: 140%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-18deg);
+  transition: left .65s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):hover > a::after { left: 130%; }
+
+/* apparition en cascade */
+@keyframes fuCardIn {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(1)  > a { animation-delay: .02s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(2)  > a { animation-delay: .06s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(3)  > a { animation-delay: .10s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(4)  > a { animation-delay: .14s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(5)  > a { animation-delay: .18s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(6)  > a { animation-delay: .22s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(7)  > a { animation-delay: .26s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(8)  > a { animation-delay: .30s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(9)  > a { animation-delay: .34s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(10) > a { animation-delay: .38s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(11) > a { animation-delay: .42s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(12) > a { animation-delay: .46s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(13) > a { animation-delay: .50s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(14) > a { animation-delay: .54s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(15) > a { animation-delay: .58s; }
+
+/* ── 4.a Accent + icône par code secteur (extensible : 1 ligne / secteur) ──
+   Ajouter un secteur = dupliquer une ligne et changer code, couleur et icône. */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-1  { --acc: 14,116,144;  --ico: var(--i-globe); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-2  { --acc: 29,78,216;   --ico: var(--i-bank); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-3  { --acc: 124,58,237;  --ico: var(--i-stats); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-4  { --acc: 37,99,235;   --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-5  { --acc: 5,150,105;   --ico: var(--i-coins); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-6  { --acc: 13,148,136;  --ico: var(--i-clock); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-7  { --acc: 2,132,199;   --ico: var(--i-clock); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-8  { --acc: 79,70,229;   --ico: var(--i-clock); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-9  { --acc: 202,138,4;   --ico: var(--i-clock); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-10 { --acc: 100,116,139; --ico: var(--i-clock); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-11 { --acc: 217,119,6;   --ico: var(--i-card); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-12 { --acc: 100,116,139; --ico: var(--i-layers); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-13 { --acc: 2,132,199;   --ico: var(--i-doccheck); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-14 { --acc: 219,39,119;  --ico: var(--i-refund); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-15 { --acc: 234,88,12;   --ico: var(--i-plane); }
+
+/* ── 4.b Tuile icône ── */
+.sec-in { display: contents; }
+#tabViewId .sec-ico {
+  grid-column: 1;
+  position: relative;
+  width: 52px; height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgb(var(--acc)), rgba(var(--acc),.72));
+  box-shadow:
+    0 10px 20px -8px rgba(var(--acc),.70),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .32s ease, background .32s ease, box-shadow .32s ease;
+  overflow: hidden;
+}
+#tabViewId .sec-ico::before {
+  content: "";
+  position: absolute; top: 12px; right: 12px; bottom: 12px; left: 12px;
+  background: #fff;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+          mask: var(--ico) center / contain no-repeat;
+  transition: background .32s ease;
+}
+#tabViewId .sec-ico::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255,255,255,.55), transparent 46%);
+  pointer-events: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):hover > a .sec-ico { transform: translateY(-2px) scale(1.06); }
+
+/* ── 4.c Textes ── */
+#tabViewId .sec-txt {
+  grid-column: 2;
+  min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+}
+#tabViewId .sec-t {
+  /* le titre respire sur 2 lignes au lieu d'être tronqué */
+  padding-right: 52px;                 /* réserve le coin du badge compteur */
+  font-size: 14.5px; font-weight: 800; line-height: 1.2;
+  letter-spacing: .005em; color: var(--fu-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.4em;                   /* repli si -webkit-line-clamp non supporté */
+  transition: color .3s ease;
+}
+/* suffixe après « - » (fréquence…) mis en évidence */
+#tabViewId .sec-s {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; line-height: 1.35;
+  color: #8a6a08;
+  background: rgba(225,205,94,.18);
+  border: 1px solid rgba(225,205,94,.40);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color .3s ease, background .3s ease, border-color .3s ease;
+}
+#tabViewId .sec-s:empty { display: none; }
+
+/* ── 4.d Badge compteur « N / RAPPORTS » — en HAUT À DROITE ──
+   Déplacé hors du flux : il ne comprime plus le nom du secteur. */
+#tabViewId .sec-count {
+  position: absolute;
+  top: 10px; right: 12px;
+  z-index: 4;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0;
+  min-width: 42px;
+  padding: 5px 9px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(var(--acc),.16), rgba(var(--acc),.06));
+  border: 1px solid rgba(var(--acc),.26);
+  box-shadow: 0 6px 14px -10px rgba(var(--acc),.9);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+#tabViewId .sec-count b {
+  font-size: 16px; font-weight: 800; line-height: 1;
+  color: rgb(var(--acc));
+  transition: color .3s ease;
+}
+#tabViewId .sec-count i {
+  font-style: normal;
+  font-size: 7.5px; font-weight: 700; letter-spacing: .10em;
+  text-transform: uppercase;
+  color: #7b8aa0;
+  transition: color .3s ease;
+}
+
+/* ── 4.e Survol d'une carte NON active : elle « flotte » ── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):hover { z-index: 6; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):hover > a {
+  border-color: rgba(var(--acc),.45);
+  box-shadow:
+    0 0 0 1px rgba(var(--acc),.18),
+    0 10px 22px -12px rgba(var(--acc),.55),
+    var(--fu-shadow-float);
+}
+@supports not selector(:has(*)) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li:not(.ui-state-active):hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+/* ── 4.f Carte ACTIVE : navy premium + or, VERROUILLÉE (base/hover) ── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active { z-index: 9; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active > a,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active.ui-state-hover > a,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active > a:hover,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active:hover > a {
+  background:
+    radial-gradient(120% 150% at 0% 0%, rgba(225,205,94,.18), transparent 45%),
+    linear-gradient(150deg, #0e3463 0%, #123a68 42%, #1d4f8a 100%) !important;
+  border-color: rgba(225,205,94,.72) !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 0 1px rgba(225,205,94,.40),
+    0 0 40px -8px rgba(225,205,94,.38),
+    var(--fu-shadow-active) !important;
+  animation: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active > a::before {
+  background: linear-gradient(90deg, var(--fu-gold), var(--fu-gold-2)) !important;
+  opacity: 1 !important;
+}
+#tabViewId li.ui-state-active .sec-t,
+#tabViewId li.ui-state-active:hover .sec-t { color: #fff !important; }
+#tabViewId li.ui-state-active .sec-ico {
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+  box-shadow: inset 0 0 0 1px rgba(225,205,94,.5), 0 10px 22px -10px rgba(0,0,0,.65);
+}
+#tabViewId li.ui-state-active .sec-ico::before { background: var(--fu-gold) !important; }
+#tabViewId li.ui-state-active .sec-s {
+  color: var(--fu-gold) !important;
+  background: rgba(225,205,94,.14) !important;
+  border-color: rgba(225,205,94,.45) !important;
+}
+#tabViewId li.ui-state-active .sec-count {
+  background: var(--fu-gold) !important;
+  border-color: var(--fu-gold-2) !important;
+  box-shadow: 0 10px 22px -10px rgba(225,205,94,.9) !important;
+}
+#tabViewId li.ui-state-active .sec-count b { color: var(--fu-navy) !important; }
+#tabViewId li.ui-state-active .sec-count i { color: rgba(11,37,69,.62) !important; }
+
+/* ── 4.g « La carte active avance (zoom), les autres reculent » ── */
+@supports selector(:has(*)) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+    transform: translateY(-16px) scale(1.06);
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active:hover {
+    transform: translateY(-20px) scale(1.075);
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav:has(> li.ui-state-active) > li:not(.ui-state-active) {
+    transform: translateY(7px) scale(.94);
+    opacity: .72;
+    filter: saturate(.85);
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav:has(> li.ui-state-active) > li:not(.ui-state-active):hover {
+    transform: translateY(-8px) scale(1.02);
+    opacity: 1;
+    filter: none;
+    z-index: 7;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   5. PANNEAU RAPPORTS (liste des rapports par secteur)
+   ───────────────────────────────────────────────────────────────────────── */
+#tabViewId .ui-tabs-panels,
+#tabViewId.ui-tabs > .ui-tabs-panel {
+  order: 2; float: none !important; width: auto !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+#tabViewId .ui-tabs-panel {
+  padding: 26px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: fuPanelIn .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes fuPanelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ── 5.a Cadre de la listbox = carte premium, largeur maîtrisée & centrée ── */
+#tabViewId #advanced.ui-selectonelistbox,
+#tabViewId .ui-selectonelistbox {
+  width: 100% !important;
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  background: linear-gradient(180deg, #ffffff, #f7f9fc) !important;
+  border: 1px solid var(--fu-line) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 30px 60px -34px rgba(11,37,69,.45) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+/* ── 5.b Barre de filtre (recherche) ── */
+#tabViewId #advanced .ui-selectlistbox-filter-container {
+  position: relative;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  background: linear-gradient(180deg, #fbfcfe, #f4f7fb) !important;
+  border-bottom: 1px solid var(--fu-line) !important;
+}
+#tabViewId #advanced .ui-selectlistbox-filter.ui-inputfield,
+#tabViewId #advanced .ui-selectlistbox-filter-container input.ui-inputfield {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 12px 18px 12px 44px !important;
+  border-radius: 13px !important;
+  border: 1px solid rgba(15,44,84,.14) !important;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8aa0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center !important;
+  background-size: 15px 15px !important;
+  font-size: 13.5px !important;
+  color: var(--fu-text) !important;
+  box-shadow: inset 0 1px 2px rgba(15,44,84,.05) !important;
+  transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+#tabViewId #advanced .ui-selectlistbox-filter.ui-inputfield::placeholder { color: rgba(15,44,84,.38) !important; }
+#tabViewId #advanced .ui-selectlistbox-filter.ui-inputfield:focus {
+  outline: none !important;
+  border-color: rgba(29,79,138,.5) !important;
+  box-shadow: 0 0 0 4px rgba(29,79,138,.12) !important;
+}
+
+/* ── 5.c Conteneur de liste ── */
+#tabViewId #advanced .ui-selectlistbox-listcontainer {
+  height: auto !important;
+  padding: 12px !important;
+  background: transparent !important;
+}
+/* PrimeFaces rend une <table> (mode colonnes) : on la passe en « blocs »
+   pour pouvoir styler chaque ligne comme une carte indépendante. */
+#tabViewId #advanced .ui-selectlistbox-list,
+#tabViewId #advanced .ui-selectlistbox-list > tbody {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+/* en-tête de colonnes éventuel (Type / Nom) */
+#tabViewId #advanced .ui-selectlistbox-list > thead,
+#tabViewId #advanced .ui-selectlistbox-list > thead > tr {
+  display: flex !important; width: 100% !important;
+}
+#tabViewId #advanced .ui-selectlistbox-list > thead th,
+#tabViewId #advanced .ui-column-header {
+  flex: 1 1 auto; border: 0 !important;
+  padding: 4px 14px 10px !important;
+  background: transparent !important;
+  color: rgba(15,44,84,.45) !important;
+  font-size: 10px !important; font-weight: 800 !important;
+  letter-spacing: .09em !important; text-transform: uppercase !important;
+}
+/* icône de recherche native remplacée par notre loupe en arrière-plan */
+#tabViewId #advanced .ui-selectlistbox-filter-container > span,
+#tabViewId #advanced .ui-selectlistbox-filter-icon { display: none !important; }
+
+/* ── 5.d Une ligne = une carte premium ── */
+#tabViewId #advanced .ui-selectlistbox-list { list-style: none; margin: 0; padding: 0; }
+#tabViewId #advanced .ui-selectlistbox-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 0 8px !important;
+  padding: 11px 15px !important;
+  border-radius: 15px !important;
+  border: 1px solid var(--fu-line) !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(15,44,84,.05), 0 8px 18px -12px rgba(15,44,84,.32) !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1),
+              box-shadow .22s ease, border-color .22s ease, background .22s ease !important;
+}
+#tabViewId #advanced .ui-selectlistbox-item:last-child { margin-bottom: 0 !important; }
+#tabViewId #advanced .ui-selectlistbox-item:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(29,79,138,.30) !important;
+  box-shadow: 0 5px 12px rgba(15,44,84,.07), 0 20px 34px -16px rgba(29,79,138,.5) !important;
+}
+#tabViewId #advanced .ui-selectlistbox-item.ui-state-highlight {
+  background: linear-gradient(120deg, rgba(225,205,94,.16), rgba(255,255,255,1)) !important;
+  border-color: rgba(225,205,94,.65) !important;
+  box-shadow:
+    inset 3px 0 0 0 var(--fu-gold),
+    0 20px 38px -18px rgba(11,37,69,.5) !important;
+}
+/* chaque colonne est rendue <td><span>…</span></td> */
+#tabViewId #advanced .ui-selectlistbox-item > td {
+  display: flex !important;
+  align-items: center !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+}
+#tabViewId #advanced .ui-selectlistbox-item > td:first-child {
+  flex: 0 0 auto !important;
+  justify-content: center !important;
+}
+#tabViewId #advanced .ui-selectlistbox-item > td:last-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#tabViewId #advanced .ui-selectlistbox-item > td:last-child > span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+/* ── 5.e Tuile d'icône de type fichier ── */
+#tabViewId #advanced .ftype-icon {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px !important; height: 46px !important;
+  display: inline-flex !important;
+  align-items: center; justify-content: center;
+  border-radius: 13px;
+  background: #eef2f8;
+  box-shadow: inset 0 0 0 1px rgba(15,44,84,.06);
+  transition: transform .22s ease;
+}
+#tabViewId #advanced .ui-selectlistbox-item:hover .ftype-icon { transform: scale(1.05); }
+#tabViewId #advanced .ftype-icon .file-svg,
+#tabViewId #advanced .file-svg { width: 26px !important; height: 26px !important; }
+#tabViewId #advanced .file-badge {
+  position: absolute;
+  bottom: -4px; right: -4px;
+  padding: 1px 5px;
+  font-size: 8.5px; font-weight: 800;
+  letter-spacing: .04em;
+  border-radius: 6px;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+}
+/* teintes par type */
+#tabViewId #advanced .ftype-pdf  { background: rgba(211,47,47,.10); }
+#tabViewId #advanced .ftype-xml  { background: rgba(245,124,0,.12); }
+#tabViewId #advanced .ftype-json { background: rgba(251,192,45,.16); }
+#tabViewId #advanced .ftype-xls,
+#tabViewId #advanced .ftype-xlsx { background: rgba(46,125,50,.12); }
+#tabViewId #advanced .ftype-doc,
+#tabViewId #advanced .ftype-docx { background: rgba(21,101,192,.12); }
+#tabViewId #advanced .ftype-zip  { background: rgba(109,76,65,.12); }
+
+/* ── 5.f Nom du rapport + badge échéancier ── */
+#tabViewId #advanced .fileBackN {
+  flex: 1 1 auto !important;
+  display: inline-block !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--fu-text) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+#tabViewId #advanced .badge-echeancier {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .05em; text-transform: uppercase;
+  margin-left: 8px;
+  border: 1px solid rgba(var(--color-var),.35);
+  background: rgba(var(--color-var),.14);
+  color: rgb(var(--color-var));
+  box-shadow: 0 1px 3px rgba(0,0,0,.10);
+}
+
+/* ── 5.g État vide ── */
+#tabViewId #emptyID {
+  display: block !important;
+  margin: 4px 0 0 !important;
+  padding: 16px 18px !important;
+  border-radius: 16px !important;
+  border: 1px dashed rgba(15,44,84,.22) !important;
+  background:
+    repeating-linear-gradient(135deg, rgba(225,205,94,.05) 0 12px, transparent 12px 24px),
+    #fbfcfe !important;
+  color: #5b6b82 !important;
+  font-size: 12.5px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   6. RESPONSIVE / ACCESSIBILITÉ
+   ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  #tabViewId #advanced.ui-selectonelistbox { max-width: 100% !important; }
+}
+@media (max-width: 900px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav { padding: 26px 16px !important; gap: 18px 14px; }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li { flex: 1 1 260px; max-width: none; }
+}
+@media (max-width: 620px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li { flex: 1 1 100%; max-width: none; }
+  #tabViewId .sec-t { padding-right: 56px; }
+  .fu-sectors .fu-hint small { display: none; }
+  #tabViewId #advanced .ui-selectlistbox-item { flex-wrap: wrap; }
+  #tabViewId #advanced .ui-selectlistbox-item > td:last-child > span { flex-wrap: wrap; }
+  #tabViewId #advanced .badge-echeancier { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tabViewId *, .fu-sectors .fu-hint .fa {
+    animation: none !important;
+    transition: none !important;
+  }
+  #tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active { transform: none; }
+  #tabViewId.ui-tabs > .ui-tabs-nav:has(> li.ui-state-active) > li:not(.ui-state-active) { transform: none; opacity: 1; filter: none; }
+}

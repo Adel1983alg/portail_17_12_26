@@ -1,0 +1,1867 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:jsf="http://xmlns.jcp.org/jsf"
+                 xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-144x144.png']}" sizes="144x144"/>
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>#{adm['menu.home']}</title>
+
+<style>
+/*   #ym{
+border-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+border: 1px solid #002f5c;
+border-bottom-right-radius: 0;
+border-bottom-left-radius: 0;
+ background-color:#002f5c;
+
+line-height: 1.8em;
+text-align: center;
+color: #E1CD5E;
+text-shadow: none;
+
+}
+
+#grid1{
+background: none;
+border: none;
+}  */
+
+/*  .ui-tagcloud {
+    width: auto;
+
+    background: #002f5c;
+    border: none;
+    color: #E1CD5E;
+	}
+.ui-tagcloud li a {
+    text-decoration: none;
+    padding: 0 5px;
+    color: #E1CD5E;
+}  */
+
+/* .ui-widget-content a {
+    color: #E1CD5E;
+} */
+
+/*  .content-wrapper {
+background : linear-gradient(to bottom,#f6f6f9,#033a35) !important;
+}
+ span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all, span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all{
+
+display:none;
+}
+
+span#dateP.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all, span#dateP.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all{
+display:none;
+}
+/*.hide-current .ui-datepicker-current,*/
+
+/*
+.hide-month .ui-datepicker-month,
+.hide-calendar .ui-datepicker-calendar{
+  display: none;
+}  */
+
+/* Supprime totalement l'apparence du dialog  added 12/02/26 */
+/* #adminStatusDialog.ui-dialog {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Supprime le fond interne */
+/* #adminStatusDialog .ui-dialog-content {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+} */
+
+/* Supprime le background hérité du theme */
+/* #adminStatusDialog .ui-widget-content {
+    background: transparent !important;
+}
+  */
+
+</style>
+
+<f:facet name="last">
+          <h:outputStylesheet library="css" name="complement.css" />
+          <!-- <h:outputStylesheet library="css" name="complement_legend.css" /> -->
+          <h:outputStylesheet library="css" name="complement_index_v2.css" />
+          <h:outputScript name="js/datePicker_Trans.js" />
+
+          <h:outputStylesheet name="welcome-hero.css" library="css"/>
+          <h:outputScript name="welcome-hero.js" library="js" target="body"/>
+
+          <!-- Accueil premium (charger EN DERNIER) -->
+          <h:outputStylesheet library="css" name="index_premium.css" />
+          <h:outputScript name="index_premium.js" library="js" target="body"/>
+       </f:facet>
+
+</ui:define>
+
+    <ui:define name="title">
+
+        <!-- <h5 id="h2title1" class="align-center"  spellcheck="false">#{sessionMB.currentUser}
+        <p:outputPanel rendered="#{sessionMB.passDefault=='n'}">#{adm['index.pass']}</p:outputPanel>
+        </h5>
+
+        <h5 id="h2title" class="align-center" >
+
+              #{adm['index.welcome']}
+              #{adm['login.title']}
+        </h5> -->
+
+    </ui:define>
+
+<ui:define name="body">
+
+<!-- adm:breadcrumb title="Home" link="Welcome.ba" -->
+
+ <h:commandLink onclick="topFunction()" id="myBtn" title="#{adm['scroll.title']}">
+							            <h:graphicImage  name="images/IMG/ba1.png"  style="border-radius:50%"/>
+
+						          </h:commandLink>
+
+   <h:panelGroup id="welcomeWrap" layout="block" rendered="#{sessionMB.currentUser != null}">
+
+    <!-- Carte de bienvenue + rappel mot de passe : non bloquants, même emplacement centré -->
+    <div id="wbStack" class="wb-stack">
+
+    <!-- Filtre de gravure (ombre interne) : utilisé par le cadenas et l'initiale -->
+    <svg class="wb-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="wbEngraveGold" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+                <feFlood flood-color="#2a1700" flood-opacity=".9" result="f"/>
+                <feComposite in="f" in2="SourceAlpha" operator="out" result="inv"/>
+                <feGaussianBlur in="inv" stdDeviation="1.5" result="bl"/>
+                <feOffset in="bl" dx="1.8" dy="2.2" result="of"/>
+                <feComposite in="of" in2="SourceAlpha" operator="in" result="inner"/>
+                <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <div id="wbToast" class="wb-toast" role="status" aria-live="polite">
+        <span class="wb-avatar" aria-hidden="true">
+            <span class="wb-initial">#{sessionMB.currentUserInitial}</span>
+        </span>
+        <div class="wb-text">
+            <span class="wb-eyebrow">#{adm['ba.idx.welcome']}</span>
+            <div class="wb-title">#{sessionMB.greetingWord}, <b>#{sessionMB.currentUser}</b></div>
+        </div>
+        <button type="button" class="wb-close" aria-label="#{adm['landing.toast.close']}"
+                onclick="WBHero.dismiss(); return false;">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span class="wb-timer" aria-hidden="true"><i></i></span>
+    </div>
+
+    <h:panelGroup layout="block" id="pwdNotif" styleClass="wb-pwd-notif"
+                  rendered="#{sessionMB.passDefault == 'n'}">
+        <div class="wb-pwd-icon-wrap" aria-hidden="true">
+            <div class="wb-pwd-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V6z"/>
+                    <path class="wb-key" d="M12 9.6a1.9 1.9 0 0 0-.95 3.55V16h1.9v-2.85A1.9 1.9 0 0 0 12 9.6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="wb-pwd-body">
+            <span class="wb-pwd-tag">#{adm['ba.idx.actionrequired']}</span>
+            <p class="wb-pwd-text">#{adm['ba.idx.changepwd']}</p>
+            <div class="wb-pwd-actions">
+                <h:link outcome="/user/changeUserPassword" styleClass="wb-pwd-cta" title="#{adm['topbar.change.pass']}">
+                    <f:param name="id" value="#{sessionMB.currentUser}" />
+                    <span>#{adm['dialog.modif']}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>
+                    </svg>
+                </h:link>
+                <button type="button" class="wb-pwd-later" onclick="WBPwd.dismiss(); return false;">
+                    #{adm['ba.idx.notnow']}
+                </button>
+            </div>
+        </div>
+    </h:panelGroup>
+
+    </div><!-- fin wbStack -->
+
+</h:panelGroup>
+
+   <p:growl id="g1" showDetail="false"  life="500" redisplay="false" sticky="false" for="g11"/>
+
+   <p:growl id="g2" for="g22" showDetail="false" life="8600" redisplay="false" sticky="false"/>
+
+   <p:growl id="g3" for="g33" showDetail="false"  keepAlive="500" redisplay="false" sticky="false"/>
+
+<p:growl id="msgs" showDetail="true" keepAlive="5600" />
+
+<!-- ═══════════════ ACCUEIL PREMIUM — index_premium.css / index_premium.js ═══════════════ -->
+<div class="bh-home" id="bhHome">
+
+  <div class="bh-progress" aria-hidden="true"><i></i></div>
+
+  <!-- ░░ HERO ░░ -->
+  <div class="bh-hero">
+    <div class="bh-hero-bg" aria-hidden="true">
+      <span class="bh-orb bh-orb-a"></span>
+      <span class="bh-orb bh-orb-b"></span>
+      <span class="bh-grain"></span>
+    </div>
+
+    <div class="bh-hero-main">
+      <span class="bh-kicker">
+        <i class="bh-live"></i>
+        <span>#{adm['ba.idx.kicker']}</span>
+        <h:panelGroup rendered="#{sessionMB.currentUser != null}">
+          <b class="bh-kicker-sep"></b>
+          <span class="bh-hello">#{sessionMB.greetingWord}, #{sessionMB.currentUser}</span>
+        </h:panelGroup>
+      </span>
+      <div class="bh-title">#{adm['ba.idx.title.a']} <em>#{adm['ba.idx.title.b']}</em></div>
+      <p class="bh-lead">#{adm['ba.idx.sub']}.</p>
+      <ol class="bh-steps">
+        <li><span>1</span>#{adm['ba.idx.step1']}<small>#{adm['ba.common.optional']}</small></li>
+        <li><span>2</span>#{adm['ba.idx.step2']}</li>
+        <li><span>3</span>#{adm['ba.idx.step3']}</li>
+      </ol>
+    </div>
+
+    <div class="bh-hero-side" aria-hidden="true">
+      <time id="bhToday" class="bh-today"></time>
+      <div id="bhArt" class="bh-art"></div>
+    </div>
+  </div>
+
+  <!-- ░░ BARRE D'OUTILS : sélecteur de rapport + légende ░░ -->
+  <div class="bh-bar" id="bhBar">
+
+    <div class="bh-filter">
+      <span class="bh-filter-lbl">#{adm['ba.common.report']}</span>
+      <div class="bh-combo" id="bhCombo">
+        <button type="button" class="bh-combo-btn" id="bhComboBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="bhComboPanel">
+          <span class="bh-combo-ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/><path d="M8 14h3M13 14h3M8 17h3"/></svg>
+          </span>
+          <span class="bh-combo-txt"><small id="bhComboState">#{adm['ba.idx.globalview']}</small><b id="bhComboValue">#{adm['ba.idx.allreports']}</b></span>
+          <svg class="bh-combo-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="bh-combo-clear" id="bhComboClear" title="#{adm['ba.idx.title.showall']}" aria-label="#{adm['ba.idx.aria.resetfilter']}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="bh-scrim" id="bhScrim"></div>
+        <div class="bh-combo-panel" id="bhComboPanel" role="dialog" aria-label="#{adm['ba.idx.choosereport']}">
+          <div class="bh-combo-head">
+            <div><b>#{adm['ba.idx.choosereport']}</b><small>#{adm['ba.idx.calnote']}</small></div>
+            <span class="bh-combo-badge" id="bhComboCount"></span>
+          </div>
+          <div class="bh-combo-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="bhComboSearch" placeholder="#{adm['ba.idx.ph.searchreport']}" autocomplete="off" spellcheck="false"/>
+            <kbd>#{adm['ba.idx.esc']}</kbd>
+          </div>
+          <ul class="bh-combo-list" id="bhComboList" role="listbox"></ul>
+          <div class="bh-combo-foot"><span>#{adm['ba.idx.allreports.hint']}</span><span>#{adm['ba.idx.kbdhint']}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bh-legend" role="group" aria-label="Légende des couleurs">
+      <span class="bh-legend-ttl">#{adm['fileupload.legende.color']}</span>
+
+      <p:panel id="panelC" widgetVar="panelWC" visible="#{fileUpTabView.leg == 'o'}"
+               styleClass="bh-lg #{fileUpTabView.leg == 'o' ? '' : 'bh-off'}"
+               style="background:transparent !important;border:none;box-shadow:none;padding:0;display:contents">
+        <button type="button" class="bh-pill" data-c="r" aria-pressed="false"><i class="bh-dot"></i><span>#{adm['fileupload.legende.color.redBP']}</span><em class="bh-pill-n">0</em></button>
+        <button type="button" class="bh-pill" data-c="o" aria-pressed="false"><i class="bh-dot"></i><span>#{adm['fileupload.legende.color.orange']}</span><em class="bh-pill-n">0</em></button>
+      </p:panel>
+
+      <p:panel id="panelN" widgetVar="panelWN" visible="#{fileUpTabView.leg != 'o'}"
+               styleClass="bh-lg #{fileUpTabView.leg != 'o' ? '' : 'bh-off'}"
+               style="background:transparent !important;border:none;box-shadow:none;padding:0;display:contents">
+        <button type="button" class="bh-pill" data-c="b" aria-pressed="false"><i class="bh-dot"></i><span>#{adm['fileupload.legende.color.blue']}</span><em class="bh-pill-n">0</em></button>
+        <button type="button" class="bh-pill" data-c="r" aria-pressed="false"><i class="bh-dot"></i><span>#{adm['fileupload.legende.color.red']}</span><em class="bh-pill-n">0</em></button>
+        <button type="button" class="bh-pill" data-c="g" aria-pressed="false"><i class="bh-dot"></i><span>#{adm['fileupload.legende.color.green']}</span><em class="bh-pill-n">0</em></button>
+      </p:panel>
+
+      <span class="bh-legend-hint"><i class="bh-ring"></i>#{adm['ba.idx.ringhint']}</span>
+    </div>
+  </div>
+
+  <!-- ░░ SOURCE DE VÉRITÉ JSF (masquée — pilotée par index_premium.js) ░░ -->
+  <h:form id="formFiles" prependId="false" styleClass="bh-ghost">
+    <div id="fUp9" aria-hidden="true">
+      <p:outputPanel id="outPanel2">
+        <p:inputText class="fileBack" id="newReport"
+                     value="#{fileUpTabView.repportName}"
+                     widgetVar="newReport" readonly="true"/>
+      </p:outputPanel>
+      <p:selectOneMenu id="advanced2"
+                       value="#{fileUpTabView.fileGroup}"
+                       panelStyle="width:32%"
+                       filter="true" filterMatchMode="contains"
+                       style="width:100%" widgetVar="selOneNature">
+        <f:selectItem itemLabel="Select rapport"
+                      itemValue="#{fileUpTabView.fileGroup}"/>
+        <f:selectItems value="#{fileUpTabView.filesGroup}"/>
+        <p:ajax event="valueChange"
+                listener="#{fileUpTabView.handleFileChange}"
+                oncomplete="handleCompleteNew(xhr, status, args)"
+                update="dateP, dateJ, yeaR, grid1, newReport, panelC, panelN"
+                onerror="handleError(xhr, status, error)"/>
+      </p:selectOneMenu>
+    </div>
+  </h:form>
+
+  <!-- ░░ CALENDRIERS ░░ -->
+  <h:form id="fdatePi" prependId="false">
+
+    <div class="bh-grid" id="bhGrid">
+
+      <!-- COL GAUCHE : années (tagcloud) — visible seulement quand grid1 l'est -->
+      <div class="bh-card bh-rail">
+        <p:panel id="grid1" visible="#{fileUpTabView.leg == 'o'}">
+          <sec:authorize access="hasAnyRole('EDITCOMPLEMENT','CONSULT','BANK_MANAGER','CONSULTBP')">
+            <div class="bh-tagwrap">
+              <div class="bh-tagtitle">#{adm['fileupload.anneeComplement']}</div>
+              <p:tagCloud model="#{fileUpTabView.model}"
+                          id="tagId" widgetVar="tagW">
+                <p:ajax event="select"
+                        listener="#{fileUpTabView.onSelectNew}"
+                        oncomplete="handleCompleteNew(xhr, status, args)"
+                        update="dateP, dateJ, yeaR"/>
+              </p:tagCloud>
+            </div>
+          </sec:authorize>
+        </p:panel>
+      </div>
+
+      <!-- COL CENTRALE : mois -->
+      <div class="bh-card bh-months">
+        <div class="bh-card-head">
+          <span class="bh-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <div class="bh-card-ttl"><b>#{adm['ba.idx.period']}</b><small id="bhMonthSub">#{adm['ba.idx.choosemonth']}</small></div>
+          <div class="bh-year" id="ym1"><input id="ym" type="text" class="monthpicker" placeholder="—"/></div>
+        </div>
+        <p:datePicker value="#{fileUpTabView.datel}" id="dateP"
+                      placeholder="#{adm['ba.idx.ph.datecompl']}"
+                      readonlyInput="true" selectOtherMonths="true"
+                      monthNavigator="true"
+                      widgetVar="datePW" yearNavigator="true"
+                      pattern="MM/yyyy" view="month" inline="true"
+                      model="#{fileUpTabView.modelMonth}">
+          <p:ajax event="dateSelect"
+                  listener="#{fileUpTabView.handleMonthSelectNew}"
+                  oncomplete="PF('datePW').viewDateOption = null;
+                              handleCompleteNew(xhr, status, args)"
+                  update="dateJ" process="@this"/>
+        </p:datePicker>
+      </div>
+
+      <!-- COL DROITE : jours -->
+      <div class="bh-card bh-days">
+        <div class="bh-card-head">
+          <span class="bh-card-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6"/></svg></span>
+          <div class="bh-card-ttl"><b>#{adm['ba.idx.dayselect']}</b><small id="bhDaySub">#{adm['ba.idx.step3']}</small></div>
+        </div>
+        <p:datePicker value="#{fileUpTabView.firstDatel}" id="dateJ"
+                      placeholder="#{adm['ba.idx.dayselect']}"
+                      readonlyInput="false" selectOtherMonths="false"
+                      showOtherMonths="false"
+                      disabledDays="#{fileUpTabView.invalidDays}"
+                      widgetVar="datePJ" yearNavigator="false"
+                      pattern="yyyy-MM-dd" inline="true"
+                      model="#{fileUpTabView.modelDay}"
+                      monthNavigator="false">
+          <p:ajax event="dateSelect"
+                  listener="#{fileUpTabView.handleDateSelect}"
+                  process="@this"
+                  oncomplete="PF('datePJ').viewDateOption = null;
+                              handleCompleteNew(xhr, status, args)"
+                  update="msgs"/>
+        </p:datePicker>
+        <p:inputText id="yea"  value="#{fileUpTabView.yearDatePicker}"
+                    widgetVar="yD1" style="display:none;"/>
+        <p:inputText id="yeaR" value="#{fileUpTabView.yearPickerRange}"
+                    widgetVar="yR"  style="display:none;"/>
+      </div>
+
+    </div><!-- fin bh-grid -->
+
+    <div class="bh-empty" id="bhEmpty" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15h6"/></svg>
+      <div><b id="bhEmptyT">#{adm['ba.idx.nouploads']}</b><span id="bhEmptyS"></span></div>
+    </div>
+
+  </h:form>
+
+</div><!-- fin bh-home -->
+
+<!--             new calendar        -->
+
+    <!-- end new calendar -->
+
+    <h:form id="fremote" >
+
+         <p:remoteCommand name="rc" id="rcID"  actionListener="#{fileUpTabView.dashBord}" oncomplete="
+
+           handleComplete(xhr, status, args)"  update="dateP, dateJ, yeaR" onerror="handleError(xhr, status, error)"/>
+
+        <p:remoteCommand name="rcNew" id="rcID1"  actionListener="#{fileUpTabView.dashBordNew}" oncomplete="
+
+           handleCompleteNew(xhr, status, args)"  update="dateP, dateJ, yeaR, grid1, yea, newReport" onerror="handleError(xhr, status, error)">
+        </p:remoteCommand>
+
+    </h:form>
+
+<!--                                                        end   Calendar                                            -->
+
+    <p:inputText id="rolID" value="#{fileUpTabView.seeCalendar}" rendered="true" widgetVar="roleID" style="display:none;"></p:inputText>
+<p:inputText id="rolID11" value="#{sessionMB.nbrFileToDown}" rendered="true" widgetVar="roleID11" style="display:none;"></p:inputText>
+
+<p:dialog widgetVar="dlgLogin" resizable="true" draggable="true" appendTo="@(body)" responsive="true" width="1000px" showHeader="true"
+                  modal="true"  id="manage-product-content" closeOnEscape="true" closable="true" fitViewport="true"
+                  blockScroll="true" dynamic="true" maximizable="true" minimizable="true" positionType="absolute">
+
+            <h:form prependId="false" id="fdlgLogin">
+
+       <ui:repeat value="#{fileUpTabView.liRedCalendar}" var="bi1" varStatus="myVar1" >
+
+                 <p:panelGrid  columns="4"  layout="grid">
+
+                        <p:outputLabel for="type1" value="#{adm['ba.lbl.decltype']}"/>
+                        <p:inputText id="type1" value="#{bi1.typedeclaration}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="title1" value="#{adm['ba.lbl.valuedate']}"/>
+                        <p:inputText id="title1" value="#{bi1.datevaleur}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="mnt1" value="#{adm['ba.lbl.totalamount']}"/>
+                        <p:inputText id="mnt1" value="#{bi1.montantglobal}" required="true" readonly="true" >
+                            <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+                       </p:inputText>
+
+                       <p:outputLabel for="mon1" value="#{adm['ba.lbl.currency']}" />
+                        <p:inputText  value="#{bi1.monnaie}" widgetVar="color" id="mon1" />
+
+                        <p:outputLabel for="sens1" value="#{adm['ba.lbl.flowdir']}"/>
+                        <p:inputText id="sens1" value="#{bi1.sensflux}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="sens12" value=""/>
+                        <p:inputText id="sens12" value=""  />
+
+                   <p:divider layout="horizontal" id="divider1" rendered="true">
+		                <span class="btn btn-danger">#{adm['ba.lbl.endcompl']}  #{myVar1.index +1}</span>
+		            </p:divider>
+             </p:panelGrid>
+        </ui:repeat>
+
+       <p:divider layout="horizontal" id="dividerAll" rendered="true">
+		                <span class="btn btn-primary"></span>
+		            </p:divider>
+
+         <ui:repeat value="#{fileUpTabView.liBorInfoCalend}" var="bi" varStatus="myVar" >
+
+                 <p:panelGrid  columns="4"  layout="grid">
+
+                        <p:outputLabel for="type" value="#{adm['ba.lbl.decltype']}"/>
+                        <p:inputText id="type" value="#{bi.typedeclaration}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="title" value="#{adm['ba.lbl.receptdate']}"/>
+                        <p:inputText id="title" value="#{bi.dateReception}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="nbr" value="#{adm['ba.lbl.nbformulas']}"/>
+                        <p:inputText id="nbr" value="#{bi.nbrFormules}" required="true" readonly="true"/>
+
+                        <p:outputLabel for="mnt" value="#{adm['ba.lbl.totalamount']}"/>
+                        <p:inputText id="mnt" value="#{bi.montantglobal}" required="true" readonly="true" >
+                            <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+                       </p:inputText>
+
+                       <p:outputLabel for="mon" value="#{adm['ba.lbl.currency']}" />
+                        <p:inputText  value="#{bi.monnaie}" widgetVar="color" id="mon" />
+
+                        <p:outputLabel for="cours" value="#{adm['ba.lbl.rate']}"/>
+                        <p:inputText id="cours" value="#{bi.cours}" required="true" readonly="true">
+                        <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+                        </p:inputText>
+
+                        <p:outputLabel for="contre" value="#{adm['ba.lbl.countervalue']}"/>
+                        <p:inputText id="contre" value="#{bi.contrevaleur}" required="true" readonly="true">
+                        <f:convertNumber type="currency" currencySymbol="#{bi.monnaie}" />
+                        </p:inputText>
+
+                        <p:outputLabel for="sens" value="#{adm['ba.lbl.flowdir']}"/>
+                        <p:inputText id="sens" value="#{bi.sensflux}" required="true" readonly="true"/>
+
+                   <p:divider layout="horizontal" id="divider" rendered="true">
+		                <span class="btn btn-primary">#{adm['ba.lbl.endslip']} #{myVar.index +1}</span>
+		            </p:divider>
+             </p:panelGrid>
+        </ui:repeat>
+
+            </h:form>
+
+</p:dialog>
+
+<script type="text/javascript">
+
+$(document).ready(function () {
+
+// added 02/03/25
+// Vérifier le rôle via le champ caché avant tout appel serveur
+    var canSeeCalendar = $('#rolID').val();
+    if (canSeeCalendar === 'n') {
+        // Utilisateur sans rôle upload — pas d'appel BD
+        console.log('cal is n');
+        return;
+    }
+
+    rcNew([{name:'month', value:'vide'},{name:'year', value:'vide'}]);
+
+});
+
+$(".monthpicker").datepicker({
+    changeMonth: false,
+    changeYear: true,
+    dateFormat: "yy",
+    showButtonPanel: false,
+    currentText: "This Month",
+    buttonText :"Année",
+    showOn:"both",
+    autoSize: true,
+
+    beforeShow : function( input,  inst ){
+    	//alert('show');
+    	//alert('in: '+input);
+    	//alert('ins '+inst);
+    	// removed 14/12/21 $(input).datepicker("widget").addClass('hide-month hide-current hide-calendar');
+    	//$("inst table.ui-datepicker-calendar").css("display","none");
+    	$(input).datepicker("widget").addClass('hide-month hide-calendar');
+    },
+     onChangeMonthYear : function(  year,  month,  inst ){
+    	//alert('year: '+year);
+    	//var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+        $(this).datepicker('setDate', new Date(year, 1));
+
+        // Hide (close) the picker
+        $(this).datepicker('hide');
+        // Blur to let the picker open on focus in
+        $(this).blur();
+
+        var r1=$('.ui-state-active a').text();
+        //alert('y: '+year);
+        $('#yea').val(year);
+       // alert('year change: '+$('#yea').val());
+
+        //rc([{name:'r1', value:r1},{name:'year', value:year}]);
+        rcNew([{name:'r1', value:r1},{name:'year', value:year}]);
+
+        //***$(this).datepicker('widget').removeClass('hide-month hide-current hide-calendar');
+    }
+
+    /* onChangeMonthYear: function (year, month, inst) {
+        $(this).val($.datepicker.formatDate('yy', new Date(year, 1)));
+    },
+    */
+    /* onClose: function(dateText, inst) {
+        //var month = $(".ui-datepicker-month :selected").val();
+        var year = $(".ui-datepicker-year :selected").val();
+        alert('on close: '+year);
+        $(this).datepicker('setDate', new Date(year, 1));
+        //$(this).val($.datepicker.formatDate('yy-mm', new Date(year, 1)));
+     // Hide (close) the picker
+        $(this).datepicker('hide');
+        // Blur to let the picker open on focus in
+        $(this).blur();
+    }  */
+
+});
+
+function handleCompleteNew(xhr, status, args) {
+	//alert('handle complete new')
+
+	 if($('#yeaR').val() !=''){     // LAST added 9_12_21 ds la nuit
+
+   	  $( ".monthpicker" ).datepicker( "option", "yearRange", $('#yeaR').val() );
+     }
+	monthNew=args.mapMonth;
+	//alert('map: '+map.size);
+	console.log(monthNew.length);
+	 $.each(monthNew, function( k,v) {
+ 	    console.log(k +" "+v);
+
+		$('a').filter(function() {
+	        return $(this).text() === k;
+
+	    }).addClass(v);
+
+	 });
+
+	 var nocolDay=args.noDay;
+     //alert('no day: '+nocolDay);
+     $('a').filter(function() {
+       return $(this).text() == nocolDay;
+
+      }).addClass('whiteGround');
+     //$('a:contains('+nocolDay+')').addClass('white');
+
+     var nocolMonth=args.noMonth;
+     //alert('no month: '+nocolMonth);
+     $('a:contains('+nocolMonth+')').addClass('whiteGround');
+}
+
+/* *****   handle moth chang   ***** */
+
+function handleMonthChang(xhr, status, args) {
+    //******alert('moth');
+    //***jQuery(document).trigger("span#dateJ.p-datepicker.ui-calendar");
+   //$("#di").datepicker('update','');
+   var nocolDay=args.noDay;
+    //alert('no day: '+nocolDay);
+    $('a').filter(function() {
+      return $(this).text() == nocolDay;
+
+     }).addClass('whiteGround');
+    //$('a:contains('+nocolDay+')').addClass('white');
+
+    var nocolMonth=args.noMonth;
+    //alert('no month: '+nocolMonth);
+    $('a:contains('+nocolMonth+')').addClass('whiteGround');
+
+     var monthJ=args.monthJ;
+    //alert('dat hand month m: '+monthJ);
+    var yearJ=args.yearJ;
+    //alert('dat hand nmonth y: '+yearJ);
+    //$('span#dateJ.p-datepicker.ui-calendar .ui-datepicker-month').text(monthJ);
+    //$('span#dateJ.p-datepicker.ui-calendar .ui-datepicker-year').text(yearJ);
+
+    //PrimeFaces.widgets.datePJ.setDate(dat);
+
+    //***alert('date: '+PF("datePJ").getDate());
+    //PF("datePJ").
+    //**PrimeFaces.widgets.datePJ.setDate("14/07/2019");
+    //PF("datePJ").refresh("PrimeFaces.widgets.datePJ.jqId");
+
+    var test=args.mapM;
+    //******alert('map: '+test);
+
+    $.each(test, function( k,v) {
+ 	    console.log(k +" "+v);
+ 	    var month=k;
+ 	    //******alert("1k "+k);
+ 	    //******alert("1v "+v.length);
+ 	    if(v.length > 2){
+ 	    	//******alert('month sup 2');
+ 	    	$('a:contains('+k+')').addClass('orangebluered orangebluered::before orangebluered::after');
+
+ 	    }else if(v.length == 2){
+ 	    //******alert('month ==2');
+ 	         switch (v[0]) {
+						case "o":
+							switch (v[1]) {
+							case "r":
+					//******			alert('month  1 oran  red');
+								$('a:contains('+k+')').addClass('redorange redorange::before');
+								break;
+							case "b":
+							//*******	alert('month  1 orang  blu');
+								$('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+							   break;
+							default:
+								break;
+							}
+							break;
+
+						case "r":
+							switch (v[1]) {
+							case "o":
+								//******alert('month  1 oran  red');
+								$('a:contains('+k+')').addClass('redorange redorange::before');
+								break;
+							case "b":
+								//******alert('month 1 orang  blu');
+								$('a:contains('+k+')').addClass('red red::before');
+							   break;
+							default:
+								break;
+							}
+							break;
+
+						case "b":
+							switch (v[1]) {
+							case "o":
+								//*******alert('month  1 oran  red');
+								$('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+								break;
+							case "r":
+								//******alert('month  1 oran  blu');
+								$('a:contains('+k+')').addClass('red red::before');
+							   break;
+							default:
+								break;
+							}
+							break;
+				}
+
+ 	    //$('a:contains('+k+')').addClass('red red::before');
+ 	    }else{
+ 	    	if(v[0]=="b"){
+ 	    		//******alert('month b');
+ 	    		$('a:contains('+k+')').addClass('blue');
+ 	    	}else if(v[0]=="r"){
+ 	    		//******alert('month r');
+ 	    		$('a:contains('+k+')').addClass('red50');
+
+ 	    	}else if(v[0]=="o"){
+ 	    		//******alert('month o');
+ 	    		$('a:contains('+k+')').addClass('orange');
+ 	    	}else{
+ 	    		$('a:contains('+k+')').addClass('green1');
+ 	    	}
+
+ 	    	//$('a:contains('+k+')').addClass('purple purple::before');
+ 	    }
+
+ 	    $.each(v, function(item) {
+ 	      console.log(k +"-"+v[item]);
+ 	      //******alert('v item '+v[item]);
+ 	    });
+ 	});
+
+    var day=args.mapD;
+    //******alert('map day: '+test);
+
+       $.each(day, function( k,v) {
+    	    console.log(k +" "+v);
+    	    var days=k;
+    	    //******alert("2k "+k);
+    	    //******alert("2v "+v.length);
+    	    //$('a:contains('+k+')').addClass('purple purple::before');
+    	    //alert('fffff: '+$('a').text());
+
+    	    if(v.length > 1){
+    	    	//******alert('day len sup');
+    	    	//$('a:contains('+k+')').addClass('red red::before');
+
+    	    	$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('orangeblue orangeblue::before');
+    	    }else{
+    	    	//******alert('day len inf v[0]: '+v[0]+" k: "+k);
+    	    	if(v[0]=="b"){
+    	    		//******alert('day len inf b');
+    	    		//$('a:contains('+k+')').addClass('blue');
+    	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+
+            	    }).addClass('blue');
+
+    	    	}else if(v[0]=="r"){
+    	    		//*******alert('day len inf r');
+    	    		//$('a:contains('+k+')').addClass('red1');
+    	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+
+            	    }).addClass('red50');
+    	    	}else if(v[0]=="o"){
+    	    		//******alert('day len inf o');
+    	    		//$('a:contains('+k+')').addClass('red1');
+    	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+
+            	    }).addClass('orange');
+    	    	}else{
+    	    		$('a').filter(function() {
+            	        return $(this).text() === k;
+
+            	    }).addClass('green1');
+
+    	    	}
+
+    	    	//$('a:contains('+k+')').addClass('purple purple::before');
+    	    }
+
+    	    $.each(v, function(item) {
+    	      console.log(k +"-"+v[item]);
+    	      //******alert('2v item '+v[item]);
+    	    });
+	});
+
+ }
+                                            /*                        END MONTH CHANGE                             */
+
+function handleComplete(xhr, status, args) {
+//alert('handle complete xhr: '+xhr.status);
+//alert('handle complete stat: '+status);
+	if (xhr.status == 901) {
+
+		window.location.href = '/expired.xhtml';
+    }
+
+                                            	//***	var color = localStorage.getItem("layout.skin");
+   // alert('color: '+color);
+
+  //***  var resu=color.substring(5, color.length+1);
+    //alert('resu: '+resu);
+   //*** $('body.ui-datepicker.ui-datepicker-header').addClass('.gr .ui-datepicker .ui-datepicker-header');
+
+  //$('body.ui-datepicker.ui-datepicker-header').css('background',resu);
+  // $('div.ui-datepicker-header.ui-widget-header.ui-helper-clearfix.ui-corner-all').css('background-color','green');
+
+ // alert('yera handle: '+$('#yeaR').val());
+  //var r=$('.ui-state-active a').text();
+  //alert('org: '+r);
+
+  if($('#yeaR').val() !=''){
+	  $( ".monthpicker" ).datepicker( "option", "yearRange", $('#yeaR').val() );
+  }
+
+  //start=$('#yeaR').val();
+  //$( ".monthpicker" ).datepicker( "refresh" );
+
+ var y=args.y;
+  // alert('y complete : '+y);
+   var currentDate = $( ".monthpicker" ).datepicker( "getDate" );
+  // alert('current: '+currentDate);
+	//$('.monthpicker').datepicker('setDate', new Date(y, 1));
+ //******alert('befor');
+
+ //var nocolDay=args.noDay;
+    //alert('no day: '+nocolDay);
+    // $('a:contains('+nocolDay+')').addClass('white');
+
+ //   var nocolMonth=args.noMonth;
+    //alert('no month: '+nocolMonth);
+ //   $('a:contains('+nocolMonth+')').addClass('white');
+
+    var test=args.mapM;
+  // alert('map: '+test);
+   //alert('emp: '+jQuery.isEmptyObject(test));
+
+   var nocolDay=args.noDay;
+   // alert('no day: '+nocolDay);   // undefined
+
+    if(jQuery.isEmptyObject(test)){
+    	 //  alert('empty')
+    	if (nocolDay === undefined){
+
+    	//alert('empty undefined');
+
+    	//  change 12/7/21 window.location.href = '#{request.contextPath}/expired.xhtml';
+      }
+    }else{
+    	//alert('not');
+    }
+
+    $('a').filter(function() {
+      return $(this).text() == nocolDay;
+
+     }).addClass('whiteGround');
+    //$('a:contains('+nocolDay+')').addClass('white');
+
+    var nocolMonth=args.noMonth;
+    //alert('no month: '+nocolMonth);
+    $('a:contains('+nocolMonth+')').addClass('whiteGround');
+
+   $.each(test, function( k,v) {
+	    console.log(k +" "+v);
+	    var month=k;
+	    //******alert("1k "+k);
+	    //******alert("1v "+v.length);
+	    if(v.length > 2){
+	    	//******alert('month sup 2');
+	    	//****$('a:contains('+k+')').addClass('orangebluered orangebluered::before orangebluered::after');
+
+	    	switch (v[0]) {
+	    	  case "o":
+				switch (v[1]) {
+				  case "b":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "r":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+				break;
+
+	    	  case "b":
+	    		  switch (v[1]) {
+				  case "r":
+					  switch (v[2]) {
+					     case "o":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    	  case "r":
+	    		  switch (v[1]) {
+				  case "b":
+					  switch (v[2]) {
+					     case "o":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    		  break;
+
+	    	  case "g" :
+	    		  switch (v[1]) {
+				  case "b":
+					  switch (v[2]) {
+					     case "o":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "b":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    		  break;
+
+	    		  break;
+
+	    	}
+
+	    }else if(v.length == 2){
+	    //*******alert('month ==2');
+	         switch (v[0]) {
+					case "o":
+						switch (v[1]) {
+						case "r":
+				//******			alert('month  1 oran  red');
+
+							// change 5/7/21 $('a:contains('+k+')').addClass('redorange redorange::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redorange redorange::before');
+
+							break;
+						case "b":
+						//******	alert('month  1 orang  blu');
+							// change 5/7/21 $('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangeblue orangeblue::before');
+							break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								// change 5/7/21 $('a:contains('+k+')').addClass('orangegreen orangegreen::before');
+
+								$('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangegreen orangegreen::before');
+								break;
+						default:
+							break;
+						}
+						break;
+
+					case "r":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							// change 5/7/21 $('a:contains('+k+')').addClass('redorange redorange::before');
+							$('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redorange redorange::before');
+							break;
+						case "b":
+							//******alert('month 1 orang  blu');
+							// change 5/7/21 $('a:contains('+k+')').addClass('red red::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('red red::before');
+						   break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								// change 5/7/21 $('a:contains('+k+')').addClass('redgreen redgreen::before');
+								$('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redgreen redgreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+
+					case "b":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							// 5/7/21 $('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangeblue orangeblue::before');
+							break;
+						case "r":
+							//******alert('month  1 oran  blu');
+							// change 5/7/21 $('a:contains('+k+')').addClass('red red::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('red red::before');
+						   break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								// change 5/7/21 $('a:contains('+k+')').addClass('bluegreen bluegreen::before');
+								$('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('bluegreen bluegreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+
+					case "g":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							// change 5/7/21 $('a:contains('+k+')').addClass('orangegreen orangegreen::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangegreen orangegreen::before');
+							break;
+						case "r":
+							//******alert('month  1 oran  blu');
+							// change 5/7/21 $('a:contains('+k+')').addClass('redgreen redgreen::before');
+							$('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redgreen redgreen::before');
+						   break;
+						case "b":
+							//******	alert('month  1 orang  blu');
+								// change 5/7/21 $('a:contains('+k+')').addClass('bluegreen bluegreen::before');
+								$('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('bluegreen bluegreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+			}
+
+	    //$('a:contains('+k+')').addClass('red red::before');
+	    }else{
+	    	if(v[0]=="b"){
+	    		//******alert('month b');
+	    		// change 5/7/21 $('a:contains('+k+')').addClass('blue');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('blue');
+	    	}else if(v[0]=="r"){
+	    		//******alert('month r');
+	    		// change 5/7/21 $('a:contains('+k+')').addClass('red50');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('red50');
+	    	}else if(v[0]=="o"){
+	    		//******alert('month o');
+	    		// change 5/7/21 $('a:contains('+k+')').addClass('orange');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('orange');
+	    	}else{
+	    		// change 5/7/21 $('a:contains('+k+')').addClass('green1');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('green1');
+	    	}
+
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      //******alert('v item '+v[item]);
+	    });
+	});
+
+   var day=args.mapD;
+//******alert('map day: '+test);
+
+   $.each(day, function( k,v) {
+	    console.log(k +" "+v);
+	    var days=k;
+	    //******alert("2k "+k);
+	    //******alert("2v "+v.length);
+	    //$('a:contains('+k+')').addClass('purple purple::before');
+	    //alert('fffff: '+$('a').text());
+	    if(v.length > 2){
+	    	//alert('month sup 2');
+	    	//***$('a:contains('+k+')').addClass('orangebluered orangebluered::before orangebluered::after');
+	    	switch (v[0]) {
+	    	  case "o":
+				switch (v[1]) {
+				  case "b":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "r":
+					  //alert('month sup 2 r');
+					  switch (v[2]) {
+					     case "b":
+					    	 //alert('month sup 2 r b');
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+				break;
+
+	    	  case "b":
+	    		  switch (v[1]) {
+				  case "r":
+					  switch (v[2]) {
+					     case "o":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    	  case "r":
+	    		  //alert('month sup 2 r1');
+	    		  switch (v[1]) {
+				  case "b":
+					  //alert('month sup 2 r1 b1');
+					  switch (v[2]) {
+					     case "o":
+					    	 //alert('month sup 2 r1 b1 o1');
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 //alert('month sup 2 r1 b1 g1');
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+						  break;
+
+					     case "g":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "g":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluered orangebluered::before orangebluered::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    		  break;
+
+	    	  case "g" :
+	    		  switch (v[1]) {
+				  case "b":
+					  switch (v[2]) {
+					     case "o":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "o":
+					  switch (v[2]) {
+					     case "b":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+						  break;
+
+					     case "r":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangeredgreen orangeredgreen::before orangeredgreen::after');
+					    	 break;
+					  }
+
+				  break;
+
+				  case "b":
+					  switch (v[2]) {
+					     case "r":
+						  $('a').filter(function() {
+			        	        return $(this).text() === k;
+
+			        	    }).addClass('redbluegreen redbluegreen::before redbluegreen::after');
+						  break;
+
+					     case "o":
+					    	 $('a').filter(function() {
+				        	        return $(this).text() === k;
+
+				        	    }).addClass('orangebluegreen orangebluegreen::before orangebluegreen::after');
+					    	 break;
+					  }
+					  break;
+				}
+
+	    		  break;
+
+	    		  break;
+
+	    	}
+
+	    }else if(v.length == 2){
+	    switch (v[0]) {
+					case "o":
+						switch (v[1]) {
+						case "r":
+				//******			alert('month  1 oran  red');
+							//$('a:contains('+k+')').addClass('redorange redorange::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('redorange redorange::before');
+							break;
+						case "b":
+						//******	alert('month  1 orang  blu');
+							//***$('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('orangeblue orangeblue::before');
+						   break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								//****$('a:contains('+k+')').addClass('orangegreen orangegreen::before');
+								$('a').filter(function() {
+			            	        return $(this).text() === k;
+
+			            	    }).addClass('orangegreen orangegreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+
+					case "r":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							//$('a:contains('+k+')').addClass('redorange redorange::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('redorange redorange::before');
+							break;
+						case "b":
+							//******alert('month 1 orang  blu');
+							//$('a:contains('+k+')').addClass('red red::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('red red::before');
+						   break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								//$('a:contains('+k+')').addClass('redgreen redgreen::before');
+								$('a').filter(function() {
+			            	        return $(this).text() === k;
+
+			            	    }).addClass('redgreen redgreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+
+					case "b":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							//$('a:contains('+k+')').addClass('orangeblue orangeblue::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('orangeblue orangeblue::before');
+							break;
+						case "r":
+							//******alert('month  1 oran  blu');
+							//***$('a:contains('+k+')').addClass('red red::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('red red::before');
+						   break;
+						case "g":
+							//******	alert('month  1 orang  blu');
+								//$('a:contains('+k+')').addClass('bluegreen bluegreen::before');
+								$('a').filter(function() {
+			            	        return $(this).text() === k;
+
+			            	    }).addClass('bluegreen bluegreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+
+					case "g":
+						switch (v[1]) {
+						case "o":
+							//******alert('month  1 oran  red');
+							//$('a:contains('+k+')').addClass('orangegreen orangegreen::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('orangegreen orangegreen::before');
+							break;
+						case "r":
+							//******alert('month  1 oran  blu');
+							//***$('a:contains('+k+')').addClass('redgreen redgreen::before');
+							$('a').filter(function() {
+		            	        return $(this).text() === k;
+
+		            	    }).addClass('redgreen redgreen::before');
+						   break;
+						case "b":
+							//******	alert('month  1 orang  blu');
+								//****$('a:contains('+k+')').addClass('bluegreen bluegreen::before');
+								$('a').filter(function() {
+			            	        return $(this).text() === k;
+
+			            	    }).addClass('bluegreen bluegreen::before');
+							   break;
+						default:
+							break;
+						}
+						break;
+			}
+
+	    }
+
+	   else{
+	    	//******alert('day len inf v[0]: '+v[0]+" k: "+k);
+	    	if(v[0]=="b"){
+	    		//alert('day len inf b');
+	    		//$('a:contains('+k+')').addClass('blue');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('blue');
+
+	    	}else if(v[0]=="r"){
+	    		//alert('day len inf r');
+	    		//$('a:contains('+k+')').addClass('red1');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('red50');
+	    	}else if(v[0]=="o"){
+	    	    //alert('day len inf o');
+	    		//$('a:contains('+k+')').addClass('red1');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('orange');
+	    	}else{
+	    		//alert('day len inf green');
+	    		//$('a:contains('+k+')').addClass('red1');
+	    		$('a').filter(function() {
+        	        return $(this).text() === k;
+
+        	    }).addClass('green1');
+	    	}
+
+	    	//$('a:contains('+k+')').addClass('purple purple::before');
+	    }
+
+	    $.each(v, function(item) {
+	      console.log(k +"-"+v[item]);
+	      //***alert('day k: ' +k+"  v: "+v[item]);
+	    });
+	});
+
+    /////////////////////////////////////////////
+   /*  alert("1: "+args.month);
+    var m=args.month;
+    alert('m: '+m);
+
+    var x=args.mon;
+    alert("x month: "+x.length);
+    alert('x1 month: '+x[0]);
+
+    $.each(x, function( index, value ) {
+    	  alert( index + ": " + value );
+    	  $('a:contains('+value+')').addClass('purple');
+    	});
+    var y=args.days;
+    alert('y day: '+y.length);
+    alert('y1 day: '+y[0]);
+    $.each(y, function( index, value ) {
+  	  alert( index + ": " + value );
+  	  $('a:contains('+value+')').addClass('purple');
+  	}); */
+
+    ////////////////////////////////////////////
+
+    //var jsonArray=JSON.parse(args.mon);
+    //alert('array: '+jsonArray[0]);
+
+    //$('a:contains(args.month)').css('background-color', 'red');
+    //$("a:textEquals('Jun')").css('background-color', 'red');
+
+}
+
+function changYear(  year,  month,  inst ){
+	//***alert('year: '+year);
+	var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+	//alert('change year: '+year);
+    $(this).datepicker('setDate', new Date(year, 1));
+    var r1=$('.ui-state-active a').text();
+    //alert('r1: '+r1);
+   // rc([{name:'r1', value:r1},{name:'year', value:year}]);
+    //***$(this).datepicker('widget').removeClass('hide-month hide-current hide-calendar');
+}
+
+function changYear1(event){
+//alert('r:'+event);
+//event.preventDefault;
+//alert('chang year ');
+
+var y=$('select.ui-datepicker-year').val();
+//alert('y: '+y);
+}
+
+function handleDateChang(xhr, status, args) {
+//alert('date change');
+var r1=$('.ui-state-active a').text();
+//rc([{name:'r1', value:r1},{name:'year', value:'vide'}]);
+}
+
+var mybutton = document.getElementById("myBtn");
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+mybutton.style.display = "block";
+} else {
+mybutton.style.display = "none";
+}
+}
+
+//When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+document.body.scrollTop = 0;
+document.documentElement.scrollTop = 0;
+}
+
+function handleError(xhr, status, error) {
+//alert('handle error xhr : '+xhr.status);
+//alert('handle error stat: '+status);
+
+if(xhr.status==403){
+	//alert('stat 403');
+	window.location.href = '#{request.contextPath}/expired.xhtml';
+	 //window.location.reload();
+}
+
+};
+
+function errorr(){
+//alert('upload error');
+}
+function completeError(){
+//alert('up complete error')
+}
+
+function befShow(input){
+alert('before');
+//alert('input'+input.month);
+var Highlight = SelectedDates[date];
+        if (Highlight) {
+            return [true, "red1", Highlight];
+        }
+        else {
+            return [true, '', ''];
+        }
+
+//return [(input.selectedMonth = 11 ), 'red2']
+}
+
+</script>
+
+</ui:define>
+
+    <ui:define name="footer">
+
+    </ui:define>
+
+</ui:composition>

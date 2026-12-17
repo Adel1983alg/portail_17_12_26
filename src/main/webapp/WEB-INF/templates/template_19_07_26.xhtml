@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/admin.xhtml">
+<ui:define name="metadata">
+<!-- <f:view locale="#{sessionMB.loca}"></f:view>   removed 08/03/26 -->
+
+
+
+
+
+<f:facet name="last">
+  
+    <!-- <h:outputStylesheet name="css/input.material.css"/> removed 02/04/26-->
+    <!-- <h:outputStylesheet  name="css/portailBA.css" />  removed 02/04/26-->
+    <h:outputStylesheet  name="css/skinNew.css" />
+    <h:outputStylesheet name="css/skinNew_patch_v6.css" />
+    <h:outputStylesheet name="css/skinNew_patch_v6b.css" />
+    <h:outputStylesheet name="css/skinNew_patch_v6_growl_fix.css" /> 
+   <!--  <h:outputStylesheet  name="css/breadCrump.Button.css" /> -->
+    
+    <h:outputStylesheet name="css/notif.css"/>
+        <h:outputScript name="js/tchat.js" target="body"></h:outputScript>
+        <h:outputScript name="js/skin.js" target="body"></h:outputScript>
+        
+         <h:outputStylesheet name="css/companion.css" target="body"/>
+        <h:outputScript  name="js/companion.js" target="body" /> 
+        
+       </f:facet>
+
+
+
+
+<script src="webjars/sockjs-client/1.5.1/sockjs.min.js" type="text/javascript"></script>
+     <script src="webjars/stomp-websocket/2.3.4/stomp.min.js" type="text/javascript" ></script>
+     
+
+
+
+
+</ui:define>
+  
+    <ui:define name="head">
+         
+         
+         <f:view locale="#{sessionMB.loca}" >   
+       <f:event type="preRenderView" listener="#{locali18n.preRenderView}" />
+      
+            
+        <title>Bank of Algeria Portal</title>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        <!-- <link rel="manifest" href="manifest.json"/> -->
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        
+        
+     </f:view>
+     
+        
+        
+    
+      
+        
+    </ui:define>
+
+    <ui:define name="logo">
+       <p:graphicImage value="/resources/images/IMG/logo_full.png" style="width:70%;height:35px;"/>    
+       <!-- <label id="lab">#{adm['login.title']}</label>    -->
+        
+    </ui:define>
+
+    <ui:define name="logo-mini">
+       <!--  #{adm['login.logo.mini']} -->
+       <p:graphicImage value="/resources/images/IMG/ba1.png" width="100%"/>
+    </ui:define>
+
+     <ui:define name="menu">
+         <ui:include src="/includes/menu.xhtml"/>
+     </ui:define>
+
+    <ui:define name="top-menu">
+        <ui:include src="/includes/top-bar.xhtml"/>
+    </ui:define>
+    
+   <ui:define name="body">
+      
+        
+   </ui:define>
+    
+     <!-- below is just an example on how to define more tabs for control sidebar --> 
+    <ui:define name="controlsidebar-tabs">
+        <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
+        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
+    </ui:define>
+     
+   <ui:define name="controlsidebar-content">
+        <ui:include src="/includes/controlsidebar-tabs-content.xhtml"/>
+    </ui:define>
+    
+
+
+    <ui:define name="footer">
+    
+             
+
+<p:dock position="bottom">
+    <p:menuitem value="Home" icon="/resources/images/dock/home.png" url="#{request.contextPath}/Welcome.ba" />
+    <p:menuitem value="Agenda" icon="/resources/images/dock/calendar.png" url="#{request.contextPath}/Agenda.ba"/>
+    
+    <p:menuitem value="Email" icon="/resources/images/dock/email.png" url="#"/>
+    <p:menuitem value="Portfolio" icon="/resources/images/dock/portfolio.png" url="#"/>
+    <p:menuitem value="Link" icon="/resources/images/dock/link.png" url="#"/>
+   
+    <p:menuitem value="History" icon="/resources/images/dock/history.png" url="#"/>
+</p:dock>
+   
+   
+         
+          <a target="_blank"  href="http://bankofalgeria.dz"> Belattar Bank of Algeria - © 2021-2022     </a>
+        
+       
+
+        <div class="pull-right hidden-xs" style="color: white">
+            <i>#{msg['starter.version']}</i>
+        </div>
+        
+        
+        
+        
+        
+
+    </ui:define>
+
+
+</ui:composition>

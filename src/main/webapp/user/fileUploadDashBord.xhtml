@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>#{adm['menu.file.upload']}</title>
+
+
+
+
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon"
+href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+
+        <style>
+           .progress-bar{
+             background-color: #00c0ef;
+           }
+
+           .progress .progress-bar{
+             border-radius: 50px;
+                        -moz-border-radius: 50px;
+                        -webkit-border-radius: 50px;
+           }
+
+           #sp.label{
+             border-radius: .90em;
+                        -moz-border-radius: .90em;
+                        -webkit-border-radius: .90em;
+           }
+        </style>
+
+
+
+        <h:outputScript >
+                                        function calll(){
+                                   alert("Hello World!");
+
+
+                                   alert("Hello !");
+                                };
+        </h:outputScript>
+
+       <f:facet name="last">
+
+          <script type="text/javascript" src="../Progress/loadgo.js"></script>
+       </f:facet>
+
+
+    </ui:define>
+
+
+    <ui:define name="title">
+        Upload Files dash bord
+    </ui:define>
+
+    <ui:define name="description">
+        Use of dashbord
+    </ui:define>
+
+    <ui:define name="body">
+            <h2>UP</h2>
+
+
+
+
+
+          <div class="row" style="margin-top:10px;">
+            <div class="col-sm-4 col-sm-offset-4">
+              <img id="disney" src="../Progress/img/r_remp_test.png"
+alt="Logo Non disponible" class="img-responsive logo"
+style="margin: 0 auto;" />
+              <h3> <span id="sp" class="label label-danger "
+inputmode="text" style="margin: 40% ;">0 %
+#{adm['fileupload.progress']}</span> </h3>
+            </div>
+          </div>
+
+
+            <adm:breadcrumb title="Upload"/>
+
+        <div class="progress">
+                <div id="sp1" class="progress-bar bg-info
+progress-bar-striped active " role="progressbar"
+style="width: 10%"
+                 aria-valuemin="0" aria-valuemax="100">0 %
+#{adm['fileupload.progress']}</div>
+       </div>
+
+         <p:growl id="gr" widgetVar="growlWV" showDetail="true"
+keepAlive="true" sticky="true"/>
+        <div class="box box-info">
+
+            <div class="box-header with-border">
+
+                <h:form>
+
+<p:dashboard id="board" model="#{dashboardView.model}">
+            
+            <p:panel id="sports" header="Sports">
+                <h:outputText value="Sports Content" />
+            
+                    <p:fileUpload
+listener="#{fileUploadController.upload}"
+mode="advanced"
+                                  widgetVar="myFileUploader"
+                                  dragDropSupport="true" auto="false"
+onAdd="myOnAddHandler"
+                                  onstart="alert(PrimeFaces.widgets.myFileUploader.files.length);
+mainDemo();"
+                                  multiple="true" update="gr, dt, files"
+fileLimit="3"
+                                  allowTypes="/(\.|\/)(xls|xlsx|mp4|docx|doc|war|zip|xml|png|jpg)$/"
+                                  label="#{adm['fileupload.label']}"
+                                  cancelLabel="#{adm['fileupload.cancelabel']}"
+                                  uploadLabel="#{adm['fileupload.uploader']}"
+
+                                  fileLimitMessage="vous avez depasser le
+nbre"
+                                  validateContentType="true"
+                                  virusScan="true"
+                                  sizeLimit="26869760"
+                                  invalidSizeMessage="failed"
+                                  oncomplete="lo()"
+
+                                  />
+                                  <p:remoteCommand name="remoteCommandOverwrite"/>
+               </p:panel>
+               </p:dashboard>
+            </h:form>
+
+            </div>
+            </div>
+
+
+             <div class="box box-info">
+
+            <div class="box-header with-border">
+                          <!-- <p:poll id="poll"
+                        interval="2"
+                        update="availableCarsField"/> -->
+
+                                                <p:fieldset id="availableCarsField" legend="Uploaded Files">
+                                                                                <p:dataTable var="file" id="dt"
+value="#{fileUploadController.tableUP}" reflow="true" rows="5"
+paginator="true"
+                                                                                emptyMessage="#{adm['fileupload.tab.empty']}"
+                                                                 paginatorTemplate="{CurrentPageReport}  {FirstPageLink}
+{PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}
+{RowsPerPageDropdown} {JumpToPageDropdown}"
+                                 currentPageReportTemplate="[
+{startRecord} to {endRecord} of
+{totalRecords} ]"
+rowsPerPageTemplate="5,10,15,20,30"
+                                 styleClass="box-primary box-solid">
+
+
+                                                                                    <p:column headerText="Name" >
+                                                                                        <h:outputText value="#{file.filename}" />
+                                                                                    </p:column>
+
+
+
+
+
+                                                                                    <p:column headerText="Date Upload">
+                                                                                        <h:outputText value="#{file.filetype}" />
+                                                                                    </p:column>
+
+                                                                                    <p:column id="pb" headerText="Progression">
+        <p:progressBar ajax="true" widgetVar="pb11" styleClass="animated"
+interval="1000" disabled="false"
+                       value="#{fileUploadController.pro}"
+labelTemplate="{value}%" >
+        </p:progressBar>
+    </p:column>
+
+                                                                                </p:dataTable>
+
+                                                                                </p:fieldset>
+
+                                  <h3>Uploaded Files</h3>
+                        <p:dataList id="files" value="#{fileUploadController.uploadedFiles}"
+var="file" itemType="disc">
+                                #{file.fileName}
+                        </p:dataList>
+
+
+            </div>
+        </div>
+
+      <p:inputText id="prog"></p:inputText>
+      <p:inputText id="progLang"
+value="#{adm['fileupload.progress']}"></p:inputText>
+
+           <p:dialog id="picture" widgetVar="dlg" header="Picture of the
+Day" resizable="false" showEffect="clip" hideEffect="clip"
+modal="true" responsive="true"
+                       >
+
+
+                                <p:graphicImage id="disney" url="Progress/ba_dore_fn_bl.png"/>
+          </p:dialog>
+
+
+
+
+
+
+
+<script type="text/javascript">
+
+
+          $(document).ready(function () {
+                       //$('#disney').loadgo();
+               //alert("f: "+$('#pb1').val());
+               //$('#pb1').val();
+               var jump;
+
+              $('#disney').loadgo({
+                     'opacity':   1,
+                     'image'  : '../Progress/img/r_b_test.png'
+
+
+
+
+                   });
+               //$("#disney").loadgo('loop', 10);
+             //  alert('g');
+               /* $("#disney").load(function() {
+                     $('#disney').loadgo();
+                           }).each(function() {
+                     if(this.complete) $(this).load();
+                   }); */
+
+
+
+
+
+             });
+
+             // We create an interval which will be removed when progress completes
+
+
+
+         function can(){
+                   alert('can: ');
+                   //console.log(UploadFile);
+
+             };
+
+             function lo(){
+
+                   //alert('finish');
+                   $("#Mnotif").append('<li>File Uploaded with Success</li>');
+
+                   var notif=$('#notif').text();
+                   //alert('notif: '+notif);
+                   notif++;
+                   //alert('new notif: '+notif)
+                   $('#notif').text(notif);
+
+                   var hnotif=$('#hnotif').text();
+                   hnotif++;
+                   $('#hnotif').text(hnotif);
+             };
+
+   function  myOnAddHandler(file,processedFileFunc) {
+        //   alert('ty: ');
+
+          // console.log(file);
+         //  var obj = JSON.parse( file );
+        // var $this = file;
+        var  jump;
+        //var jump;
+          
+        // alert( file.size);
+
+        //alert(   $('#prog').val());
+
+            if($('#prog').val()=='' ){
+                  jump=file.size;
+            }else{
+                  jump=parseInt(file.size) +parseInt ($('#prog').val());
+            }
+
+
+
+
+
+                  // jump1=jump1+parseInt(file.size);
+                  
+                  // alert('jump1 not 0 : '+jump);
+
+
+        //        jump=jump1;
+
+                  //jump=jump+jump1;
+
+
+          //jump=file.size/6144;
+        //   jump=jump1/6144;
+        //    alert('jump: '+jump);
+      //     alert('add: '+PrimeFaces.widgets.myFileUploader.files.length);
+           //alert('file nbr: '+prmyFileUploader.files.length)
+           processedFileFunc.call(this, file);
+
+           //var jump=file.size/4096;
+
+                                               //var jump=file.size/6144;
+           //$('#prog').val(file.size);
+           $('#prog').val(parseInt(jump));
+          // alert( $this.size);
+           /* $this.cfg.onAdd.call($this, file, function(processedFile) {
+               file = processedFile;
+               data.files[0] = processedFile;
+               this.addFileToRow(file, data);
+            });  */
+
+
+
+    /* var c=file.size;
+    return c; */
+
+ };
+   function popupConfirm() {
+       alert('n');
+           /* var overwrite = confirm('Warning: This will overwrite the existing
+file - Do you confirm this?');
+       if (overwrite) remoteCommandOverwrite([{name: 'overwrite', value:
+'true'}]); */
+     }
+
+         var cocacolaInterval;
+    function mainDemo () {
+      //$('#picture').show();
+                      //  alert("Hi, " + localStorage.getItem("layout.skin"));
+                        alert('start:'+PrimeFaces.widgets.myFileUploader.files.length);
+      //alert('prog: '+$('#prog').val());
+      var p1=parseInt( $('#prog').val() / 6144);
+   //   alert(' val: '+$('#progLang').val());
+   //   alert(' text 2: '+$('#progLang').text());
+
+    //  alert('p1:'+p1);
+         var p = 0;
+         var span1;
+
+         span1=$('#progLang').val();
+
+      $('#disney').loadgo('resetprogress');   // reset progress to start again
+      cocacolaInterval = window.setInterval(function (){
+        if ($('#disney').loadgo('getprogress') == 100) {
+          // When progress completes, we have to clear the interval
+          window.clearInterval(cocacolaInterval);
+
+          $('#sp').text('100 % '+span1);
+          $('#sp1').text('100 % '+span1);
+
+        }
+        else {
+          //var prog = p*10;
+       //   alert('p else: '+p);
+          var prog = p*10;
+     //     alert("prog: "+prog);
+          $('#disney').loadgo('setprogress', prog);
+
+                   //alert('1 1: '+span1);
+          $('#sp').text(prog+' % '+span1);
+
+
+
+
+          $('#sp1').text(prog+' % '+span1);
+          $('#sp1').width(prog+'%') ;
+
+          p++;
+
+        }
+      }, p1);
+
+    };
+
+
+    /* function ends(){
+         $('#picture').hide();
+    } */
+
+
+
+
+           /*  alert("d");
+
+            var d1 = $("#duckbar1").progressBar({
+                imageUrl: '../Progress/i1.png',
+                imageHeight: 290,
+                imageWidth: 254
+            });
+            SimulateProgress(d1, 0);
+
+
+
+        });
+
+        function SimulateProgress(progressBar, currentValue) {
+            var increase = getRandomInt(0, 3);
+            var newValue = currentValue + increase;
+            if (newValue > 100) newValue = 100;
+            if (currentValue == 100) newValue = 0;
+            progressBar.SetPercentage(newValue);
+            setTimeout(function() {
+                SimulateProgress(progressBar, newValue);
+            }, 80);
+        }
+
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        } */
+
+
+  //  });
+  </script>
+
+
+
+    </ui:define>
+
+
+     <ui:define name="footer">
+          <a target="_blank"
+           href="https://www.bank-of-algeria.dz/">
+           Banque d'Algérie - © 2020-2021
+        </a>
+
+        <div class="pull-right hidden-xs" style="color: gray">
+            <i></i>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

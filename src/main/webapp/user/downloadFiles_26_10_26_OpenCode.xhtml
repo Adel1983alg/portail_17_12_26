@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>Download</title>
+
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+
+        <f:facet name="last">
+          <h:outputStylesheet library="css" name="downloadFiles.css"/>
+          <h:outputScript library="js" name="downloadFiles.js" target="body"/>
+        </f:facet>
+    </ui:define>
+
+<ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="true"/>
+    </ui:define>
+
+    <ui:define name="title">
+        #{adm['fileDownload.title']}
+    </ui:define>
+
+    <ui:define name="description">
+
+    </ui:define>
+
+    <ui:define name="body">
+        <adm:breadcrumb title="#{adm['menu.download']}" link="Downloads.ba"/>
+
+        <p:growl id="msgs" showDetail="true" keepAlive="5600" styleClass="dl-growl"/>
+
+        <div class="dl-root" data-dl-root="true">
+
+          <!-- ════════════════════════════════════════════════════════
+               EN-TÊTE — le centre de téléchargements
+               ════════════════════════════════════════════════════════ -->
+          <section class="dl-hero" aria-labelledby="dlHeroTitle">
+            <div class="dl-hero-copy">
+              <h1 class="dl-hero-title" id="dlHeroTitle">
+                Vos documents <span class="dl-hero-em">officiels</span>,
+                en un clic.
+              </h1>
+
+              <p class="dl-hero-text">
+                Retrouvez les fichiers mis à votre disposition par la Banque d’Algérie,
+                classés par nature de document.
+              </p>
+
+              <p class="dl-hero-meta">
+                <span class="dl-hero-count"><strong>#{downloadFiles.totalCount}</strong>
+                  #{downloadFiles.totalCount == 1 ? 'document disponible' : 'documents disponibles'}</span>
+                <span class="dl-hero-sep" aria-hidden="true"></span>
+                <span class="dl-hero-count"><strong>#{downloadFiles.categoryCount}</strong>
+                  #{downloadFiles.categoryCount == 1 ? 'catégorie' : 'catégories'}</span>
+              </p>
+            </div>
+
+            <div class="dl-hero-art" aria-hidden="true">
+              <svg viewBox="0 0 320 268" focusable="false">
+                <defs>
+                  <linearGradient id="dlGoldSeal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFF3C4"/>
+                    <stop offset=".48" stop-color="#E1CD5E"/>
+                    <stop offset="1" stop-color="#B99A33"/>
+                  </linearGradient>
+                  <linearGradient id="dlSheet" x1="0" y1="0" x2=".8" y2="1">
+                    <stop offset="0" stop-color="#FDFAF2"/>
+                    <stop offset="1" stop-color="#EADFC7"/>
+                  </linearGradient>
+                  <linearGradient id="dlSheetBack" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1E4E86"/>
+                    <stop offset="1" stop-color="#0A2A52"/>
+                  </linearGradient>
+                </defs>
+
+                <circle cx="164" cy="136" r="108" fill="none"
+                        stroke="rgba(225,205,94,.24)" stroke-width="1" stroke-dasharray="2 9"/>
+                <circle cx="164" cy="136" r="82" fill="rgba(225,205,94,.055)"
+                        stroke="rgba(225,205,94,.22)" stroke-width="1"/>
+
+                <g transform="rotate(-10 164 136)" opacity=".55">
+                  <rect x="94" y="64" width="118" height="150" rx="14" fill="url(#dlSheetBack)"
+                        stroke="rgba(225,205,94,.30)"/>
+                </g>
+                <g transform="rotate(6 164 136)" opacity=".8">
+                  <rect x="104" y="56" width="118" height="150" rx="14" fill="#113C6E"
+                        stroke="rgba(225,205,94,.42)"/>
+                </g>
+
+                <g transform="rotate(-2 164 136)">
+                  <rect x="114" y="50" width="118" height="152" rx="14" fill="url(#dlSheet)"
+                        stroke="rgba(255,255,255,.42)"/>
+                  <path d="M146 78h54M146 92h54M146 106h38" stroke="rgba(10,42,82,.20)"
+                        stroke-width="3" stroke-linecap="round"/>
+                  <path d="M146 128h54M146 142h44" stroke="rgba(10,42,82,.13)"
+                        stroke-width="3" stroke-linecap="round"/>
+                </g>
+
+                <circle cx="205" cy="168" r="31" fill="url(#dlGoldSeal)"
+                        stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+                <path d="M205 154v18m0 0-7.5-7.5M205 172l7.5-7.5M195 183h20"
+                      fill="none" stroke="#0A2A52" stroke-width="2.6"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+
+                <circle cx="86" cy="88" r="4" fill="rgba(225,205,94,.55)"/>
+                <circle cx="249" cy="92" r="2.5" fill="rgba(225,205,94,.38)"/>
+                <circle cx="258" cy="196" r="3.5" fill="rgba(225,205,94,.30)"/>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ════════════════════════════════════════════════════════
+               RECHERCHE — une seule barre, portée sur la catégorie active
+               ════════════════════════════════════════════════════════ -->
+          <h:form id="fOrg9" prependId="false">
+
+            <ui:fragment rendered="#{downloadFiles.totalCount gt 0}">
+              <div class="dl-toolbar">
+                <div class="dl-search" role="search">
+                  <label class="dl-sr-only" for="dlSearch">Rechercher un document dans la catégorie active</label>
+                  <svg class="dl-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="6.5"/>
+                    <path d="m16 16 4 4"/>
+                  </svg>
+                  <input type="search" id="dlSearch" class="dl-search-input" data-dl-search="true"
+                         placeholder="Rechercher dans cette catégorie…" autocomplete="off" spellcheck="false"
+                         aria-controls="ac"/>
+                  <button type="button" class="dl-search-clear" data-dl-clear="true"
+                          aria-label="Effacer la recherche" hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true" focusable="false">
+                      <path d="m7 7 10 10M17 7 7 17"/>
+                    </svg>
+                  </button>
+                  <span class="dl-kbd" aria-hidden="true">/</span>
+                </div>
+
+                <p class="dl-toolbar-note">
+                  <span data-dl-count-text="true">#{downloadFiles.liDownByTab.size()} #{downloadFiles.liDownByTab.size() == 1 ? 'document affiché' : 'documents affichés'}</span>
+                  <span class="dl-sr-only" role="status" aria-live="polite" data-dl-live="true"></span>
+                </p>
+              </div>
+
+              <!-- ════════════════════════════════════════════════════
+                   CATÉGORIES + DOCUMENTS
+                   ════════════════════════════════════════════════════ -->
+              <p:tabView value="#{downloadFiles.liNature}" var="link1"
+                         dynamic="true" id="ac" orientation="left"
+                         styleClass="dl-tabs" tabindex="0">
+                <p:ajax event="tabChange" listener="#{downloadFiles.onTabChange}"/>
+
+                <p:tab title="#{link1.libNatureDocument}"
+                       ariaLabel="#{link1.libNatureDocument}"
+                       titleStyleClass="dl-tab-item">
+
+                  <f:facet name="title">
+                    <span class="dl-tab">
+                      <span class="dl-tab-name">#{link1.libNatureDocument}</span>
+                      <span class="dl-tab-count">#{downloadFiles.countFor(link1)}</span>
+                    </span>
+                  </f:facet>
+
+                  <div class="dl-panel" data-dl-panel="true">
+
+                    <header class="dl-panel-head">
+                      <h2 class="dl-panel-title">#{link1.libNatureDocument}</h2>
+                      <span class="dl-panel-total">
+                        <strong>#{downloadFiles.countFor(link1)}</strong>
+                        <span>#{downloadFiles.countFor(link1) == 1 ? 'fichier' : 'fichiers'}</span>
+                      </span>
+                    </header>
+
+                    <div class="dl-list" role="list">
+                      <p:repeat value="#{downloadFiles.liDownByTab}" var="link">
+
+                        <article class="dl-file" role="listitem"
+                                 data-dl-file="true"
+                                 data-search="#{link.labelFileDownload} #{link.descriptionFileDownload} #{link.typeIcon} #{fn:substringAfter(link.nameFileDownload, '.')} #{link.nameFileDownload}">
+
+                          <span class="dl-file-ico dl-type-#{link.typeIcon}" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" class="dl-file-fold" fill="none"
+                                 stroke="currentColor" stroke-width="1.5"
+                                 stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                              <path d="M7 3h7l5 5v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                              <path d="M14 3v5h5"/>
+                            </svg>
+                            <span class="dl-file-ext">#{empty fn:substringAfter(link.nameFileDownload, '.') ? link.typeIcon : fn:substringAfter(link.nameFileDownload, '.')}</span>
+                          </span>
+
+                          <div class="dl-file-main">
+                            <h3 class="dl-file-title">#{link.labelFileDownload}</h3>
+
+                            <h:panelGroup layout="block" styleClass="dl-file-desc"
+                                          rendered="#{not empty link.descriptionFileDownload}">
+                              <h:outputText value="#{link.descriptionFileDownload}"/>
+                            </h:panelGroup>
+
+                            <div class="dl-file-meta">
+                              <span class="dl-file-original" title="#{link.nameFileDownload}">
+                                <h:outputText value="#{link.nameFileDownload}"/>
+                              </span>
+                            </div>
+                          </div>
+
+                          <h:commandLink styleClass="dl-btn" action="#{downloadFiles.download}"
+                                         title="Télécharger #{link.labelFileDownload}">
+                            <span class="dl-btn-ico" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                   stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                              </svg>
+                            </span>
+                            <span class="dl-btn-label" data-dl-label="true">Télécharger</span>
+                            <span class="dl-sr-only">— #{link.labelFileDownload}</span>
+
+                            <f:param name="lin"  value="#{link.pathFileDownload}"/>
+                            <f:param name="type" value="#{link.typeFileDownload}"/>
+                            <f:param name="name" value="#{link.nameFileDownload}"/>
+                            <p:fileDownload value="#{downloadFiles.file}"/>
+                          </h:commandLink>
+                        </article>
+                      </p:repeat>
+                    </div>
+
+                    <div class="dl-noresult" data-dl-noresult="true" hidden="true">
+                      <span class="dl-noresult-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <circle cx="11" cy="11" r="6.5"/>
+                          <path d="m16 16 4 4"/>
+                        </svg>
+                      </span>
+                      <p><strong>Aucun document ne correspond à votre recherche.</strong>
+                         Essayez un autre mot-clé ou choisissez une autre catégorie.</p>
+                    </div>
+                  </div>
+                </p:tab>
+              </p:tabView>
+            </ui:fragment>
+
+            <!-- ════════════════════════════════════════════════════════
+                 ÉTAT VIDE — aucun document pour cet organisme
+                 ════════════════════════════════════════════════════════ -->
+            <ui:fragment rendered="#{downloadFiles.totalCount == 0}">
+            <section class="dl-empty" aria-labelledby="dlEmptyTitle">
+              <div class="dl-empty-art" aria-hidden="true">
+                <svg viewBox="0 0 120 120" focusable="false">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor"
+                          stroke-opacity=".30" stroke-width="1" stroke-dasharray="2 7"/>
+                  <path d="M30 43a5 5 0 0 1 5-5h13l5 6h27a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5z"
+                        fill="currentColor" fill-opacity=".07" stroke="currentColor"
+                        stroke-opacity=".38" stroke-width="2"/>
+                  <path d="M49 62h18M49 69h13" stroke="currentColor" stroke-opacity=".28"
+                        stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h2 class="dl-empty-title" id="dlEmptyTitle">Aucun document disponible</h2>
+              <p class="dl-empty-text">
+                Aucun fichier n’est actuellement mis à disposition pour votre établissement.
+                Revenez ultérieurement.
+              </p>
+            </section>
+            </ui:fragment>
+          </h:form>
+        </div>
+
+<script type="text/javascript">
+//<![CDATA[
+function start() {
+    //PF('statusDialog').show();
+    showBar();
+}
+
+function stop() {
+    //PF('statusDialog').hide();
+    hideBar();
+}
+//]]>
+</script>
+
+    </ui:define>
+
+</ui:composition>

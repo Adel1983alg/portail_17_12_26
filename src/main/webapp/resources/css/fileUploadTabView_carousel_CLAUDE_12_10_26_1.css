@@ -1,0 +1,254 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════
+   fileUploadTabView_carousel.css  (v3 — cartes secteur compactes)
+   À charger EN DERNIER (après fileUploadTabView_neon-glass.css).
+   Portée : .fu-sectors / #tabViewId. Icônes 100 % CSS (aucune image,
+   aucun symbole monétaire). Nouveau secteur = carte auto avec icône
+   par défaut ; icône dédiée = 1 ligne  li.sec-<CODE> { --ico:…; --acc:r,g,b }
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --fu-navy: #0f2c54;
+  --fu-navy2: #1d4f8a;
+  --fu-gold: #E1CD5E;
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18'/%3E%3C/svg%3E");
+  --i-bank: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18'/%3E%3C/svg%3E");
+  --i-stats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-8M11 20V5M17 20v-5M3 21h18'/%3E%3C/svg%3E");
+  --i-coins: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6'/%3E%3C/svg%3E");
+  --i-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4'/%3E%3C/svg%3E");
+  --i-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E");
+  --i-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1'/%3E%3Crect x='14' y='14' width='6' height='6' rx='1'/%3E%3C/svg%3E");
+  --i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18z'/%3E%3Cpath d='M12 15v-5M9.5 12.5L12 10l2.5 2.5'/%3E%3C/svg%3E");
+  --i-refund: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5'/%3E%3C/svg%3E");
+  --i-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3L3 10.5l7 3 3 7L21 3zM10 13.5L21 3'/%3E%3C/svg%3E");
+}
+
+/* ── 1. Cadres supprimés ───────────────────────────────────────── */
+.content-wrapper .box.fu-sectors,
+.content-wrapper .box.fu-sectors > .box-body {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.content-wrapper .box.fu-sectors > .box-body { padding: 4px 0 0 !important; }
+.content-wrapper .box.fu-sectors > .box-header.with-border {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 2px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.fu-sectors .box-tools { margin-left: auto; }
+
+/* ── 2. Message d'aide ─────────────────────────────────────────── */
+.fu-sectors .fu-hint {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 7px 18px 7px 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(15,44,84,.07), rgba(225,205,94,.18));
+  border: 1px solid rgba(15,44,84,.09);
+  color: var(--fu-navy);
+  font-size: 13px; line-height: 1.25;
+}
+.fu-sectors .fu-hint .fa {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fu-navy); color: var(--fu-gold); font-size: 14px;
+  animation: fuNudge 2.4s ease-in-out infinite;
+}
+.fu-sectors .fu-hint b { font-weight: 800; }
+.fu-sectors .fu-hint small { display: block; color: #5b6b82; font-size: 11.5px; }
+@keyframes fuNudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* ── 3. Conteneur : cartes au-dessus, rapports en dessous ──────── */
+#tabViewId.ui-tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav {
+  order: 1;
+  float: none !important;
+  width: auto !important; min-width: 0 !important; height: auto !important;
+  margin: 0 !important;
+  padding: 22px 4px 26px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 16px 18px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+}
+
+/* ── 4. Carte secteur (compacte) ───────────────────────────────── */
+#tabViewId.ui-tabs > .ui-tabs-nav > li {
+  --acc: 15,44,84;
+  --ico: var(--i-grid);
+  flex: 0 1 272px;
+  min-width: 232px;
+  float: none !important;
+  position: relative;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  color: var(--fu-navy);
+  background: rgba(255,255,255,.86) !important;
+  border: 1px solid rgba(15,44,84,.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(15,44,84,.06), 0 8px 22px rgba(15,44,84,.10) !important;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease, background .3s ease !important;
+  animation: fuFloat 7s ease-in-out infinite;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(2n)   { animation-delay: -2s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(3n)   { animation-delay: -4s; }
+#tabViewId.ui-tabs > .ui-tabs-nav > li:nth-child(5n)   { animation-delay: -5.5s; }
+@keyframes fuFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* anciens pseudo-éléments neutralisés */
+#tabViewId.ui-tabs > .ui-tabs-nav > li::before,
+#tabViewId.ui-tabs > .ui-tabs-nav > li::after,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::before,
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active::after { content: none !important; display: none !important; }
+
+/* icône + accent par code secteur (base : PROD) */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-1 { --acc: 14,116,144; --ico: var(--i-globe); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-2 { --acc: 30,64,175; --ico: var(--i-bank); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-3 { --acc: 124,58,237; --ico: var(--i-stats); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-5 { --acc: 5,150,105; --ico: var(--i-coins); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-4 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-6 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-7 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-8 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-9 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-10 { --acc: 37,99,235; --ico: var(--i-calendar); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-11 { --acc: 217,119,6; --ico: var(--i-card); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-12 { --acc: 100,116,139; --ico: var(--i-grid); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-13 { --acc: 2,132,199; --ico: var(--i-upload); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-14 { --acc: 219,39,119; --ico: var(--i-refund); }
+#tabViewId.ui-tabs > .ui-tabs-nav > li.sec-15 { --acc: 234,88,12; --ico: var(--i-plane); }
+
+/* toute la carte est cliquable */
+#tabViewId.ui-tabs > .ui-tabs-nav > li > a {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  outline: none;
+}
+#tabViewId.ui-tabs > .ui-tabs-nav > li * { cursor: pointer; }
+
+.sec-in { display: contents; }
+
+/* tuile icône */
+#tabViewId .sec-ico {
+  position: relative;
+  flex: 0 0 42px; width: 42px; height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(var(--acc)), rgba(var(--acc), .72));
+  box-shadow: 0 6px 14px rgba(var(--acc), .35);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+#tabViewId .sec-ico::before {
+  content: "";
+  position: absolute; top: 10px; right: 10px; bottom: 10px; left: 10px;
+  background: #fff;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+          mask: var(--ico) center / contain no-repeat;
+  transition: background .3s ease;
+}
+
+/* textes */
+#tabViewId .sec-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+#tabViewId .sec-t { font-size: 13.5px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; color: var(--fu-navy); }
+#tabViewId .sec-s { font-size: 11.5px; font-weight: 500; line-height: 1.2; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* compteur de fichiers */
+#tabViewId .sec-count {
+  flex: 0 0 auto;
+  min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  font-size: 12px; font-weight: 800;
+  background: rgba(var(--acc), .12);
+  color: rgb(var(--acc));
+  transition: background .3s ease, color .3s ease;
+}
+
+/* survol */
+#tabViewId.ui-tabs > .ui-tabs-nav > li:hover {
+  animation: none;
+  transform: translateY(-5px) !important;
+  border-color: rgba(var(--acc), .45) !important;
+  box-shadow: 0 2px 4px rgba(15,44,84,.06), 0 18px 36px rgba(var(--acc), .28) !important;
+}
+
+/* actif */
+#tabViewId.ui-tabs > .ui-tabs-nav > li.ui-state-active {
+  animation: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--fu-navy), var(--fu-navy2)) !important;
+  border-color: rgba(225,205,94,.65) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 34px rgba(15,44,84,.38), 0 0 0 3px rgba(225,205,94,.22) !important;
+}
+#tabViewId li.ui-state-active .sec-t { color: #fff; }
+#tabViewId li.ui-state-active .sec-s { color: rgba(255,255,255,.72); }
+#tabViewId li.ui-state-active .sec-ico { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+#tabViewId li.ui-state-active .sec-ico::before { background: var(--fu-gold); }
+#tabViewId li.ui-state-active .sec-count { background: var(--fu-gold); color: var(--fu-navy); }
+
+/* ── 5. Rapports : sans cadre, lignes en cartes ────────────────── */
+#tabViewId .ui-tabs-panels,
+#tabViewId.ui-tabs > .ui-tabs-panel {
+  order: 2; float: none !important; width: auto !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+#tabViewId .ui-tabs-panel {
+  padding: 6px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: fuPanelIn .4s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes fuPanelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+#tabViewId .ui-selectonelistbox .ui-selectlistbox-item {
+  margin: 6px 4px !important;
+  padding: 10px 14px !important;
+  background: rgba(255,255,255,.78) !important;
+  border: 1px solid rgba(15,44,84,.07) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 12px rgba(15,44,84,.08) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+#tabViewId .ui-selectonelistbox .ui-selectlistbox-item:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 22px rgba(15,44,84,.18) !important;
+}
+
+/* ── 6. Mobile / accessibilité ─────────────────────────────────── */
+@media (max-width: 640px) {
+  #tabViewId.ui-tabs > .ui-tabs-nav > li { flex: 1 1 100%; }
+  .fu-sectors .fu-hint small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tabViewId *, .fu-sectors .fu-hint .fa { animation: none !important; transition: none !important; }
+}

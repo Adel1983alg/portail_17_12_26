@@ -1,0 +1,791 @@
+
+/* ============================================================
+   BA DOWNLOAD CENTER
+   PREMIUM CORKBOARD — PAPER STICKERS EDITION
+   À charger APRÈS downloadFiles.css
+   ============================================================ */
+
+.ba-dl {
+
+    --st-cork-1: #d9bd91;
+    --st-cork-2: #c6a77c;
+    --st-cork-3: #a9855d;
+
+    --st-paper-1: #fffdf6;
+    --st-paper-2: #f7f0e2;
+    --st-paper-3: #eee3ce;
+
+    --st-ink: #142f50;
+    --st-gold: #d8b76c;
+    --st-gold-light: #f6e4b2;
+
+    --st-shadow:
+        0 15px 25px rgba(54, 35, 15, .19),
+        0 4px 9px rgba(54, 35, 15, .12);
+
+}
+
+/* ============================================================
+   1. TABLEAU EN LIÈGE CHAMPAGNE
+   ============================================================ */
+
+.ba-dl .ba-grid {
+
+    position: relative;
+    isolation: isolate;
+
+    padding: 42px 28px 32px;
+    gap: 30px;
+
+    border-radius: 20px;
+
+    background-color: var(--st-cork-2);
+
+    background-image:
+
+        radial-gradient(
+            ellipse at 20% 25%,
+            rgba(255,255,255,.20) 0 1px,
+            transparent 2px
+        ),
+
+        radial-gradient(
+            ellipse at 75% 60%,
+            rgba(95,61,27,.12) 0 1.5px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            ellipse at 40% 80%,
+            rgba(255,245,220,.18) 0 1px,
+            transparent 2.5px
+        ),
+
+        repeating-linear-gradient(
+            115deg,
+            rgba(255,255,255,.035) 0 2px,
+            transparent 2px 7px
+        ),
+
+        linear-gradient(
+            145deg,
+            var(--st-cork-1),
+            var(--st-cork-2) 48%,
+            var(--st-cork-3)
+        );
+
+    background-size:
+        17px 19px,
+        23px 21px,
+        29px 27px,
+        auto,
+        auto;
+
+    border: 1px solid rgba(113,78,42,.25);
+
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,.28),
+        inset 0 -5px 12px rgba(75,48,20,.17),
+        0 8px 22px rgba(60,39,17,.12);
+
+}
+
+/* ============================================================
+   2. STICKERS — PAPIER PREMIUM
+   ============================================================ */
+
+.ba-dl .ba-card {
+
+    position: relative;
+    overflow: visible;
+
+    padding: 36px 21px 19px;
+
+    border: 1px solid rgba(155,127,82,.30);
+
+    border-radius:
+        5px 8px 6px 9px /
+        7px 5px 9px 6px;
+
+    background:
+
+        linear-gradient(
+            125deg,
+            rgba(255,255,255,.65),
+            transparent 40%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(125,100,65,.018) 0 1px,
+            transparent 1px 4px
+        ),
+
+        linear-gradient(
+            145deg,
+            var(--st-paper-1),
+            var(--st-paper-2) 65%,
+            var(--st-paper-3)
+        );
+
+    box-shadow:
+
+        0 16px 24px rgba(51,35,19,.22),
+        0 5px 9px rgba(51,35,19,.13),
+        0 1px 2px rgba(51,35,19,.12),
+
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 2px rgba(135,105,63,.13);
+
+    /* légère inclinaison individuelle */
+    rotate: var(--sticker-tilt, -.65deg);
+
+    transform:
+        rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg));
+
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        rotate .35s ease,
+        box-shadow .35s ease;
+
+    will-change: transform;
+
+}
+
+/* Variations naturelles des stickers */
+
+.ba-dl .ba-card:nth-child(3n) {
+    --sticker-tilt: .85deg;
+}
+
+.ba-dl .ba-card:nth-child(3n + 1) {
+    --sticker-tilt: -.65deg;
+}
+
+.ba-dl .ba-card:nth-child(3n + 2) {
+    --sticker-tilt: .35deg;
+}
+
+/* Ombre et relief au survol */
+
+.ba-dl .ba-card:hover {
+
+    rotate: 0deg;
+
+    box-shadow:
+
+        0 25px 38px rgba(45,29,12,.28),
+        0 10px 18px rgba(45,29,12,.15),
+
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 2px rgba(135,105,63,.12);
+
+    z-index: 5;
+
+}
+
+/* Halo discret sur le papier */
+
+.ba-dl .ba-card::before {
+
+    border-radius: inherit;
+
+    background:
+
+        radial-gradient(
+            240px circle at var(--mx,50%) var(--my,0%),
+            rgba(255,255,255,.75),
+            rgba(225,205,94,.10) 48%,
+            transparent 75%
+        );
+
+    opacity: 0;
+    transition: opacity .3s ease;
+
+}
+
+.ba-dl .ba-card:hover::before {
+    opacity: .8;
+}
+
+/* ============================================================
+   3. PUNAISE MÉTALLIQUE 3D
+   ============================================================ */
+
+.ba-dl .ba-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: 8;
+
+    width: 21px;
+    height: 21px;
+
+    top: -10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 31% 25%,
+            #fffdf0 0%,
+            #f5e4b9 10%,
+            #d9bb79 27%,
+            #a77d3e 52%,
+            #745128 75%,
+            #473019 100%
+        );
+
+    border: 1px solid rgba(105,76,35,.65);
+
+    box-shadow:
+
+        0 2px 2px rgba(255,255,255,.65) inset,
+        0 -2px 3px rgba(55,35,12,.35) inset,
+
+        0 4px 5px rgba(35,24,12,.40),
+        0 9px 12px rgba(35,24,12,.19);
+
+    pointer-events: none;
+
+}
+
+/* ============================================================
+   4. TITRES — ÉCRITURE MANUSCRITE
+   ============================================================ */
+
+.ba-dl .ba-card-title {
+
+    display: -webkit-box;
+
+    margin: 0 0 13px;
+    padding: 3px 2px 8px;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    box-shadow: none;
+
+    font-family:
+        "Segoe Print",
+        "Bradley Hand",
+        "Comic Sans MS",
+        cursive;
+
+    font-size: 22px;
+    font-weight: 600;
+
+    line-height: 1.24;
+    letter-spacing: -.035em;
+
+    color: #193553;
+
+    text-shadow:
+        .35px .35px 0 rgba(20,47,80,.25);
+
+    transform: rotate(-.6deg);
+
+    border-bottom:
+        1px solid rgba(174,145,91,.27);
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+}
+
+/* ============================================================
+   5. DESCRIPTION — TYPOGRAPHIE ÉDITORIALE
+   ============================================================ */
+
+.ba-dl .ba-card-desc {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-style: italic;
+
+    font-size: 13px;
+    line-height: 1.65;
+
+    color: rgba(35,53,72,.76);
+
+}
+
+/* ============================================================
+   6. CATÉGORIE — PETIT LABEL PREMIUM
+   ============================================================ */
+
+.ba-dl .ba-card-cat {
+
+    padding: 6px 11px;
+
+    border-radius: 5px;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    font-style: normal;
+
+    letter-spacing: .035em;
+
+    color: #765a30;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(225,205,94,.19),
+            rgba(215,181,119,.12)
+        );
+
+    border: 1px solid rgba(180,147,85,.20);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.75);
+
+}
+
+.ba-dl .ba-card-cat svg {
+    color: #ad8950;
+}
+
+/* ============================================================
+   7. ICÔNE DOCUMENT — CONSERVATION DU RELIEF
+   ============================================================ */
+
+.ba-dl .ba-doc-wrap {
+
+    filter:
+        drop-shadow(3px 6px 5px rgba(31,45,60,.23));
+
+}
+
+.ba-dl .ba-doc {
+
+    border-radius: 5px 9px 5px 5px;
+
+}
+
+/* ============================================================
+   8. SÉPARATEUR DU PIED DE CARTE
+   ============================================================ */
+
+.ba-dl .ba-card-foot {
+
+    padding-top: 15px;
+
+    border-top:
+        1px dashed rgba(151,121,75,.32);
+
+}
+
+/* ============================================================
+   9. BOUTON DOWNLOAD — SIGNATURE NAVY & CHAMPAGNE
+   ============================================================ */
+
+.ba-dl a.ba-dl-btn {
+
+    min-height: 43px;
+
+    border-radius: 9px;
+
+    color: #fff9e8 !important;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.15),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #244d77,
+            #123663 65%,
+            #092849
+        );
+
+    border: 1px solid rgba(225,205,94,.52);
+
+    box-shadow:
+
+        0 4px 0 #071e38,
+        0 7px 13px rgba(13,37,64,.26),
+
+        inset 0 1px 0 rgba(255,255,255,.25),
+        inset 0 -2px 4px rgba(0,0,0,.20);
+
+    text-shadow:
+        0 1px 2px rgba(0,0,0,.35);
+
+    letter-spacing: .025em;
+
+}
+
+.ba-dl a.ba-dl-btn:hover {
+
+    color: #fff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #315e8c,
+            #174675
+        );
+
+    border-color: #e1cd5e;
+
+    filter: brightness(1.08);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+
+        0 6px 0 #071e38,
+        0 12px 18px rgba(13,37,64,.30),
+
+        inset 0 1px 0 rgba(255,255,255,.35);
+
+}
+
+/* ============================================================
+   10. ANIMATION D'APPARITION
+   ============================================================ */
+
+.ba-dl .ba-card.ba-in {
+
+    animation:
+        baStickerDrop .65s cubic-bezier(.2,.8,.2,1) backwards;
+
+    animation-delay: calc(var(--i,0) * 45ms);
+
+}
+
+@keyframes baStickerDrop {
+
+    0% {
+        opacity: 0;
+        translate: 0 -13px;
+        scale: .96;
+    }
+
+    70% {
+        opacity: 1;
+        translate: 0 3px;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+
+}
+
+/* ============================================================
+   11. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    .ba-dl .ba-grid {
+
+        padding: 30px 14px 22px;
+        gap: 24px;
+
+    }
+
+    .ba-dl .ba-card {
+
+        padding: 32px 17px 16px;
+
+        rotate: 0deg;
+
+    }
+
+    .ba-dl .ba-card-title {
+
+        font-size: 20px;
+
+    }
+
+}
+
+/* ============================================================
+   12. ACCESSIBILITÉ
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ba-dl .ba-card,
+    .ba-dl .ba-card.ba-in {
+
+        animation: none !important;
+        transition: none !important;
+
+        rotate: 0deg;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* ============================================================
+   PREMIUM STICKERS — REFINEMENT V2
+   Remplace les anciennes règles des cartes et punaises.
+   ============================================================ */
+
+/* --- CARTES : PAPIER DE LUXE --- */
+
+.ba-dl .ba-card {
+
+    padding: 35px 22px 20px;
+
+    /* Coins subtils, sans effet de fiche scolaire */
+    border-radius: 17px 8px 15px 9px;
+
+    border: 1px solid rgba(158,130,91,.27);
+
+    background:
+
+        radial-gradient(
+            ellipse at 15% 5%,
+            rgba(255,255,255,.95),
+            transparent 55%
+        ),
+
+        linear-gradient(
+            145deg,
+            #fffef9 0%,
+            #faf5e9 55%,
+            #f1e8d7 100%
+        );
+
+    box-shadow:
+
+        0 18px 28px rgba(47,32,17,.19),
+        0 5px 10px rgba(47,32,17,.10),
+
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(173,145,103,.16);
+
+    /* Alignement professionnel */
+    rotate: 0deg;
+    transform: none !important;
+
+    transition:
+        translate .3s ease,
+        box-shadow .3s ease;
+
+}
+
+/* Légère élévation, sans inclinaison */
+
+.ba-dl .ba-card:hover {
+
+    translate: 0 -5px;
+
+    transform: none !important;
+
+    box-shadow:
+
+        0 25px 38px rgba(47,32,17,.24),
+        0 9px 15px rgba(47,32,17,.12),
+
+        inset 0 1px 0 rgba(255,255,255,1);
+
+    z-index: 5;
+
+}
+
+/* Suppression du halo précédent */
+
+.ba-dl .ba-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -2px;
+    left: 50%;
+
+    width: 20px;
+    height: 8px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(39,27,13,.40),
+            rgba(39,27,13,.12) 55%,
+            transparent 75%
+        );
+
+    opacity: 1;
+
+    pointer-events: none;
+
+}
+
+/* --- PUNAISE : LAITON CHAMPAGNE 3D --- */
+
+.ba-dl .ba-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: 10;
+
+    top: -13px;
+    left: 50%;
+
+    width: 25px;
+    height: 25px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 30% 23%,
+            #fffef1 0%,
+            #f9eac3 9%,
+            #e5ca8b 22%,
+            #bd9857 43%,
+            #8b6736 66%,
+            #594020 88%,
+            #3c2915 100%
+        );
+
+    border: 1px solid rgba(111,79,36,.65);
+
+    box-shadow:
+
+        inset 1px 2px 2px rgba(255,255,255,.95),
+        inset -2px -3px 4px rgba(61,39,13,.45),
+
+        0 2px 2px rgba(255,255,255,.55),
+        0 5px 7px rgba(38,25,12,.42),
+        0 10px 13px rgba(38,25,12,.19);
+
+    pointer-events: none;
+
+}
+
+/* --- TITRE MANUSCRIT --- */
+
+.ba-dl .ba-card-title {
+
+    display: -webkit-box;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    line-height: 1.16;
+    letter-spacing: 0;
+
+    color: #183653;
+
+    padding: 2px 1px 10px;
+    margin-bottom: 11px;
+
+    border-bottom:
+        1px solid rgba(179,146,88,.24);
+
+    background: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    text-shadow:
+        0 .4px 0 rgba(24,54,83,.15);
+
+    transform: none;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+}
+
+/* --- DESCRIPTION --- */
+
+.ba-dl .ba-card-desc {
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+    line-height: 1.65;
+
+    color: #596779;
+
+}
+
+/* --- CATÉGORIE --- */
+
+.ba-dl .ba-card-cat {
+
+    border-radius: 6px;
+
+    padding: 6px 10px;
+
+    background: rgba(204,174,119,.12);
+
+    border: 1px solid rgba(181,149,91,.22);
+
+    color: #80643b;
+
+    box-shadow: none;
+
+}
+
+/* --- PIED DE CARTE --- */
+
+.ba-dl .ba-card-foot {
+
+    border-top:
+        1px solid rgba(170,142,99,.20);
+
+    padding-top: 15px;
+
+}
+
+/* --- MOBILE --- */
+
+@media(max-width:640px) {
+
+    .ba-dl .ba-card {
+        rotate: 0deg;
+        transform: none !important;
+    }
+
+}
+

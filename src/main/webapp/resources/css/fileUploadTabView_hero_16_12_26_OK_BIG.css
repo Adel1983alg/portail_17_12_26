@@ -1,0 +1,382 @@
+@charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════════════════
+   fileUploadTabView_hero.css — HERO « Upload Studio » (secteurs / upload)
+   À charger APRÈS fileUploadTabView_library.css, avec fileUploadTabView_hero.js.
+   RETOUR À L'ANCIEN HERO : retire ces deux fichiers (le XHTML n'est pas modifié).
+
+   • Même markup (.fu-hero-kicker / -title / -sub / .fu-steps / .fu-search / .fu-hero-hint) : textes = bundle adm existant.
+   • La recherche (#fuSearch) et le hint gardent leur position (sous le hero) : rien n'est touché.
+   • Hauteur du hero déterminée par le CSS seul (aucun décalage au chargement → le scroll automatique reste exact).
+   • Thèmes : taupe · navy-gold · luxury, via tes jetons --st-* / --d-* (pack).
+   • Perf : animations transform/opacity uniquement, en pause hors écran, coupées en mouvement réduit / sh-lite / sh-static.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. JETONS (taupe par défaut) ── */
+.box.box-success.fu-sectors .fu-hero {
+  --hv-glow: rgba(246,233,160,.20); --hv-glow2: rgba(86,150,226,.40);
+  --hv-paper: linear-gradient(160deg,#ffffff,#efe3c8); --hv-line: rgba(18,54,99,.24); --hv-ink: #0f2a52;
+  --hv-well: rgba(2,12,32,.36); --hv-wellbg: radial-gradient(circle at 50% 28%,#16457f,#061a3a 74%);
+  --hv-conic: conic-gradient(from 200deg,#fff6bf,#e1cd5e,#a8841f,#f6e9a0,#fff6bf);
+  --hv-gold: #f3e58f; --hv-gold2: #b8962c; --hv-soft: rgba(246,233,160,.22);
+  --hv-chev: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230f2a52%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 5.5l6.5 6.5L9 18.5%22/%3E%3C/svg%3E"); --hv-ease: cubic-bezier(.22,1,.36,1);
+}
+body.skin-navy-gold .box.box-success.fu-sectors .fu-hero {
+  --hv-glow: rgba(243,223,120,.18); --hv-glow2: rgba(70,130,215,.42);
+  --hv-paper: linear-gradient(160deg,#fffdf0,#efe2b2); --hv-line: rgba(8,32,74,.24); --hv-ink: #08204a;
+  --hv-well: rgba(2,10,28,.40); --hv-gold: #f3df78; --hv-soft: rgba(243,223,120,.22); --hv-chev: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2308204a%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 5.5l6.5 6.5L9 18.5%22/%3E%3C/svg%3E");
+}
+body.skin-luxury .box.box-success.fu-sectors .fu-hero {
+  --hv-glow: rgba(251,220,174,.16); --hv-glow2: rgba(130,118,150,.30);
+  --hv-paper: linear-gradient(160deg,#fff8ee,#ecd5b2); --hv-line: rgba(23,17,10,.26); --hv-ink: #17110a;
+  --hv-well: rgba(0,0,0,.48); --hv-wellbg: radial-gradient(circle at 50% 28%,#2a2630,#050507 74%);
+  --hv-conic: conic-gradient(from 200deg,#fff2de,#f7d4a5,#b9895a,#fbdcae,#fff2de);
+  --hv-gold: #fbdcae; --hv-gold2: #c99560; --hv-soft: rgba(251,220,174,.22); --hv-chev: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2317110a%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 5.5l6.5 6.5L9 18.5%22/%3E%3C/svg%3E");
+}
+
+/* ── 1. CADRE : pleine largeur, grille 2 colonnes (texte | scène) ── */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr) !important;
+  grid-template-rows: auto auto auto auto auto !important;
+  column-gap: 28px !important;
+  align-items: center;
+  padding: 50px 58px 40px !important;
+  border-radius: 32px !important;
+  text-align: left !important;
+  overflow: visible;
+  background:
+    radial-gradient(60% 90% at 86% 8%, var(--hv-glow), transparent 62%),
+    radial-gradient(70% 90% at 4% 110%, var(--hv-glow2), transparent 64%),
+    var(--st-panel, linear-gradient(145deg,#1d4f8f,#0c2c58 60%,#071c3d)) !important;
+  box-shadow:
+    0 0 0 1.5px var(--st-ring, rgba(246,233,160,.40)),
+    0 36px 56px -22px rgba(0,0,0,.70),
+    0 12px 20px -10px rgba(0,0,0,.40),
+    inset 0 2px 1px rgba(255,255,255,.26),
+    inset 0 -16px 26px rgba(0,0,0,.30) !important;
+}
+/* maillage fin (statique) + reflet verre */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero::before {
+  content: "" !important; display: block !important;
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 46px 46px;
+  -webkit-mask: radial-gradient(64% 92% at 80% 42%, #000, transparent 78%);
+  mask: radial-gradient(64% 92% at 80% 42%, #000, transparent 78%);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero::after {
+  content: "" !important; display: block !important;
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 36%);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero > *:not(.fu-search):not(.fu-hero-hint), body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-txt > *:not(.fu-search):not(.fu-hero-hint) { position: relative; z-index: 1; }
+
+/* ── 2. TEXTES ── */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-kicker {
+  grid-column: 1 !important; grid-row: 1 !important; justify-self: start; align-self: end;
+  display: inline-flex !important; align-items: center; gap: 11px;
+  padding: 9px 20px 9px 16px !important; border-radius: 999px !important;
+  font: 400 11.5px/1 var(--d-font, Georgia, serif) !important; font-style: normal !important;
+  letter-spacing: .24em !important; text-transform: uppercase;
+  color: var(--st-kick, #f3e58f) !important; -webkit-text-fill-color: var(--st-kick, #f3e58f) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02)) !important;
+  box-shadow: inset 0 0 0 1px var(--hv-soft), inset 0 1px 0 rgba(255,255,255,.22), 0 10px 18px -10px rgba(0,0,0,.6) !important;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-title {
+  grid-column: 1 !important; grid-row: 2 !important; align-self: center;
+  margin: 18px 0 14px !important; max-width: 17.5em !important;
+  font-family: var(--d-font, Georgia, serif) !important;
+  font-size: clamp(32px, 3.5vw, 54px) !important; font-weight: 400 !important; font-style: normal !important;
+  line-height: 1.07 !important; letter-spacing: -.02em !important; text-wrap: balance;
+  color: var(--st-ink, #fff3c4) !important; -webkit-text-fill-color: var(--st-ink, #fff3c4) !important;
+  background: none !important; filter: none !important;
+  text-shadow: 0 3px 18px rgba(0,0,0,.35);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-title em {
+  font-style: italic !important; font-weight: 400 !important;
+  background: var(--st-n, linear-gradient(145deg,#fff6bf,#e1cd5e 55%,#b8962c)) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  padding-right: .08em;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-sub {
+  grid-column: 1 !important; grid-row: 3 !important; align-self: start;
+  margin: 0 !important; max-width: 46ch !important; padding-left: 18px;
+  font: 400 16px/1.65 var(--d-font, Georgia, serif) !important; font-style: normal !important;
+  color: var(--st-ink, #fff3c4) !important; -webkit-text-fill-color: var(--st-ink, #fff3c4) !important; opacity: .84;
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--hv-gold), transparent) 1;
+}
+
+/* pastilles de confiance (OPTIONNEL : ajoute <ul class="fu-trust"> dans le XHTML, voir README) */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust {
+  grid-column: 1 !important; grid-row: 4 !important; list-style: none; margin: 22px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 10px 12px;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust li {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px 8px 12px; border-radius: 999px;
+  font: 400 12.5px/1 var(--d-font, Georgia, serif); letter-spacing: .03em;
+  color: var(--st-ink, #fff3c4);
+  background: var(--hv-well); box-shadow: inset 2px 3px 7px rgba(0,0,0,.45), inset -1px -1px 2px rgba(255,255,255,.07), 0 0 0 1px var(--hv-soft);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust li::before { content: ""; width: 16px; height: 16px; flex: none; background: var(--hv-gold); -webkit-mask: var(--ti, none) center / contain no-repeat; mask: var(--ti, none) center / contain no-repeat; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust li:nth-child(1) { --ti: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%2210.5%22 width=%2214%22 height=%229.5%22 rx=%222.4%22/%3E%3Cpath d=%22M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust li:nth-child(2) { --ti: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.5 3.5h7l4.5 4.5v11.5a1.6 1.6 0 0 1-1.6 1.6H6.5a1.6 1.6 0 0 1-1.6-1.6V5.1A1.6 1.6 0 0 1 6.5 3.5z%22/%3E%3Cpath d=%22M9 14.5l2 2 4-4.5%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust li:nth-child(3) { --ti: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 3L5.5 13.5H12l-1 7.5L18.5 10.5H12z%22/%3E%3C/svg%3E"); }
+
+/* ── 3. ÉTAPES : parcours en 3 tuiles creusées, disque extrudé, flèches de liaison ── */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps {
+  grid-column: 1 / -1 !important; grid-row: 5 !important;
+  justify-self: stretch !important; justify-content: stretch !important;
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 60px !important;
+  width: 100%; max-width: none; margin: 34px 0 0 !important; padding: 30px 0 0 !important;
+  list-style: none; position: relative;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps::before {
+  content: "" !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 1px !important; border-radius: 0;
+  background: linear-gradient(90deg, transparent, var(--v-line, var(--hv-soft)) 14%, var(--v-line, var(--hv-soft)) 86%, transparent) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.10) !important;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li {
+  position: relative; display: flex !important; align-items: center !important; gap: 18px !important;
+  min-height: 84px; margin: 0 !important; padding: 16px 78px 16px 16px !important;
+  border: 0 !important; border-radius: 24px !important;
+  font: 400 16px/1.35 var(--d-font, Georgia, serif) !important; font-style: normal !important; letter-spacing: .005em;
+  color: var(--st-ink, #fff3c4) !important; -webkit-text-fill-color: var(--st-ink, #fff3c4) !important;
+  background: linear-gradient(180deg, rgba(0,0,0,.30), rgba(0,0,0,.14)) !important;
+  box-shadow: inset 4px 5px 12px rgba(0,0,0,.55), inset -1px -1px 2px rgba(255,255,255,.09), 0 0 0 1px var(--hv-soft), 0 1px 0 rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  text-wrap: balance;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li > span:first-child {
+  position: relative; flex: none; display: inline-grid !important; place-items: center;
+  width: 48px !important; height: 48px !important; border-radius: 50% !important;
+  font: 600 19px/1 var(--d-font, Georgia, serif) !important; font-style: normal !important;
+  color: var(--st-nink, #0f2a52) !important; -webkit-text-fill-color: var(--st-nink, #0f2a52) !important;
+  background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.5), transparent 52%), var(--st-n, linear-gradient(145deg,#fff6bf,#e1cd5e 55%,#b8962c)) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  box-shadow: 5px 8px 13px rgba(0,0,0,.50), 0 0 0 4px rgba(255,255,255,.07), inset 1.5px 1.5px 2px rgba(255,255,255,.75), inset -2px -3px 5px rgba(0,0,0,.24) !important;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li > span:first-child::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--hv-gold); opacity: 0;
+}
+/* pictogramme en filigrane (à droite de la tuile) */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li::before {
+  content: "" !important; display: block !important; position: absolute !important;
+  right: 26px; top: 50%; width: 30px; height: 30px; margin-top: -15px; left: auto !important; bottom: auto !important;
+  background: var(--hv-gold) !important; opacity: .55;
+  -webkit-mask: var(--si, none) center / contain no-repeat; mask: var(--si, none) center / contain no-repeat;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(1) { --si: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%223.5%22 width=%227%22 height=%227%22 rx=%221.8%22/%3E%3Crect x=%2213.5%22 y=%223.5%22 width=%227%22 height=%227%22 rx=%221.8%22/%3E%3Crect x=%223.5%22 y=%2213.5%22 width=%227%22 height=%227%22 rx=%221.8%22/%3E%3Crect x=%2213.5%22 y=%2213.5%22 width=%227%22 height=%227%22 rx=%221.8%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(2) { --si: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.5 3.5h7l4.5 4.5v11.5a1.6 1.6 0 0 1-1.6 1.6H6.5a1.6 1.6 0 0 1-1.6-1.6V5.1A1.6 1.6 0 0 1 6.5 3.5z%22/%3E%3Cpath d=%22M13.5 3.5V8H18%22/%3E%3Cpath d=%22M8.5 13h7M8.5 16.5h4.5%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(3) { --si: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 16V5%22/%3E%3Cpath d=%22M7 9.5l5-5 5 5%22/%3E%3Cpath d=%22M4.5 19.5h15%22/%3E%3C/svg%3E"); }
+/* flèche de liaison extrudée entre les tuiles */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:not(:last-child)::after {
+  content: "" !important; display: block !important; position: absolute !important;
+  top: 50% !important; right: -48px !important; left: auto !important; width: 36px !important; height: 36px !important; margin-top: -18px;
+  border-radius: 50% !important;
+  background: var(--hv-chev) 54% 50% / 18px 18px no-repeat, radial-gradient(circle at 30% 22%, rgba(255,255,255,.5), transparent 54%), var(--st-n, linear-gradient(145deg,#fff6bf,#e1cd5e 55%,#b8962c)) !important;
+  box-shadow: 3px 5px 9px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.07), inset 1px 1px 1.5px rgba(255,255,255,.7), inset -2px -2px 4px rgba(0,0,0,.22) !important;
+  z-index: 3;
+}
+
+/* ── 4. SCÈNE « upload » (injectée par fileUploadTabView_hero.js) — l'ancien SVG réserve la place ── */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero > .fu-hero-art {
+  grid-column: 2 !important; grid-row: 1 / 5 !important; align-self: center; justify-self: end;
+  width: 100% !important; max-width: 640px !important; height: auto !important; aspect-ratio: 56 / 34;
+  background: none !important; visibility: hidden; opacity: 0; animation: none !important; pointer-events: none;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero > .fu-hero-art > * { display: none !important; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero:not(.has-scene) > .fu-hero-art { animation: hvArtFallback .01s linear 1.6s forwards !important; }   /* si le JS n'a pas tourné : on ré-affiche l'ancien dessin */
+@keyframes hvArtFallback { to { visibility: visible; opacity: 1; } }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene {
+  grid-column: 2; grid-row: 1 / 5; align-self: center; justify-self: end;
+  position: relative; width: min(114%, 760px); max-width: none; margin: -56px 0 -56px;
+  aspect-ratio: 56 / 34; container-type: inline-size;
+  pointer-events: none; user-select: none;
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-stage { position: absolute; inset: 0; font-size: 10px; font-size: calc(100cqw / 56); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-l { position: absolute; inset: 0; transition: translate .35s ease-out; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-l1 { translate: calc(var(--px, 0) * -.5em) calc(var(--py, 0) * -.4em); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-l2 { translate: calc(var(--px, 0) * -1em) calc(var(--py, 0) * -.8em); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-l3 { translate: calc(var(--px, 0) * -1.8em) calc(var(--py, 0) * -1.4em); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-glow { position: absolute; left: 24em; top: -2em; width: 40em; height: 38em; border-radius: 50%; background: radial-gradient(circle, var(--hv-glow) 0%, transparent 66%); opacity: 1.6; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-orbit { position: absolute; overflow: visible; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-orbit circle { fill: none; vector-effect: non-scaling-stroke; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o1 { left: 29.2em; top: 2.7em; width: 27.6em; height: 27.6em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o1 circle { stroke: var(--hv-gold); stroke-width: 1.2px; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .55; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o2 { left: 26.4em; top: -.1em; width: 33.2em; height: 33.2em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o2 circle { stroke: var(--hv-gold); stroke-width: 1px; stroke-dasharray: 26 14 4 14; opacity: .22; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-trail { position: absolute; left: 0; top: 0; width: 56em; height: 34em; overflow: visible; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-trail path { fill: none; stroke: var(--hv-gold); stroke-width: .14px; stroke-linecap: round; stroke-dasharray: .5 1.1; opacity: .55; }
+
+/* socle d'envoi (tiroir extrudé) */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-tray {
+  position: absolute; left: 1.6em; top: 21.2em; width: 17.6em; height: 8.6em; border-radius: 2.3em;
+  background: var(--st-n, linear-gradient(145deg,#fff6bf,#e1cd5e 55%,#b8962c));
+  box-shadow: 0 2.2em 3.2em -1.2em rgba(0,0,0,.70), 0 .6em .9em -.4em rgba(0,0,0,.4), inset 0 .22em .3em rgba(255,255,255,.75), inset 0 -.6em .9em rgba(0,0,0,.26);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-tray::before { content: ""; position: absolute; left: 3.2em; right: 3.2em; top: 1.5em; height: 1.7em; border-radius: 1em; background: var(--hv-wellbg); box-shadow: inset 0 .35em .7em rgba(0,0,0,.85), 0 .12em 0 rgba(255,255,255,.45); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-tray::after { content: ""; position: absolute; left: 50%; bottom: 1.3em; width: 2.6em; height: 2.6em; margin-left: -1.3em; background: var(--st-nink, #0f2a52); opacity: .75; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 16V5%22/%3E%3Cpath d=%22M7 9.5l5-5 5 5%22/%3E%3Cpath d=%22M4.5 19.5h15%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 16V5%22/%3E%3Cpath d=%22M7 9.5l5-5 5 5%22/%3E%3Cpath d=%22M4.5 19.5h15%22/%3E%3C/svg%3E") center / contain no-repeat; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-led { position: absolute; right: 2.4em; top: 1.9em; width: .9em; height: .9em; border-radius: 50%; background: #5df2a3; box-shadow: 0 0 .9em .2em rgba(93,242,163,.75), inset 0 -.1em .2em rgba(0,0,0,.25); }
+
+/* coffre de réception (anneau de progression) */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-dock { position: absolute; left: 33em; top: 6.5em; width: 20em; height: 20em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-bezel { position: absolute; inset: 0; border-radius: 50%; background: var(--hv-conic); box-shadow: 0 2.6em 3.6em -1.2em rgba(0,0,0,.72), 0 .7em 1.1em -.4em rgba(0,0,0,.45), inset 0 .25em .35em rgba(255,255,255,.8), inset 0 -.7em 1.1em rgba(0,0,0,.30); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-well { position: absolute; inset: 1.7em; border-radius: 50%; background: var(--hv-wellbg); box-shadow: inset 0 .6em 1.4em rgba(0,0,0,.85), inset 0 -.15em .3em rgba(255,255,255,.14), 0 .15em 0 rgba(255,255,255,.35); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring { position: absolute; inset: 2.7em; width: 14.6em; height: 14.6em; transform: rotate(-90deg); overflow: visible; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring circle { fill: none; stroke-linecap: round; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rb { stroke: rgba(255,255,255,.10); stroke-width: 4; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rg { stroke: var(--hv-gold); stroke-width: 9; opacity: .22; stroke-dasharray: 289; stroke-dashoffset: 289; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rf { stroke: var(--hv-gold); stroke-width: 4.6; stroke-dasharray: 289; stroke-dashoffset: 289; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic { position: absolute; left: 50%; top: 50%; width: 6.4em; height: 6.4em; margin: -3.2em 0 0 -3.2em; fill: none; stroke: var(--hv-gold); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ripple { position: absolute; inset: -.4em; border-radius: 50%; border: .22em solid var(--hv-gold); opacity: 0; }
+
+/* documents en vol */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc {
+  position: absolute; left: 0; top: 0; width: 6.4em; height: 8.4em; border-radius: .9em; opacity: 0; will-change: transform, opacity;
+  background: var(--hv-paper);
+  box-shadow: 0 1.1em 1.8em -.7em rgba(0,0,0,.65), inset 0 .12em .12em rgba(255,255,255,.95), inset 0 -.3em .5em rgba(120,90,40,.18);
+  overflow: hidden; transform: translate(-20em,-20em);
+}
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.3em; background: var(--dc, linear-gradient(135deg,#1f9d62,#0f6e42)); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc::after { content: attr(data-t); position: absolute; left: .75em; top: .62em; font: 700 .95em/1 var(--d-font, Georgia, serif); letter-spacing: .14em; color: #fff; text-shadow: 0 .06em .1em rgba(0,0,0,.35); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc i { position: absolute; left: .85em; height: .42em; border-radius: .3em; background: var(--hv-line); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc i:nth-child(1) { top: 3.4em; width: 4.2em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc i:nth-child(2) { top: 4.7em; width: 4.7em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc i:nth-child(3) { top: 6em; width: 3em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc b { position: absolute; right: 0; top: 0; width: 1.6em; height: 1.6em; background: linear-gradient(225deg, rgba(255,255,255,.55) 50%, rgba(0,0,0,.20) 50%); border-radius: 0 0 0 .6em; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d1 { --dc: linear-gradient(135deg,#1f9d62,#0f6e42); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d2 { --dc: linear-gradient(135deg,#e5484d,#a8232b); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d3 { --dc: linear-gradient(135deg,#f59e0b,#b45309); }
+
+/* pastilles verre flottantes */
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-chip { position: absolute; width: 4.6em; height: 4.6em; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.04));
+  box-shadow: inset 0 0 0 1px var(--hv-soft), inset 0 .15em .15em rgba(255,255,255,.3), 0 1em 1.6em -.6em rgba(0,0,0,.6); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-chip::before { content: ""; width: 2.1em; height: 2.1em; background: var(--hv-gold); -webkit-mask: var(--ci) center / contain no-repeat; mask: var(--ci) center / contain no-repeat; }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-c1 { left: 21.5em; top: 24.2em; --ci: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%2210.5%22 width=%2214%22 height=%229.5%22 rx=%222.4%22/%3E%3Cpath d=%22M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-c2 { left: 22.5em; top: 1.4em; width: 3.8em; height: 3.8em; --ci: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 3L5.5 13.5H12l-1 7.5L18.5 10.5H12z%22/%3E%3C/svg%3E"); }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-c3 { left: 50.8em; top: 1.2em; width: 3.6em; height: 3.6em; --ci: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.5 3.5h7l4.5 4.5v11.5a1.6 1.6 0 0 1-1.6 1.6H6.5a1.6 1.6 0 0 1-1.6-1.6V5.1A1.6 1.6 0 0 1 6.5 3.5z%22/%3E%3Cpath d=%22M9 14.5l2 2 4-4.5%22/%3E%3C/svg%3E"); }
+
+/* ── 5. ANIMATIONS (cycle 9 s ; transform / opacité ; en pause hors écran) ── */
+@keyframes hvDoc {
+  0%   { opacity: 0; transform: translate(7.20em,17.40em) scale(.55) rotate(0deg); }
+  3.5% { opacity: 1; transform: translate(7.20em,12.80em) scale(.95) rotate(-5deg); }
+  5.04% { opacity: 1.00; transform: translate(7.47em,11.89em) scale(1.015) rotate(-0.3deg); }
+  6.58% { opacity: 1.00; transform: translate(8.41em,9.39em) scale(1.075) rotate(4.1deg); }
+  8.12% { opacity: 1.00; transform: translate(10.29em,5.91em) scale(1.123) rotate(8.0deg); }
+  9.67% { opacity: 1.00; transform: translate(13.32em,2.32em) scale(1.155) rotate(11.2deg); }
+  11.21% { opacity: 1.00; transform: translate(17.48em,-0.47em) scale(1.170) rotate(13.5deg); }
+  12.75% { opacity: 1.00; transform: translate(22.41em,-1.70em) scale(1.164) rotate(14.8deg); }
+  14.29% { opacity: 1.00; transform: translate(27.49em,-1.02em) scale(1.139) rotate(14.9deg); }
+  15.83% { opacity: 1.00; transform: translate(32.05em,1.41em) scale(1.097) rotate(14.0deg); }
+  17.38% { opacity: 1.00; transform: translate(35.63em,4.94em) scale(1.007) rotate(12.1deg); }
+  18.92% { opacity: 1.00; transform: translate(38.05em,8.58em) scale(0.809) rotate(5.1deg); }
+  20.46% { opacity: 0.83; transform: translate(39.38em,11.30em) scale(0.582) rotate(-2.6deg); }
+  22.00% { opacity: 0.00; transform: translate(39.80em,12.30em) scale(0.330) rotate(-10.8deg); }
+  22.5%, 100% { opacity: 0; transform: translate(39.80em,12.30em) scale(.28) rotate(0deg); }
+}
+
+@keyframes hvRing {
+  0%, 19%  { stroke-dashoffset: 289; opacity: 0; }
+  20%      { stroke-dashoffset: 289; opacity: 1; }
+  23%, 48% { stroke-dashoffset: 193; opacity: 1; }
+  52%, 77% { stroke-dashoffset: 96;  opacity: 1; }
+  81%, 96% { stroke-dashoffset: 0;   opacity: 1; }
+  99%, 100%{ stroke-dashoffset: 0;   opacity: 0; }
+}
+@keyframes hvUp { 0%, 76% { opacity: 1; scale: 1; } 79%, 97% { opacity: 0; scale: .6; } 100% { opacity: 1; scale: 1; } }
+@keyframes hvOk { 0%, 78% { opacity: 0; scale: .5; } 81% { opacity: 1; scale: 1.14; } 84% { scale: 1; } 96% { opacity: 1; scale: 1; } 98%, 100% { opacity: 0; scale: .8; } }
+@keyframes hvRipple {
+  0%, 21.5% { opacity: 0; scale: .86; } 22.5% { opacity: .8; scale: .94; } 31% { opacity: 0; scale: 1.5; }
+  31.1%, 50.5% { opacity: 0; scale: .86; } 51.5% { opacity: .8; scale: .94; } 60% { opacity: 0; scale: 1.5; }
+  60.1%, 79.5% { opacity: 0; scale: .86; } 80.5% { opacity: .9; scale: .94; } 90% { opacity: 0; scale: 1.7; }
+  100% { opacity: 0; }
+}
+@keyframes hvSpin { to { rotate: 360deg; } }
+@keyframes hvSpinR { to { rotate: -360deg; } }
+@keyframes hvDash { to { stroke-dashoffset: -1.6; } }
+@keyframes hvBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.8em; } }
+@keyframes hvLed { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes hvIn { from { opacity: 0; translate: 0 20px; } }
+@keyframes hvInScene { from { opacity: 0; scale: .93; translate: 30px 0; } }
+@keyframes hvStep { 0%, 4% { opacity: 0; scale: 1; } 8% { opacity: .9; scale: 1; } 24%, 100% { opacity: 0; scale: 1.7; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-doc { animation: hvDoc 9s linear infinite both; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d2 { animation-delay: 2.6s; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d3 { animation-delay: 5.2s; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rf, html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rg { animation: hvRing 9s ease-in-out infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-up { animation: hvUp 9s ease-in-out infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-ok { animation: hvOk 9s ease-in-out infinite; opacity: 0; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ripple { animation: hvRipple 9s ease-out infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o1 { animation: hvSpin 70s linear infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-o2 { animation: hvSpinR 110s linear infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-trail path { animation: hvDash 1.4s linear infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-chip { animation: hvBob 6s ease-in-out infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-c2 { animation-delay: -2s; animation-duration: 7s; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-c3 { animation-delay: -4s; animation-duration: 8s; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-led { animation: hvLed 2.4s ease-in-out infinite; }
+  /* entrée en scène */
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-kicker { animation: hvIn .9s var(--hv-ease) .05s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-title  { animation: hvIn 1s var(--hv-ease) .15s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-sub    { animation: hvIn 1s var(--hv-ease) .30s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust       { animation: hvIn 1s var(--hv-ease) .40s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(1) { animation: hvIn 1s var(--hv-ease) .50s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(2) { animation: hvIn 1s var(--hv-ease) .62s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(3) { animation: hvIn 1s var(--hv-ease) .74s backwards; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene { animation: hvInScene 1.2s var(--hv-ease) .2s backwards; }
+  /* les 3 étapes s'allument tour à tour, au rythme de la scène */
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li > span:first-child::after { animation: hvStep 9s ease-out infinite; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(2) > span:first-child::after { animation-delay: 2.6s; }
+  html:not(.sh-lite):not(.sh-static) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:nth-child(3) > span:first-child::after { animation-delay: 5.2s; }
+  /* hors écran : on gèle tout */
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene.is-idle, body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene.is-idle *, body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene.is-idle *::before, body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene.is-idle *::after { animation-play-state: paused !important; }
+}
+
+/* mouvement réduit / sh-lite / sh-static : composition fixe « envoi terminé » */
+@media (prefers-reduced-motion: reduce) { body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d1 { animation: none; } }
+body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-ok { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-up { opacity: 0; } body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-ok { opacity: 1; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rf { stroke-dashoffset: 0; } body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rg { stroke-dashoffset: 0; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d1 { opacity: 1; transform: translate(26.4em, 3.4em) scale(1.05) rotate(9deg); }
+}
+html.sh-lite body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-up, html.sh-static body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-up { opacity: 0; }
+html.sh-lite body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-ok, html.sh-static body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ic-ok { opacity: 1; }
+html.sh-lite body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rf, html.sh-static body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rf, html.sh-lite body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rg, html.sh-static body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-ring .rg { stroke-dashoffset: 0; }
+html.sh-lite body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d1, html.sh-static body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene .sc-d1 { opacity: 1; transform: translate(26.4em, 3.4em) scale(1.05) rotate(9deg); }
+
+/* ── 6. RESPONSIVE ── */
+@media (max-width: 1280px) {
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero { padding: 42px 40px 34px !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps { gap: 0 52px !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li { padding-right: 66px !important; font-size: 15px !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li::before { right: 20px; width: 26px; height: 26px; margin-top: -13px; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:not(:last-child)::after { right: -44px !important; width: 34px !important; height: 34px !important; }
+}
+@media (max-width: 1100px) {
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: repeat(6, auto) !important; padding: 38px 32px 32px !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-title { max-width: 22em !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero > .fu-hero-art { display: none !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene { grid-column: 1; grid-row: 4; justify-self: center; width: min(100%, 540px); margin: 22px 0 0; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-trust { grid-row: 5 !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps { grid-row: 6 !important; }
+}
+@media (max-width: 820px) {
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps { grid-template-columns: 1fr !important; gap: 38px 0 !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-steps > li:not(:last-child)::after { right: auto !important; left: 50% !important; top: auto !important; bottom: -37px; margin: 0 0 0 -17px; rotate: 90deg; }
+}
+@media (max-width: 640px) {
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero { padding: 30px 20px 26px !important; border-radius: 26px !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-title { font-size: clamp(28px, 8vw, 36px) !important; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-hero-sub { font-size: 15px !important; padding-left: 14px; }
+  body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero .fu-scene { width: 100%; margin-top: 14px; }
+}
+:lang(ar) body .box.box-success.fu-sectors.fu-sectors section.fu-hero.fu-hero * { letter-spacing: 0 !important; text-transform: none !important; }

@@ -1,0 +1,330 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   welcome-hero.css - Portail BA - Carte de bienvenue + rappel mot de passe
+   Non bloquant : aucun overlay. Apparition / minuteur / disparition 100 % CSS
+   (transform + opacity uniquement, aucun flou, aucun canvas).
+   Palette portail : navy / or / teal. Aucun orange.
+   Les deux cartes occupent le MEME emplacement, centre, au-dessus du contenu :
+   la carte de bienvenue s'efface, puis le rappel mot de passe prend sa place.
+   ========================================================================== */
+
+:root {
+  --wb-top:   120px;         /* distance depuis le haut de l'ecran (sous la top-bar) */
+  --wb-dur:   6.5s;          /* duree d'affichage de la carte de bienvenue */
+  --wb-ease:  cubic-bezier(.22,.8,.26,1);
+
+  --wb-bg-1:  #143158;
+  --wb-bg-2:  #0a1a33;
+  --wb-gold:  #d4af37;
+  --wb-gold-lt:#f0dc78;
+  --wb-gold-pl:#f7efb9;
+  --wb-teal:  #2ecc8f;
+
+  /* textes sur fond navy (contraste >= 7:1) */
+  --wb-t1:    #ffffff;
+  --wb-t2:    #d3deef;
+  --wb-eyebrow:#e6d58a;
+}
+
+/* ---------- EMPLACEMENT COMMUN ---------- */
+.wb-stack {
+  position: fixed;
+  z-index: 9999;
+  top: var(--wb-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;                 /* les deux cartes se superposent au meme endroit */
+  justify-items: center;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+.wb-stack > * { grid-area: 1 / 1; pointer-events: auto; }
+
+/* ---------- CARTE : base commune ---------- */
+.wb-toast, .wb-pwd-notif {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;                         /* aussi large que le contenu, pas plus */
+  max-width: min(640px, calc(100vw - 32px));
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(360px 160px at 0% 0%, rgba(212,175,55,.16), transparent 70%),
+    radial-gradient(300px 140px at 100% 100%, rgba(46,204,143,.10), transparent 70%),
+    linear-gradient(160deg, var(--wb-bg-1), var(--wb-bg-2));
+  border: 1px solid rgba(212,175,55,.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 0 40px rgba(25,94,148,.25),
+    0 30px 60px -22px rgba(3,10,24,.85),
+    0 0 0 1px rgba(3,10,24,.4);
+}
+.wb-toast::before, .wb-pwd-notif::before {    /* petite ligne laterale or -> teal */
+  content: "";
+  position: absolute;
+  left: 0; top: 18px; bottom: 18px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--wb-gold-pl), var(--wb-gold) 55%, var(--wb-teal));
+  box-shadow: 0 0 14px rgba(212,175,55,.55);
+}
+.wb-toast::after, .wb-pwd-notif::after {      /* reflet unique a l'apparition */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.11) 50%, transparent 62%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- BIENVENUE ---------- */
+.wb-toast {
+  gap: 20px;
+  min-width: 400px;
+  padding: 20px 20px 24px 28px;
+  animation:
+    wbIn  .6s var(--wb-ease) both,
+    wbOut .45s ease forwards calc(var(--wb-dur) + .6s);
+}
+.wb-toast::after { animation: wbSheen 1.5s ease .8s 1 forwards; }
+.wb-toast:hover, .wb-toast:focus-within { animation-play-state: paused; }
+.wb-toast:hover .wb-timer i, .wb-toast:focus-within .wb-timer i { animation-play-state: paused; }
+.wb-toast.wb-gone { animation: wbOut .3s ease forwards; }
+
+.wb-avatar {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  /* dome bombe : lumiere haut-gauche, ombre interne bas-droite */
+  background: radial-gradient(circle at 30% 24%, #fff8d2 0%, #f3e18a 22%, #d9b640 58%, #a9801f 100%);
+  box-shadow:
+    inset 7px 8px 12px rgba(255,255,255,.55),
+    inset -9px -10px 16px rgba(110,78,12,.55),
+    -4px -4px 10px rgba(130,180,240,.14),
+    9px 12px 22px rgba(1,6,16,.75),
+    0 0 0 1px rgba(255,236,160,.35);
+}
+.wb-avatar::before {                           /* cuvette creusee autour du dome */
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  z-index: -1;
+  background: linear-gradient(145deg, #0a1d3b, #173a69);
+  box-shadow:
+    inset 6px 6px 12px rgba(1,6,16,.8),
+    inset -5px -5px 10px rgba(130,180,240,.13),
+    0 0 0 1px rgba(212,175,55,.32);
+}
+.wb-avatar::after {                            /* pastille « session active » */
+  content: "";
+  position: absolute;
+  right: -7px; bottom: -7px;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5fe0ae, var(--wb-teal));
+  border: 3px solid #102a4f;
+  box-shadow: 0 0 10px rgba(46,204,143,.55);
+}
+.wb-initial {                                  /* lettre GRAVEE dans l'or */
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: #6a4a0e;
+  user-select: none;
+  filter: url(#wbEngraveGold) drop-shadow(1px 1px 0 rgba(255,246,200,.7));
+}
+
+.wb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.wb-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--wb-eyebrow);
+}
+.wb-eyebrow::before { content: ""; flex: none; width: 22px; height: 1px; background: linear-gradient(90deg, rgba(212,175,55,0), var(--wb-gold-lt)); }
+.wb-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: var(--wb-t1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-title b {
+  font-weight: 800;
+  color: var(--wb-gold-lt);
+  background: linear-gradient(95deg, var(--wb-gold-pl), var(--wb-gold-lt) 50%, var(--wb-gold));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wb-close {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  margin: -6px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--wb-t2);
+  background: transparent;
+  transition: background .2s ease, color .2s ease;
+  z-index: 2;
+}
+.wb-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.wb-close:hover { background: rgba(255,255,255,.12); color: #fff; }
+.wb-close:focus-visible { outline: 2px solid var(--wb-gold-lt); outline-offset: 2px; }
+
+.wb-timer { position: absolute; left: 28px; right: 20px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: rgba(255,255,255,.08); }
+.wb-timer i {
+  display: block; height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--wb-teal), var(--wb-gold-lt));
+  box-shadow: 0 0 10px rgba(212,175,55,.6);
+  animation: wbTimer var(--wb-dur) linear .6s forwards;
+}
+
+/* ---------- RAPPEL MOT DE PASSE ---------- */
+.wb-pwd-notif {
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 420px;
+  padding: 22px 28px 22px 32px;
+  /* apparait apres la carte de bienvenue (sans JS) ; le JS l'avance via .wb-now */
+  animation: wbIn .6s var(--wb-ease) both;
+  animation-delay: var(--wb-pwd-delay, calc(var(--wb-dur) + 1.4s));
+}
+.wb-pwd-notif::after { animation: wbSheen 1.5s ease calc(var(--wb-pwd-delay, var(--wb-dur) + 1.4s) + .8s) 1 forwards; }
+.wb-pwd-notif.wb-now { --wb-pwd-delay: 0s; }
+.wb-pwd-notif.wb-out { animation: wbOut .35s ease forwards; }
+.wb-toast:hover ~ .wb-pwd-notif, .wb-toast:focus-within ~ .wb-pwd-notif { animation-play-state: paused; }
+
+/* icone : bouclier + serrure au trait, discret (aucun relief) */
+.wb-pwd-icon-wrap { flex: none; padding-top: 2px; }
+.wb-pwd-icon {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, rgba(240,220,120,.26), rgba(212,175,55,.05) 70%);
+  border: 1px solid rgba(212,175,55,.55);
+  box-shadow: 0 0 0 5px rgba(212,175,55,.07);
+}
+.wb-pwd-icon svg { width: 23px; height: 23px; fill: none; stroke: var(--wb-gold-lt); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wb-pwd-icon svg .wb-key { fill: var(--wb-gold-lt); stroke: none; }
+
+.wb-pwd-body { flex: 1; min-width: 0; }
+.wb-pwd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--wb-gold-lt);
+}
+.wb-pwd-tag::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, var(--wb-gold-lt), rgba(212,175,55,0)); }
+.wb-pwd-text { margin: 7px 0 0; font-size: 1.25rem; font-weight: 650; line-height: 1.3; letter-spacing: -.005em; color: var(--wb-t1); }
+
+.wb-pwd-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 18px; }
+
+/* bouton principal : pilule or en degrade, texte + fleche navy */
+.wb-pwd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px 0 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #0a1a33;
+  background: linear-gradient(135deg, var(--wb-gold-pl) 0%, var(--wb-gold-lt) 36%, var(--wb-gold) 76%, #b8902a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -2px 0 rgba(120,86,20,.28),
+    0 14px 24px -12px rgba(212,175,55,.7),
+    0 0 0 1px rgba(255,236,160,.55);
+  transition: transform .25s var(--wb-ease), filter .2s ease, box-shadow .25s ease;
+}
+.wb-pwd-cta span { color: #0a1a33; }
+.wb-pwd-cta svg {                               /* fleche fine : tige + chevron, navy */
+  width: 24px; height: 24px;
+  fill: none; stroke: #0a1a33; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .25s var(--wb-ease);
+}
+.wb-pwd-cta:hover, .wb-pwd-cta:focus { color: #0a1a33; transform: translateY(-1px); filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 0 rgba(120,86,20,.28), 0 18px 28px -12px rgba(212,175,55,.85), 0 0 0 1px rgba(255,240,170,.7); }
+.wb-pwd-cta:hover svg { transform: translateX(4px); }
+.wb-pwd-cta:active { transform: translateY(1px); filter: brightness(.97); }
+
+.wb-pwd-later {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--wb-t2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(211,222,239,.45);
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.wb-pwd-later:hover { color: #fff; text-decoration-color: var(--wb-gold-lt); }
+.wb-pwd-cta:focus-visible, .wb-pwd-later:focus-visible { outline: 2px solid var(--wb-gold-lt); outline-offset: 4px; }
+.wb-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes wbIn    { from { opacity: 0; visibility: hidden; transform: translateY(-16px) scale(.97); } to { opacity: 1; visibility: visible; transform: none; } }
+@keyframes wbOut   { to   { opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.985); } }
+@keyframes wbTimer { to   { transform: scaleX(0); } }
+@keyframes wbSheen { to   { transform: translateX(120%); } }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 560px) {
+  :root { --wb-top: 84px; }
+  .wb-toast, .wb-pwd-notif { min-width: 0; width: calc(100vw - 32px); }
+  .wb-toast { gap: 14px; padding: 16px 14px 20px 22px; }
+  .wb-avatar { width: 56px; height: 56px; } .wb-initial { font-size: 1.6rem; }
+  .wb-title { font-size: 1.2rem; } .wb-eyebrow { font-size: .72rem; letter-spacing: .12em; }
+  .wb-pwd-notif { gap: 14px; padding: 16px 14px 16px 22px; }
+  .wb-pwd-icon { width: 40px; height: 40px; } .wb-pwd-text { font-size: 1.1rem; } .wb-pwd-cta { height: 40px; }
+}
+
+/* ---------- MOUVEMENT REDUIT : fondu simple ---------- */
+@keyframes wbFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wbFadeOut { to   { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .wb-toast { animation: wbFadeIn .2s both, wbFadeOut .2s forwards calc(var(--wb-dur) + .2s); }
+  .wb-toast.wb-gone { animation: wbFadeOut .2s forwards; }
+  .wb-toast::after, .wb-pwd-notif::after, .wb-timer i { animation: none; }
+  .wb-pwd-notif { animation: wbFadeIn .2s both; animation-delay: var(--wb-pwd-delay, calc(var(--wb-dur) + 1.4s)); }
+  .wb-pwd-notif.wb-out { animation: wbFadeOut .2s forwards; }
+}

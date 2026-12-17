@@ -1,0 +1,132 @@
+@charset "UTF-8";
+  .btnAddSave{
+            display: block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:20%;
+margin-left:20%;
+border-radius:50%;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+
+
+.direct-chat-textEvent {
+    border-radius: 5px;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    position: relative;
+    padding: 5px 10px;
+    background: #ef0bb6;
+    border: 1px solid #df0ba0;
+    margin: 5px 0 0 50px;
+    color: #fff;
+}
+
+.direct-chat-warning .rightEvent>.direct-chat-textEvent::before {
+    border-left-color: #f312e0;
+}
+
+.direct-chat-warning .rightEvent>.direct-chat-textEvent {
+    background: #ef12f3;
+    border-color: #f312e0;
+    color: #fff;
+}
+
+.rightEvent .direct-chat-textEvent {
+    margin-right: 50px;
+    margin-left: 0;
+}
+.direct-chat-contacts {
+    -webkit-transform: translate(150%, 0);
+    -ms-transform: translate(150%, 0);
+    -o-transform: translate(150%, 0);
+    transform: translate(150%, 0);
+    
+    }
+
+.direct-chat-text {
+    display: table;
+}
+
+.right .direct-chat-text {
+   
+    float: right;
+    display: table;
+    direction: rtl;
+}
+
+.text-success1 {
+    color: #04ff08;
+}
+
+.text-danger1 {
+    color: #ff0500;
+}
+
+.direct-chat-text{
+
+}
+
+
+  body .ui-dialog.ui-widget-content, body .ui-dialog {
+         border-radius: 50px;
+       
+       }
+  
+ 
+ 
+ 
+ .event-message {
+    width: 100%;
+    text-align: center;
+    clear: both;
+}
+  
+ .ui-dock img {
+    width: 48px;
+}
+/* Zoomed size */
+.ui-dock-item.active:hover img {
+    width: 128px;
+}
+
+ 
+   
+    
+    .main-footer{
+     background-color: #222d32;
+    }
+    
+    
+    .ui-stack {
+        z-index: 1000;
+    }
+    
+    .ui-dock-bottom {
+       position:relative;
+       bottom:28px;
+       z-index: 1500;
+    }
+    
+.direct-chat-warning .right > .direct-chat-text {
+    background: #C3A03F !important;
+    border-color: #C3A03F !important;
+    color: #fff;
+}
+
+.label-success {
+    background-color: #A9E26F !important;
+    color: black !important;
+}    
+.direct-chat-warning .right > .direct-chat-text::before {
+    border-left-color: #C3A03F !important;
+}  
+   

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="#{layoutMB.template}">
+
+    <ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="false"/>
+        <style>
+            /* Soft UI Dashboard Style */
+            .glass-panel {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 15px;
+                padding: 20px;
+                margin-bottom: 20px;
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+                color: rgb(0,0,0); /*#fff;*/
+            }
+            .action-btn {
+                border-radius: 30px !important;
+                padding: 5px 15px !important;
+                font-weight: bold !important;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+            }
+            .btn-danger { background: linear-gradient(135deg, #F44336, #D32F2F) !important; border: none !important; }
+            .btn-info { background: linear-gradient(135deg, #2196F3, #1976D2) !important; border: none !important; }
+            
+            /* Custom DataTable for Dark Theme */
+            .ui-datatable .ui-datatable-header {
+                background: rgba(0, 0, 0, 0.2) !important;
+                border: none !important;
+                color: white !important;
+            }
+            .ui-datatable th {
+                background: rgba(255, 255, 255, 0.1) !important;
+                color: white !important;
+                border: 1px solid rgba(255,255,255,0.05) !important;
+            }
+            .ui-datatable tr {
+                background: rgba(0, 0, 0, 0.2) !important;
+                color: white !important;
+            }
+            .ui-datatable td {
+                border: 1px solid rgba(255,255,255,0.05) !important;
+            }
+            .status-badge {
+                padding: 5px 10px;
+                border-radius: 15px;
+                font-size: 12px;
+                font-weight: bold;
+                color: white;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="title">
+        <h2 class="align-center">
+            <i class="pi pi-users" style="font-size: 1.5rem"></i> Utilisateurs Connectés en Temps Réel
+        </h2>
+    </ui:define>
+    
+    <ui:define name="body">
+        <h:form id="usersForm">
+            <p:growl id="growl" showDetail="true" life="5000" />
+            
+            <!-- 
+                 POLL AUTOMATIQUE (Désactivé par défaut)
+                 Si un jour vous souhaitez que la page se rafraîchisse toute seule toutes les 10 secondes,
+                 décommentez simplement la ligne ci-dessous :
+            -->
+            <!-- <p:poll interval="10" listener="#{activeUsersMB.refreshUsers()}" update="usersTable" /> -->
+
+            <div class="glass-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="margin: 0;"><i class="pi pi-list"></i> Liste des Sessions Actives
+                        <!-- NEW: live HTTP session count from SessionTrackerListener -->
+	                    <span style="font-size: 13px; font-weight: normal; margin-left: 12px; opacity: 0.85;">
+	                        (Sessions HTTP servlet actives : <b>#{activeUsersMB.totalHttpSessions}</b>)
+	                    </span>
+                    
+                    </h3>
+                    
+                    <!-- Bouton de rafraîchissement manuel -->
+                    <p:commandButton value="Rafraîchir la liste" icon="pi pi-refresh" 
+                                     actionListener="#{activeUsersMB.refreshUsers()}" 
+                                     update="usersTable summaryBar growl"
+                                     styleClass="action-btn btn-info" />
+                </div>
+                
+                <!-- NEW: Summary badges row -->
+            <h:panelGroup id="summaryBar" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                <span style="background: rgba(76,175,80,0.8);   color:#fff; padding: 4px 14px; border-radius: 12px; font-size: 13px;">
+                    ✅ Actifs : <b>#{activeUsersMB.countActive}</b>
+                </span>
+                <span style="background: rgba(255,193,7,0.8);   color:#fff; padding: 4px 14px; border-radius: 12px; font-size: 13px;">
+                    ⏳ Inactifs : <b>#{activeUsersMB.countInactive}</b>
+                </span>
+                <span style="background: rgba(220,53,69,0.85);  color:#fff; padding: 4px 14px; border-radius: 12px; font-size: 13px;">
+                    🧟 Zombies (&gt;20 min) : <b>#{activeUsersMB.countZombie}</b>
+                </span>
+                <span style="background: rgba(108,117,125,0.85);color:#fff; padding: 4px 14px; border-radius: 12px; font-size: 13px;">
+                    💀 Expirés Spring : <b>#{activeUsersMB.countExpired}</b>
+                </span>
+            </h:panelGroup>
+
+                <p:dataTable id="usersTable" var="user" value="#{activeUsersMB.activeUsers}" 
+                             emptyMessage="Aucun utilisateur actuellement connecté."
+                             paginator="true" rows="15" paginatorPosition="bottom"
+                             style="box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                             
+                    <p:column headerText="Utilisateur" sortBy="#{user.username}" filterBy="#{user.username}" filterMatchMode="contains">
+                        <h:outputText value="#{user.username}" style="font-weight: bold;" />
+                    </p:column>
+                    <p:column headerText="Organisme" sortBy="#{user.bankName}">
+					    <h:outputText value="#{user.bankName}" style="font-style: italic; opacity: 0.85;" />
+					</p:column>
+
+                    <p:column headerText="Dernière Activité" sortBy="#{user.lastRequestTime}">
+                        <h:outputText value="#{user.lastRequestTime}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="Africa/Algiers" />
+                        </h:outputText>
+                    </p:column>
+                    
+                    <!-- NEW: Inactif depuis (minutes) — the key diagnostic column -->
+                <p:column headerText="Inactif (min)" sortBy="#{user.inactiveMinutes}"
+                          style="text-align: center; width: 110px;">
+                    <h:outputText value="#{user.inactiveMinutes}"
+                                  style="font-weight: bold;
+                                         color: #{user.inactiveMinutes gt 20 ? '#dd2222'
+                                               : (user.inactiveMinutes gt 5  ? '#cc8800'
+                                               : '#228822')}"/>
+                </p:column>
+	
+                    <p:column headerText="Statut">
+                        <span class="status-badge" style="background: #{user.statusColor}">
+                            <h:outputText value="#{user.statusText}" />
+                        </span>
+                    </p:column>
+                    
+                    <!-- NEW: Spring isExpired() flag — explicit boolean column -->
+	                <p:column headerText="Expiré Spring" style="text-align: center; width: 100px;">
+	                    <h:outputText value="#{user.expired ? '💀 OUI' : '✅ NON'}"
+	                                  style="font-weight: bold;
+	                                         color: #{user.expired ? '#cc0000' : '#007700'}"/>
+	                </p:column>
+	                
+                    <p:column headerText="ID Session" style="font-family: monospace; font-size: 12px;">
+                        <h:outputText value="#{user.sessionId}" />
+                    </p:column>
+                    <p:column headerText="Âge session (min)" sortBy="#{user.sessionAgeMinutes}"
+					          style="text-align: center; width: 120px;">
+					    <h:outputText value="#{user.sessionAgeMinutes lt 0 ? 'N/A' : user.sessionAgeMinutes}"
+					                  style="font-style: italic; opacity: 0.8;" />
+					</p:column>
+
+                    <p:column headerText="Action" style="text-align: center; width: 120px;">
+                        <p:commandButton icon="pi pi-sign-out" title="Expulser l'utilisateur"   rendered="#{!user.expired}"
+                                         actionListener="#{activeUsersMB.kickUser(user.sessionId)}"
+                                         update=":usersForm:usersTable :usersForm:growl"
+                                         styleClass="action-btn btn-danger" style="margin-right: 4px;">
+                            <p:confirm header="Confirmation" message="Déconnecter #{user.username} ?" icon="pi pi-exclamation-triangle" />
+                        </p:commandButton>
+                        
+                        <!-- NEW: Purge (remove zombie/expired from Spring registry) -->
+                    <p:commandButton icon="pi pi-trash"
+                                     title="Purger du registre Spring (session zombie)"
+                                     rendered="#{user.expired or user.inactiveMinutes gt 20}"
+                                     actionListener="#{activeUsersMB.removeStaleSession(user.sessionId)}"
+                                     update=":usersForm:usersTable :usersForm:growl"
+                                     styleClass="action-btn btn-warning">
+                        <p:confirm header="Purge session zombie"
+                                   message="Supprimer cette session du registre Spring Security ?"
+                                   icon="pi pi-exclamation-triangle" />
+                    </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+                
+                <!-- NEW: Explanatory footer note -->
+            <div style="margin-top: 10px; font-size: 12px; color: rgb(0,0,0); line-height: 1.6;">
+                ℹ️ <b>Zombie</b> = inactif depuis plus de <b>#{activeUsersMB.sessionTimeoutMinutes} min</b> , (timeout web.xml actuel), mais toujours dans le registre Spring Security —
+                cela arrive si le navigateur a été fermé sans cliquer Déconnecter.
+                Le bouton 🗑️ purge manuellement. Après ajout de <code>HttpSessionEventPublisher</code>,
+                les zombies disparaissent automatiquement.
+            </div>
+       
+            </div>
+            
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true">
+                <p:commandButton value="Oui" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+                <p:commandButton value="Non" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+            </p:confirmDialog>
+
+        </h:form>
+    </ui:define>
+</ui:composition>

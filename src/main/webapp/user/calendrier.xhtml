@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>Agenda</title>
+        
+        
+        
+        
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+        
+        
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+        
+        
+        
+        <style type="text/css">
+		    .value {
+		        width: 1000px;
+		    }
+		    
+		   /*  .fc .fc-event .valider  {
+			    background-color: green;
+			   border-color: green;
+			   color: red;
+			} */
+			
+			.red .fc-content{
+			background-color: red;
+			color:white;
+			}
+			.blue .fc-content{
+			background-color: blue;
+			color:white;
+			}
+			.green .fc-content{
+			background-color: green !important;
+			color:white;
+			}
+			.orange .fc-content{
+			background-color: orange;
+			color:white;
+			}
+			
+			.green{
+			background-color: green !important;
+			color:white !important;
+			}
+			
+			.red {
+			background-color: red !important;
+			color:white !important;
+			}
+			.blue {
+			background-color: blue !important;
+			color:white !important;
+			}
+		
+			.orange {
+			background-color: orange !important;
+			color:white !important;
+			}
+			
+			/* .fc-day-grid-event .fc-h-event .fc-event .fc-start .fc-end .valider .fc-draggable{
+			background-color: red;
+			color:white;
+			} */
+		    
+</style>
+        
+      
+ 
+       <f:facet name="last">
+          
+         <h:outputScript  name="js/datePicker_Trans.js"/>
+       </f:facet>
+        
+        
+    </ui:define>
+
+<ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="true"/>
+    </ui:define>
+    <ui:define name="title">
+        Calendrier
+    </ui:define>
+
+    <ui:define name="description">
+        description
+    </ui:define>
+
+    <ui:define name="body">
+        
+    <div class="row">
+        <div class="col-md-3">
+         <div class="box box-solid">
+            <div class="box-header with-border">
+            <h4 class="box-title">Legende Etat Fichiers</h4>
+               <div class="box-body">
+                 <div class="external-event bg-green">
+                   Validated
+                 </div>
+                 
+                 <div class="external-event bg-blue">
+                   Uploaded
+                 </div>
+                 <div class="external-event bg-red">
+                   Rejected
+                 </div>
+               </div>
+            
+            </div>
+         </div>
+            
+       </div>             
+       <div class="col-md-9"> 
+        <div class="box box-success">
+            
+            <div class="box-header with-border">
+                 
+                <h:form>
+                     
+                    <p:growl id="messages" showDetail="true" severity="info"/>
+      
+				    <h:panelGrid columnClasses="value">
+				        <p:schedule id="schedule" value="#{scheduleJava8View.eventModel}" widgetVar="myschedule" 
+				        draggable="false" timeZone="GMT+1" clientTimeZone="local" initialDate="#{scheduleJava8View.firstDate}">
+				 
+				         <p:ajax event="eventSelect" listener="#{scheduleJava8View.onEventSelect}" update="eventDetails"
+                    oncomplete="PF('eventDialog').show();"/>   
+				        </p:schedule>
+				    </h:panelGrid>   
+                   
+                                  
+                </h:form>
+               
+            </div>
+        </div>
+       </div>
+    </div>
+
+   <p:dialog widgetVar="eventDialog" header="Files Details" showEffect="clip" hideEffect="clip"
+                          responsive="true" width="500" styleClass="#{scheduleJava8View.event.data.etatUpload}" 
+                          >
+                    
+                    <p:panelGrid id="eventDetails" columns="2" layout="grid" styleClass="ui-fluid">
+                        
+                        <p:outputLabel for="img1" value="Etat: "/>
+                        <p:graphicImage id="img1" value="/resources/images/fileUpload/#{scheduleJava8View.event.data.image}.png"/>
+                        <p:outputLabel for="title" value="Nom Fichier:"/>
+                        <p:inputText id="title" value="#{scheduleJava8View.event.title}" required="true"/>
+
+                        <p:outputLabel for="from" value="Date Upload:"/>
+                        <p:calendar id="from" value="#{scheduleJava8View.event.startDate}" timeZone="GMT+1"
+                                    pattern="dd/MM/yyyy HH:mm"/>
+
+                        
+                        <p:outputLabel for="txt" value="Description :"/>
+                        <p:inputTextarea id="txt" value="#{scheduleJava8View.event.description}" styleClass="#{scheduleJava8View.event.data.etatUpload}"/>
+                        
+                       
+                        
+
+                    </p:panelGrid>
+                    <sec:authorize access="hasAnyRole('VALIDER_FILES')">
+                    <f:facet name="footer">
+                        <div class="pull-right" style="padding: 5px">
+                            <p:commandButton type="reset" value="Reset" styleClass="btn-success"/>
+                            <p:spacer height="5"/>
+                            <p:commandButton id="addButton" value="Save" styleClass="btn-primary"
+                                              update="messages"
+                                             oncomplete="PF('myschedule').update();PF('eventDialog').hide();"/>
+                        </div>
+                    </f:facet>
+                    </sec:authorize>
+                </p:dialog>
+    
+
+<script type="text/javascript">
+
+
+
+        	    // We create an interval which will be removed when progress completes
+        	   
+       
+        	    
+      
+    /* function ends(){
+    	$('#picture').hide();
+    } */
+        	    
+        	    
+        	    
+        	
+           /*  alert("d");
+
+            var d1 = $("#duckbar1").progressBar({
+                imageUrl: '../Progress/i1.png',
+                imageHeight: 290,
+                imageWidth: 254
+            });
+            SimulateProgress(d1, 0);
+
+            
+            
+        });
+
+        function SimulateProgress(progressBar, currentValue) {
+            var increase = getRandomInt(0, 3);
+            var newValue = currentValue + increase;
+            if (newValue > 100) newValue = 100;
+            if (currentValue == 100) newValue = 0;
+            progressBar.SetPercentage(newValue);
+            setTimeout(function() {
+                SimulateProgress(progressBar, newValue);
+            }, 80);
+        }
+
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        } */
+    
+  </script>
+
+            
+            
+    </ui:define>
+    
+    
+   
+
+</ui:composition>
+

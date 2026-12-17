@@ -1,0 +1,1202 @@
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   complement.css â€” VERSION COMPLÃˆTE CONSOLIDÃ‰E
+   Contient :
+   Â§1  Classes couleur JS calendrier (inchangÃ©es)
+   Â§2  CSS migrÃ©s depuis <style> de index.xhtml (supprimer la balise)
+   Â§3  VERSION A â€” Bleu Marine #123663  (dÃ©commenter pour activer)
+   Â§4  VERSION B â€” Bronze/Or #a67d37   (dÃ©commenter pour activer)
+   Â§5  VERSION C â€” Biton Glass          (dÃ©commenter pour activer)
+   Â§6  Commun datepicker agenda4all (skinNew scope)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+   RÃˆGLE FONDAMENTALE JS COLORING :
+   Ne JAMAIS mettre color:xxx!important sur
+   span#dateP table td a  et  span#dateJ table td a
+   Ces cellules sont colorÃ©es exclusivement par les classes JS :
+   .blue .orange .green1 .red50 .red .whiteGround .orangeblue etc.
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§1 â€” CLASSES COULEUR JS (inchangÃ©es â€” NE PAS MODIFIER)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* â€¦ conserver ici TOUT le contenu existant de complement.css â€¦
+   (purple, red, redorange, redgreen, bluegreen, bluered, orangeblue,
+    orangebluered, redbluegreen, etc.)
+   Ces classes sont appliquÃ©es par le JS sur les <a> du calendrier.
+   Elles dÃ©finissent background + border-radius, pas de color !important
+   car le background sombre rend le texte lisible par contraste. */
+
+/*  CSS originale depuis JS */
+
+.purple {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: purple!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.purple::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #1594dd!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+.red {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.red::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #254375!important ;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.redorange {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.redorange::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E !important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.redgreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.redgreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #A9E26F!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+.bluegreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.bluegreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #A9E26F!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+.bluered {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.bluered::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #D61919!important; 
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.orangeblue {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangeblue::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;  
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+.orangegreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangegreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:70%!important;
+}
+
+
+.orangebluered {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangebluered::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangebluered::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #254375!important; 
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*  green orange blue */
+
+.orangebluegreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.orangebluegreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangebluegreen::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #254375!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+
+/*                     */
+
+
+/*  green red blue      */
+
+.redbluegreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.redbluegreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #D61919!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+.redbluegreen::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #254375!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*                      */
+
+
+/*  green red orange   */
+
+.orangeredgreen {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  border-radius: 45% !important;
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.orangeredgreen::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangeredgreen::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #D61919!important;
+  border-radius: 100% !important;
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*                     */
+
+.green{
+	background: #A9E26F!important;
+	color: #000!important;
+border-radius: 50%!important;
+}
+.orange{
+background: #E1CD5E!important;
+color: #fff!important;
+border-radius: 50%!important;
+}
+
+.p-datepicker .ui-calendar{
+display: inline-block;
+}
+
+.purple1{
+background-color: purple!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 20%!important;
+}
+
+.blue{
+
+color:white !important;
+/*font-size: 1.5em;*/
+border-radius: 50% !important;
+background: #254375 !important;
+}
+
+  .red1{
+background-color: #D61919!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 20%!important;
+}
+
+ .red2{
+background: #D61919!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 50%!important;
+}
+
+ .red50{
+/*background-color: red!important;*/
+background: #D61919!important;
+color:white!important;
+/*font-size: 1.5em;*/
+border-radius: 50% !important;
+}
+
+.green1{
+background-color: #A9E26F!important;
+color:#000!important;
+/*font-size: 1.5em;*/
+border-radius: 20%;
+}
+
+.white{
+background-color: #ffffff!important;
+color:#000000!important;
+font-size: 1.2em!important;
+border-radius: 50%;
+}
+
+.whiteGround{
+background-color: #ffffff!important;
+color: #254375!important;
+font-size: 1.2em!important;
+border-radius: 50%;
+}
+
+
+
+
+
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§2 â€” CSS MIGRÃ‰ DEPUIS <style> index.xhtml
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+#ym {
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #0e2d54;
+  background: linear-gradient(135deg, #0e2d54 0%, #123663 60%, #1c4d85 100%);
+  line-height: 1.9em;
+  text-align: center;
+  color: #e8c84a;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  box-shadow: 0 2px 8px rgba(18,54,99,0.2);
+}
+
+#grid1 {
+  background: none;
+  border: none;
+}
+
+.ui-tagcloud {
+  width: auto;
+  background: linear-gradient(135deg, #0e2d54, #123663);
+  border: none;
+  border-radius: 6px;
+  color: #e8c84a;
+  padding: 4px 0;
+  box-shadow: 0 2px 8px rgba(18,54,99,0.15);
+}
+.ui-tagcloud li a {
+  text-decoration: none;
+  padding: 2px 7px;
+  color: #e8c84a;
+  border-radius: 4px;
+  transition: background 0.18s;
+}
+.ui-tagcloud li a:hover {
+  background: rgba(232,200,74,0.15);
+}
+
+/* Suppression flÃ¨ches navigation dateP et dateJ */
+span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all,
+span#dateJ.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all,
+span#dateP.p-datepicker.ui-calendar a.ui-datepicker-prev.ui-corner-all,
+span#dateP.p-datepicker.ui-calendar a.ui-datepicker-next.ui-corner-all {
+  display: none !important;
+}
+
+/* Monthpicker â€” cacher calendrier / mois dans le jQuery datepicker */
+.hide-month .ui-datepicker-month,
+.hide-calendar .ui-datepicker-calendar {
+  display: none !important;
+}
+
+/* Dialog status loading â€” transparent */
+#adminStatusDialog.ui-dialog {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#adminStatusDialog .ui-dialog-content,
+#adminStatusDialog .ui-widget-content {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§3 â€” VERSION A : BLEU MARINE #123663  â† ACTIVE PAR DÃ‰FAUT
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* â”€â”€ Conteneur calendrier â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: #f4f8ff !important;
+  border: 1px solid rgba(18,54,99,0.14) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.85) inset,
+    0 8px 28px rgba(18,54,99,0.16),
+    0 1px 4px rgba(0,0,0,0.07) !important;
+  overflow: hidden;
+  padding-bottom: 6px !important;
+}
+
+/* â”€â”€ En-tÃªte â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #0e2d54 0%, #123663 50%, #1c4d85 100%) !important;
+  color: #e8c84a !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(232,200,74,0.20) !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 11px 16px !important;
+  font-weight: 700;
+  font-size: 13px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+}
+/* Reflet vitrÃ© en haut de l'en-tÃªte */
+span#dateP .ui-datepicker-header::after,
+span#dateJ .ui-datepicker-header::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 44%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.11), transparent);
+  border-radius: 15px 15px 0 0;
+  pointer-events: none;
+}
+
+/* â”€â”€ Titre (mois / annÃ©e) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #e8c84a !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.30);
+}
+
+/* â”€â”€ SÃ©lecteurs mois/annÃ©e (select) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #e8c84a !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+/* â”€â”€ En-tÃªtes de jours (Lun, Marâ€¦) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(18,54,99,0.52) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.9px !important;
+  text-transform: uppercase !important;
+  padding: 9px 2px 5px !important;
+  background: rgba(18,54,99,0.038) !important;
+  border-bottom: 1px solid rgba(18,54,99,0.07) !important;
+}
+
+/* â”€â”€ Cellules â€” FORME seulement (âš  pas de color : rÃ©servÃ© au JS) â”€â”€ */
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  margin: auto !important;
+  border: none !important;
+  /* âš  PAS de color â€” le JS applique .blue / .orange / etc. */
+}
+
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(18,54,99,0.10) !important;
+  transform: scale(1.08);
+}
+
+/* â”€â”€ Espacement tableau â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP table td,
+span#dateJ table td {
+  padding: 2px !important;
+}
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 8px 6px !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+}
+
+/* â”€â”€ Grille mois (dateP â€” monthpicker) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+span#dateP .ui-monthpicker {
+  padding: 10px 8px !important;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+span#dateP .ui-monthpicker-month {
+  color: rgba(18,54,99,0.80) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  padding: 8px 4px !important;
+  text-align: center;
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  border: 1px solid transparent !important;
+  cursor: pointer;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(18,54,99,0.08) !important;
+  border-color: rgba(18,54,99,0.18) !important;
+  transform: translateY(-1px);
+}
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #123663, #1c4d85) !important;
+  color: #e8c84a !important;
+  font-weight: 800 !important;
+  border-color: #0e2d54 !important;
+  box-shadow:
+    0 4px 14px rgba(18,54,99,0.35),
+    0 1px 0 rgba(255,255,255,0.15) inset !important;
+}
+
+/* â”€â”€ LÃ©gende .my-legend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.my-legend {
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow:
+    0 4px 18px rgba(18,54,99,0.16),
+    0 1px 4px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(18,54,99,0.10);
+}
+.my-legend .legend-title {
+  text-align: center;
+  margin-bottom: 0;
+  font-weight: 800;
+  font-size: 87%;
+  color: #e8c84a;
+  background: linear-gradient(135deg, #0e2d54, #1c4d85);
+  padding: 11px 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  text-transform: uppercase;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0;
+  padding: 4px 0;
+  float: left;
+  list-style: none;
+  background-color: #f4f8ff !important;
+  font-size: 0.85em !important;
+  width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%;
+  list-style: none;
+  margin-left: 0;
+  line-height: 22px;
+  margin-bottom: 1px;
+  color: #1a3a6e;
+  padding: 0 6px;
+}
+.my-legend ul.legend-labels li span {
+  display: block;
+  float: left;
+  height: 16px;
+  width: 32px;
+  margin-right: 6px;
+  margin-left: 4px;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.my-legend .legend-source {
+  font-size: 68%;
+  color: #8899aa;
+  clear: both;
+  background: #f4f8ff;
+  padding: 5px 10px;
+  border-top: 1px solid rgba(18,54,99,0.07);
+}
+.my-legend a {
+  color: #1a3a6e;
+  text-decoration: none;
+}
+.my-legend a:hover {
+  color: #123663;
+  text-decoration: underline;
+}
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§4 â€” VERSION B : BRONZE/OR #a67d37  (dÃ©commenter pour activer)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/*
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: #fdf8f0 !important;
+  border: 1px solid rgba(166,125,55,0.18) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.9) inset,
+    0 8px 28px rgba(122,90,32,0.18),
+    0 1px 4px rgba(0,0,0,0.07) !important;
+  overflow: hidden;
+  padding-bottom: 6px !important;
+}
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #5a3e0e 0%, #7a5a20 50%, #a67d37 100%) !important;
+  color: #f5e8cc !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(245,232,204,0.18) !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 11px 16px !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+  position: relative;
+}
+span#dateP .ui-datepicker-header::after,
+span#dateJ .ui-datepicker-header::after {
+  content:'';position:absolute;top:0;left:0;right:0;height:44%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.10),transparent);
+  border-radius:15px 15px 0 0;pointer-events:none;
+}
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #f5e8cc !important; font-weight: 800 !important;
+  letter-spacing: 0.6px; text-shadow: 0 1px 4px rgba(0,0,0,0.30);
+}
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #f5e8cc !important; background: transparent !important;
+  border: none !important; font-size: 13px !important; font-weight: 800 !important;
+}
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(122,90,32,0.60) !important; font-size: 9px !important;
+  font-weight: 800 !important; letter-spacing: 0.9px !important;
+  text-transform: uppercase !important; padding: 9px 2px 5px !important;
+  background: rgba(122,90,32,0.04) !important;
+  border-bottom: 1px solid rgba(122,90,32,0.07) !important;
+}
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important; width: 30px !important; height: 30px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 11.5px !important; font-weight: 600;
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  margin: auto !important; border: none !important;
+}
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(122,90,32,0.10) !important; transform: scale(1.08);
+}
+span#dateP table td, span#dateJ table td { padding: 2px !important; }
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 8px 6px !important;
+  border-collapse: separate !important; border-spacing: 2px !important;
+}
+span#dateP .ui-monthpicker {
+  padding: 10px 8px !important;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 6px;
+}
+span#dateP .ui-monthpicker-month {
+  color: rgba(92,61,14,0.85) !important; font-size: 11.5px !important;
+  font-weight: 600 !important; border-radius: 10px !important; padding: 8px 4px !important;
+  text-align: center; transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  border: 1px solid transparent !important; cursor: pointer;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(122,90,32,0.09) !important;
+  border-color: rgba(122,90,32,0.20) !important; transform: translateY(-1px);
+}
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #5a3e0e, #a67d37) !important;
+  color: #f5e8cc !important; font-weight: 800 !important; border-color: #5a3e0e !important;
+  box-shadow: 0 4px 14px rgba(122,90,32,0.35), 0 1px 0 rgba(255,255,255,0.15) inset !important;
+}
+.my-legend {
+  border-radius: 14px !important; overflow: hidden;
+  box-shadow: 0 4px 18px rgba(122,90,32,0.16), 0 1px 4px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(122,90,32,0.10);
+}
+.my-legend .legend-title {
+  text-align: center; margin-bottom: 0; font-weight: 800; font-size: 87%;
+  color: #f5e8cc; background: linear-gradient(135deg, #5a3e0e, #a67d37);
+  padding: 11px 10px; letter-spacing: 1px; text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  text-transform: uppercase;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0; padding: 4px 0; float: left; list-style: none;
+  background-color: #fdf8f0 !important; font-size: 0.85em !important; width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%; list-style: none; margin-left: 0;
+  line-height: 22px; margin-bottom: 1px; color: #5c3d0e; padding: 0 6px;
+}
+.my-legend ul.legend-labels li span {
+  display: block; float: left; height: 16px; width: 32px;
+  margin-right: 6px; margin-left: 4px; border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.my-legend .legend-source {
+  font-size: 68%; color: #8899aa; clear: both; background: #fdf8f0;
+  padding: 5px 10px; border-top: 1px solid rgba(122,90,32,0.07);
+}
+.my-legend a { color: #5c3d0e; text-decoration: none; }
+.my-legend a:hover { color: #7a5a20; text-decoration: underline; }
+*/
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§5 â€” VERSION C : BITON GLASS (#123663 â†’ #a67d37)   (dÃ©commenter)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/*
+span#dateP .ui-datepicker,
+span#dateJ .ui-datepicker {
+  background: rgba(248,252,255,0.98) !important;
+  border: 1px solid rgba(18,54,99,0.12) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.9) inset,
+    0 8px 28px rgba(18,54,99,0.14),
+    0 1px 4px rgba(0,0,0,0.06) !important;
+  overflow: hidden;
+  padding-bottom: 6px !important;
+}
+span#dateP .ui-datepicker-header,
+span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg, #0e2d54 0%, #123663 40%, #7a5a20 100%) !important;
+  color: #f5e8cc !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(245,232,204,0.16) !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 11px 16px !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+  position: relative;
+}
+span#dateP .ui-datepicker-header::after,
+span#dateJ .ui-datepicker-header::after {
+  content:'';position:absolute;top:0;left:0;right:0;height:44%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.10),transparent);
+  border-radius:15px 15px 0 0;pointer-events:none;
+}
+span#dateP .ui-datepicker-title,
+span#dateJ .ui-datepicker-title {
+  color: #f5e8cc !important; font-weight: 800 !important;
+  letter-spacing: 0.6px; text-shadow: 0 1px 4px rgba(0,0,0,0.30);
+}
+span#dateP .ui-datepicker-month,
+span#dateP .ui-datepicker-year,
+span#dateJ .ui-datepicker-month,
+span#dateJ .ui-datepicker-year {
+  color: #f5e8cc !important; background: transparent !important;
+  border: none !important; font-size: 13px !important; font-weight: 800 !important;
+}
+span#dateP table th,
+span#dateJ table th {
+  color: rgba(18,54,99,0.50) !important; font-size: 9px !important;
+  font-weight: 800 !important; letter-spacing: 0.9px !important;
+  text-transform: uppercase !important; padding: 9px 2px 5px !important;
+  background: rgba(18,54,99,0.03) !important;
+  border-bottom: 1px solid rgba(18,54,99,0.06) !important;
+}
+span#dateP table td a,
+span#dateP table td span,
+span#dateJ table td a,
+span#dateJ table td span {
+  border-radius: 50% !important; width: 30px !important; height: 30px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 11.5px !important; font-weight: 600;
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  margin: auto !important; border: none !important;
+}
+span#dateP table td a:hover,
+span#dateJ table td a:hover {
+  background: rgba(18,54,99,0.09) !important; transform: scale(1.08);
+}
+span#dateP table td, span#dateJ table td { padding: 2px !important; }
+span#dateP .ui-datepicker-calendar,
+span#dateJ .ui-datepicker-calendar {
+  margin: 4px 8px 6px !important;
+  border-collapse: separate !important; border-spacing: 2px !important;
+}
+span#dateP .ui-monthpicker {
+  padding: 10px 8px !important;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 6px;
+}
+span#dateP .ui-monthpicker-month {
+  color: rgba(18,54,99,0.80) !important; font-size: 11.5px !important;
+  font-weight: 600 !important; border-radius: 10px !important; padding: 8px 4px !important;
+  text-align: center; transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  border: 1px solid transparent !important; cursor: pointer;
+}
+span#dateP .ui-monthpicker-month:hover {
+  background: rgba(18,54,99,0.07) !important;
+  border-color: rgba(18,54,99,0.15) !important; transform: translateY(-1px);
+}
+span#dateP .ui-monthpicker-month.ui-state-active {
+  background: linear-gradient(135deg, #0e2d54 0%, #7a5a20 100%) !important;
+  color: #f5e8cc !important; font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(18,54,99,0.30), 0 1px 0 rgba(255,255,255,0.15) inset !important;
+}
+.my-legend {
+  border-radius: 14px !important; overflow: hidden;
+  box-shadow: 0 4px 18px rgba(18,54,99,0.13), 0 1px 4px rgba(0,0,0,0.06) !important;
+  border: 1px solid rgba(18,54,99,0.09);
+}
+.my-legend .legend-title {
+  text-align: center; margin-bottom: 0; font-weight: 800; font-size: 87%;
+  color: #f5e8cc; background: linear-gradient(135deg, #0e2d54 0%, #7a5a20 100%);
+  padding: 11px 10px; letter-spacing: 1px; text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  text-transform: uppercase;
+}
+.my-legend .legend-scale ul {
+  margin: 0 0 4px 0; padding: 4px 0; float: left; list-style: none;
+  background-color: rgba(248,252,255,0.98) !important; font-size: 0.85em !important; width: 100%;
+}
+.my-legend .legend-scale ul li {
+  font-size: 78%; list-style: none; margin-left: 0;
+  line-height: 22px; margin-bottom: 1px; color: #1a3a6e; padding: 0 6px;
+}
+.my-legend ul.legend-labels li span {
+  display: block; float: left; height: 16px; width: 32px;
+  margin-right: 6px; margin-left: 4px; border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.my-legend .legend-source {
+  font-size: 68%; color: #8899aa; clear: both; background: rgba(248,252,255,0.98);
+  padding: 5px 10px; border-top: 1px solid rgba(18,54,99,0.06);
+}
+.my-legend a { color: #1a3a6e; text-decoration: none; }
+.my-legend a:hover { color: #123663; text-decoration: underline; }
+*/
+
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Â§6 â€” DATEPICKER agenda4all.xhtml â€” scope gÃ©nÃ©ral (non dateP/dateJ)
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+.ui-datepicker,
+.p-datepicker {
+  background: #fff !important;
+  border: 1px solid rgba(18,54,99,0.13) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.9) inset,
+    0 6px 24px rgba(18,54,99,0.13),
+    0 1px 4px rgba(0,0,0,0.07) !important;
+  overflow: hidden;
+}
+
+.ui-datepicker .ui-datepicker-header,
+.p-datepicker .p-datepicker-header {
+  background: linear-gradient(135deg, #0e2d54 0%, #123663 55%, #1c4d85 100%) !important;
+  color: #e8c84a !important;
+  border: none !important;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 11px 16px !important;
+  font-weight: 700;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+}
+.ui-datepicker .ui-datepicker-header::after,
+.p-datepicker .p-datepicker-header::after {
+  content:'';position:absolute;top:0;left:0;right:0;height:44%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.10),transparent);
+  border-radius:15px 15px 0 0;pointer-events:none;
+}
+
+.ui-datepicker .ui-datepicker-title,
+.p-datepicker .p-datepicker-title {
+  color: #e8c84a !important;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.ui-datepicker .ui-datepicker-prev,
+.ui-datepicker .ui-datepicker-next,
+.p-datepicker .p-datepicker-prev,
+.p-datepicker .p-datepicker-next {
+  color: #e8c84a !important;
+  border-radius: 8px !important;
+  transition: background 0.18s, transform 0.14s !important;
+}
+.ui-datepicker .ui-datepicker-prev:hover,
+.ui-datepicker .ui-datepicker-next:hover,
+.p-datepicker .p-datepicker-prev:hover,
+.p-datepicker .p-datepicker-next:hover {
+  background: rgba(232,200,74,0.18) !important;
+  transform: scale(1.12);
+}
+
+.ui-datepicker table th,
+.p-datepicker table th {
+  color: rgba(18,54,99,0.50) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 9px 0 5px !important;
+  border-bottom: 1px solid rgba(18,54,99,0.07) !important;
+}
+
+/* Cellules jours â€” hors #dateP et #dateJ */
+.ui-datepicker:not(#dateP):not(#dateJ) table td a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td span,
+.p-datepicker:not(#dateP):not(#dateJ) table td a,
+.p-datepicker:not(#dateP):not(#dateJ) table td span {
+  border-radius: 50% !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  color: #123663 !important;
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1) !important;
+  margin: auto !important;
+  border: none !important;
+}
+.ui-datepicker:not(#dateP):not(#dateJ) table td a:hover {
+  background: rgba(18,54,99,0.09) !important;
+  color: #123663 !important;
+  transform: scale(1.08);
+}
+/* Aujourd'hui */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-today a {
+  background: #e8c84a !important;
+  color: #123663 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 10px rgba(232,200,74,0.45) !important;
+}
+/* SÃ©lectionnÃ© */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-active a,
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-state-highlight a,
+.p-datepicker:not(#dateP):not(#dateJ) table td.p-highlight a {
+  background: linear-gradient(135deg, #123663, #1c4d85) !important;
+  color: #e8c84a !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 10px rgba(18,54,99,0.30) !important;
+}
+/* Jours hors mois courant */
+.ui-datepicker:not(#dateP):not(#dateJ) table td.ui-datepicker-other-month a {
+  color: rgba(18,54,99,0.25) !important;
+}
+
+/* â”€â”€ Scroll-to-top button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+#myBtn {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 16px;
+  z-index: 99;
+  font-size: 20px;
+  border: none;
+  outline: none;
+  color: #e8c84a;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0e2d54, #1c4d85);
+  box-shadow: 0 4px 16px rgba(18,54,99,0.35), 0 1px 0 rgba(255,255,255,0.10) inset;
+  transition: transform 0.20s cubic-bezier(0.16,1,0.3,1), box-shadow 0.20s;
+}
+#myBtn:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 24px rgba(18,54,99,0.45), 0 0 20px rgba(232,200,74,0.18);
+}
+#myBtn:active {
+  transform: translateY(1px) scale(0.97);
+}
+

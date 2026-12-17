@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:adm="http://github.com/adminfaces"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                template="#{layoutMB.template}">
+
+<ui:define name="head">
+        <title>Download</title>
+
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon.ico']}"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-16x16.png']}" sizes="16x16"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-32x32.png']}" sizes="32x32"/>
+        <link rel="shortcut icon" type="image/x-icon" href="#{resource['favicon/favicon-96x96.png']}" sizes="96x96"/>
+
+        <meta name="theme-color" content="#444"/>
+        <meta name="mobile-web-app-capable" content="yes"/>
+        <f:loadBundle var="msg" basename="starter"/>
+        <h:outputStylesheet library="css" name="starter.css"/>
+
+        <style type="text/css">
+            div.ui-growl{
+                width: max-content;
+            }
+        </style>
+
+        <f:facet name="last">
+            <h:outputStylesheet library="css" name="downloadFiles.css"/>
+        </f:facet>
+    </ui:define>
+
+<ui:define name="head-end">
+        <ui:param name="renderBreadCrumb" value="true"/>
+    </ui:define>
+
+    <ui:define name="title">
+        #{adm['fileDownload.title']}
+    </ui:define>
+
+    <ui:define name="description">
+    </ui:define>
+
+    <ui:define name="body">
+        <adm:breadcrumb title="#{adm['menu.download']}" link="Downloads.ba"/>
+
+<p:growl id="msgs" showDetail="true" keepAlive="5600"  />
+
+<div class="ba-dl" id="baDl">
+
+  <!-- ═════ Sprite d'icônes (stroke = currentColor) ═════ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="baI-folder" viewBox="0 0 24 24">
+      <path d="M3 7.5A2.5 2.5 0 015.5 5H9l2 2.2h7.5A2.5 2.5 0 0121 9.7V17a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17V7.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M3 10.5h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="baI-layers" viewBox="0 0 24 24">
+      <path d="M12 3l9 4.8-9 4.8-9-4.8L12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M3 12.2l9 4.8 9-4.8M3 16.6l9 4.8 9-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="baI-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="baI-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="baI-down" viewBox="0 0 24 24">
+      <path d="M12 3.5v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7.5 10.5l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.5 17.5v1a2 2 0 002 2h11a2 2 0 002-2v-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ═════ HERO ═════ -->
+  <section class="ba-dl-hero">
+    <div class="ba-dl-hero-txt">
+      <h1 class="ba-dl-title">Centre de téléchargement</h1>
+      <p class="ba-dl-sub">Retrouvez les documents mis à votre disposition, classés par catégorie. Un clic suffit pour les télécharger.</p>
+
+      <label class="ba-search" for="baDlSearch">
+        <svg class="ba-search-ic" aria-hidden="true"><use href="#baI-search"/></svg>
+        <input id="baDlSearch" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Rechercher un document, un type, une catégorie…"/>
+        <button type="button" class="ba-search-x" id="baDlClear" aria-label="Effacer la recherche">
+          <svg aria-hidden="true"><use href="#baI-close"/></svg>
+        </button>
+      </label>
+
+      <div class="ba-stats">
+        <div class="ba-stat"><strong id="baDlTotal" data-total="#{downloadFiles.liDownFiles.size()}">#{downloadFiles.liDownFiles.size()}</strong><span>documents</span></div>
+        <div class="ba-stat"><strong>#{downloadFiles.liNature.size()}</strong><span>catégories</span></div>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <svg class="ba-dl-art" viewBox="0 0 340 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="badP1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9dcc0"/></linearGradient>
+        <linearGradient id="badP2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb8ee"/><stop offset="1" stop-color="#2f66b0"/></linearGradient>
+        <linearGradient id="badP3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b0"/><stop offset=".55" stop-color="#E1CD5E"/><stop offset="1" stop-color="#b08f2c"/></linearGradient>
+        <linearGradient id="badGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".42"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient>
+        <radialGradient id="badHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E1CD5E" stop-opacity=".55"/><stop offset="1" stop-color="#E1CD5E" stop-opacity="0"/></radialGradient>
+        <filter id="badSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#04142e" flood-opacity=".45"/></filter>
+      </defs>
+      <ellipse cx="190" cy="130" rx="150" ry="104" fill="url(#badHalo)"/>
+      <g filter="url(#badSh)">
+        <rect x="62" y="40" width="112" height="146" rx="16" fill="url(#badP2)" transform="rotate(-14 118 113)"/>
+        <rect x="84" y="34" width="112" height="146" rx="16" fill="url(#badP1)" transform="rotate(-3 140 107)"/>
+        <g transform="rotate(-3 140 107)" stroke="#123663" stroke-opacity=".28" stroke-width="5" stroke-linecap="round">
+          <path d="M104 62h52M104 80h72M104 98h60"/>
+        </g>
+        <rect x="108" y="44" width="112" height="146" rx="16" fill="url(#badGl)" stroke="#ffffff" stroke-opacity=".55" transform="rotate(10 164 117)"/>
+      </g>
+      <g class="ba-art-coin" filter="url(#badSh)">
+        <circle cx="226" cy="150" r="48" fill="url(#badP3)"/>
+        <circle cx="226" cy="150" r="39" fill="none" stroke="#fff8d6" stroke-opacity=".75" stroke-width="2"/>
+        <circle cx="226" cy="150" r="48" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+        <g fill="none" stroke="#123663" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M226 128v32"/><path d="M211 147l15 15 15-15"/><path d="M208 177h36"/>
+        </g>
+      </g>
+      <g fill="#fff4b0">
+        <path d="M290 54l3.4 9.6 9.6 3.4-9.6 3.4-3.4 9.6-3.4-9.6-9.6-3.4 9.6-3.4z"/>
+        <path d="M52 196l2.2 6.2 6.2 2.2-6.2 2.2-2.2 6.2-2.2-6.2-6.2-2.2 6.2-2.2z" opacity=".8"/>
+        <path d="M300 200l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" opacity=".7"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ═════ CATÉGORIES ═════ -->
+  <nav class="ba-rail" id="baDlRail" aria-label="Catégories de documents">
+    <button type="button" class="ba-chip is-active" data-nat="*" aria-pressed="true">
+      <span class="ba-chip-ic"><svg aria-hidden="true"><use href="#baI-layers"/></svg></span>
+      <span class="ba-chip-l">Tous les documents</span>
+      <em class="ba-chip-n">0</em>
+    </button>
+    <ui:repeat value="#{downloadFiles.liNature}" var="nat" varStatus="st">
+      <button type="button" class="ba-chip" data-nat="#{nat.codeNatureDocument}" aria-pressed="false">
+        <span class="ba-chip-ic"><svg aria-hidden="true"><use href="#baI-folder"/></svg></span>
+        <span class="ba-chip-l">#{nat.libNatureDocument}</span>
+        <em class="ba-chip-n">0</em>
+      </button>
+    </ui:repeat>
+  </nav>
+
+  <div class="ba-meta" id="baDlMeta" aria-live="polite"></div>
+
+  <!-- ═════ DOCUMENTS ═════ -->
+  <h:form id="fOrg9" prependId="false">
+    <div class="ba-grid" id="baDlGrid">
+      <p:repeat value="#{downloadFiles.liDownFiles}" var="link" varStatus="myVar">
+
+        <article class="ba-card"
+                 data-nat="#{link.natureDocument.codeNatureDocument}"
+                 data-q="#{link.labelFileDownload} #{link.descriptionFileDownload} #{link.typeIcon} #{link.natureDocument.libNatureDocument}">
+
+          <div class="ba-card-top">
+            <span class="ba-doc-wrap">
+              <span class="ba-doc ba-t-#{fn:toLowerCase(link.typeIcon)}"><b>#{link.typeIcon}</b></span>
+            </span>
+            <div class="ba-card-body">
+              <h3 class="ba-card-title">#{link.labelFileDownload}</h3>
+              <p class="ba-card-desc">#{link.descriptionFileDownload}</p>
+            </div>
+          </div>
+
+          <div class="ba-card-foot">
+            <span class="ba-card-cat" title="#{link.natureDocument.libNatureDocument}">
+              <svg aria-hidden="true"><use href="#baI-folder"/></svg>
+              <span>#{link.natureDocument.libNatureDocument}</span>
+            </span>
+
+            <h:commandLink styleClass="ba-dl-btn" action="#{downloadFiles.download}">
+              <svg class="ba-dl-icon" aria-hidden="true"><use href="#baI-down"/></svg>
+              <span>Télécharger</span>
+              <f:param name="lin"  value="#{link.pathFileDownload}"/>
+              <f:param name="type" value="#{link.typeFileDownload}"/>
+              <f:param name="name" value="#{link.nameFileDownload}"/>
+              <p:fileDownload value="#{downloadFiles.file}"/>
+            </h:commandLink>
+          </div>
+        </article>
+
+      </p:repeat>
+    </div>
+  </h:form>
+
+  <!-- État vide -->
+  <div class="ba-empty">
+    <svg viewBox="0 0 120 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="baeA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d6b6"/></linearGradient>
+        <linearGradient id="baeB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6bb5"/><stop offset="1" stop-color="#123663"/></linearGradient>
+      </defs>
+      <rect x="22" y="14" width="64" height="72" rx="10" fill="url(#baeA)" stroke="#bc9e6e" stroke-opacity=".5" transform="rotate(-6 54 50)"/>
+      <rect x="34" y="10" width="64" height="72" rx="10" fill="url(#baeA)" stroke="#bc9e6e" stroke-opacity=".6"/>
+      <path d="M46 34h40M46 46h28" stroke="#123663" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="84" cy="62" r="18" fill="url(#baeB)"/>
+      <circle cx="84" cy="62" r="9" fill="none" stroke="#E1CD5E" stroke-width="3"/>
+      <path d="M91 69l9 9" stroke="#E1CD5E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <p class="ba-empty-t">Aucun document à afficher</p>
+    <p class="ba-empty-s">Essayez un autre mot-clé ou choisissez une autre catégorie.</p>
+  </div>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+function start() {
+    showBar();
+}
+
+function stop() {
+    hideBar();
+}
+
+(function () {
+  var root = document.getElementById('baDl');
+  if (!root) return;
+
+  var grid   = document.getElementById('baDlGrid');
+  var cards  = [].slice.call(root.querySelectorAll('.ba-card'));
+  var chips  = [].slice.call(root.querySelectorAll('.ba-chip'));
+  var input  = document.getElementById('baDlSearch');
+  var clear  = document.getElementById('baDlClear');
+  var meta   = document.getElementById('baDlMeta');
+  var total  = document.getElementById('baDlTotal');
+  var calm   = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = '*', query = '';
+
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* index de recherche + compteurs par catégorie */
+  var counts = {};
+  cards.forEach(function (c) {
+    c._k = norm(c.getAttribute('data-q'));
+    var n = c.getAttribute('data-nat');
+    counts[n] = (counts[n] || 0) + 1;
+  });
+  chips.forEach(function (ch) {
+    var n = ch.getAttribute('data-nat');
+    ch.querySelector('.ba-chip-n').textContent = (n === '*') ? cards.length : (counts[n] || 0);
+  });
+
+  function apply(animate) {
+    var words = norm(query).split(' ').filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okNat = (current === '*') || c.getAttribute('data-nat') === current;
+      var okQ = words.every(function (w) { return c._k.indexOf(w) > -1; });
+      var vis = okNat && okQ;
+      c.classList.toggle('is-off', !vis);
+      c.classList.remove('ba-in');
+      if (vis) {
+        c.style.setProperty('--i', Math.min(shown, 14));
+        shown++;
+      }
+    });
+    if (animate && !calm) {
+      void root.offsetWidth;
+      cards.forEach(function (c) { if (!c.classList.contains('is-off')) c.classList.add('ba-in'); });
+    }
+    root.classList.toggle('is-empty', shown === 0);
+    root.classList.toggle('has-q', query.length > 0);
+
+    var label = '';
+    if (current !== '*') {
+      var act = root.querySelector('.ba-chip.is-active .ba-chip-l');
+      label = act ? ' dans « ' + act.textContent + ' »' : '';
+    }
+    meta.textContent = shown === 0 ? '' : shown + (shown > 1 ? ' documents' : ' document') + label;
+  }
+
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      chips.forEach(function (o) { o.classList.remove('is-active'); o.setAttribute('aria-pressed', 'false'); });
+      ch.classList.add('is-active');
+      ch.setAttribute('aria-pressed', 'true');
+      current = ch.getAttribute('data-nat');
+      apply(true);
+      if (ch.scrollIntoView) ch.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    });
+  });
+
+  input.addEventListener('input', function () { query = input.value; apply(true); });
+  clear.addEventListener('click', function () { input.value = ''; query = ''; apply(true); input.focus(); });
+
+  /* compteur d'arrivée (une seule fois) */
+  if (total && !calm) {
+    var target = parseInt(total.getAttribute('data-total'), 10) || 0, t0 = null;
+    if (target > 0) {
+      (function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / 800, 1);
+        total.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
+  }
+
+  /* relief 3D + halo lumineux au survol (souris uniquement) */
+  if (!calm && grid) {
+    grid.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var c = e.target.closest ? e.target.closest('.ba-card') : null;
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (px * 100) + '%');
+      c.style.setProperty('--my', (py * 100) + '%');
+      c.style.setProperty('--rx', ((0.5 - py) * 4.5) + 'deg');
+      c.style.setProperty('--ry', ((px - 0.5) * 6) + 'deg');
+    });
+    grid.addEventListener('pointerout', function (e) {
+      var c = e.target.closest ? e.target.closest('.ba-card') : null;
+      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+    });
+  }
+
+  apply(true);
+})();
+//]]>
+</script>
+
+    </ui:define>
+
+</ui:composition>

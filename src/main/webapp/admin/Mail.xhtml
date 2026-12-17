@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">  
+<html xmlns="http://www.w3.org/1999/xhtml"  
+xmlns:h="http://xmlns.jcp.org/jsf/html" 
+ xmlns:p="http://primefaces.org/ui" 
+xmlns:f="http://xmlns.jcp.org/jsf/core">  
+<h:head>  
+<title>CREATION MAIL</title>  
+<h:outputStylesheet name="/css/bootstrap.min.css"/>
+<style>
+.p2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size:13px;}
+
+.p1{
+  font-family: "Times New Roman", Times, serif;
+  font-size:16px;
+}
+table { 
+background-color:#ffffff; 
+margin-top:0%;
+margin-left:auto;
+margin-right:auto;
+border-collapse: collapse;  
+ border: 1px solid #cccccc;
+ width:1250px;
+
+}  
+th, td {  
+text-align: center;  
+padding: 8px;
+ border: 1px solid #cccccc; 
+
+}  
+  
+tr:nth-child(even){background-color: #fafafa;width: 10px !important; }  
+th {  
+background-color:  #86c9e9;  
+color: black; 
+height:50px;
+ font-family: "Times New Roman", Times, serif;
+  
+ 
+} 
+ .header{
+backgound-color:black;
+
+} 
+body .ui-datatable th.ui-state-default[role="columnheader"], body .ui-treetable th.ui-state-default[role="columnheader"] {
+  background: #b0d7eb;
+  overflow: visible;
+}
+
+</style>  
+</h:head>  
+<h:body style="background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(239,248,250,1) 76%, rgba(197,237,247,1) 100%)">
+<div style="text-align: center; width:100%; height: 90px !important; margin-top:70px;margin-bottom: 150px;">
+ <h2 class="p1" style="padding-top: 50px; font-size: 50px;">Creation Des Emails</h2><center><div style="height:8px;width:20%;box-shadow: 5px 5px 10px grey;background-color:#3C8DBC; border-radius: 25px;"></div></center>
+
+</div> 
+<div style="width:800px;height:400px;box-shadow: 5px 5px 10px grey; background-color:white; border: 1px solid black;;margin-left:auto;margin-right:auto;margin-top:50px;border-radius:25px;padding:80px;">
+ 
+<div class="form-group">  
+<div class="col-sm-3"></div>  
+<div  class="col-sm-6">
+ <div  style="margin-top:-85px;height :70px;width:800px;border:2px solid black;margin-left:-255px;margin-right:auto; font-size:24px;box-shadow: 5px 5px 10px grey;background:linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(126,126,126,1) 37%, rgba(125,125,125,1) 49%, rgba(120,120,120,1) 57%, rgba(115,115,115,1) 64%, rgba(0,0,0,1) 97%);border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;color: #000000;padding-left: 20px;padding-bottom: 1px;padding-top: 1px;border-bottom: #000000 solid 1px">
+  <center class="p1" style="padding-top:20px;color:#ffffff;font-weight: 900;">CREATION MAIL</center></div>  
+
+</div>  
+</div>  
+<h:form id="form1" class="form-horizontal"> 
+
+</h:form>
+<h:form id="form" class="form-horizontal"> 
+ 
+<div style="padding-top:190px" class="form-group">  
+<div class="col-sm-4"></div>  
+<div class="col-sm-4">  
+ 
+<div class="col-sm-1">  
+</div>  
+<div class="col-sm-2">  
+<h:link outcome="index.xhtml" value="Retour Page d'Acceuil" class="p1 btn " style="box-shadow: 5px 5px 10px grey;border:2px solid #1572f1;color:black;margin-left: -45px;width:200px;height: 40px;border-radius:25px;background:linear-gradient(0deg, rgba(28,118,170,1) 0%, rgba(119,182,210,1) 37%, rgba(127,187,213,1) 40%, rgba(127,187,213,1) 43%, rgba(120,182,211,1) 52%, rgba(113,177,208,1) 58%, rgba(39,126,174,1) 97%)"/>  
+</div>  
+</div>  
+</div>  
+
+ <div style="margin-top:-200px;margin-bottom:100px" class="form-group"> 
+   <h:form id="telechargement">
+       
+           <h3 style="width:50%;margin-left:150px;margin-right:auto;font-family: Times New Roman;font-weight:700;font-size:16px">Telecharger Fichier Des Emails :</h3>         
+           <p:fileUpload listener="#{mail.upload}" var="e" style="box-shadow: 5px 5px 10px grey;width:60%;margin-left:auto;margin-right:auto" mode="advanced" dragDropSupport="true"
+           update="form messages" sizeLimit="1000000" fileLimit="3" allowTypes="/(\.|\/)(txt|docx|xml)$/" />
+ 
+    <p:growl id="messages" showDetail="true" />
+    <h3 class="p2"  style="width:50%;margin-left:auto;margin-right:auto">Maximum size: 1 MB</h3>
+    </h:form>
+    </div> 
+    
+  
+ <div style="margin-left:-300px;margin-bottom:150px;width:1200px;">
+ <div   style="height:50px;width:1200px;background:linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(126,126,126,1) 37%, rgba(125,125,125,1) 49%, rgba(120,120,120,1) 57%, rgba(115,115,115,1) 64%, rgba(0,0,0,1) 97%);border-top-left-radius:25px 25px;border-top-right-radius:25px 25px;margin-left: auto;margin-right: auto;color: #ffffff;padding-left: 20px;padding-top: 8px;border-bottom: #000000 solid 1px"><h3><center >Mail Details</center></h3> </div>
+                         
+
+
+
+
+<p:dataTable id="table"  var="d" value="#{mail.downloadList()}" widgetVar="email-table" multiViewState="true"
+                                 rows="50" paginator="true" class="table table-bordered" rowKey="#{etat.fk_EMAIL}" binding="#{table}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {Exporters}"
+                                 currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} enregistrement"
+                                 rowsPerPageTemplate="10,15,25,50" style="width:1200px;box-shadow: 20px 20px 10px grey;margin-left:auto;margin-right:auto;margin-bottom:50px" sortMode="multiple">
+
+                       
+
+                        <p:ajax event="rowSelect" listener="#{mail.downloadList()}" />
+              
+                        
+                        
+                    
+                         
+                         <p:column headerText="ID"    sortBy="#{table.rowIndex + 1}"  style="font-size:15px;width:100px;" filterMatchMode="contains">
+                            <h:outputText value="#{table.rowIndex + 1}" />
+                        </p:column>
+                      
+                         <p:column headerText="E-Mail"  sortBy="#{d.EMAIL_ID}"  filterMatchMode="contains" style="width:350px;font-size:15px">
+                            <h:outputText value="#{d.EMAIL_ID}"  />
+                            
+                        </p:column>
+                      
+                            
+                      
+	
+                        <p:column headerText="Organisation"  sortBy="#{d.ORG}"  filterMatchMode="contains" style="width:250px;font-size:16px">
+                            <h:outputText value="#{d.ORG}"  />
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Etat"  sortBy="#{d.STAT}"  filterMatchMode="contains" style="width:200px;font-size:16px">
+                            <h:outputText value="#{d.STAT}"  />
+                            
+                        </p:column>
+                        
+                        <p:column headerText="Utilisation"  sortBy="#{d.USES}"  filterMatchMode="contains" style="width:200px;font-size:16px">
+                            <h:outputText value="#{d.USES}"  />
+                            
+                        </p:column>
+                        
+                  
+                      
+                       
+                      
+
+                        
+           </p:dataTable>
+           
+
+
+
+
+
+
+
+
+ 
+ </div>
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+</h:form>
+</div>  
+
+</h:body> 
+  
+</html>  

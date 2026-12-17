@@ -1,0 +1,223 @@
+.spanNotif1{
+            color: white;
+             width: 30px ;
+             
+             border-radius:50%;
+             font-size:32px;
+  text-align:center;
+  background-color: red ;
+  
+    animation-name: example ;
+  animation-duration: 6s ;  
+}
+
+@keyframes example {
+  0%   {background-color:red; left:0px; top:0px;}
+  25%  {background-color:yellow; left:10px; top:0px;}
+  50%  {background-color:blue; left:10px; top:10px;}
+  75%  {background-color:green; left:0px; top:10px;}
+  100% {background-color:red; left:0px; top:0px;}
+} 
+
+
+.heart {
+  color: white;
+             width: 30px ;
+             
+             border-radius:50%;
+             font-size:32px;
+  text-align:center;
+  background-color: red ;
+  animation: heartbeat 1s infinite; 
+  
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale( 1 );    
+  }
+  20% {
+    transform: scale( 1.5 ) 
+      translateX(10%) 
+      translateY(10%);
+  } 
+  40% {
+    transform: scale( 2 ) 
+      translateX(15%) 
+      translateY(20%);
+  }
+} 
+
+
+.span1 {
+  font-size: inherit;
+  font-weight: bold;
+  font-style: italic;
+  color: #fff;
+  
+  border: 0.2rem solid #fff;
+  border-radius: 10rem;
+  width:100%;
+  animation: flicker 5s infinite alternate;     
+}
+
+
+
+/* Animate neon flicker */
+@keyframes flicker {
+    
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      
+        text-shadow:
+            -0.2rem -0.2rem 1rem #fff,
+            0.2rem 0.2rem 1rem #fff,
+            0 0 2rem var(--neon-text-color),
+            0 0 4rem var(--neon-text-color),
+            0 0 6rem var(--neon-text-color),
+            0 0 8rem var(--neon-text-color),
+            0 0 10rem var(--neon-text-color);
+        
+        box-shadow:
+            0 0 .5rem #fff,
+            inset 0 0 .5rem #fff,
+            0 0 2rem var(--neon-border-color),
+            inset 0 0 2rem var(--neon-border-color),
+            0 0 4rem var(--neon-border-color),
+            inset 0 0 4rem var(--neon-border-color);        
+    }
+    
+    20%, 24%, 55% {        
+        text-shadow: none;
+        box-shadow: none;
+    }    
+}
+     
+    
+     
+       
+  
+  @-webkit-keyframes pulse {
+ 0% {
+ -webkit-transform: scale(1, 1);
+}
+ 50% {
+ -webkit-transform: scale(1.1, 1.1);
+}
+ 100% {
+ -webkit-transform: scale(1, 1);
+};
+}
+
+@keyframes pulse {
+ 0% {
+ transform: scale(1, 1);
+}
+ 50% {
+ transform: scale(1.1, 1.1);
+}
+ 100% {
+transform: scale(1, 1);
+};
+}
+
+.left1{
+	float: left !important;
+}
+
+.right1{
+	float: right !important;
+}
+
+  .btnAddSave{
+            display: block;
+            color:white!important;
+margin-bottom: 0;
+margin-right:20%;
+margin-left:20%;
+border-radius:50%;
+font-size: 14px;
+font-weight: normal;
+line-height: 1.1;    /*74857143;*/
+text-align: center;
+white-space: normal;
+vertical-align: middle;
+height: 40px;
+padding: 10px;
+            background-image: linear-gradient(to bottom, #0b03ff, #090578)!important;
+            }
+
+.direct-chat-contacts {
+    -webkit-transform: translate(150%, 0);
+    -ms-transform: translate(150%, 0);
+    -o-transform: translate(150%, 0);
+    transform: translate(150%, 0);
+    
+    }
+
+.direct-chat-text {
+    display: table;
+}
+
+.right .direct-chat-text {
+   
+    float: right;
+    display: table;
+    direction: rtl;
+}
+
+.text-success1 {
+    color: #04ff08;
+}
+
+.text-danger1 {
+    color: #ff0500;
+}
+
+.direct-chat-text{
+
+}
+
+
+  body .ui-dialog.ui-widget-content, body .ui-dialog {
+         border-radius: 50px;
+       
+       }
+  
+ /* .btngreen{
+        
+        background-image: linear-gradient(to bottom, #03ffe1, #4e7805) !important;
+        } */
+ 
+ 
+ .event-message {
+    width: 100%;
+    text-align: center;
+    clear: both;
+}
+  
+ .ui-dock img {
+    width: 48px;
+}
+/* Zoomed size */
+.ui-dock-item.active:hover img {
+    width: 128px;
+}
+
+ 
+   
+    
+    .main-footer{
+     background-color: #222d32;
+    }
+    
+    
+    .ui-stack {
+        z-index: 1000;
+    }
+    
+    .ui-dock-bottom {
+       position:relative;
+       bottom:28px;
+       z-index: 1500;
+    }
+    

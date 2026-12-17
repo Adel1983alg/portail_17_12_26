@@ -1,0 +1,485 @@
+.purple99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: purple!important;
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.purple99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #254375!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:70%!important;
+}
+
+.red99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important; /*linear-gradient(to bottom, #f00, #ac5a5a)!important;*/
+ /*  border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.red99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #254375!important ;/*linear-gradient(to bottom,#2d00ff,#033a35)!important;*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+
+.redorange99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important; /*linear-gradient(to bottom, #f00, #ac5a5a) !important;*/ /*red!important;*/
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.redorange99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E !important; /*linear-gradient(to bottom,#ff9c00,#f8be31)!important; */ /*#edcb0c!important;*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+
+.redgreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important;
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.redgreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #A9E26F!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+.bluegreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important;
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.bluegreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #A9E26F!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+.bluered99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important; /*linear-gradient(to bottom,#2d00ff,#033a35)!important;*/
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.bluered99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #D61919!important; /*linear-gradient(to bottom, #f00, #8c3d3d)!important;*/  /*red*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+
+.orangeblue99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #254375!important; /*linear-gradient(to bottom,#2d00ff,#033a35)!important;*/ /*#1594dd!important;*/
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangeblue99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;  /*linear-gradient(to bottom,#ff9c00,#f8be31)!important;*/ /*#edcb0c!important;*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+.orangegreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+ /*  border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangegreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:50%!important;
+}
+
+
+.orangebluered99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #D61919!important; /*linear-gradient(to bottom, #f00, #8c3d3d) !important;*/  /*red*/
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+.orangebluered99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;  /*linear-gradient(to bottom,#ffb300,#fab369) !important;*/ /*orange*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangebluered99::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #254375!important;  /*linear-gradient(to bottom,#2d00ff,#033a35)!important;*/ /*blue*/
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*  green orange blue */
+
+.orangebluegreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.orangebluegreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:30%!important;
+}
+
+.orangebluegreen99::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 70% !important;
+  background: #254375!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:30% !important;
+}
+
+
+
+/*                     */
+
+
+/*  green red blue      */
+
+.redbluegreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+ /*  border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.redbluegreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #D61919!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+.redbluegreen99::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #254375!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*                      */
+
+
+/*  green red orange   */
+
+.orangeredgreen99 {
+  position: relative;  /*Parent MUST be relative*/
+  z-index: 9;
+  background: #A9E26F!important;
+  /* border-radius: 45% !important; */
+  color:#fff!important;
+  
+  
+  /*Set width/height of the div in 'parent'*/
+  
+}
+
+.orangeredgreen99::before {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 0;
+  background: #E1CD5E!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+.orangeredgreen99::after {
+  content:"";
+  position: absolute; /*set 'child' to be absolute*/
+  z-index: -1;  /*Make this lower so text appears in front*/
+   
+  /*You can choose to align it left, right, top or bottom here*/
+  top: 0;
+  right: 0;
+  bottom: 0; /*35%;*/
+  left: 60%;
+  background: #D61919!important;
+  /* border-radius: 100% !important; */
+  color:#fff!important;
+  width:40%!important;
+}
+
+
+/*                     */
+
+.green99{
+	background: #A9E26F!important; /*linear-gradient(to bottom,#00a65a,#17760a)!important;*/
+	color: #fff!important;
+/* border-radius: 50%!important; */
+}
+.orange99{
+background: #E1CD5E!important; /*linear-gradient(to bottom,#ff9c00,#f8be31)!important; *//*#f39c12!important;*/
+color: #fff!important;
+/* border-radius: 50%!important; */
+}
+
+
+
+.purple199{
+background-color: purple!important;
+color:white!important;
+/*font-size: 1.5em;*/
+/* border-radius: 20%!important; */
+}
+
+.blue99{
+/*background-color: #1594dd !important;*/
+color:white !important;
+/*font-size: 1.5em;*/
+/* border-radius: 50% !important; */
+background: #254375!important; /*linear-gradient(to bottom,#2d00ff,#033a35)!important;*/
+}
+
+  .red199{
+background-color: #D61919!important;
+color:white!important;
+/*font-size: 1.5em;*/
+/* border-radius: 20%!important; */
+}
+
+ .red299{
+background: #D61919!important;
+color:white!important;
+/*font-size: 1.5em;*/
+/* border-radius: 50%!important; */
+}
+
+ .red5099{
+/*background-color: red!important;*/
+background: #D61919!important; /*linear-gradient(to bottom, #f00, #ac5a5a)!important;*/
+color:white!important;
+/*font-size: 1.5em;*/
+/* border-radius: 50% !important; */
+}
+
+.green199{
+background-color: #A9E26F!important;
+color:white!important;
+/*font-size: 1.5em;*/
+/* border-radius: 20%; */
+}
+
+.white99{
+background-color: #ffffff!important;
+color:#000000!important;
+font-size: 1.2em!important;
+/* border-radius: 50%; */
+}
+
+.whiteGround99{
+background-color: #ffffff!important;
+color:#254375!important;
+font-size: 1.2em!important;
+/* border-radius: 50%; */
+}
+

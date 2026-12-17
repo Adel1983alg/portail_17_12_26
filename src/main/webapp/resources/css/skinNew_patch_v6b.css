@@ -1,0 +1,431 @@
+@charset "UTF-8";
+
+/* ══════════════════════════════════════════════════════════════════════
+   skinNew_patch_v6b.css — AMÉLIORATIONS CIBLÉES — 18/04/26
+   Charger APRÈS skinNew_patch_v6.css dans le template JSF.
+   Corrige exactement les points suivants (sans tout recasser) :
+
+   §1  CONTENT-WRAPPER   — fond clair "île" per-skin (exit fond ultra-sombre)
+   §2  DARK BODY         — linear-gradient anthracite, pas noir total
+   §3  DATEPICKER HEADER — skin-taupe : gradient crème + texte #123663
+   §4  DATEPICKER TABLE  — fond transparent (override theme.css blanc)
+   §5  LEGEND index.xhtml — skin-taupe : même gradient crème que fieldset
+   §6  JS COLOR CLASSES  — linear-gradient sur .blue .orange .green etc.
+   §7  LOGO BLANC        — filter CSS pour skins sombres (blue/dark/purple/red)
+   ══════════════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §1 — CONTENT-WRAPPER — fond clair proche de la sidebar per-skin
+   Principe : même esprit glassmorphism que l'île sidebar, mais avec
+   une opacité réduite pour laisser le fond body transparaître doucement.
+   skin-taupe est déjà parfait → on ne le touche pas.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── skin-blue : bleu cristal translucide (exit fond nuit opaque) ── */
+.skin-blue .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(18,  54,  99,  0.28) 0%,
+    rgba(200, 220, 245, 0.22) 35%,
+    rgba(18,  54,  99,  0.24) 65%,
+    rgba(200, 220, 245, 0.18) 100%) !important;
+  backdrop-filter:         blur(18px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important;
+  border: 1px solid rgba(200, 220, 245, 0.22) !important;
+  box-shadow:
+    0 8px 40px rgba(18, 54, 99, 0.30),
+    inset 0 1px 0 rgba(200, 220, 245, 0.25) !important;
+}
+
+/* ── skin-dark : anthracite doux, gradient prononcé ── */
+.skin-dark .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(28,  28,  44,  0.70) 0%,
+    rgba(40,  40,  60,  0.60) 35%,
+    rgba(22,  22,  36,  0.65) 65%,
+    rgba(30,  30,  48,  0.62) 100%) !important;
+  backdrop-filter:         blur(18px) saturate(1.20) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ── skin-teal : vert émeraude translucide ── */
+.skin-teal .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(0,   90,  73,  0.20) 0%,
+    rgba(175, 230, 215, 0.28) 35%,
+    rgba(0,   90,  73,  0.18) 65%,
+    rgba(175, 230, 215, 0.22) 100%) !important;
+  backdrop-filter:         blur(18px) saturate(1.30) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.30) !important;
+  border: 1px solid rgba(64, 201, 162, 0.20) !important;
+  box-shadow:
+    0 8px 40px rgba(0, 90, 73, 0.18),
+    inset 0 1px 0 rgba(175, 230, 215, 0.25) !important;
+}
+
+/* ── skin-purple : violet verre ── */
+.skin-purple .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(90,  38,  160, 0.28) 0%,
+    rgba(210, 180, 255, 0.18) 35%,
+    rgba(70,  28,  130, 0.24) 65%,
+    rgba(210, 180, 255, 0.14) 100%) !important;
+  backdrop-filter:         blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  border: 1px solid rgba(210, 180, 255, 0.18) !important;
+  box-shadow:
+    0 8px 40px rgba(90, 38, 160, 0.30),
+    inset 0 1px 0 rgba(210, 180, 255, 0.18) !important;
+}
+
+/* ── skin-red : rubis verre ── */
+.skin-red .content-wrapper {
+  background: linear-gradient(160deg,
+    rgba(160, 24,  24,  0.26) 0%,
+    rgba(255, 180, 170, 0.16) 35%,
+    rgba(130, 18,  18,  0.22) 65%,
+    rgba(255, 180, 170, 0.12) 100%) !important;
+  backdrop-filter:         blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  border: 1px solid rgba(255, 180, 170, 0.16) !important;
+  box-shadow:
+    0 8px 40px rgba(160, 24, 24, 0.30),
+    inset 0 1px 0 rgba(255, 180, 170, 0.18) !important;
+}
+
+/* Contenu texte lisible sur content-wrapper translucide */
+.skin-blue  .content-wrapper,
+.skin-dark  .content-wrapper,
+.skin-purple .content-wrapper,
+.skin-red   .content-wrapper {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+.skin-teal .content-wrapper { color: #002a24 !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §2 — DARK BODY — anthracite avec gradient visible (pas noir total)
+   ══════════════════════════════════════════════════════════════════════ */
+
+body.skin-dark,
+body.skin-dark.sidebar-mini,
+body.skin-dark.sidebar-collapse {
+  background:
+    radial-gradient(ellipse 80% 55% at 10% 15%,
+      rgba(70, 60, 120, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 45% at 90% 85%,
+      rgba(40, 40, 80, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at 50% 40%,
+      rgba(30, 30, 55, 0.40) 0%, transparent 75%),
+    linear-gradient(160deg,
+      #1c1c2e 0%,
+      #16162a 30%,
+      #111120 60%,
+      #1a1a2c 100%) !important;
+  background-attachment: fixed !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §3 — DATEPICKER HEADER — skin-taupe : gradient crème + texte #123663
+   (remplace le marron peu esthétique généré par le patch v6)
+   ══════════════════════════════════════════════════════════════════════ */
+
+body.skin-taupe span#dateP .ui-datepicker-header,
+body.skin-taupe span#dateJ .ui-datepicker-header {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.82) 0%,
+    rgba(255, 246, 232, 0.72) 100%) !important;
+  color:         #123663 !important;
+  border:        none !important;
+  border-bottom: 1px solid rgba(188, 158, 110, 0.30) !important;
+  border-radius: 13px 13px 0 0 !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+  backdrop-filter: blur(8px);
+}
+
+body.skin-taupe span#dateP .ui-datepicker-title,
+body.skin-taupe span#dateJ .ui-datepicker-title { color: #123663 !important; font-weight: 700 !important; }
+
+body.skin-taupe span#dateP .ui-datepicker-month,
+body.skin-taupe span#dateP .ui-datepicker-year,
+body.skin-taupe span#dateJ .ui-datepicker-month,
+body.skin-taupe span#dateJ .ui-datepicker-year {
+  color:      #123663 !important;
+  background: transparent !important;
+  border:     none !important;
+  font-size:  13px !important;
+  font-weight:700 !important;
+}
+
+body.skin-taupe span#dateP .ui-datepicker-prev,
+body.skin-taupe span#dateP .ui-datepicker-next,
+body.skin-taupe span#dateJ .ui-datepicker-prev,
+body.skin-taupe span#dateJ .ui-datepicker-next {
+  color: #123663 !important;
+}
+body.skin-taupe span#dateP .ui-datepicker-prev:hover,
+body.skin-taupe span#dateP .ui-datepicker-next:hover,
+body.skin-taupe span#dateJ .ui-datepicker-prev:hover,
+body.skin-taupe span#dateJ .ui-datepicker-next:hover {
+  background: rgba(18, 54, 99, 0.10) !important;
+}
+
+/* ── Mois actif skin-taupe : même crème ── */
+body.skin-taupe span#dateP .ui-monthpicker-month.ui-state-active {
+  /* background: linear-gradient(135deg, rgba(188, 158, 110, 0.88) 0%,  rgba(255, 246, 232, 0.80) 100%) !important; */
+  /* color:       #123663 !important;   removed 19/04/26 */
+  font-weight: 800 !important;
+  border-color: rgba(188, 158, 110, 0.50) !important;
+  box-shadow:   0 0 12px rgba(188, 158, 110, 0.30) !important;
+}
+
+/* ── Datepicker hors index (agenda4all) — skin-taupe header aussi ── */
+body.skin-taupe .ui-datepicker:not(span#dateP):not(span#dateJ) .ui-datepicker-header,
+body.skin-taupe .p-datepicker:not(span#dateP):not(span#dateJ) .p-datepicker-header {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.82) 0%,
+    rgba(255, 246, 232, 0.72) 100%) !important;
+  color:         #123663 !important;
+  border-radius: 13px 13px 0 0 !important;
+  border:        none !important;
+  padding:       10px 14px !important;
+  font-weight:   700;
+}
+body.skin-taupe .ui-datepicker:not(span#dateP):not(span#dateJ) .ui-datepicker-title,
+body.skin-taupe .ui-datepicker:not(span#dateP):not(span#dateJ) .ui-datepicker-prev,
+body.skin-taupe .ui-datepicker:not(span#dateP):not(span#dateJ) .ui-datepicker-next { color: #123663 !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §4 — DATEPICKER TABLE CALENDAR — fond transparent (override theme.css)
+   theme.css impose :  table.ui-datepicker-calendar { background: #fff }
+   On écrase avec transparent puis on remet un fond per-skin si nécessaire.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Règle universelle — transparent d'abord */
+table.ui-datepicker-calendar,
+.ui-datepicker table.ui-datepicker-calendar,
+span#dateP table.ui-datepicker-calendar,
+span#dateJ table.ui-datepicker-calendar,
+.ui-datepicker .ui-datepicker-calendar,
+.p-datepicker .p-datepicker-calendar {
+  background:       transparent !important;
+  background-color: transparent !important;
+}
+
+/* skin-taupe : fond crème très translucide */
+body.skin-taupe span#dateP table.ui-datepicker-calendar,
+body.skin-taupe span#dateJ table.ui-datepicker-calendar,
+body.skin-taupe .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(253, 248, 240, 0.85) !important;
+}
+
+/* skin-blue : fond bleu nuit */
+body.skin-blue span#dateP table.ui-datepicker-calendar,
+body.skin-blue span#dateJ table.ui-datepicker-calendar,
+body.skin-blue .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(8, 18, 38, 0.92) !important;
+}
+
+/* skin-dark : anthracite */
+body.skin-dark span#dateP table.ui-datepicker-calendar,
+body.skin-dark span#dateJ table.ui-datepicker-calendar,
+body.skin-dark .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(20, 20, 30, 0.90) !important;
+}
+
+/* skin-teal : vert très clair */
+body.skin-teal span#dateP table.ui-datepicker-calendar,
+body.skin-teal span#dateJ table.ui-datepicker-calendar,
+body.skin-teal .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(232, 248, 242, 0.90) !important;
+}
+
+/* skin-purple : violet profond */
+body.skin-purple span#dateP table.ui-datepicker-calendar,
+body.skin-purple span#dateJ table.ui-datepicker-calendar,
+body.skin-purple .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(12, 6, 22, 0.90) !important;
+}
+
+/* skin-red : bordeaux profond */
+body.skin-red span#dateP table.ui-datepicker-calendar,
+body.skin-red span#dateJ table.ui-datepicker-calendar,
+body.skin-red .ui-datepicker table.ui-datepicker-calendar {
+  background: rgba(18, 4, 4, 0.90) !important;
+}
+
+/* Fond global du datepicker (pas juste la table) — override theme.css .ui-widget-content sur le widget entier */
+body.skin-taupe span#dateP > .ui-datepicker,
+body.skin-taupe span#dateJ > .ui-datepicker { background: #fdf8f0 !important; }
+
+body.skin-blue span#dateP > .ui-datepicker,
+body.skin-blue span#dateJ > .ui-datepicker { background: rgba(8, 18, 38, 0.97) !important; }
+
+body.skin-dark span#dateP > .ui-datepicker,
+body.skin-dark span#dateJ > .ui-datepicker { background: rgba(20, 20, 30, 0.97) !important; }
+
+body.skin-teal span#dateP > .ui-datepicker,
+body.skin-teal span#dateJ > .ui-datepicker { background: rgba(232, 248, 242, 0.97) !important; }
+
+body.skin-purple span#dateP > .ui-datepicker,
+body.skin-purple span#dateJ > .ui-datepicker { background: rgba(12, 6, 22, 0.97) !important; }
+
+body.skin-red span#dateP > .ui-datepicker,
+body.skin-red span#dateJ > .ui-datepicker { background: rgba(18, 4, 4, 0.97) !important; }
+
+/* Couleur des chiffres jours per-skin (sans écraser les classes JS) removed 04/05/26 */  
+/* body.skin-taupe span#dateP table td:not([class*="blue"]):not([class*="orange"]):not([class*="green"]):not([class*="red"]):not([class*="purple"]) a,
+body.skin-taupe span#dateJ table td:not([class*="blue"]):not([class*="orange"]):not([class*="green"]):not([class*="red"]):not([class*="purple"]) a { color: #5c3d0e !important; }
+
+body.skin-blue span#dateP table td:not([class*="blue"]):not([class*="orange"]):not([class*="green"]):not([class*="red"]):not([class*="purple"]) a,
+body.skin-blue span#dateJ table td:not([class*="blue"]):not([class*="orange"]):not([class*="green"]):not([class*="red"]):not([class*="purple"]) a { color: rgba(200, 220, 245, 0.85) !important; } */
+
+body.skin-dark span#dateP table td a,
+body.skin-dark span#dateJ table td a { color: rgba(240, 240, 248, 0.80) !important; }
+
+body.skin-teal span#dateP table td a,
+body.skin-teal span#dateJ table td a { color: #003d36 !important; }
+
+body.skin-purple span#dateP table td a,
+body.skin-purple span#dateJ table td a { color: rgba(210, 180, 255, 0.82) !important; }
+
+body.skin-red span#dateP table td a,
+body.skin-red span#dateJ table td a { color: rgba(255, 210, 205, 0.82) !important; }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §5 — LEGEND index.xhtml — skin-taupe : même gradient que fieldset
+   (remplace le titre marron du patch v6)
+   ══════════════════════════════════════════════════════════════════════ */
+
+body.skin-taupe .my-legend .legend-title {
+  background: linear-gradient(135deg,
+    rgba(188, 158, 110, 0.82) 0%,
+    rgba(255, 246, 232, 0.72) 100%) !important;
+  color:          #123663 !important;
+  padding:        10px !important;
+  font-size:      88% !important;
+  font-weight:    700 !important;
+  text-align:     center !important;
+  letter-spacing: 0.8px !important;
+  text-shadow:    none !important;
+  margin-bottom:  0 !important;
+}
+body.skin-taupe .my-legend .legend-scale ul { background-color: #fdf8f0 !important; }
+body.skin-taupe .my-legend .legend-scale ul li { color: #5c3d0e !important; }
+body.skin-taupe .my-legend .legend-source { background: #fdf8f0 !important; color: #888 !important; }
+body.skin-taupe .my-legend a { color: #123663 !important; }
+body.skin-taupe .my-legend { border: 1px solid rgba(188, 158, 110, 0.28) !important; box-shadow: 0 4px 14px rgba(188, 158, 110, 0.18) !important; }
+
+/* ── Autres skins : le patch v6 §K gère déjà les bons dégradés. ── */
+/* Ajustement : dégradé plus prononcé pour skin-blue legend-title */
+body.skin-blue .my-legend .legend-title {
+  background: linear-gradient(135deg, #123663 0%, #1c4d85 100%) !important;
+  color: #E1CD5E !important;
+}
+
+/* skin-teal legend-title plus contrasté */
+body.skin-teal .my-legend .legend-title {
+  background: linear-gradient(135deg, #005a49 0%, #1d9e75 100%) !important;
+  color: #e0fff6 !important;
+}
+
+
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §7 — LOGO BLANC — skins sombres (blue / dark / purple / red)
+
+   OPTION A — CSS filter (recommandée, zéro modification JSF/serveur)
+   Convertit le logo existant en blanc pur. Fonctionne sur tout logo
+   (même un logo coloré → rendu blanc propre).
+
+   OPTION B — CSS content: url(...)  (nécessite chemin exact)
+   Décommenter §7B si vous avez un logo blanc séparé dans le projet.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── §7A : filter brightness/invert (ACTIF par défaut) ── */
+body.skin-blue   .main-header .logo .logo-lg  img,
+body.skin-blue   .main-header .logo .logo-mini img,
+body.skin-dark   .main-header .logo .logo-lg  img,
+body.skin-dark   .main-header .logo .logo-mini img,
+body.skin-purple .main-header .logo .logo-lg  img,
+body.skin-purple .main-header .logo .logo-mini img,
+body.skin-red    .main-header .logo .logo-lg  img,
+body.skin-red    .main-header .logo .logo-mini img {
+  /*
+   * brightness(0)  → rend l'image entièrement noire
+   * invert(1)      → inverse le noir en blanc
+   * Résultat : logo 100% blanc, quelle que soit la couleur d'origine
+   *
+   * Pour un blanc légèrement plus doux (ex. 90% blanc) :
+   *   filter: brightness(0) invert(0.90) !important;
+   *
+   * Pour conserver les couleurs mais éclaircir (logo déjà clair) :
+   *   filter: brightness(1.8) !important;
+   */
+  filter: brightness(0) invert(1) !important;
+  transition: filter 0.35s ease !important;
+}
+
+/* skin-teal : logo en blanc légèrement teinté vert */
+body.skin-teal .main-header .logo .logo-lg img,
+body.skin-teal .main-header .logo .logo-mini img {
+  filter: brightness(0) invert(1) sepia(0.20) hue-rotate(120deg) !important;
+  transition: filter 0.35s ease !important;
+}
+
+/* skin-taupe : logo original → on retire tout filtre (si hérité) */
+body.skin-taupe .main-header .logo .logo-lg img,
+body.skin-taupe .main-header .logo .logo-mini img {
+  filter: none !important;
+}
+
+
+/* ── §7B : remplacement par image séparée (décommenter si besoin) ──
+   Dans votre projet JSF, placez le logo blanc dans :
+     src/main/webapp/resources/images/logo-white.png
+
+   L'URL JSF resources est :  /javax.faces.resource/images/logo-white.png
+   (ou /[contexte]/javax.faces.resource/images/logo-white.png)
+
+body.skin-blue   .main-header .logo .logo-lg img,
+body.skin-dark   .main-header .logo .logo-lg img,
+body.skin-purple .main-header .logo .logo-lg img,
+body.skin-red    .main-header .logo .logo-lg img {
+  content: url('/javax.faces.resource/images/logo-white.png.xhtml?ln=images');
+  filter:  none !important;
+}
+── */
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   §8 — BONUS : body background per-skin (body.skin-* manquaient l'espace)
+   Correction mineure : purple et red avaient ".skin-purple.wrapper" sans espace
+   déjà fixé dans v6 §A, mais on s'assure aussi du fond body.
+   ══════════════════════════════════════════════════════════════════════ */
+body.skin-purple,
+body.skin-purple.sidebar-mini,
+body.skin-purple.sidebar-collapse {
+  background: var(--sp-body) !important;
+  background-attachment: fixed !important;
+}
+
+body.skin-red,
+body.skin-red.sidebar-mini,
+body.skin-red.sidebar-collapse {
+  background: var(--sp-body) !important;
+  background-attachment: fixed !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   FIN skinNew_patch_v6b.css — charger après skinNew_patch_v6.css
+   ══════════════════════════════════════════════════════════════════════ */
